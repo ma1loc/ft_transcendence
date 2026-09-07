@@ -1,0 +1,23 @@
+services:
+  mssql:
+    build: ./sqlServer
+    container_name: mssql
+    env_file:
+      - .env
+    ports:
+      - "1433:1433"
+    secrets:
+      - db_password
+      - db_sa_password
+    volumes:
+      - mssql-data:/var/opt/mssql
+    restart: unless-stopped
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  db_sa_password:
+    file: ./secrets/db_sa_password
+
+volumes:
+  mssql-data:
