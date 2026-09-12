@@ -2,7 +2,11 @@ name: Discord PR Notification
 
 on:
   pull_request:
-    types: [opened, reopened]
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
 
 jobs:
   notify:
