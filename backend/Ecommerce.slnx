@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="backend/API/API.csproj" />
+  <Project Path="backend/API/Core/Core.csproj" />
+  <Project Path="backend/Infrastructure/Infrastructure.csproj" />
+</Solution>

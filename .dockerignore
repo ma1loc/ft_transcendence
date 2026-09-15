@@ -1,0 +1,22 @@
+# Host build artifacts must not replace restore artifacts created in the image.
+**/bin/
+**/obj/
+
+# Never include runtime secrets or developer-specific configuration in an image.
+.env
+secrets/
+
+# Files not required to publish the API.
+.git/
+.github/
+.agents/
+.codex/
+.vscode/
+.idea/
+docs/
+client/
+README.md
+Makefile
+docker-compose.yml
+Dockerfile
+.dockerignore

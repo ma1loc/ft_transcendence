@@ -7,6 +7,12 @@ on:
     types:
       - opened
       - reopened
+      - closed
+      - review_requested
+
+  pull_request_review:
+    types:
+      - submitted
 
 jobs:
   notify:
@@ -16,12 +22,47 @@ jobs:
       - name: Send Discord notification
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          REVIEW_STATE: ${{ github.event.review.state }}
         run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+
+            if [ "$ACTION" = "opened" ]; then
+              MESSAGE="🔔 **New Pull Request**"
+
+            elif [ "$ACTION" = "reopened" ]; then
+              MESSAGE="🔔 **Pull Request Reopened**"
+
+            elif [ "$ACTION" = "closed" ]; then
+              if [ "${{ github.event.pull_request.merged }}" = "true" ]; then
+                MESSAGE="🟢 **Pull Request Merged**"
+              else
+                MESSAGE="🔴 **Pull Request Closed**"
+              fi
+
+            else
+              MESSAGE="🔔 **Pull Request Updated**"
+            fi
+
+          elif [ "$EVENT_NAME" = "pull_request_review" ]; then
+
+            if [ "$REVIEW_STATE" = "approved" ]; then
+              MESSAGE="✅ **Pull Request Approved**"
+
+            elif [ "$REVIEW_STATE" = "changes_requested" ]; then
+              MESSAGE="🔄 **Changes Requested**"
+
+            else
+              MESSAGE="💬 **Pull Request Review Submitted**"
+            fi
+          fi
+
           curl -H "Content-Type: application/json" \
-            -d "{\"content\":\"🔔 **New Pull Request**\n\n**${PR_TITLE}**\n👤 Author: ${PR_AUTHOR}\n🌿 ${PR_BRANCH} → ${BASE_BRANCH}\n🔗 ${PR_URL}\"}" \
+            -d "{\"content\":\"$MESSAGE\n\n**${PR_TITLE}**\n👤 Author: ${PR_AUTHOR}\n🌿 ${PR_BRANCH} → ${BASE_BRANCH}\n🔗 ${PR_URL}\"}" \
             "$DISCORD_WEBHOOK_URL"
