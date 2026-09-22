@@ -1,0 +1,9 @@
+# Exclude host build artifacts from the shared backend build context.
+**/bin/
+**/obj/
+
+# Secrets are mounted at runtime.
+.env
+**/.env
+secrets/
+**/secrets/
