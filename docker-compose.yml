@@ -13,6 +13,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       MSSQL_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:
@@ -113,8 +114,8 @@ services:
     secrets:
       - db_sa_password
 
-    ports:
-      - "${API_PORT}:${API_PORT}"
+    expose:
+      - "8080"
 
     networks:
       - backend
@@ -139,6 +140,59 @@ services:
       start_period: 15s
 
 
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    container_name: client
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html
+
+    networks:
+      - backend
+
+    restart: "no"
+
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+
+    container_name: nginx
+
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html:ro
+      - ./secrets/certs:/etc/nginx/certs:ro
+
+    networks:
+      - backend
+
+    depends_on:
+      client:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent --insecure https://127.0.0.1/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+
 networks:
   backend:
     driver: bridge
@@ -152,3 +206,4 @@ secrets:
 volumes:
   mssql-data:
   redis-data:
+  angular-assets:

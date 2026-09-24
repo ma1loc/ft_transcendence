@@ -20,6 +20,7 @@ ft_transcendence/
 │   ├── Ecommerce.slnx
 │   └── .dockerignore
 ├── client/
+├── nginx/
 ├── docs/
 ├── sqlServer/
 ├── .github/
@@ -41,8 +42,15 @@ split by responsibility into API, domain/core, and infrastructure code.
 
 ### `client/`
 
-Reserved for the Angular frontend. It is currently empty, so there is no client
-Dockerfile or frontend build yet.
+Contains the Angular frontend and its production asset-builder Dockerfile. The
+Node build stage compiles Angular and publishes the generated files to a shared
+Docker volume consumed by nginx.
+
+### `nginx/`
+
+Contains the dedicated public gateway container. It serves the Angular assets,
+terminates HTTPS, redirects HTTP, and proxies `/api/` and `/health` to the
+internal API service.
 
 ### `docs/`
 
@@ -52,6 +60,8 @@ code. The role handoff report is
 [`docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md`](docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md).
 It explains the completed DevOps/backend work, design decisions, validation,
 limitations, and recommended next steps for the team.
+Detailed service explanations are in [`docs/services/`](docs/services/): API,
+SQL Server, Redis, and EF migration responsibilities.
 
 ### `sqlServer/`
 
@@ -72,9 +82,16 @@ Defines the local backend runtime:
 - `redis`: Redis with append-only persistence and readiness check.
 - `ef-update`: one-shot EF Core migration job.
 - `api`: ASP.NET Core HTTP API with a healthcheck.
+- `client`: one-shot Angular production asset build.
+- `nginx`: public HTTPS gateway serving Angular and proxying the API.
 
 All services use the internal `backend` Docker network. Containers communicate
 using service names such as `mssql` and `redis`, never `localhost`.
+
+The browser-facing entrypoint is the dedicated `nginx` container. It serves the
+Angular application, redirects HTTP to HTTPS, and proxies `/api/` to `api:8080`.
+The `client` container only builds Angular assets and should finish with
+`Exited (0)`; `nginx` is the container that remains running and healthy.
 
 ### `Makefile`
 
@@ -270,6 +287,9 @@ curl http://localhost:8080/health
 
 The API is exposed on the host at port `8080` by default. SQL Server and Redis
 are internal Compose services and are not published directly to the host.
+The client/nginx entrypoint uses ports `80` and `443` by default. If either host
+port is already occupied, set `HTTP_PORT` and `HTTPS_PORT` in the local ignored
+`.env` file, for example `8081` and `8443`.
 
 Inspect logs with:
 
@@ -277,6 +297,10 @@ Inspect logs with:
 docker compose logs -f api
 docker compose logs -f ef-update
 ```
+
+For the complete team verification checklist, see
+[Basic Team Verification](docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md#basic-team-verification)
+in the DevOps backend report.
 
 ## Configuration And Secrets
 
@@ -286,6 +310,14 @@ The database password is supplied separately through the Docker secret:
 ```text
 secrets/db_sa_password
 ```
+
+Compose mounts this secret at `/run/secrets/db_sa_password` and passes the path
+to SQL Server as `DB_SA_PASSWORD_FILE`, matching the variable consumed by
+`sqlServer/init.sh`.
+
+`gen-secrets.sh` also installs `mkcert` when needed, installs its local trust
+root, and generates trusted development certificates in `secrets/certs/` for
+the nginx gateway. Run the script before `docker compose up`.
 
 Never commit:
 
@@ -336,12 +368,14 @@ contracts. Do not create containers without a real business boundary.
 
 ## Current Limitations
 
-- The Angular client has not been implemented.
 - The API has no domain/business endpoints yet.
+- The Angular shell exists, but application screens and business workflows have
+  not been implemented.
 - Core contains no entities or domain rules.
 - The initial migration creates no tables.
-- No API gateway/nginx, message broker, HTTPS termination, 2FA, file service,
-  status page, backups, or CI pipeline has been implemented yet.
+- No message broker, 2FA, file service, status page, backups, or CI pipeline has
+  been implemented yet. nginx reverse proxying and HTTPS termination are now
+  implemented by the dedicated nginx container.
 - The final service data ownership model still needs to be designed.
 
 ## Documentation Rule

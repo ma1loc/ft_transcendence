@@ -1,8 +1,6 @@
 ARG DOTNET_VERSION=10.0
 
-# =========================
 # Build stage
-# =========================
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
 
 WORKDIR /src
@@ -19,9 +17,7 @@ RUN dotnet publish API/API.csproj \
     --output /app/publish
 
 
-# =========================
 # Runtime stage
-# =========================
 FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION} AS runtime
 
 WORKDIR /app
