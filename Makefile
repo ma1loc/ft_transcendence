@@ -1,13 +1,14 @@
 all: up
 
-up: secrets
+up: env secrets
 	docker compose up -d --build
+
+env:
+	@if [ ! -f .env ]; then cp .env.example .env; fi
 
 down:
 	docker compose down
 
-clean:
-	docker compose down
 
 fclean:
 	docker compose down -v --rmi local --remove-orphans

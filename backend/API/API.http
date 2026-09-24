@@ -4,3 +4,46 @@ GET {{API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{API_HostAddress}}/api/Product
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Product/1
+Accept: application/json
+
+###
+
+POST {{API_HostAddress}}/api/Product
+Content-Type: application/json
+
+{
+	"name": "Sample Product",
+	"price": 19.99,
+	"description": "Sample description",
+	"pictureUrl": "images/sample.png",
+	"type": "Sample Type",
+	"brand": "Sample Brand",
+	"quantityInStock": 10
+}
+
+###
+
+PUT {{API_HostAddress}}/api/Product/1
+Content-Type: application/json
+
+{
+	"id": 1,
+	"name": "Updated Product",
+	"price": 29.99,
+	"description": "Updated description",
+	"pictureUrl": "images/updated.png",
+	"type": "Updated Type",
+	"brand": "Updated Brand",
+	"quantityInStock": 5
+}
+
+###
+
+DELETE {{API_HostAddress}}/api/Product/1

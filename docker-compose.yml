@@ -18,6 +18,9 @@ services:
     secrets:
       - db_sa_password
 
+    ports:
+      - "1433:1433"
+
     volumes:
       - mssql-data:/var/opt/mssql
 
@@ -69,9 +72,13 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
       ASPNETCORE_HTTP_PORTS: ${API_PORT}
+      CONNECTION_STRING_FILE: /run/secrets/connection_string
 
     ports:
       - "${API_PORT}:${API_PORT}"
+
+    secrets:
+      - connection_string
 
     networks:
       - backend
@@ -94,6 +101,9 @@ networks:
 secrets:
   db_sa_password:
     file: ./secrets/db_sa_password
+
+  connection_string:
+    file: ./secrets/connection_string
 
 
 volumes:
