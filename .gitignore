@@ -61,3 +61,7 @@ Desktop.ini
 **/.docker/
 client/certs/*.crt
 client/certs/*.key
+
+
+# DOCs
+ROLE_E_PRESENTATION.md

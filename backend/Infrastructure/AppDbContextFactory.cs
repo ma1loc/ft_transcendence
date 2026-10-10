@@ -8,9 +8,14 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
     public AppDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-        optionsBuilder.UseSqlServer(
-            Environment.GetEnvironmentVariable("DESIGN_TIME_CONNECTION")
-            ?? "Server=localhost,1433;Database=Ecommerce;User Id=sa;Password=LocalDevelopmentOnly!123;Encrypt=True;TrustServerCertificate=True");
+        var connection = Environment.GetEnvironmentVariable("DESIGN_TIME_CONNECTION")
+            ?? Environment.GetEnvironmentVariable("ConnectionStrings__Default")
+            ?? DatabaseConnection.FromSecretFile(
+                Environment.GetEnvironmentVariable("DB_SERVER"),
+                Environment.GetEnvironmentVariable("DB_NAME"),
+                Environment.GetEnvironmentVariable("DB_USER"),
+                Environment.GetEnvironmentVariable("DB_SA_PASSWORD_FILE"));
+        optionsBuilder.UseSqlServer(connection);
 
         return new AppDbContext(optionsBuilder.Options);
     }

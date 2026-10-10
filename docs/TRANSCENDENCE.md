@@ -20,29 +20,21 @@ Give it your own name, palette and seed data. Credit the course in the README's 
 
 ## Stack
 
-.NET API, Angular client, PostgreSQL, Redis. All in Docker, behind nginx with HTTPS.
+.NET API, Angular client, SQL Server, Redis. All in Docker, behind nginx with HTTPS.
 
 **Versions:** A watches S23 + S24 before anyone starts, then pins the .NET / Angular / Tailwind versions in the README. Everyone uses those exact versions.
 
-### PostgreSQL — A sets this up on day 1, before anyone follows S2
+### SQL Server — A and E set this up on day 1
 
-1. Replace `Microsoft.EntityFrameworkCore.SqlServer` with `Npgsql.EntityFrameworkCore.PostgreSQL`.
-2. `opt.UseSqlServer(...)` → `opt.UseNpgsql(...)`.
-3. Connection string: `Host=postgres;Port=5432;Database=storedb;Username=store;Password=...`, read from `.env`.
-4. Delete the `Migrations` folder, then `dotnet ef migrations add InitialCreate`.
-5. E adds a pinned `postgres:17-alpine` service with a named volume to compose.
+1. A configures `Microsoft.EntityFrameworkCore.SqlServer` and `UseSqlServer(...)`.
+2. E runs SQL Server in Docker Compose and gives it a persistent named volume.
+3. The API and migration job connect through the Compose service name `mssql`, never `localhost`.
+4. The SA password is generated locally, ignored by Git and mounted as a Docker secret. It must not be committed or placed directly in Compose.
+5. A owns and generates every EF Core migration. E owns the migration container and startup ordering.
 
-Identity, the repository pattern, the specification pattern and Redis are unaffected.
+Use `DateTime.UtcNow` throughout the application so stored timestamps have one unambiguous timezone. Search behavior follows the configured SQL Server collation; keep search tests so case handling remains intentional.
 
-**Two things break silently.** Nothing warns you at build time.
-
-**Search stops matching.** SQL Server compares strings case-insensitively, PostgreSQL does not. The course's search (S5, lecture 48) uses `.Contains(...)`, so `board` will not find `Board`. Use `EF.Functions.ILike(p.Name, $"%{search}%")`. Search is part of a claimed module.
-
-**`DateTime.Now` throws at runtime.** Npgsql refuses a non-UTC `DateTime` in `timestamp with time zone`. Use `DateTime.UtcNow` everywhere. Make it a review rule.
-
-String sorting follows PostgreSQL's collation, so alphabetical order differs slightly from the videos. Not a bug.
-
-**`docs/course-deltas.md`** — one line for every place the project differs from the video. A owns it. Five people watching the same videos at different speeds need it.
+**`docs/course-deltas.md`** — one line for every place the project differs from the video, such as Docker instead of Azure or marketplace-specific behavior. A owns it. Five people watching the same videos at different speeds need it.
 
 ## Modules — 25 points claimed
 
@@ -173,13 +165,13 @@ A credential found anywhere in git history is immediate failure. Missing or plac
 
 **Walking skeleton before features.** By the end of week 2: `docker compose up`, site on HTTPS, register, log in, one list page from the database. Teams that containerize last, fail.
 
-**One 15-minute sync, three times a week.** Track it in GitHub Issues or Trello — the README must name the tool.
+**One 15-minute sync, three times a week.** Track work and decisions in GitHub Issues — the README must name the tool.
 
 ## Phases
 
 | Phase | Work |
 |---|---|
-| **0 — Days 1–3** | Pin versions. Repo and branch rules. API contract. A: Postgres swap + `course-deltas.md`. E: postgres + redis containers. Add the seller to the product. Set the i18n and RTL rules. Everyone starts the common core. |
+| **0 — Days 1–3** | Pin versions. Repo and branch rules. API contract. A: SQL Server EF configuration, migrations and `course-deltas.md`. E: SQL Server + Redis containers. Add the seller to the product. Set the i18n and RTL rules. Everyone starts the common core. |
 | **1 — Weeks 1–2** | Track base sections. E builds the walking skeleton. |
 | **2 — Weeks 3–5** | Split sections. Real endpoints, real pages. Search, permissions, public API, user management. i18n and RTL go here, not later. |
 | **3 — Week 6** | SignalR: chat, presence, notifications. File upload. OAuth + 2FA. Health checks + backups. B starts Stripe. |

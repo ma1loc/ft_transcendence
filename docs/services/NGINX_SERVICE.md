@@ -30,7 +30,7 @@ Nginx:
 
 1. Serves the compiled Angular files from `angular-assets`.
 2. Redirects HTTP requests to HTTPS.
-3. Terminates HTTPS using the mkcert certificate.
+3. Terminates HTTPS using the generated development certificate.
 4. Proxies `/api/` to `api:8080`.
 5. Proxies `/health` to `api:8080/health`.
 6. Forwards client and proxy headers.
@@ -65,12 +65,17 @@ docker compose logs client nginx
 
 ## HTTPS Certificates
 
-`gen-secrets.sh` generates trusted local certificates with mkcert:
+`gen-secrets.sh` generates self-signed local certificates with OpenSSL when
+they are missing, without sudo or system trust-store installation:
 
 ```text
 secrets/certs/dev.crt
 secrets/certs/dev.key
 ```
+
+Accept the certificate in your browser or use `curl --cacert secrets/certs/dev.crt`
+for local HTTPS checks. Existing certificate pairs are reused. Run
+`./gen-secrets.sh --regenerate-certs` to explicitly replace them.
 
 Compose mounts them read-only into nginx at:
 
@@ -92,7 +97,7 @@ A separate nginx container gives the project a clear gateway boundary:
 - Angular builds can be changed independently from proxy configuration.
 - HTTPS termination is isolated from application code.
 - API and gateway can be restarted or scaled separately.
-- The architecture matches the required reverse-proxy and microservice model.
+- The gateway serves the frontend and proxies the single marketplace backend.
 
 ## Current Status
 
@@ -102,7 +107,7 @@ Implemented:
 - Static Angular asset serving.
 - SPA fallback.
 - HTTP-to-HTTPS redirect.
-- mkcert certificate mounting.
+- Development certificate mounting.
 - API and health reverse proxying.
 - WebSocket proxy headers.
 - Nginx Docker healthcheck.

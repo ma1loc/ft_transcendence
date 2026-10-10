@@ -11,7 +11,7 @@
 ## Role
 
 The API service is the application entrypoint. It accepts HTTP requests from the
-client or, later, from an API gateway, executes application logic, and returns
+nginx gateway, executes application logic, and returns
 responses.
 
 It is currently a foundation service. Business controllers and domain endpoints
@@ -40,8 +40,8 @@ SQL Server: mssql,1433
 Redis: redis:6379
 ```
 
-The API is published to the host on port `8080` by default. SQL Server and Redis
-are not published directly to the host.
+The API listens internally on port `8080` and is reached from the host through
+nginx HTTPS (template port `8443`). SQL Server and Redis are also internal.
 
 The API waits for `ef-update`, SQL Server, and Redis before starting:
 
@@ -71,11 +71,13 @@ considered ready if one of its critical dependencies is unavailable.
 
 ## Docker Build
 
-The Dockerfile uses two stages:
+The Dockerfile provides separate build, migration, publish, and runtime targets:
 
 ```text
-SDK image       -> restore and publish API
-ASP.NET image   -> run only the published application
+build     -> restore and build the backend
+efupdate  -> reuse build and install EF tooling for the migration job
+publish   -> publish the built API
+runtime   -> run only the published application
 ```
 
 The SDK is needed to build the application. The runtime image is used to keep
@@ -105,5 +107,5 @@ Still needed:
 - Business entities and services.
 - Authentication and authorization.
 - Real REST endpoints.
-- API gateway or gateway integration.
+- Marketplace routing contracts for new endpoints through the existing nginx gateway.
 - Request logging and production observability.

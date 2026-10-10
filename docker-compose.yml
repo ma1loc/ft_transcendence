@@ -36,7 +36,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
-      start_period: 20s
+      start_period: 30s
 
 
   redis:
@@ -51,7 +51,7 @@ services:
     networks:
       - backend
 
-    restart: unless-stopped
+    restart: unless-stopped 
 
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -63,7 +63,8 @@ services:
   ef-update:
     build:
       context: ./backend
-      dockerfile: ef-update/Dockerfile
+      dockerfile: API/Dockerfile
+      target: efupdate
 
     env_file:
       - .env
@@ -82,8 +83,7 @@ services:
           --project Infrastructure/Infrastructure.csproj \
           --startup-project API/API.csproj \
           --configuration Release \
-          --no-build \
-          --connection "Server=$${DB_SERVER};Database=$${DB_NAME};User Id=$${DB_USER};Password=$$(cat "$${DB_SA_PASSWORD_FILE}");Encrypt=True;TrustServerCertificate=True"
+          --no-build
 
     networks:
       - backend
@@ -99,6 +99,7 @@ services:
     build:
       context: ./backend
       dockerfile: API/Dockerfile
+      target: runtime
 
     container_name: api
 

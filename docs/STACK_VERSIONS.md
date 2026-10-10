@@ -1,6 +1,6 @@
 # Technology Stack Versions
 
-Last verified: 2026-09-24
+Last verified: 2026-10-02
 
 ## How to Read the Version Columns
 
@@ -67,13 +67,15 @@ until the project files are updated.
 
 | Technology | Declared image/version | Resolved/project version | Current stable version |
 | --- | --- | --- | --- |
-| Microsoft SQL Server | `mcr.microsoft.com/mssql/server:2025-latest` | Floating SQL Server 2025 image | SQL Server 2025 CU9, `17.0.5005.3` |
+| Microsoft SQL Server | `mcr.microsoft.com/mssql/server:2025-CU9-ubuntu-24.04` | SQL Server 2025 CU9, `17.0.5005.3` | SQL Server 2025 CU9, `17.0.5005.3` |
 | Redis server | `redis:8-alpine` | Floating Redis 8 image | `8.10.2` |
 | nginx | `nginx:1.29-alpine` | Floating 1.29 image; latest 1.29 patch is `1.29.8` | Official stable branch: `1.30.5` |
 | Alpine Linux | Explicit asset image `3.22`; also used indirectly by `-alpine` tags | Floating 3.22 image | `3.22.6` on the configured 3.22 line |
-| mkcert | `1.4.4` | `1.4.4` | `1.4.4` |
 | Docker network | Compose bridge network | Not versioned | Not applicable |
 | Docker Compose specification | Versionless current Compose format | Determined by installed Compose | Not applicable |
+
+Development certificate generation uses the host OpenSSL executable; no mkcert
+installation or sudo trust-store step is required.
 
 ## Local Development Tools
 
@@ -98,8 +100,10 @@ generated. They are not pinned by the repository.
   release.
 - `package-lock.json` fixes the frontend dependency graph even though
   `package.json` uses compatible-version ranges.
-- Tags such as `2025-latest`, `8-alpine`, `1.29-alpine`, `22-alpine`, and
-  `10.0` can change without a repository commit.
+- The SQL Server image is pinned to the current stable SQL Server 2025 CU9
+  Ubuntu 24.04 image.
+- Tags such as `8-alpine`, `1.29-alpine`, `22-alpine`, and `10.0` can change
+  without a repository commit.
 - For fully reproducible container builds, use exact patch tags or image
   digests and update them deliberately.
 

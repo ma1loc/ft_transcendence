@@ -1,11 +1,11 @@
-# DevOps and Microservices Backend Work Report
+# DevOps and Marketplace Backend Work Report
 
 ## Role
 
-**Project Manager / DevOps / Microservices**
+**Project Manager / DevOps / Backend features**
 
 This document summarizes the backend infrastructure work completed for the
-microservices and DevOps responsibilities. It is intended for the team review
+marketplace backend and DevOps responsibilities. It is intended for the team review
 and for explaining what is ready to use, why it was designed this way, and what
 still needs to be implemented by the team.
 
@@ -24,8 +24,7 @@ features. The foundation needed to provide:
 - Documentation that can be followed by every team member.
 
 The repository did not yet contain domain entities or business services, so the
-work intentionally focused on infrastructure instead of creating artificial
-microservices without clear responsibilities.
+work focused on infrastructure for one layered marketplace backend.
 
 ## Work Completed
 
@@ -38,7 +37,6 @@ backend/
 ├── API/
 ├── Core/
 ├── Infrastructure/
-├── ef-update/
 └── Ecommerce.slnx
 ```
 
@@ -120,10 +118,11 @@ The API listens internally on port `8080`.
 See the [EF Update service document](services/EF_UPDATE_SERVICE.md) for the
 complete migration job flow and why it is separate from the API container.
 
-`backend/ef-update/Dockerfile` creates a separate image for Entity Framework
-migration commands.
+The `efupdate` target in `backend/API/Dockerfile` creates the Entity Framework
+migration image. Compose selects this target for `ef-update` and `runtime` for
+the API; there is no separate migration Dockerfile or directory.
 
-It installs `dotnet-ef`, restores the backend, and builds the startup project.
+It reuses the shared restored/built backend stage and installs `dotnet-ef`.
 The container itself does not serve requests. Its only responsibility is to run
 pending database migrations.
 
@@ -203,14 +202,8 @@ redis:6379
 
 They do not use `localhost` for service-to-service communication.
 
-The API is the only service currently published to the host:
-
-```text
-http://localhost:8080
-```
-
-The nginx gateway is published on HTTPS ports `80` and `443` by default and is
-the external entrypoint. If those host ports are occupied, set `HTTP_PORT` and
+The API is internal on port `8080`. The nginx gateway is the public entrypoint;
+`.env.example` selects host HTTP `8081` and HTTPS `8443`. If those host ports are occupied, set `HTTP_PORT` and
 `HTTPS_PORT` in the local ignored `.env` file. SQL Server, Redis, API, and the
 Angular asset publisher remain internal to the Compose network.
 
@@ -279,8 +272,9 @@ critical dependencies must also be available.
 empty because no domain entities exist yet.
 
 `Infrastructure/AppDbContextFactory` exists for EF CLI commands. It allows
-migration generation on a developer machine without requiring the runtime
-Docker secret file.
+migration generation using an explicit connection string or `DB_SA_PASSWORD_FILE`.
+It shares secret-file connection construction with the runtime and has no
+hardcoded password fallback.
 
 The checked-in migration is:
 
@@ -294,7 +288,8 @@ baseline and proves that the EF migration workflow is connected correctly.
 Once an entity is added, the team can generate a real migration with:
 
 ```sh
-dotnet ef migrations add Add<EntityName> \
+DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
+  dotnet ef migrations add Add<EntityName> \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \
   --output-dir Migrations
@@ -319,11 +314,11 @@ The local `.env` file is ignored by Git.
 secrets/db_sa_password
 ```
 
-The same script installs `mkcert` when it is missing, installs the local trust
-root, and generates `secrets/certs/dev.crt` and `secrets/certs/dev.key`. Compose
-mounts those certificate files read-only into nginx. This gives local
-development a trusted certificate instead of generating an untrusted
-certificate inside the container.
+When either certificate file is missing, OpenSSL generates a self-signed
+certificate and key in `secrets/certs/`, without sudo, downloads, or system
+trust-store changes. Existing pairs are reused; use
+`./gen-secrets.sh --regenerate-certs` to replace them. nginx mounts them read-only.
+Accept the certificate in the browser or use curl with `--cacert secrets/certs/dev.crt`.
 
 Compose mounts this file only into the services that need it. This keeps
 passwords out of source code and out of the Compose YAML.
@@ -333,7 +328,7 @@ passwords out of source code and out of the Compose YAML.
 The Makefile provides a consistent developer workflow:
 
 ```sh
-make up       # generate secrets and start/rebuild containers
+make up       # create missing .env, generate secrets, start/rebuild containers
 make down     # stop containers
 make fclean   # remove containers, volumes, images, and local secrets
 make re       # clean everything and start again
@@ -353,13 +348,17 @@ The root `README.md` was expanded to document:
 - Migration workflow.
 - Configuration and secrets.
 - Current limitations.
-- Planned microservice evolution.
+- Single layered marketplace backend architecture.
 
 This report explains the work from the role and team handoff perspective.
 
 ## Validation Performed
 
-The following checks were completed:
+The following records describe earlier foundation validation. For this change,
+backend builds, both API Docker targets, and startup/certificate checks are
+verified separately; earlier full-stack results are not new test claims.
+
+Earlier checks:
 
 ```sh
 dotnet build backend/Ecommerce.slnx --configuration Release
@@ -383,13 +382,13 @@ the infrastructure structure without requiring business endpoints to exist.
 ### 1. Prepare local configuration
 
 ```sh
-cp .env.example .env
-./gen-secrets.sh
+make secrets
 ```
 
-`gen-secrets.sh` creates the SQL Server secret and the trusted local mkcert
-certificate. If ports `80` or `443` are occupied, set different values in the
-ignored `.env`, for example:
+`make secrets` creates `.env` if missing and generates the SQL Server secret and
+self-signed OpenSSL certificate if missing. Existing certificates remain
+unchanged unless `./gen-secrets.sh --regenerate-certs` is run. If ports `80` or
+`443` are occupied, set different values in the ignored `.env`, for example:
 
 ```env
 HTTP_PORT=8081
@@ -478,8 +477,8 @@ PONG
 Use the configured HTTPS port from `.env`:
 
 ```sh
-curl --fail --silent --show-error \
-  "https://localhost:${HTTPS_PORT:-443}/health"
+curl --fail --silent --show-error --cacert secrets/certs/dev.crt \
+  "https://localhost:${HTTPS_PORT:-8443}/health"
 ```
 
 Expected:
@@ -497,8 +496,8 @@ nginx -> api:8080 -> SQL Server and Redis
 Verify the Angular page is served:
 
 ```sh
-curl --fail --silent --show-error \
-  "https://localhost:${HTTPS_PORT:-443}/"
+curl --fail --silent --show-error --cacert secrets/certs/dev.crt \
+  "https://localhost:${HTTPS_PORT:-8443}/"
 ```
 
 The response should contain the Angular `<!doctype html>` document.
@@ -506,7 +505,7 @@ The response should contain the Angular `<!doctype html>` document.
 Verify HTTP redirects to HTTPS:
 
 ```sh
-curl --silent --show-error --output /dev/null \
+curl --silent --show-error --cacert secrets/certs/dev.crt --output /dev/null \
   --write-out 'status=%{http_code} redirect=%{redirect_url}\n' \
   "http://localhost:${HTTP_PORT:-80}/"
 ```
@@ -519,9 +518,9 @@ Stop Redis:
 
 ```sh
 docker compose stop redis
-curl --silent --show-error --output /tmp/health-response \
+curl --silent --show-error --cacert secrets/certs/dev.crt --output /tmp/health-response \
   --write-out 'HTTP status: %{http_code}\n' \
-  "https://localhost:${HTTPS_PORT:-443}/health"
+  "https://localhost:${HTTPS_PORT:-8443}/health"
 cat /tmp/health-response
 ```
 
@@ -536,8 +535,8 @@ Restore Redis and verify recovery:
 
 ```sh
 docker compose up -d --wait redis
-curl --fail --silent --show-error \
-  "https://localhost:${HTTPS_PORT:-443}/health"
+curl --fail --silent --show-error --cacert secrets/certs/dev.crt \
+  "https://localhost:${HTTPS_PORT:-8443}/health"
 ```
 
 Expected:
@@ -551,53 +550,42 @@ dependencies instead of only checking whether the API process is running.
 
 ## What Is Not Implemented Yet
 
-This work establishes the platform but does not claim the entire microservices
-module is complete. The following remain team work:
+This work establishes the marketplace platform. The following remain team work:
 
 - Domain entities and business rules.
 - Real API endpoints.
 - Authentication and 2FA.
 - File upload service or file ownership decision.
-- API gateway or nginx routing.
 - Angular business screens and production client workflows.
-- Message broker and event contracts.
-- Independent Auth, Game, File, or other domain services.
-- Per-service data ownership.
-- Production certificate management beyond the local mkcert development setup.
+- Production certificate management beyond the self-signed development setup.
 - Status page aggregating all service health.
 - Backups, restore verification, and disaster recovery procedure.
-- CI jobs for independent service builds and tests.
+- Automated tests beyond the current backend/frontend build validation.
 - Production observability and centralized logs.
 
-These should be added only after the team agrees on business boundaries. A
-service should have a clear responsibility, interface, health endpoint, and
-independent build/deployment path before it becomes a separate container.
+Implement these features inside the existing API/Core/Infrastructure backend
+with agreed contracts and database ownership.
 
 ## Recommended Next Steps
 
-1. Define the first domain model and identify which service owns each entity.
+1. Follow course sections 01–02 and define the first marketplace product entity.
 2. Add the first real Core entities and `DbSet` mappings.
 3. Generate a migration containing actual tables.
 4. Add the first business endpoint to the API.
-5. Decide whether the initial API becomes a gateway or whether a separate
-   gateway project should be introduced.
-6. Create the first independently deployable domain service only when its
-   boundary and contract are clear.
-7. Add tests and CI validation for each service.
-8. Add backups and restore documentation before production deployment.
+5. Continue the A/E split in [ROLE_A_E_WORKFLOW.md](ROLE_A_E_WORKFLOW.md).
+6. Add meaningful tests to the existing build-validation workflow as features arrive.
+7. Add backups and restore documentation before production deployment.
 
 ## Handoff Summary
 
 The backend can now be started by the team with:
 
 ```sh
-cp .env.example .env
-./gen-secrets.sh
-docker compose up -d --build
-curl http://localhost:8080/health
+make up
+curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
 ```
 
 The infrastructure is ready for domain development. The next changes should
 extend Core and Infrastructure with real business models, then expose those
-models through explicit service interfaces. Keep this report and the root README
+models through documented marketplace API endpoints. Keep this report and the root README
 updated whenever the architecture or operational workflow changes.

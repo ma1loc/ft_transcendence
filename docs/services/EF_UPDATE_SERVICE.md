@@ -3,7 +3,7 @@
 ## Identity
 
 - Compose service: `ef-update`
-- Dockerfile: `backend/ef-update/Dockerfile`
+- Dockerfile: `backend/API/Dockerfile`, target `efupdate`
 - Image base: .NET SDK
 - Lifetime: one-shot job
 - Command: `dotnet ef database update`
@@ -12,7 +12,7 @@
 
 `ef-update` applies Entity Framework Core migrations to SQL Server before the
 API starts. It prepares the database schema; it does not serve HTTP requests and
-is not a business microservice.
+is a one-shot job supporting the marketplace backend.
 
 ## What It Does
 
@@ -80,7 +80,7 @@ the API, but that is not the chosen project workflow.
 
 Implemented:
 
-- Dedicated migration Dockerfile.
+- Dedicated migration target in the shared API Dockerfile.
 - Pinned EF CLI version.
 - Secret-based SQL connection.
 - SQL Server readiness dependency.

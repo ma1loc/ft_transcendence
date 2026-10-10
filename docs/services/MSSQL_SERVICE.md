@@ -12,7 +12,7 @@
 ## Role
 
 SQL Server is the durable relational database for application data. It stores
-information that must survive container restarts, such as users, games,
+information that must survive container restarts, such as users, products,
 profiles, orders, or other entities once the domain is implemented.
 
 The current database is named `Ecommerce` by default. The repository still needs

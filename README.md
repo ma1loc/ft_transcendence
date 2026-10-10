@@ -1,386 +1,243 @@
-# ft_transcendence
+# ft_transcendence — marketplace
 
-Full-stack project foundation using ASP.NET Core, Entity Framework Core, SQL
-Server, Redis, Docker Compose, and Angular as the planned client framework.
+A marketplace built with Angular and one ASP.NET Core backend, using Entity
+Framework Core, SQL Server, Redis, Docker Compose, and nginx.
 
-This repository is currently at the backend infrastructure stage. The API,
-database container, Redis container, migration workflow, and health checks are
-implemented. Domain entities, business endpoints, the Angular application, and
-the final microservice split still need to be added.
+The backend is a layered application: API, Core, and Infrastructure are projects
+within the same application. SQL Server, Redis, nginx, the frontend asset builder,
+and the migration job run in separate containers to support that application.
 
-## Repository Structure
+The repository currently provides the deployment foundation, an Angular shell,
+an empty EF migration baseline, and a dependency health endpoint. Marketplace
+entities, product endpoints, authentication, and business screens remain planned.
+
+## Start on a school machine
+
+Requirements: Docker with Compose access, Make, and OpenSSL. Startup requires no
+sudo, mkcert installation, system trust-store changes, or host Node installation.
+
+From the repository root:
+
+```sh
+make up
+docker compose ps -a
+curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
+```
+
+`make up` copies `.env.example` to `.env` if `.env` is missing, generates missing
+secrets/certificates, and builds/starts the stack. It preserves existing `.env`
+values and existing secrets. Template defaults are HTTP `8081` and HTTPS `8443`;
+use your configured ports if you changed `.env`.
+
+Open `https://localhost:8443` for the Angular shell. OpenSSL generates a
+self-signed development certificate for `localhost`, `127.0.0.1`, and `::1`.
+Accept the local certificate in the browser when prompted. The curl example
+explicitly trusts the generated certificate without modifying system trust.
+Existing certificates are reused; replace them explicitly with:
+
+```sh
+./gen-secrets.sh --regenerate-certs
+```
+
+The API listens inside Compose on port `8080`; it is reached from the host
+through nginx. SQL Server and Redis also remain internal. The `client` asset
+builder and `ef-update` migration job should finish with `Exited (0)`.
+
+## Make commands
+
+| Command | Purpose |
+| --- | --- |
+| `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
+| `make env` | Copy `.env.example` to `.env` only when missing. |
+| `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
+| `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
+| `make re` | Fully reset local data/secrets and start again. |
+
+`make fclean` and `make re` delete local database and Redis data.
+
+## Repository layout
 
 ```text
 ft_transcendence/
 ├── backend/
-│   ├── API/
-│   ├── Core/
-│   ├── Infrastructure/
-│   ├── ef-update/
+│   ├── API/                 # HTTP application and shared multi-stage Dockerfile
+│   ├── Core/                # Domain entities and interfaces (not implemented yet)
+│   ├── Infrastructure/      # EF context, connection configuration, and migrations
 │   ├── Ecommerce.slnx
 │   └── .dockerignore
-├── client/
-├── nginx/
-├── docs/
-├── sqlServer/
-├── .github/
+├── client/                  # Angular shell and production asset builder
+├── nginx/                   # HTTPS gateway and static frontend serving
+├── sqlServer/               # SQL Server image and secret-reading entrypoint
+├── docs/                    # Modules, course, workflows, and service documentation
+├── .github/workflows/       # Backend/frontend build validation
 ├── docker-compose.yml
 ├── Makefile
 ├── gen-secrets.sh
-├── .env.example
-├── Modules.md
-├── project_folder_structure.md
-└── LICENSE
+└── .env.example
 ```
 
-## Root Files And Folders
-
-### `backend/`
-
-Contains the .NET solution and all current backend projects. The backend is
-split by responsibility into API, domain/core, and infrastructure code.
-
-### `client/`
-
-Contains the Angular frontend and its production asset-builder Dockerfile. The
-Node build stage compiles Angular and publishes the generated files to a shared
-Docker volume consumed by nginx.
-
-### `nginx/`
-
-Contains the dedicated public gateway container. It serves the Angular assets,
-terminates HTTPS, redirects HTTP, and proxies `/api/` and `/health` to the
-internal API service.
-
-### `docs/`
-
-Project documentation, course material, team planning, and architecture notes.
-These documents describe requirements and planned work; they are not runtime
-code. The role handoff report is
-[`docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md`](docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md).
-It explains the completed DevOps/backend work, design decisions, validation,
-limitations, and recommended next steps for the team.
-Detailed service explanations are in [`docs/services/`](docs/services/): API,
-SQL Server, Redis, and EF migration responsibilities.
-
-### `sqlServer/`
-
-Builds and starts the SQL Server container. Its `Dockerfile` uses the Microsoft
-SQL Server image, while `init.sh` reads the SA password from a mounted Docker
-secret before starting SQL Server.
-
-### `.github/`
-
-Contains GitHub configuration. The `workflows/` subfolder is reserved for CI
-and automation workflows.
-
-### `docker-compose.yml`
-
-Defines the local backend runtime:
-
-- `mssql`: SQL Server with a persistent volume and readiness check.
-- `redis`: Redis with append-only persistence and readiness check.
-- `ef-update`: one-shot EF Core migration job.
-- `api`: ASP.NET Core HTTP API with a healthcheck.
-- `client`: one-shot Angular production asset build.
-- `nginx`: public HTTPS gateway serving Angular and proxying the API.
-
-All services use the internal `backend` Docker network. Containers communicate
-using service names such as `mssql` and `redis`, never `localhost`.
-
-The browser-facing entrypoint is the dedicated `nginx` container. It serves the
-Angular application, redirects HTTP to HTTPS, and proxies `/api/` to `api:8080`.
-The `client` container only builds Angular assets and should finish with
-`Exited (0)`; `nginx` is the container that remains running and healthy.
-
-### `Makefile`
-
-Provides shortcuts for common Compose operations:
-
-| Command | Purpose |
-| --- | --- |
-| `make` or `make up` | Generate secrets and start/rebuild containers |
-| `make down` | Stop containers |
-| `make clean` | Stop containers |
-| `make fclean` | Stop containers, remove volumes/images, delete local secrets |
-| `make re` | Fully clean and start again |
-| `make secrets` | Generate the local database secret |
-
-### `gen-secrets.sh`
-
-Creates `secrets/db_sa_password` using random data. The generated secret is
-ignored by Git and mounted into SQL Server, the API, and the migration
-container.
-
-### `.env.example`
-
-Template for non-secret environment configuration:
-
-- API port and environment.
-- SQL Server service, database, and user.
-- Secret-file location.
-- Redis connection address.
-
-Copy it to `.env` before starting Compose. Do not commit `.env`.
-
-### `Modules.md`
-
-Team responsibility and grading requirements. It describes planned features and
-ownership, not necessarily implemented code.
-
-### `project_folder_structure.md`
-
-Initial project layout proposal. The actual repository may contain more files
-than this early planning document.
-
-### `LICENSE`
-
-Project licensing information.
-
-## Backend Projects
-
-### `backend/API/`
-
-The executable ASP.NET Core application. It is the HTTP entrypoint and owns
-runtime configuration and dependency registration.
-
-Important files:
-
-- `API.csproj`: Web project targeting .NET 10 and referencing Core and
-  Infrastructure.
-- `Program.cs`: registers EF Core, SQL Server, Redis, health checks, and the
-  `/health` endpoint.
-- `RedisHealthCheck.cs`: pings Redis and reports its availability.
-- `appsettings.json`: default ASP.NET logging and host configuration.
-- `appsettings.Development.json`: development-specific settings.
-- `API.http`: local HTTP request scratch file for VS Code/ASP.NET tooling.
-- `Properties/launchSettings.json`: local launch profiles.
-- `Dockerfile`: multi-stage build that publishes the API into a runtime image
-  and installs `curl` for the container healthcheck.
-
-Current API endpoint:
+## Application architecture
 
 ```text
-GET /health
+Browser / API client
+        │ HTTPS
+        ▼
+      nginx ── serves Angular assets
+        │ /api/* and /health
+        ▼
+   ASP.NET Core API
+        ├── Core: domain code and interfaces
+        └── Infrastructure: EF Core and external integrations
+                ├── SQL Server
+                └── Redis
 ```
 
-The endpoint checks both SQL Server through EF Core and Redis through the custom
-health check. Business endpoints have not been implemented yet.
+The project dependency direction is `API → Infrastructure → Core`, with API
+also referencing Core. Core remains independent of application projects.
+Marketplace features will live inside this backend: products/listings, users,
+orders, payments, files, and notifications.
 
-### `backend/Core/`
+## Backend projects
 
-The domain layer. It should contain business entities, value objects, domain
-rules, and interfaces that do not depend on ASP.NET, SQL Server, Redis, or
-Docker.
+### API
 
-Current state:
+`backend/API/Program.cs` registers SQL Server, Redis, health checks, and OpenAPI.
+`RedisHealthCheck.cs` verifies Redis connectivity. The only currently mapped
+application endpoint is `GET /health`; `/openapi/v1.json` is also mapped when the
+API runs in Development. nginx currently proxies `/api/` and `/health`.
 
-- `Core.csproj` targets .NET 10.
-- `Class1.cs` is only a placeholder.
-- No domain entities or business rules exist yet.
+`backend/API/API.http` contains the current health request. Its URL assumes the
+template HTTPS port; the curl command above supplies explicit certificate trust.
 
-The intended dependency direction is that Core remains independent while other
-projects depend on it.
+### Core
 
-### `backend/Infrastructure/`
+`backend/Core/` is reserved for marketplace entities, domain rules, and
+interfaces. The template `Class1.cs` has been removed. No domain model exists yet.
 
-The persistence and external-system integration layer. It currently contains:
+### Infrastructure
 
-- `Infrastructure.csproj`: references Core and includes EF Core SQL Server and
-  design-time packages.
-- `Class1.cs`: defines the empty `AppDbContext`.
-- `AppDbContextFactory.cs`: lets EF CLI commands create a context without
-  requiring the runtime Docker secret.
-- `Migrations/`: versioned EF Core database changes.
+- `AppDbContext.cs`: the currently empty EF context.
+- `DatabaseConnection.cs`: shared secret-file connection construction.
+- `AppDbContextFactory.cs`: design-time context creation for EF tooling.
+- `Migrations/`: versioned EF changes; `InitialCreate` currently creates no tables.
 
-When entities are added, this project will contain their database mappings,
-`DbSet` properties, repositories, and migrations. It should not contain HTTP
-controllers or frontend code.
+## No product API to test yet — course sections 01 and 02
 
-### `backend/ef-update/`
+Health checks verify infrastructure availability; they do not demonstrate
+marketplace operations. There is currently no product controller, product entity,
+or `/api/products` endpoint. A request to that route currently returns `404`.
+The generated weather-forecast request has been removed from `API.http` because
+this application does not expose that endpoint.
 
-Contains the Dockerfile for the migration image. The image installs
-`dotnet-ef`, copies the backend source, restores dependencies, and builds the
-API/startup project.
+Next coursework, following [COURSE.md](docs/COURSE.md):
 
-The Compose command then runs:
+1. **Section 01 — Introduction:** confirm setup and obtain the relevant course
+   source snapshot.
+2. **Section 02 — API Basics:** implement the first product entity, EF mapping,
+   DbSet, migration, and controller using the existing Compose SQL Server.
+3. Add sample data and document/test `GET /api/products` and
+   `GET /api/products/{id}` once they are implemented.
 
-```sh
-dotnet ef database update
-```
+These steps remain future work. The API/EF/Docker foundation is ready for them.
 
-This container applies pending migrations and exits. It does not serve HTTP
-traffic.
+## Docker build targets and migration workflow
 
-### `backend/Ecommerce.slnx`
+Both backend images use `backend/API/Dockerfile` with `./backend` as context:
 
-The .NET solution file containing the API, Core, and Infrastructure projects.
-Build the complete backend with:
+| Target | Purpose | Compose service |
+| --- | --- | --- |
+| `build` | Restore and build the API and referenced projects in Release. | Shared intermediate stage |
+| `efupdate` | Reuse the build, install pinned `dotnet-ef`, and retain SDK/source. | `ef-update` |
+| `publish` | Publish the built application. | Intermediate stage |
+| `runtime` | Run published API files with the ASP.NET runtime and curl. | `api` |
 
-```sh
-dotnet build backend/Ecommerce.slnx --configuration Release
-```
-
-### `backend/.dockerignore`
-
-Excludes build artifacts, environment files, and local secrets from backend
-Docker build contexts.
-
-## Dependency Direction
+There is no separate `backend/ef-update/` directory. Compose selects
+`target: efupdate` for the migration job and `target: runtime` for the API.
+The job runs EF using Infrastructure as the migration project and API as the
+startup project. It reads the password from its mounted secret rather than
+passing the password as a command-line argument.
 
 ```text
-API
-├── depends on Core
-└── depends on Infrastructure
-    └── depends on Core
-
-Core
-└── depends on no application project
+SQL Server healthy ──> ef-update completes ──┐
+SQL Server healthy ─────────────────────────┼──> API starts ──> nginx starts
+Redis healthy ──────────────────────────────┘                   ▲
+Angular asset build completes ──────────────────────────────────┘
 ```
 
-The API configures Infrastructure at startup. Infrastructure owns database
-access, while Core should remain independent of infrastructure technology.
-
-## Database And Migrations
-
-`AppDbContext` is EF Core's unit-of-work/session object for the application
-database. It will eventually expose entity sets such as users, games, or other
-service-owned data.
-
-The checked-in `InitialCreate` migration is intentionally empty because no
-entities exist yet. It is a valid baseline for the migration pipeline. After
-adding an entity, create a migration from the repository root:
+To create a migration from the repository root with an installed matching EF CLI:
 
 ```sh
-dotnet ef migrations add <MigrationName> \
+make secrets
+DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
+  dotnet ef migrations add <MigrationName> \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \
   --output-dir Migrations
 ```
 
-The migration has two directions:
-
-- `Up`: applies the schema change.
-- `Down`: reverses the schema change.
-
-The migration container waits for SQL Server's healthcheck. The API waits for
-the migration container to complete successfully before starting.
-
-## Health And Startup Flow
-
-```text
-SQL Server healthcheck ─┐
-                        ├──> ef-update applies migrations ──> API starts
-Redis healthcheck ──────┘                                      │
-                                                               └──> /health
-```
-
-Start the backend from the repository root:
+Migration creation needs the configured context, not a host-exposed SQL Server.
+Database updates run inside Compose, where `mssql` resolves to SQL Server:
 
 ```sh
-cp .env.example .env
-./gen-secrets.sh
-docker compose up -d --build
-docker compose ps
-curl http://localhost:8080/health
+docker compose up -d --wait mssql
+docker compose run --rm ef-update
 ```
 
-The API is exposed on the host at port `8080` by default. SQL Server and Redis
-are internal Compose services and are not published directly to the host.
-The client/nginx entrypoint uses ports `80` and `443` by default. If either host
-port is already occupied, set `HTTP_PORT` and `HTTPS_PORT` in the local ignored
-`.env` file, for example `8081` and `8443`.
-
-Inspect logs with:
+Rebuild the migration image after adding migrations, or use `make up` to rebuild
+and apply them through the startup sequence. Inspect failures with:
 
 ```sh
-docker compose logs -f api
 docker compose logs -f ef-update
+docker compose logs -f api
 ```
 
-For the complete team verification checklist, see
-[Basic Team Verification](docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md#basic-team-verification)
-in the DevOps backend report.
+## Configuration and secrets
 
-## Configuration And Secrets
+`.env.example` documents non-secret configuration; Make creates the ignored
+`.env` copy before Compose starts. `.env` provides database settings, the API
+environment/internal port, and the public HTTP/HTTPS ports.
 
-Configuration is supplied through `.env` and Docker Compose environment values.
-The database password is supplied separately through the Docker secret:
+The generated database password is stored in `secrets/db_sa_password`. Compose
+mounts it at `/run/secrets/db_sa_password` only into SQL Server, the migration
+job, and API. TLS files are mounted read-only into nginx.
 
-```text
-secrets/db_sa_password
-```
+The runtime accepts `ConnectionStrings__Default`, or constructs the connection
+from `DB_SERVER`, `DB_NAME`, `DB_USER`, and `DB_SA_PASSWORD_FILE`. EF tooling
+accepts `DESIGN_TIME_CONNECTION`, then `ConnectionStrings__Default`, then the
+same secret-file settings. Missing/empty secret files produce an explicit error;
+there is no hardcoded fallback password. Connection strings are constructed with
+the SQL client builder so special password characters are handled correctly.
 
-Compose mounts this secret at `/run/secrets/db_sa_password` and passes the path
-to SQL Server as `DB_SA_PASSWORD_FILE`, matching the variable consumed by
-`sqlServer/init.sh`.
+Keep `.env`, `secrets/`, passwords, tokens, and private keys out of Git. Named
+volumes preserve SQL Server data (`mssql-data`), Redis data (`redis-data`), and
+the built Angular assets (`angular-assets`).
 
-`gen-secrets.sh` also installs `mkcert` when needed, installs its local trust
-root, and generates trusted development certificates in `secrets/certs/` for
-the nginx gateway. Run the script before `docker compose up`.
-
-Never commit:
-
-- `.env`
-- `secrets/`
-- Production passwords, tokens, certificates, or connection strings
-
-The local database and Redis data use named Docker volumes:
-
-- `mssql-data`
-- `redis-data`
-
-Remove them only when intentionally resetting local data:
+## Build and verification
 
 ```sh
-make fclean
+dotnet build backend/Ecommerce.slnx --configuration Release
+docker compose config --quiet
+docker compose build api ef-update
 ```
 
-## Planned Microservice Evolution
+The single workflow in `.github/workflows/build.yml` restores/builds the backend
+and installs/builds the Angular production application for PRs targeting `main`
+and pushes to `main`.
 
-The current API is a foundation, not the final business microservice
-architecture. Services should be split after the domain boundaries are defined.
-Likely future boundaries include authentication, file management, and game or
-user-related services, but each service must own a clear responsibility and
-interface.
+## Remaining work and team documents
 
-The expected future shape is:
+Product/listing CRUD, users/authentication, orders/payments, file management,
+2FA, notifications, status UI, and backup/restore procedures remain planned.
+The build-validation workflow is present; deployment automation is not included.
 
-```text
-Client
-  │
-  ▼
-Gateway / nginx
-  │
-  ├── Auth service
-  ├── File service
-  ├── Game service
-  └── Other domain services
-          │
-          ├── SQL Server / service-owned data
-          ├── Redis for infrastructure concerns
-          └── Message broker for asynchronous events
-```
+- [Modules and responsibilities](docs/Modules.md)
+- [A/E backend split and completion workflow](docs/ROLE_A_E_WORKFLOW.md)
+- [Role E workflow](docs/ROLE_E_WORKFLOW.md)
+- [Team plan](docs/TEAM_PLAN.md)
+- [Course sections](docs/COURSE.md)
+- [DevOps/backend handoff report](docs/DEVOPS_BACKEND_REPORT.md)
+- [Service explanations](docs/services/)
 
-Each future service should have its own ASP.NET Core project, Dockerfile,
-health endpoint, configuration, tests, and clearly documented REST or message
-contracts. Do not create containers without a real business boundary.
-
-## Current Limitations
-
-- The API has no domain/business endpoints yet.
-- The Angular shell exists, but application screens and business workflows have
-  not been implemented.
-- Core contains no entities or domain rules.
-- The initial migration creates no tables.
-- No message broker, 2FA, file service, status page, backups, or CI pipeline has
-  been implemented yet. nginx reverse proxying and HTTPS termination are now
-  implemented by the dedicated nginx container.
-- The final service data ownership model still needs to be designed.
-
-## Documentation Rule
-
-Whenever a project, folder, service, endpoint, environment variable, Docker
-workflow, migration workflow, or architectural dependency changes, update this
-README in the same change. Keep the distinction between implemented and planned
-features accurate.
+Update this README when endpoints, configuration, Docker targets, migration
+steps, or architecture change. Describe only implemented behavior as complete.
