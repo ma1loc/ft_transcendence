@@ -4,6 +4,8 @@ using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddControllers();
+
 var databaseConnection = builder.Configuration.GetConnectionString("Default")
     ?? DatabaseConnection.FromSecretFile(
         builder.Configuration["DB_SERVER"],
@@ -28,5 +30,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapHealthChecks("/health");
+app.MapControllers();
 
 app.Run();
