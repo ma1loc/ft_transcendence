@@ -1,0 +1,163 @@
+
+MyRole(D)
+	- Angular
+	- OAuth 2.0
+	- 3 languages (EN / FR / AR) (i18n)
+	- Coupons and promotions
+	- User interaction — chat, profiles, friends
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------------------------------------
+NOTES:
+	- Starting with i18n
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Framework:
+	- Angular(HTML+TypeScript)
+	- Tailwind(CSS)
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Plugins:
+	- Transloco(Translate from 3 languages (EN / FR / AR) by creation of en.json, fr.json, and ar.json)
+
+
+Runtime:
+	- Node.js
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Facts learned based on my role(D):
+	- Node.js it's a JS runtime env (without Node.js will use JS only on the browser runtime engine).
+	- Install Node.js will include npm package manager auto.
+	- Angular is a TypeScript based Framework created by google
+	- After including the npm we can install 'Angular' Framework
+	- Angular gives already build in festers to use.
+	- TypeScript has a compiler to make it into JS that browser understand.
+	- Angular Material gives us interactive objects pre-build
+	- Every Custom HTML tag it's component
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Angular features:
+	- Adding components
+	- Observables it's an event listener for data.
+	- HTTP Client Model
+	- UI components
+	- Code bundling(Vite, esbuild)
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+What i see on the Course:
+	- [X] Section 7 (About Angular Setup)
+	- [X] Section 8
+	- [ ] Section 9
+	- [ ] Section 11
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Installation:
+	- Node.js
+	- Angular CLI(ng)
+	- npm
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+How the Angular App Boot up:
+	src/index.html: Is this what Angular exposes to the browser
+		rendering blank page by allocate full screen page then
+		<app-root> tags
+
+	src/main.ts: main function on Angular
+		Exist for what exactly?????????????????????
+
+	src/app/app.html: ??????????????
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+
+Node.js:
+	- It's a runtime env for JS where no browser env.
+	- Node.js to run the JS it's used the V8 Engine that chrome has.
+	- Node.js provide a npm package manager to install all the package needed to help you with the JS projects
+	- And node.js has noting to done with the Typescript?
+	- before any installation of the Node.js we install NVM(Node version manager) then used the nvm to install Node.js.
+		Node.js then it comes with npm package manager.
+	-
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+
+NeedToKnow later on:
+	- <base href="/"> on index.html!!!!!!!
+	- <app-root></app-root>!!!!!!
+	- client/tailwind.config.js
+	- content: ["./src/**/*.{html,ts}"]
+	- @tailwind base; @tailwind components; @tailwind utilities;
+	- ng add @angular/material
+	- @angular/cdk
+	- transloco.config.ts && transloco-loader.ts
+	- >	--mat-sys-surface: #ffffff  ➔  #121212 (Dark gray)
+    	--mat-sys-on-surface: #000000 ➔ #e2e2e6 (White text)
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+
+Q&A based on my role(D):
+	- how Angular components work?
+	- is i have to create Angular CLI?
+	- is i have to create Angular Project first then start?
+	- is i will have to done payment process using stripe?
+	- what is component library?
+	- what is client app
+	- stand alone components
+	- what is <app-root></app-root> on HTML body tags
+	- what is the app folder on the /src for?
+	- is i have to make .DockerIgnore file?
+	- what is <router-outlet /> for???
+	- why In Angular, there is only one HTML file in the entire project: index.html. what about the app.html???
+	- devDependencies AND dependencies IN package.json files for?????
+	- is i have to install @angular/Materials and why??????
+	- is i have to use provideAnimationsAsync ???
+	- routing using routerLink and import { RouterLink } from '@angular/router';
+	- what is directive ?
+	- material-theme.scss
+	- signals / routing / pipe???????
+	- transloco ????
+	- Interceptors
+	- dependency injection (DI)
+	- @Injectable
+	- pagination
+	- @Service()
+	- @Input
+	- { AT the tag [????]="blabla"
+		#helo=world }
+
+-------------------------------------------------------------------------------------------------------------------------------------
+Basic Code need to know:
+	> angular imports
+	> basic components syntax
+	> /client/src/app/app.config.ts
+	> imports: [RouterOutlet] in the app.ts
+	> import { RouterOutlet } from '@angular/router';
+	> protected readonly title = signal('client');
+	> bootstraping with the class name (app, and the config that i have no idea about it)
+	> import { Component, signal } from '@angular/core';
+
+-------------------------------------------------------------------------------------------------------------------------------------
+>>> TODO features:
+	[X] Theme(Dark/Light mode)
+	[X] 3 languages (EN / FR / AR) i18n
+	[X] sidebar(Angular Material(Menu)) (need to know about every thing you write)
+	[ ] login/registration
+	[ ] OAuth(Google/42)
+	[ ] Responsive Designe
+	[ ] Lazy Loading
+
+>>> Designe logo color:
+	#F2894F -> Dard
+	#C2562B -> Light
