@@ -14,7 +14,7 @@ RUN npm run build -- --configuration production
 
 FROM alpine:3.22 AS assets
 
-COPY --from=build /app/dist/transcendence-client/browser /assets
+COPY --from=build /app/dist/client/browser /assets
 COPY asset-entrypoint.sh /asset-entrypoint.sh
 RUN chmod +x /asset-entrypoint.sh
 
