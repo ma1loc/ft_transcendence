@@ -2,27 +2,61 @@
 
 set -e
 
-gen_secret() {
-    file="$1"
-    size="$2"
+PASSWORD_FILE="secrets/db_sa_password"
+CERT_FILE="secrets/certs/dev.crt"
+KEY_FILE="secrets/certs/dev.key"
 
-    if [ -s "$file" ]; then
-        echo "File $file already exists"
-        return
-    fi
+mkdir -p secrets/certs
 
-    mkdir -p "$(dirname "$file")"
+# Generate SQL Server password if missing
+if [ ! -s "$PASSWORD_FILE" ]; then
+    RANDOM_PASSWORD="$(
+        printf '%s%s%s%s%s' \
+            "$(tr -dc 'A-Z' < /dev/urandom | head -c 1)" \
+            "$(tr -dc 'a-z' < /dev/urandom | head -c 1)" \
+            "$(tr -dc '0-9' < /dev/urandom | head -c 1)" \
+            "$(tr -dc '!@#$%^&*' < /dev/urandom | head -c 1)" \
+            "$(tr -dc 'A-Za-z0-9!@#$%^&*' < /dev/urandom | head -c 28)"
+    )"
 
-    head -c "$size" /dev/urandom \
-        | base64 \
-        | cut -c "1-$size" \
-        | tr -d '\n' > "$file"
+    printf '%s' "$RANDOM_PASSWORD" > "$PASSWORD_FILE"
 
-    chmod 644 "$file"
+    chmod 644 "$PASSWORD_FILE"
 
-    echo "Generated secret $file"
-}
+    echo "Generated SQL Server password"
+else
+    echo "SQL Server password already exists"
+fi
 
-mkdir -p secrets
+# Regenerate certificate if requested
+if [ "$1" = "--regenerate-certs" ]; then
+    rm -f "$CERT_FILE" "$KEY_FILE"
+    echo "Old certificate removed"
+fi
 
-gen_secret secrets/db_sa_password 32
+# Generate HTTPS certificate if missing
+if [ ! -s "$CERT_FILE" ] || [ ! -s "$KEY_FILE" ]; then
+
+    command -v openssl >/dev/null 2>&1 || {
+        echo "Error: openssl is not installed"
+        exit 1
+    }
+
+    openssl req \
+        -x509 \
+        -newkey rsa:2048 \
+        -sha256 \
+        -nodes \
+        -days 365 \
+        -subj "/CN=localhost" \
+        -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
+        -out "$CERT_FILE" \
+        -keyout "$KEY_FILE"
+
+    chmod 644 "$CERT_FILE"
+    chmod 644 "$KEY_FILE"
+
+    echo "Generated HTTPS development certificate"
+else
+    echo "HTTPS certificate already exists"
+fi

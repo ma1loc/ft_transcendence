@@ -4,9 +4,11 @@
 |---|---|
 | **[TRANSCENDENCE.md](TRANSCENDENCE.md)** | What we build, what it scores, what has to be done and when. |
 | **[COURSE.md](COURSE.md)** | Which lectures do I watch? |
+| **[ROLE_E_WORKFLOW.md](ROLE_E_WORKFLOW.md)** | Which Role E tasks do I complete, and in what order? |
+| **[ROLE_E_PRESENTATION.md](ROLE_E_PRESENTATION.md)** | How Role E presents the work to technical and non-technical audiences. |
 | TEAM_PLAN.md | Who is who. |
 
-**Decided:** a marketplace on the course's e-commerce domain · PostgreSQL · Docker with HTTPS · 25 module points claimed, 19 is the ceiling.
+**Decided:** a marketplace on the course's e-commerce domain · SQL Server · Docker with HTTPS · 25 module points claimed, 19 is the ceiling.
 
 **Open:** exact .NET / Angular / Tailwind versions — A pins them after watching S23 + S24.
 

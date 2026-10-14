@@ -1,7 +1,24 @@
+using Infrastructure;
+using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddControllers();
+
+var databaseConnection = builder.Configuration.GetConnectionString("Default")
+    ?? DatabaseConnection.FromSecretFile(
+        builder.Configuration["DB_SERVER"],
+        builder.Configuration["DB_NAME"],
+        builder.Configuration["DB_USER"],
+        builder.Configuration["DB_SA_PASSWORD_FILE"]);
+var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<AppDbContext>("sqlserver")
+    .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -12,30 +29,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.MapHealthChecks("/health");
+app.MapControllers();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

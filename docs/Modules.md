@@ -8,13 +8,13 @@ Modules earn points. Everything else earns none but fails the project if missing
 
 Total claimed: **25 pts**. 14 to pass, 19 is the bonus ceiling.
 
-Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of what you ship.
+Across the whole project, 72 of 133 items are ⚑ — the course covers about 46% of what you ship.
 
 ---
 
 ## A — Tech Lead · backend core · database
 
-*13 of 28 items ⚑*
+*12 of 28 items ⚑*
 
 **Modules — 5 pts**
 - ⚑ Public API — API key, rate limiting, Swagger docs, 5+ endpoints — Major, 2
@@ -26,7 +26,7 @@ Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of w
 - .NET solution structure — API, Core, Infrastructure projects
 - All entity models and EF entity configurations
 - DbContext
-- ⚑ PostgreSQL setup — Npgsql provider, connection string, regenerated migrations
+- SQL Server setup — EF Core SQL Server provider, secret-based connection string, migrations
 - Every migration in the project
 - Seed data
 - Generic repository
@@ -172,11 +172,11 @@ Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of w
 **Also builds**
 - ⚑ `Dockerfile` for the API
 - ⚑ `Dockerfile` for the Angular build served by nginx
-- ⚑ `docker-compose.yml` — api, client, postgres, redis
+- ⚑ `docker-compose.yml` — api, client, SQL Server, Redis, migration job and nginx
 - ⚑ nginx configuration and reverse proxy
 - ⚑ HTTPS with a self-signed certificate
 - ⚑ `.env`, `.env.example`, `.gitignore` entries
-- ⚑ GitHub Actions pipeline building both projects
+- ⚑ One GitHub Actions workflow that verifies the backend and frontend build without errors
 - ⚑ File upload endpoints with type and size validation
 - ⚑ File storage with access control
 - ⚑ Upload UI component with progress indicator
@@ -187,7 +187,7 @@ Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of w
 - ⚑ Database backup script scheduled in compose
 - ⚑ Documented restore and disaster recovery procedure
 - ⚑ README
-- ⚑ Project board — GitHub Issues or Trello
+- ⚑ Work tracking with GitHub Issues
 
 Production build and CI concepts come from S19 lectures 213, 214, 220 and 223. Nothing else in E's list has a lecture.
 

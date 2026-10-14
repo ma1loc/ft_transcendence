@@ -10,7 +10,7 @@ Find your letter in [TEAM_PLAN.md](TEAM_PLAN.md), then read your block below.
 
 **Code along in a scratch repo. Then write it again in the team repo, yourself.** Pasted code you cannot explain fails the defense.
 
-**Log deviations** in `docs/course-deltas.md` — Postgres instead of SQL Server, Docker instead of Azure, `ILike` instead of `Contains`.
+**Log deviations** in `docs/course-deltas.md` — for example, Docker instead of Azure and any course code changed to fit the marketplace.
 
 ## Skip
 
@@ -30,7 +30,7 @@ Everything else is assigned below.
 | S8 — Angular Basics | 11 | Components, HTTP, observables, TypeScript, zoneless |
 | S10 — Angular Routing | 6 | Routes, route params |
 
-S2 lectures 10–11 install SQL Server. Skip those two steps and use A's Postgres setup instead.
+S2 lectures 10–11 cover SQL Server. Follow the EF Core and database concepts, but use the team's Docker Compose SQL Server service instead of creating a separate unmanaged local database.
 
 **Why everyone:** the evaluator asks *each* member to explain the frontend, the backend and the database, and asks two different members to explain the whole project. A DevOps person who cannot explain a component costs the team points.
 
@@ -121,10 +121,10 @@ The rest of S19 is Azure portal clicking. Skip it.
 You build these without the course:
 
 - `Dockerfile` for the API; `Dockerfile` for the Angular build + nginx
-- `docker-compose.yml` — api, client, postgres, redis — running with **one command**
+- `docker-compose.yml` — api, client, SQL Server, Redis, migration job and nginx — running with **one command**
 - **HTTPS** — nginx reverse proxy, self-signed cert, serving the Angular build and proxying `/api`
 - `.env` in `.gitignore`, `.env.example` committed
-- GitHub Actions building both projects on every push
+- One GitHub Actions workflow that builds the backend and frontend on pull requests and changes merged into `main`
 
 Fewest lectures, most unassisted work.
 

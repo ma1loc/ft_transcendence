@@ -13,6 +13,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       MSSQL_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:
@@ -35,7 +36,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
-      start_period: 20s
+      start_period: 30s
 
 
   redis:
@@ -50,7 +51,7 @@ services:
     networks:
       - backend
 
-    restart: unless-stopped
+    restart: unless-stopped 
 
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -59,19 +60,30 @@ services:
       retries: 10
 
 
-  api:
+  ef-update:
     build:
       context: ./backend
       dockerfile: API/Dockerfile
+      target: efupdate
 
-    container_name: api
+    env_file:
+      - .env
 
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
-      ASPNETCORE_HTTP_PORTS: ${API_PORT}
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
-    ports:
-      - "${API_PORT}:${API_PORT}"
+    secrets:
+      - db_sa_password
+
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec /tools/dotnet-ef database update \
+          --project Infrastructure/Infrastructure.csproj \
+          --startup-project API/API.csproj \
+          --configuration Release \
+          --no-build
 
     networks:
       - backend
@@ -80,10 +92,106 @@ services:
       mssql:
         condition: service_healthy
 
+    restart: "no"
+
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: API/Dockerfile
+      target: runtime
+
+    container_name: api
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
+      ASPNETCORE_HTTP_PORTS: ${API_PORT}
+      DB_SERVER: ${DB_SERVER}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+      REDIS_CONNECTION: redis:6379
+
+    secrets:
+      - db_sa_password
+
+    expose:
+      - "8080"
+
+    networks:
+      - backend
+
+    depends_on:
+      ef-update:
+        condition: service_completed_successfully
+
+      mssql:
+        condition: service_healthy
+
       redis:
         condition: service_healthy
 
     restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    container_name: client
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html
+
+    networks:
+      - backend
+
+    restart: "no"
+
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+
+    container_name: nginx
+
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html:ro
+      - ./secrets/certs:/etc/nginx/certs:ro
+
+    networks:
+      - backend
+
+    depends_on:
+      client:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent --insecure https://127.0.0.1/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
 
 networks:
@@ -99,3 +207,4 @@ secrets:
 volumes:
   mssql-data:
   redis-data:
+  angular-assets:

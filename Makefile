@@ -15,7 +15,10 @@ fclean:
 
 re: fclean all
 
-secrets:
+env:
+	@test -f .env || cp .env.example .env
+
+secrets: env
 	./gen-secrets.sh
 
-.PHONY: all up down clean fclean re secrets
+.PHONY: all up down clean fclean re env secrets
