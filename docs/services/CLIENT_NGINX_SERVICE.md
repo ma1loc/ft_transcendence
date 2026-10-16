@@ -31,7 +31,7 @@ Alpine assets image
 The production Angular output is:
 
 ```text
-dist/transcendence-client/browser
+dist/client/browser
 ```
 
 ## Compose Flow

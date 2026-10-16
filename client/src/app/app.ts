@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+// > Import a header(navbar) components
+import { HeaderComponent } from './layout/header/header.component';
+import { ShopComponent } from './features/shop/shop.component';
+import { MatSidenavContainer } from '@angular/material/sidenav';
+import { FooterComponent } from './layout/footer/footer.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, HeaderComponent, ShopComponent, MatSidenavContainer, FooterComponent],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('transcendence-client');
+  // TODO: KNOW
+  protected readonly title = signal('client');
 }
