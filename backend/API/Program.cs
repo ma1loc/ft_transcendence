@@ -11,13 +11,14 @@ var databaseConnection = builder.Configuration.GetConnectionString("Default")
         builder.Configuration["DB_SERVER"],
         builder.Configuration["DB_NAME"],
         builder.Configuration["DB_USER"],
-        builder.Configuration["DB_SA_PASSWORD_FILE"]);
+        builder.Configuration["DB_SA_PASSWORD_FILE"],
+        builder.Configuration["CONNECT_TIME_OUT"]);
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
 builder.Services.AddHealthChecks()
-    .AddDbContextCheck<AppDbContext>("sqlserver")
+    .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi();
 

@@ -126,9 +126,9 @@ interfaces. The template `Class1.cs` has been removed. No domain model exists ye
 
 ### Infrastructure
 
-- `AppDbContext.cs`: the currently empty EF context.
+- `StoreContext.cs`: the currently empty EF context.
 - `DatabaseConnection.cs`: shared secret-file connection construction.
-- `AppDbContextFactory.cs`: design-time context creation for EF tooling.
+- `StoreContextFactory.cs`: design-time context creation for EF tooling.
 - `Migrations/`: versioned EF changes; `InitialCreate` currently creates no tables.
 
 ## No product API to test yet — course sections 01 and 02
@@ -182,11 +182,20 @@ To create a migration from the repository root with an installed matching EF CLI
 
 ```sh
 make secrets
-DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
-  dotnet ef migrations add <MigrationName> \
+dotnet ef migrations add <MigrationName> \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \
+  --context StoreContext \
   --output-dir Migrations
+```
+
+To check whether the model needs a migration:
+
+```sh
+dotnet ef migrations has-pending-model-changes \
+  --project backend/Infrastructure \
+  --startup-project backend/API \
+  --context StoreContext
 ```
 
 Migration creation needs the configured context, not a host-exposed SQL Server.
@@ -223,7 +232,11 @@ the necessary container users able to read the files remains setup work.
 The runtime accepts `ConnectionStrings__Default`, or constructs the connection
 from `DB_SERVER`, `DB_NAME`, `DB_USER`, and `DB_SA_PASSWORD_FILE`. EF tooling
 accepts `DESIGN_TIME_CONNECTION`, then `ConnectionStrings__Default`, then the
-same secret-file settings. Missing/empty secret files produce an explicit error;
+same secret-file settings. Without `DB_SA_PASSWORD_FILE`, EF tooling uses the
+Docker-mounted secret when available, then searches parent directories for
+`secrets/db_sa_password` from the working directory and build output directory.
+Run `make secrets` first on a fresh checkout. Explicitly configured paths take
+precedence and must exist. Missing/empty secret files produce an explicit error;
 there is no hardcoded fallback password. Connection strings are constructed with
 the SQL client builder so special password characters are handled correctly.
 

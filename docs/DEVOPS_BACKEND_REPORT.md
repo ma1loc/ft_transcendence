@@ -71,7 +71,7 @@ SQL Server or ASP.NET.
 `backend/Infrastructure` owns technical integrations, currently:
 
 - Entity Framework Core SQL Server support.
-- `AppDbContext`.
+- `StoreContext`.
 - EF Core migrations.
 - Design-time database context creation.
 
@@ -268,10 +268,10 @@ critical dependencies must also be available.
 
 ### 9. EF Core database setup
 
-`Infrastructure/AppDbContext` is the EF Core database context. It is currently
+`Infrastructure/StoreContext` is the EF Core database context. It is currently
 empty because no domain entities exist yet.
 
-`Infrastructure/AppDbContextFactory` exists for EF CLI commands. It allows
+`Infrastructure/StoreContextFactory` exists for EF CLI commands. It allows
 migration generation using an explicit connection string or `DB_SA_PASSWORD_FILE`.
 It shares secret-file connection construction with the runtime and has no
 hardcoded password fallback.

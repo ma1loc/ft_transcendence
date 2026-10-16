@@ -4,7 +4,7 @@ namespace Infrastructure;
 
 public static class DatabaseConnection
 {
-    public static string FromSecretFile(string? server, string? database, string? user, string? passwordFile)
+    public static string FromSecretFile(string? server, string? database, string? user, string? passwordFile, string? timeout)
     {
         var path = passwordFile ?? "/run/secrets/db_sa_password";
         if (!File.Exists(path))
@@ -20,12 +20,17 @@ public static class DatabaseConnection
             throw new InvalidOperationException("Database password file is empty.");
         }
 
+        if (!int.TryParse(timeout, out int connectTimeout))
+        {
+            connectTimeout = 60;
+        }
         return new SqlConnectionStringBuilder
         {
             DataSource = server ?? "mssql,1433",
             InitialCatalog = database ?? "Ecommerce",
             UserID = user ?? "sa",
             Password = password,
+            ConnectTimeout = connectTimeout,
             Encrypt = true,
             TrustServerCertificate = true
         }.ConnectionString;
