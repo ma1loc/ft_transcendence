@@ -1,0 +1,46 @@
+/* To do fix the input COLOR palite of the dark mode event */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "@layer" not used BUT ?????? */
+
+.signInContainer {
+  @apply my-32 max-w-96 h-auto flex items-center justify-center flex-col gap-8 capitalize mx-auto
+  shadow-lg rounded-lg p-4 border border-gray-700 border-opacity-40
+   /* bg-yellow-200; */;
+}
+
+#login {
+  @apply text-2xl font-bold 
+   /* bg-blue-300; */;
+}
+
+button {
+  @apply px-4 border shadow-lg min-h-10 h-auto py-2;
+}
+
+/* OAuth login style */
+
+.loginWithOAuth {
+  @apply flex flex-col w-full gap-2;
+}
+
+.OAuth button {
+  @apply flex w-full flex-wrap justify-center
+   /* bg-green-300; */;
+}
+
+.OAuth button img {
+  @apply h-5 w-5 rounded-full inline mx-2;
+}
+
+.loginFrom {
+  @apply flex w-full flex-col gap-3;
+}
+
+.loginFrom input {
+  @apply rounded-md bg-transparent py-2 px-4 border border-gray-700
+  border-opacity-60 shadow-md;
+}

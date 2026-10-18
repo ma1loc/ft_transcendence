@@ -1,1 +1,58 @@
-<p>login works!</p>
+<div class="signInContainer">
+  <label for="addr">
+    <h1 id="login">{{ "nav.login" | transloco }}</h1>
+  </label>
+
+  <!-- > Login using OAuth -->
+  <div class="loginWithOAuth">
+    <p class="OAuth">
+      <button matButton="outlined" type="button" (click)="onGoogleSignIn()">
+        {{ "auth.loginWith" | transloco }} Google
+        <img src="icons/google_Logo.ico" />
+      </button>
+    </p>
+    <p class="OAuth">
+      <button matButton="outlined" type="button" (click)="on42SignIn()">
+        {{ "auth.loginWith" | transloco }} 42
+        <img
+          [src]="
+            this.themeToggel.themeToggle()
+              ? 'icons/42_Logo_white.ico'
+              : 'icons/42_Logo_black.ico'
+          "
+        />
+      </button>
+    </p>
+  </div>
+
+  <hr class="my-1 w-[50%] bg-current opacity-45" />
+
+  <!-- > Basic login -->
+  <form class="loginFrom" (ngSubmit)="onBasicSignIn()">
+    <input
+      placeholder="{{ 'auth.email' | transloco }}"
+      type="email"
+      id="addr"
+      name="userEmail"
+      [(ngModel)]="userEmail"
+    />
+
+    <input
+      placeholder="{{ 'auth.password' | transloco }}"
+      type="password"
+      id="pass"
+      name="userPass"
+      [(ngModel)]="userPass"
+    />
+
+    <button matButton="outlined" type="submit">
+      {{ "auth.signIn" | transloco }}
+    </button>
+
+    <hr class="my-[0.125rem] w-[50%] bg-current opacity-45" />
+
+    <button routerLink="/account/register" matButton="outlined" type="button">
+      {{ "auth.createAccount" | transloco }}	
+    </button>
+  </form>
+</div>
