@@ -17,13 +17,12 @@ var databaseConnection = builder.Configuration.GetConnectionString("Default")
         builder.Configuration["DB_SA_PASSWORD_FILE"]);
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(databaseConnection));
 builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
 builder.Services.AddHealthChecks()
-    .AddDbContextCheck<AppDbContext>("sqlserver")
+    .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi();
 
@@ -44,7 +43,6 @@ try
 {
     using var scope = app.Services.CreateScope();
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
-    await store.Database.MigrateAsync();
     await StoreContextSeed.SeedAsync(store);
 }
 catch (Exception ex)

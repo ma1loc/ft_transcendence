@@ -82,7 +82,7 @@ services:
         exec /tools/dotnet-ef database update \
           --project Infrastructure/Infrastructure.csproj \
           --startup-project API/API.csproj \
-          --context AppDbContext \
+          --context StoreContext \
           --configuration Release \
           --no-build
 
