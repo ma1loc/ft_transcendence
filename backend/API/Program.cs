@@ -3,7 +3,7 @@ using Core.Interfaces;
 using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
-using Infrastructure.Configuration;;
+using Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
