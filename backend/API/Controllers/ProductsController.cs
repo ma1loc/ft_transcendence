@@ -1,80 +1,99 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using Core.Specifications;
 using Core.Entities;
-using Infrastructure.Data;
+using Core.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+
 namespace API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductsController(StoreContext context) : ControllerBase
+public class ProductsController(
+    IGenericRepository<Product> repo) : BaseApiController
 {
-    private readonly StoreContext _context = context;
-
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
+    public async Task<ActionResult> GetProducts(
+    [FromQuery] ProductSpecParams productParams)
     {
-        return await _context.Products.ToListAsync();
+        var spec = new ProductSpecification(productParams);
+
+        return await CreatePagedResult(
+            repo,
+            spec,
+            productParams.PageIndex,
+            productParams.PageSize);
     }
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Product>> GetProduct(int id)
     {
-        var product = await _context.Products.FindAsync(id);
-        if (product == null)
-        {
-            return NotFound();
-        }
+        var product = await repo.GetByIdAsync(id);
 
-        return product;
+        if (product == null)
+            return NotFound();
+
+        return Ok(product);
     }
 
     [HttpPost]
     public async Task<ActionResult<Product>> CreateProduct(Product product)
     {
-        _context.Products.Add(product);
+        repo.Add(product);
 
-        await _context.SaveChangesAsync();
+        if (await repo.SaveAllAsync())
+        {
+            return CreatedAtAction(
+                nameof(GetProduct),
+                new { id = product.Id },
+                product
+            );
+        }
 
-        return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
+        return BadRequest("Problem creating product");
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateProduct(int id, Product product)
+    public async Task<IActionResult> UpdateProduct(int id, Product product)
     {
         if (id != product.Id)
-        {
-            return BadRequest();
-        }
+            return BadRequest("Product ID mismatch");
 
-        var existingProduct = await _context.Products.FindAsync(id);
-        if (existingProduct == null)
-        {
+        if (!repo.Exists(id))
             return NotFound();
-        }
 
-        _context.Entry(product).State = EntityState.Modified;
+        repo.Update(product);
 
-        await _context.SaveChangesAsync();
+        if (await repo.SaveAllAsync())
+            return NoContent();
 
-        return NoContent();
+        return BadRequest("Problem updating product");
     }
 
     [HttpDelete("{id:int}")]
-
-    public async Task<ActionResult> DeleteProduct(int id)
+    public async Task<IActionResult> DeleteProduct(int id)
     {
-        var product = await _context.Products.FindAsync(id);
+        var product = await repo.GetByIdAsync(id);
+
         if (product == null)
-        {
             return NotFound();
-        }
 
-        _context.Products.Remove(product);
+        repo.Remove(product);
 
-        await _context.SaveChangesAsync();
+        if (await repo.SaveAllAsync())
+            return NoContent();
 
-        return NoContent();
+        return BadRequest("Problem deleting product");
     }
 
+    [HttpGet("brands")]
+    public async Task<ActionResult<IReadOnlyList<string>>> GetBrands()
+    {
+        var spec = new BrandListSpecification();
+        return Ok(await repo.ListAsync(spec));
+    }
+
+    [HttpGet("types")]
+    public async Task<ActionResult<IReadOnlyList<string>>> GetTypes()
+    {
+        var spec = new TypeListSpecification();
+        return Ok(await repo.ListAsync(spec));
+    }
 }
