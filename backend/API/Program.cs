@@ -1,9 +1,9 @@
-using Infrastructure;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
+using Infrastructure.Configuration;;
 
 var builder = WebApplication.CreateBuilder(args);
 

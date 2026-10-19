@@ -4,15 +4,20 @@ public class ProductSpecParams
 {
     private const int MaxPageSize = 50;
 
-    public int PageIndex { get; set; } = 1;
+    private int _pageIndex = 1;
+
+    public int PageIndex
+    {
+        get => _pageIndex;
+        set => _pageIndex = Math.Max(1, value);
+    }
 
     private int _pageSize = 6;
 
     public int PageSize
     {
         get => _pageSize;
-        set => _pageSize = value > MaxPageSize
-            ? MaxPageSize : value;
+        set => _pageSize = Math.Clamp(value, 1, MaxPageSize);
     }
 
     private List<string> _brands = [];
@@ -20,9 +25,9 @@ public class ProductSpecParams
     public List<string> Brands
     {
         get => _brands;
-        set => _brands = value.SelectMany(b =>
-            b.Split(',', StringSplitOptions.RemoveEmptyEntries))
-            .ToList();
+        set => _brands = [.. value.SelectMany(b =>
+            b.Split(',', StringSplitOptions.RemoveEmptyEntries)
+             .Select(x => x.Trim()))];
     }
 
     private List<string> _types = [];
@@ -30,9 +35,9 @@ public class ProductSpecParams
     public List<string> Types
     {
         get => _types;
-        set => _types = value.SelectMany(t =>
-            t.Split(',', StringSplitOptions.RemoveEmptyEntries))
-            .ToList();
+        set => _types = [.. value.SelectMany(t =>
+            t.Split(',', StringSplitOptions.RemoveEmptyEntries)
+             .Select(x => x.Trim()))];
     }
 
     public string? Sort { get; set; }
@@ -42,6 +47,6 @@ public class ProductSpecParams
     public string Search
     {
         get => _search ?? "";
-        set => _search = value.ToLower();
+        set => _search = value?.Trim().ToLowerInvariant();
     }
 }
