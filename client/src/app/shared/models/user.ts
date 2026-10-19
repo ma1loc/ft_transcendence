@@ -1,4 +1,6 @@
 
+// TODO: use case
+
 export type User = {
   firstName: string;
   lastName: string;

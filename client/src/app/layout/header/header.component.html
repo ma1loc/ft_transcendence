@@ -3,7 +3,7 @@
     <!-- logo -->
     <a routerLink="/"
       ><img
-        src="{{ this.themeToggle.themeToggle() ? this.darkLogoUrl : this.lightLogoUrl}}"
+        src="{{ this.themeToggle.theme ? this.darkLogoUrl : this.lightLogoUrl}}"
         alt="logo"
         class="w-36"
     /></a>
@@ -40,7 +40,7 @@
             <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
               <mat-icon
                 class="cart-icon"
-                [matBadge]="getUICartPrfodectNum"
+                [matBadge]="getUICartProductNum"
                 aria-hidden="true"
                 fontIcon="shopping_cart"
               ></mat-icon>
@@ -57,8 +57,8 @@
             </mat-menu>
 
             <!-- theme -->
-            <button matIconButton (click)="ChangeTheme()">
-              <mat-icon> {{ this.themeToggle.themeToggle()  ? 'dark_mode' : 'light_mode' }} </mat-icon>
+            <button matIconButton (click)="themeToggle.toggle()">
+              <mat-icon> {{ this.themeToggle.theme  ? 'dark_mode' : 'light_mode' }} </mat-icon>
             </button>
           </div>
 
@@ -80,8 +80,8 @@
     <!-- login/sign-in using materils -->
     <div class="hidden lg:flex gap-5 items-center">
       <!-- theme -->
-      <button matIconButton (click)="ChangeTheme()">
-        <mat-icon> {{ this.themeToggle.themeToggle() ? 'dark_mode' : 'light_mode' }} </mat-icon>
+      <button matIconButton (click)="themeToggle.toggle()	">
+        <mat-icon> {{ this.themeToggle.theme ? 'dark_mode' : 'light_mode' }} </mat-icon>
       </button>
 
       <!-- language -->
@@ -100,7 +100,7 @@
       <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
         <mat-icon
           class="cart-icon"
-          [matBadge]=getUICartPrfodectNum
+          [matBadge]=getUICartProductNum
           aria-hidden="true"
           fontIcon="shopping_cart"
         ></mat-icon>

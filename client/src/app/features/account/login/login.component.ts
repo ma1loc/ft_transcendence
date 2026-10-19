@@ -4,6 +4,8 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { themeToggle } from "../../../core/services/themeToggle.service";
 import { RouterLink } from "@angular/router";
+import { account } from "../../../core/services/account.service";
+
 @Component({
   imports: [TranslocoPipe, FormsModule, MatButtonModule, RouterLink],
   selector: "app-login",
@@ -12,19 +14,12 @@ import { RouterLink } from "@angular/router";
 })
 export class LoginComponent {
   themeToggel = inject(themeToggle);
+  oAuthLogin = inject(account);
   userEmail: string = "";
   userPass: string = "";
 
   onBasicSignIn() {
     console.log("it's logged in successfully");
     console.log(`userEmil: ${this.userEmail}\nuserPass: ${this.userPass}`);
-  }
-
-  onGoogleSignIn() {
-    console.log("it's logged in with google successfully");
-  }
-
-  on42SignIn() {
-    console.log("it's logged in with 42 successfully");
   }
 }

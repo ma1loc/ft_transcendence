@@ -30,20 +30,19 @@ import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
   templateUrl: "./header.component.html",
 })
 export class HeaderComponent {
-  // >> true = Dark-mod(default) | false = Light-mod
   themeToggle = inject(themeToggle);
   darkLogoUrl = "/logo/souqcraft-logo-dark.svg";
   lightLogoUrl = "/logo/souqcraft-logo-light.svg";
 
   // TODO: CHECK.
-  private cartProdectNum = signal<number>(3);
+  private cartProductNum = signal<number>(0);
 
-  get getCartProdectNum() {
-    return this.cartProdectNum();
+  get getCartProductNum() {
+    return this.cartProductNum();
   }
 
-  get getUICartPrfodectNum() {
-    return this.cartProdectNum() >= 9 ? "+9" : this.cartProdectNum().toString();
+  get getUICartProductNum() {
+    return this.cartProductNum() >= 9 ? "+9" : this.cartProductNum().toString();
   }
 
   private translocoServ = inject(TranslocoService);
@@ -54,9 +53,4 @@ export class HeaderComponent {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }
 
-  // >> theme
-  ChangeTheme(): void {
-    this.themeToggle.themeToggle.set(!this.themeToggle.themeToggle());
-    document.documentElement.classList.toggle("dark", this.themeToggle.themeToggle());
-  }
 }

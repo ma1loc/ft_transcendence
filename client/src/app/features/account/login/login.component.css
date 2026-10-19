@@ -1,5 +1,3 @@
-/* To do fix the input COLOR palite of the dark mode event */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,13 +5,13 @@
 /* "@layer" not used BUT ?????? */
 
 .signInContainer {
-  @apply my-32 max-w-96 h-auto flex items-center justify-center flex-col gap-8 capitalize mx-auto
+  @apply my-10 max-w-96 h-auto flex flex-col gap-8 capitalize mx-auto
   shadow-lg rounded-lg p-4 border border-gray-700 border-opacity-40
    /* bg-yellow-200; */;
 }
 
 #login {
-  @apply text-2xl font-bold 
+  @apply flex text-2xl font-bold w-fit mx-auto
    /* bg-blue-300; */;
 }
 
@@ -43,4 +41,8 @@ button {
 .loginFrom input {
   @apply rounded-md bg-transparent py-2 px-4 border border-gray-700
   border-opacity-60 shadow-md;
+}
+
+hr {
+  @apply mx-auto;
 }

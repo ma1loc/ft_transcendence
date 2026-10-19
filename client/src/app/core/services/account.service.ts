@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../environments/environment";
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import { User } from "../../shared/models/user";
 import { signal } from "@angular/core";
 
@@ -44,4 +44,15 @@ export class account {
 
   // TODO: update user address
   updateUserAddress() {}
+
+  // ------------------------------------------------------------------------------
+  // ------------------------------ Login With OAuth ------------------------------
+  // ------------------------------------------------------------------------------
+  onGoogleSignIn() {
+    console.log("it's logged in with google successfully");
+  }
+
+  on42SignIn() {
+    console.log("it's logged in with 42 successfully");
+  }
 }

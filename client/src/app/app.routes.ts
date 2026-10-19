@@ -7,5 +7,4 @@ export const routes: Routes = [
   { path: "shop", component: ShopComponent },
   { path: "account/login", component: LoginComponent },
   { path: "account/register", component: RegisterComponent },
-  //   { path: "contact", component: RegisterComponent },
 ];
