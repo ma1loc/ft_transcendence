@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Infrastructure.Data;
 using Core.Interfaces;
@@ -10,6 +11,11 @@ var connectionString = builder.Configuration.GetConnectionString("SkinetDb");
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
+    connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__SkinetDb");
+}
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
     var secretPath = Environment.GetEnvironmentVariable("CONNECTION_STRING_FILE");
     if (!string.IsNullOrWhiteSpace(secretPath) && File.Exists(secretPath))
     {
@@ -19,9 +25,20 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
+    var fallbackPath = Path.GetFullPath(
+        Path.Combine(AppContext.BaseDirectory, "../../../../secrets/connection_string"));
+
+    if (File.Exists(fallbackPath))
+    {
+        connectionString = File.ReadAllText(fallbackPath).Trim();
+    }
+}
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
     throw new InvalidOperationException(
         "Connection string 'SkinetDb' was not configured. " +
-        "Set ConnectionStrings__SkinetDb or CONNECTION_STRING_FILE.");
+        "Set ConnectionStrings__SkinetDb, CONNECTION_STRING_FILE, or provide the local secret file.");
 }
 
 builder.Services.AddDbContext<StoreContext>(opt =>
@@ -34,7 +51,6 @@ builder.Services.AddScoped(
     typeof(IGenericRepository<>),
     typeof(GenericRepository<>)
 );
-
 
 builder.Services.AddCors();
 
@@ -55,24 +71,31 @@ try
 {
     using var scope = app.Services.CreateScope();
 
-    var services = scope.ServiceProvider;
+    var context = scope.ServiceProvider.GetRequiredService<StoreContext>();
 
-    var context = services.GetRequiredService<StoreContext>();
+    try
+    {
+        await context.Database.MigrateAsync();
+    }
+    catch (SqlException ex) when (
+        ex.Number == 2714 ||
+        ex.Message.Contains("already an object named", StringComparison.OrdinalIgnoreCase))
+    {
+        app.Logger.LogWarning(
+            ex,
+            "Database already contains initialized objects; continuing with the existing schema.");
+    }
 
-    // Apply pending migrations.
-    await context.Database.MigrateAsync();
-
-    // Insert initial products if the table is empty.
     await StoreContextSeed.SeedAsync(context);
 }
 catch (Exception ex)
 {
     app.Logger.LogCritical(
         ex,
-        "An error occurred during database initialization"
-    );
+        "An error occurred during database initialization");
 
     throw;
 }
+
 app.Run();
 
