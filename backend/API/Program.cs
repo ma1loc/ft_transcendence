@@ -1,4 +1,7 @@
 using Infrastructure;
+using Infrastructure.Data;
+using Core.Interfaces;
+using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 
@@ -15,6 +18,9 @@ var databaseConnection = builder.Configuration.GetConnectionString("Default")
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<AppDbContext>("sqlserver")
@@ -22,6 +28,9 @@ builder.Services.AddHealthChecks()
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+app.UseMiddleware<ExceptionMiddleware>();
+app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
+    .WithOrigins("http://localhost:4200", "https://localhost:4200"));
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -31,5 +40,16 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers();
-
+try
+{
+    using var scope = app.Services.CreateScope();
+    var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
+    await store.Database.MigrateAsync();
+    await StoreContextSeed.SeedAsync(store);
+}
+catch (Exception ex)
+{
+    app.Logger.LogCritical(ex, "Product database initialization failed");
+    throw;
+}
 app.Run();
