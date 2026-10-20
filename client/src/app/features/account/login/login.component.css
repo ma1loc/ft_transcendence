@@ -40,3 +40,7 @@ button {
 hr {
   @apply mx-auto;
 }
+
+.loginFrom input.ng-touched.ng-invalid {
+  @apply border-red-500 bg-red-500 bg-opacity-20;
+}

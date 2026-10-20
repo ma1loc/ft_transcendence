@@ -35,19 +35,33 @@
 
   <hr class="my-[0.125rem] w-[50%] border-current opacity-40" />
 
-  <!-- > Basic login -->
-  <form class="loginFrom" (ngSubmit)="onBasicSignIn()">
+  <!----------------------------------------------------------------------->
+  <!----------------------------- Basic login ----------------------------->
+  <!----------------------------------------------------------------------->
+  <!-- 'formGroup' it's a property binding connects loginForm obj to the html form -->
+  <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
+    <!--
+		formControlName build-in bridge link html input to loginForm obj key
+	-->
     <input
+      formControlName="email"
       placeholder="{{ 'auth.email' | transloco }}"
       type="email"
       id="addr"
     />
+    @if (isEmailInvalid) {
+      <span class="ErrorMsg">Email is invalid</span>
+    }
 
     <input
+      formControlName="password"
       placeholder="{{ 'auth.password' | transloco }}"
       type="password"
       id="pass"
     />
+    @if (isPasswordInvalid) {
+      <span class="ErrorMsg">Password is invalid</span>
+    }
 
     <button matButton="outlined" type="submit">
       {{ "auth.signIn" | transloco }}
