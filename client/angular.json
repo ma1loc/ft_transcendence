@@ -10,14 +10,6 @@
     "client": {
       "projectType": "application",
       "schematics": {
-		"@schematics/angular:component": {
-			"skipTests": true,
-			"type": "component"
-		},
-		"@schematics/angular:service": {
-			"skipTests": true,
-			"type": "service"
-		}
 	  },
       "root": "",
       "sourceRoot": "src",

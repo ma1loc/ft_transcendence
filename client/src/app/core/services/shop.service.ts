@@ -7,7 +7,7 @@ import { Product } from '../../shared/models/product';
 export class ShopService {
   // TODO: NEED TO CHANGE LATER ON!!!!!!
   private http: HttpClient = inject(HttpClient);
-  private baseUrl: string = 'https://localhost:5001/api/';
+  private baseUrl: string = 'http://localhost:5000/api/';
 
   getProducts() {
     return this.http.get<Pagination<Product>>(this.baseUrl + 'products?pageSize=25');
