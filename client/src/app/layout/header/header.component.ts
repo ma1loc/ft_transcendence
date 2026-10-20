@@ -10,7 +10,6 @@ import { MatMenuModule, MatMenu } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 // >> Transloco:
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { NgOptimizedImage } from '@angular/common';
 // -------------------------------------------------------
 
 @Component({
@@ -22,8 +21,7 @@ import { NgOptimizedImage } from '@angular/common';
     TranslocoPipe,
     MatMenu,
     MatMenuModule,
-    MatSidenavModule,
-    NgOptimizedImage
+    MatSidenavModule
 ],
 
   selector: 'app-header',
