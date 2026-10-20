@@ -1,6 +1,6 @@
 using Microsoft.Data.SqlClient;
 
-namespace Infrastructure;
+namespace Infrastructure.Configuration;
 
 public static class DatabaseConnection
 {

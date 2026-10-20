@@ -1,1 +1,63 @@
-<p>register works!</p>
+<div class="signInContainer">
+  <label for="firstName">
+    <h1 id="register">{{ "nav.register" | transloco }}</h1>
+  </label>
+
+  <!-- > Login using OAuth -->
+  <div class="loginWithOAuth">
+    <p class="OAuth">
+      <button
+        matButton="outlined"
+        type="button"
+        (click)="this.oAuthLogin.onGoogleSignIn()"
+      >
+        {{ "auth.registerWith" | transloco }} Google
+        <img src="icons/google_Logo.ico" />
+      </button>
+    </p>
+    <p class="OAuth">
+      <button
+        matButton="outlined"
+        type="button"
+        (click)="this.oAuthLogin.on42SignIn()"
+      >
+        {{ "auth.registerWith" | transloco }} 42
+        <img
+          [src]="
+            this.themeToggle.theme
+              ? 'icons/42_Logo_white.ico'
+              : 'icons/42_Logo_black.ico'
+          "
+        />
+      </button>
+    </p>
+  </div>
+
+  <hr class="my-[0.125rem] w-[50%] border-current opacity-40" />
+
+  <!-- > Basic Registration -->
+  <form class="loginFrom" (ngSubmit)="onBasicRegistration()">
+    <input
+      id="firstName"
+      type="text"
+      placeholder="{{ 'auth.firstName' | transloco }}"
+    />
+    <input type="text" placeholder="{{ 'auth.lastName' | transloco }}" />
+    <input type="email" placeholder="{{ 'auth.email' | transloco }}" />
+    <input type="password" placeholder="{{ 'auth.password' | transloco }}" />
+    <input
+      type="password"
+      placeholder="{{ 'auth.confirmPassword' | transloco }}"
+    />
+
+    <button matButton="outlined" type="submit">
+      {{ "auth.registerNow" | transloco }}
+    </button>
+
+    <hr class="my-[0.125rem] w-[50%] border-current opacity-40 my-4" />
+
+    <button routerLink="/account/login" matButton="outlined" type="button">
+      {{ "nav.BackTologin" | transloco }}
+    </button>
+  </form>
+</div>

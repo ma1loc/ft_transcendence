@@ -5,9 +5,9 @@ import { ProductItemComponent } from './product-item/product-item.component';
 
 @Component({
   imports: [ProductItemComponent],
-  selector: 'app-shop',
-  styleUrl: './shop.component.css',
-  templateUrl: './shop.component.html',
+  selector: "app-shop",
+  styleUrl: "./shop.component.css",
+  templateUrl: "./shop.component.html",
 })
 export class ShopComponent implements OnInit {
   private shopService = inject(ShopService);

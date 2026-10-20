@@ -66,3 +66,5 @@ client/certs/*.key
 # DOCs
 ROLE_E_PRESENTATION.md
 client/MIGRATION_PLAN.md
+drow.tldr
+.devcontainer
