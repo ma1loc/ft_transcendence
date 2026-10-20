@@ -2,16 +2,9 @@ import { Injectable, signal } from "@angular/core";
 
 @Injectable({ providedIn: "root" })
 export class themeToggle {
-  /*
-  	>> true = Dark-mod(default)
-	>> false = Light-mod
-  */
+  /*	>> true = Dark-mod(default)
+		>> false = Light-mod */
   public themeToggle = signal<boolean>(false);
-
-  /*
-	I think here where i will provide the value of the dark mode
-	To fitch it during the app lunch
-  */
 
   constructor() {
     if (localStorage.getItem("Theme")) {

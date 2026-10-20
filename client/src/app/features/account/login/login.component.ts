@@ -15,11 +15,6 @@ import { account } from "../../../core/services/account.service";
 export class LoginComponent {
   themeToggel = inject(themeToggle);
   oAuthLogin = inject(account);
-  userEmail: string = "";
-  userPass: string = "";
 
-  onBasicSignIn() {
-    console.log("it's logged in successfully");
-    console.log(`userEmil: ${this.userEmail}\nuserPass: ${this.userPass}`);
-  }
+  onBasicSignIn() {}
 }

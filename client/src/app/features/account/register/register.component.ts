@@ -1,10 +1,10 @@
 import { Component, inject } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
-import { account } from "../../../core/services/account.service";
-import { themeToggle } from "../../../core/services/themeToggle.service";
-import { MatButtonModule } from "@angular/material/button";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
+import { MatButtonModule } from "@angular/material/button";
+import { account } from "../../../core/services/account.service";
+import { themeToggle } from "../../../core/services/themeToggle.service";
 
 @Component({
   imports: [TranslocoPipe, MatButtonModule, RouterLink, FormsModule],
@@ -15,8 +15,6 @@ import { RouterLink } from "@angular/router";
 export class RegisterComponent {
   oAuthLogin = inject(account);
   themeToggle = inject(themeToggle);
-
-  // TODO: input validation
 
   onBasicRegistration() {}
 }
