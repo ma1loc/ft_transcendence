@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { RouterLink } from '@angular/router';
 
@@ -9,5 +9,4 @@ import { RouterLink } from '@angular/router';
   templateUrl: './footer.component.html',
 })
 export class FooterComponent {
-	// TODO: choise the based color on => SOUQCRAFT, Explore, Home, Shop, Contact, Support, Contact, Account
 }

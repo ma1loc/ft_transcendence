@@ -1,6 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-// > Import a header(navbar) components
 import { HeaderComponent } from './layout/header/header.component';
 import { ShopComponent } from './features/shop/shop.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -12,6 +11,4 @@ import { FooterComponent } from './layout/footer/footer.component';
   templateUrl: './app.html',
 })
 export class App {
-  // TODO: KNOW
-  protected readonly title = signal('client');
 }

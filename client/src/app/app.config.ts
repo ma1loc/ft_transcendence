@@ -14,12 +14,10 @@ export const appConfig: ApplicationConfig = {
       config: {
         availableLangs: ['en', 'ar', 'fr'],
         defaultLang: 'en',
-		// TODO: CHECK
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
-	},
-	loader: TranslocoHttpLoader,
-	// --------------------------
+      },
+      loader: TranslocoHttpLoader,
     }),
   ],
 };

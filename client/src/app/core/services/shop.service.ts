@@ -5,7 +5,6 @@ import { Product } from '../../shared/models/product';
 
 @Service()
 export class ShopService {
-  // TODO: NEED TO CHANGE LATER ON!!!!!!
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = 'http://localhost:5000/api/';
 

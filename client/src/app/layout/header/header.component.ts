@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
-import { MatMenuModule, MatMenu } from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 // >> Transloco:
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -19,10 +19,9 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
     MatIconModule,
     MatBadgeModule,
     TranslocoPipe,
-    MatMenu,
     MatMenuModule,
     MatSidenavModule
-],
+  ],
 
   selector: 'app-header',
   styleUrl: './header.component.css',
