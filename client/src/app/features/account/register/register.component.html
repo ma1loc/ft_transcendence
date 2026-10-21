@@ -36,19 +36,47 @@
   <hr class="my-[0.125rem] w-[50%] border-current opacity-40" />
 
   <!-- > Basic Registration -->
-  <form class="loginFrom" (ngSubmit)="onBasicRegistration()">
+  <form
+    class="registerForm"
+    [formGroup]="registerForm"
+    (ngSubmit)="onBasicRegistration()"
+  >
     <input
+      formControlName="firstName"
       id="firstName"
       type="text"
       placeholder="{{ 'auth.firstName' | transloco }}"
     />
-    <input type="text" placeholder="{{ 'auth.lastName' | transloco }}" />
-    <input type="email" placeholder="{{ 'auth.email' | transloco }}" />
-    <input type="password" placeholder="{{ 'auth.password' | transloco }}" />
+    @if (isFirstNameInvalid) {
+      <span class="ErrorMsg">First name is invalid</span>
+    }
+
     <input
-      type="password"
-      placeholder="{{ 'auth.confirmPassword' | transloco }}"
+      formControlName="lastName"
+      type="text"
+      placeholder="{{ 'auth.lastName' | transloco }}"
     />
+    @if (isLastNameInvalid) {
+      <span class="ErrorMsg">Last name is invalid</span>
+    }
+
+    <input
+      formControlName="emailAddr"
+      type="email"
+      placeholder="{{ 'auth.email' | transloco }}"
+    />
+    @if (isEmailAddrInvalid) {
+      <span class="ErrorMsg">Email is invalid</span>
+    }
+
+    <input
+      formControlName="password"
+      type="password"
+      placeholder="{{ 'auth.password' | transloco }}"
+    />
+    @if (isPasswordInvalid) {
+      <span class="ErrorMsg">Password is invalid</span>
+    }
 
     <button matButton="outlined" type="submit">
       {{ "auth.registerNow" | transloco }}
