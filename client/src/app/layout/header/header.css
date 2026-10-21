@@ -25,11 +25,11 @@
 }
 
 .sidenav {
-  @apply w-64 p-6 pointer-events-auto;
+  @apply w-64 p-5 pointer-events-auto;
 }
 
 .sidenav-header {
-  @apply flex justify-between items-center mb-6;
+  @apply flex justify-between items-center mb-6 w-52;
 }
 
 .sidenav-title {
