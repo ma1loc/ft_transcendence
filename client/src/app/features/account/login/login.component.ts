@@ -1,7 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { MatButtonModule } from "@angular/material/button";
-import { themeToggle } from "../../../core/services/themeToggle.service";
+import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { RouterLink } from "@angular/router";
 import { account } from "../../../core/services/account.service";
 import {
@@ -18,7 +18,7 @@ import {
   templateUrl: "./login.component.html",
 })
 export class LoginComponent {
-  themeToggel = inject(themeToggle);
+  themeToggel = inject(ThemeToggleService);
   oAuthLogin = inject(account);
 
   /*

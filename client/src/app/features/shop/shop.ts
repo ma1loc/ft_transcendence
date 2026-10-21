@@ -1,15 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { Product } from '../../shared/models/product';
-import { ProductItemComponent } from './product-item/product-item.component';
+import { ProductItem } from './product-item/product-item';
 
 @Component({
-  imports: [ProductItemComponent],
+  imports: [ProductItem],
   selector: "app-shop",
-  styleUrl: "./shop.component.css",
-  templateUrl: "./shop.component.html",
+  styleUrl: "./shop.css",
+  templateUrl: "./shop.html",
 })
-export class ShopComponent implements OnInit {
+export class Shop implements OnInit {
   private shopService = inject(ShopService);
   products = signal<Product[]>([]);
 

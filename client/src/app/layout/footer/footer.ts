@@ -5,8 +5,8 @@ import { RouterLink } from '@angular/router';
 @Component({
   imports: [TranslocoPipe, RouterLink],
   selector: 'app-footer',
-  styleUrl: './footer.component.css',
-  templateUrl: './footer.component.html',
+  styleUrl: './footer.css',
+  templateUrl: './footer.html',
 })
-export class FooterComponent {
+export class Footer {
 }

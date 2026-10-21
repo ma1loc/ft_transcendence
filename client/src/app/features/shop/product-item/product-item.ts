@@ -17,9 +17,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
     TranslocoPipe,
   ],
   selector: 'app-product-item',
-  styleUrl: './product-item.component.css',
-  templateUrl: './product-item.component.html',
+  styleUrl: './product-item.css',
+  templateUrl: './product-item.html',
 })
-export class ProductItemComponent {
+export class ProductItem {
   product = input.required<Product>();
 }
