@@ -1,4 +1,4 @@
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mx-4">
+<div class="product-grid">
 	@for (product of products(); track product.id) {
 		<app-product-item [product]="product"/>
 	}

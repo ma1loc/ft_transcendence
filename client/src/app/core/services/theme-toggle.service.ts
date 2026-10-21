@@ -2,8 +2,6 @@ import { Injectable, signal } from "@angular/core";
 
 @Injectable({ providedIn: "root" })
 export class ThemeToggleService {
-  /*	>> true = Dark-mod(default)
-		>> false = Light-mod */
   public themeToggle = signal<boolean>(false);
 
   constructor() {

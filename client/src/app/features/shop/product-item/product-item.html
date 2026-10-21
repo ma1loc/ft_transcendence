@@ -2,14 +2,14 @@
   <img
     [src]="product().pictureUrl"
     [alt]="product().name"
-    class="w-full object-cover aspect-square"
+    class="product-image"
   />
-  <mat-card-content class="mt-2">
-    <h1 class="font-semibold">{{ product().name }}</h1>
+  <mat-card-content class="product-info">
+    <h1 class="product-name">{{ product().name }}</h1>
     <p>{{ product().price | currency }}</p>
   </mat-card-content>
   <mat-card-actions>
-    <button mat-stroked-button class="w-full">
+    <button mat-stroked-button class="add-to-cart-btn">
       <mat-icon> add_shopping_cart</mat-icon>
       {{ "shop.addToCart" | transloco }}
     </button>

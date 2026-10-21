@@ -19,7 +19,7 @@
 .sidenav-container {
   @apply pointer-events-none fixed inset-0 z-50 bg-transparent;
 
-  .is-open {
+  &.is-open {
     @apply pointer-events-auto;
   }
 }

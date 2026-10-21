@@ -1,5 +1,4 @@
 import { Component, inject, signal } from "@angular/core";
-// TODO: NEED TO KNOW
 // >> Routing:
 import { RouterLink } from "@angular/router";
 // >> Material:

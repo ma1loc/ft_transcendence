@@ -1,42 +1,33 @@
-<div class="max-w-screen-xl mx-auto py-10 px-3">
-  <!-- <hr class="my-6 max-w-screen-xl bg-current opacity-40" /> -->
-  <hr class="w-full border-current opacity-40 my-10" />
+<div class="footer">
+  <hr class="divider" />
 
-  <!-- top part of the footer -->
-  <div
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
-  >
-    <!-- TODO: Translation -->
+  <div class="footer-top">
     <div>
-      <!-- TODO: COLOR CHANGE BASED ON THE THEME -->
-      <h1 class="text-lg font-bold text-[#F2894F]">SOUQCRAFT</h1>
+      <h1 class="brand">SOUQCRAFT</h1>
     </div>
-    <div class="flex flex-col gap-y-2">
-      <h2 class="text-lg">{{ "footer.explore" | transloco }}</h2>
-      <a class="w-fit" routerLink="/">{{ "nav.home" | transloco }}</a>
-      <a class="w-fit" routerLink="/shop">{{ "nav.shop" | transloco }}</a>
-      <a class="w-fit" routerLink="/contact">{{ "nav.contact" | transloco }}</a>
+    <div class="link-group">
+      <h2>{{ "footer.explore" | transloco }}</h2>
+      <a routerLink="/">{{ "nav.home" | transloco }}</a>
+      <a routerLink="/shop">{{ "nav.shop" | transloco }}</a>
+      <a routerLink="/contact">{{ "nav.contact" | transloco }}</a>
     </div>
-    <div class="flex flex-col gap-y-2">
-      <h2 class="text-lg">{{ "footer.support" | transloco }}</h2>
-      <a class="w-fit" routerLink="/contact">{{ "nav.contact" | transloco }}</a>
+    <div class="link-group">
+      <h2>{{ "footer.support" | transloco }}</h2>
+      <a routerLink="/contact">{{ "nav.contact" | transloco }}</a>
     </div>
-    <div class="flex flex-col gap-y-2">
-      <h2 class="text-lg">{{ "footer.account" | transloco }}</h2>
-      <a class="w-fit" routerLink="/checkout">{{ "nav.cart" | transloco }}</a>
+    <div class="link-group">
+      <h2>{{ "footer.account" | transloco }}</h2>
+      <a routerLink="/checkout">{{ "nav.cart" | transloco }}</a>
     </div>
   </div>
 
-  <!-- bottom part of the footer -->
-  <!-- <hr class="my-6 max-w-screen-xl bg-current opacity-40" /> -->
-  <hr class="w-full border-current opacity-40 my-10" />
+  <hr class="divider" />
 
-  <div class="my-4 flex flex-col gap-2">
-    <!-- TODO: Open source -->
-    <p class="font-medium">
+  <div class="footer-bottom">
+    <p class="copyright">
       © 2026 SouqCraft. {{ "footer.rights" | transloco }}
     </p>
-    <p class="text-xs opacity-60 leading-relaxed">
+    <p class="license">
       {{ "footer.license" | transloco }}
     </p>
   </div>
