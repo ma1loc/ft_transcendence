@@ -4,18 +4,18 @@ import { HttpClient } from "@angular/common/http";
 import { User } from "../../shared/models/user";
 import { signal } from "@angular/core";
 
-// TODO: NO Input Validation here:
-
 @Injectable({
   providedIn: "root",
 })
 export class account {
   private BasedUrl = environment.ApiUrl;
   private http = inject(HttpClient);
-  // CurrentUser: save user cridntionals after login
+  // TODO-CHECK: CurrentUser: save user conditionals after login
   CurrentUser = signal<User | null>(null);
 
-  // TODO: Return type AND DTO
+  // ------------------------------------------------------------------------------
+  // ---------------------------- Basic Login/Register ----------------------------
+  // ------------------------------------------------------------------------------
 
   login(body: any) {
     /*
@@ -24,16 +24,30 @@ export class account {
 		params = params.append("useCookies", true);
 		return this.http.post(this.BasedUrl + "login", body, { params });
 	*/
-    // >>> WHAT I HAVE DONE
+
+    console.log("Login Request is send........");
     return this.http.post(this.BasedUrl + "login", body, {
       params: { useCookies: true },
     });
   }
 
-  // done
   register(body: any) {
     return this.http.post(this.BasedUrl + "account/register", body);
   }
+
+  // ------------------------------------------------------------------------------
+  // ------------------------------ Login With OAuth ------------------------------
+  // ------------------------------------------------------------------------------
+
+  onGoogleSignIn() {
+    console.log("it's logged in with google successfully");
+  }
+
+  on42SignIn() {
+    console.log("it's logged in with 42 successfully");
+  }
+
+  // ------------------------------------------------------------------------------
 
   logout() {
     return this.http.post(this.BasedUrl + "account/logout", {});
@@ -44,15 +58,4 @@ export class account {
 
   // TODO: update user address
   updateUserAddress() {}
-
-  // ------------------------------------------------------------------------------
-  // ------------------------------ Login With OAuth ------------------------------
-  // ------------------------------------------------------------------------------
-  onGoogleSignIn() {
-    console.log("it's logged in with google successfully");
-  }
-
-  on42SignIn() {
-    console.log("it's logged in with 42 successfully");
-  }
 }

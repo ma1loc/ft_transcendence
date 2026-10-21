@@ -10,8 +10,19 @@ import { MatMenuModule, MatMenu } from "@angular/material/menu";
 import { MatSidenavModule } from "@angular/material/sidenav";
 import { themeToggle } from "../../core/services/themeToggle.service";
 // >> Transloco:
-import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { TranslocoPipe } from "@jsverse/transloco";
+import { languageService } from "../../core/services/language.service";
 // -------------------------------------------------------
+
+/*
+	Angular Reactive Forms
+    - FormBuilder, ReactiveFormsModule, and Validators from '@angular/forms'
+    - define Reactive Form on the <form>
+    - formControlName -> into the inputs <input> 
+*/
+
+// template variable
+// redirection / callback route in Angula
 
 @Component({
   imports: [
@@ -31,6 +42,8 @@ import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 })
 export class HeaderComponent {
   themeToggle = inject(themeToggle);
+  languageService = inject(languageService);
+
   darkLogoUrl = "/logo/souqcraft-logo-dark.svg";
   lightLogoUrl = "/logo/souqcraft-logo-light.svg";
 
@@ -43,14 +56,6 @@ export class HeaderComponent {
 
   get getUICartProductNum() {
     return this.cartProductNum() >= 9 ? "+9" : this.cartProductNum().toString();
-  }
-
-  private translocoServ = inject(TranslocoService);
-
-  // >> language
-  ChangeLang(lang: string): void {
-    this.translocoServ.setActiveLang(lang);
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }
 
 }

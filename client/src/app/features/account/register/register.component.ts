@@ -25,7 +25,7 @@ import { themeToggle } from "../../../core/services/themeToggle.service";
   templateUrl: "./register.component.html",
 })
 export class RegisterComponent {
-  oAuthLogin = inject(account);
+  account = inject(account);
   themeToggle = inject(themeToggle);
 
   registerForm = new FormGroup({
@@ -57,37 +57,47 @@ export class RegisterComponent {
         Validators.minLength(8),
         Validators.maxLength(64),
       ],
-    }),	
+    }),
   });
 
   get isFirstNameInvalid() {
     return (
       this.registerForm.controls.firstName.touched &&
-      this.registerForm.controls.firstName.invalid
+      this.registerForm.controls.firstName.invalid &&
+	  this.registerForm.controls.firstName.dirty
     );
   }
 
   get isLastNameInvalid() {
     return (
       this.registerForm.controls.lastName.touched &&
-      this.registerForm.controls.lastName.invalid
+      this.registerForm.controls.lastName.invalid &&
+	  this.registerForm.controls.lastName.dirty
     );
   }
   get isEmailAddrInvalid() {
     return (
       this.registerForm.controls.emailAddr.touched &&
-      this.registerForm.controls.emailAddr.invalid
+      this.registerForm.controls.emailAddr.invalid &&
+	  this.registerForm.controls.emailAddr.dirty
     );
   }
   get isPasswordInvalid() {
     return (
       this.registerForm.controls.password.touched &&
-      this.registerForm.controls.password.invalid
+      this.registerForm.controls.password.invalid &&
+	  this.registerForm.controls.password.dirty
     );
   }
 
-
   onBasicRegistration() {
-    console.log("Basic Registration pressed");
+    if (this.registerForm.invalid) {
+      /* TODO: Sign in with invalid inputs UI massage */
+      console.log("Basic Registration failed");
+    } else {
+      // TODO: Register API call
+      console.log("Basic Registration pressed");
+      this.account.register(this.registerForm.value);
+    }
   }
 }

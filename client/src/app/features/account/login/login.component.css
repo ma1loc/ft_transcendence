@@ -1,5 +1,5 @@
 .signInContainer {
-  @apply my-10 max-w-96 h-auto flex flex-col gap-8 capitalize mx-auto
+  @apply my-10 max-w-96 h-auto flex flex-col gap-8 mx-auto
   shadow-lg rounded-lg p-4 border border-gray-700 border-opacity-40
    /* bg-yellow-200; */;
 }
@@ -41,6 +41,6 @@ hr {
   @apply mx-auto;
 }
 
-.loginFrom input.ng-touched.ng-invalid {
+.loginFrom input.ng-touched.ng-invalid.ng-dirty {
   @apply border-red-500 bg-red-500 bg-opacity-20;
 }

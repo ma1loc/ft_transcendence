@@ -1,7 +1,5 @@
 <div class="signInContainer">
-  <label for="firstName">
-    <h1 id="register">{{ "nav.register" | transloco }}</h1>
-  </label>
+  <h1 id="register">{{ "nav.register" | transloco }}</h1>
 
   <!-- > Login using OAuth -->
   <div class="loginWithOAuth">
@@ -9,20 +7,22 @@
       <button
         matButton="outlined"
         type="button"
-        (click)="this.oAuthLogin.onGoogleSignIn()"
+        (click)="this.account.onGoogleSignIn()"
       >
         {{ "auth.registerWith" | transloco }} Google
-        <img src="icons/google_Logo.ico" />
+        <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
       </button>
     </p>
     <p class="OAuth">
       <button
         matButton="outlined"
         type="button"
-        (click)="this.oAuthLogin.on42SignIn()"
+        (click)="this.account.on42SignIn()"
       >
         {{ "auth.registerWith" | transloco }} 42
         <img
+          aria-hidden="true"
+          alt=""
           [src]="
             this.themeToggle.theme
               ? 'icons/42_Logo_white.ico'
@@ -45,37 +45,49 @@
       formControlName="firstName"
       id="firstName"
       type="text"
+      aria-label="{{ 'auth.firstName' | transloco }}"
       placeholder="{{ 'auth.firstName' | transloco }}"
     />
     @if (isFirstNameInvalid) {
-      <span class="ErrorMsg">First name is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.firstNameInvalid" | transloco
+      }}</span>
     }
 
     <input
       formControlName="lastName"
       type="text"
+      aria-label="{{ 'auth.lastName' | transloco }}"
       placeholder="{{ 'auth.lastName' | transloco }}"
     />
     @if (isLastNameInvalid) {
-      <span class="ErrorMsg">Last name is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.lastNameInvalid" | transloco
+      }}</span>
     }
 
     <input
       formControlName="emailAddr"
       type="email"
+      aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
     />
     @if (isEmailAddrInvalid) {
-      <span class="ErrorMsg">Email is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.emailInvalid" | transloco
+      }}</span>
     }
 
     <input
       formControlName="password"
       type="password"
+      aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
     />
     @if (isPasswordInvalid) {
-      <span class="ErrorMsg">Password is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.passwordInvalid" | transloco
+      }}</span>
     }
 
     <button matButton="outlined" type="submit">

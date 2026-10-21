@@ -29,6 +29,10 @@
     "registerWith": "التسجيل باستخدام",
     "signIn": "تسجيل الدخول",
     "registerNow": "سجل الآن",
-    "createAccount": "إنشاء حساب جديد"
+    "createAccount": "إنشاء حساب جديد",
+    "firstNameInvalid": "الاسم الأول غير صالح",
+    "lastNameInvalid": "اسم العائلة غير صالح",
+    "emailInvalid": "البريد الإلكتروني غير صالح",
+    "passwordInvalid": "كلمة المرور غير صالحة"
   }
 }

@@ -1,7 +1,5 @@
 <div class="signInContainer">
-  <label for="addr">
-    <h1 id="login">{{ "nav.login" | transloco }}</h1>
-  </label>
+  <h1 id="login">{{ "nav.login" | transloco }}</h1>
 
   <!-- > Login using OAuth -->
   <div class="loginWithOAuth">
@@ -9,20 +7,22 @@
       <button
         matButton="outlined"
         type="button"
-        (click)="this.oAuthLogin.onGoogleSignIn()"
+        (click)="this.account.onGoogleSignIn()"
       >
         {{ "auth.loginWith" | transloco }} Google
-        <img src="icons/google_Logo.ico" />
+        <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
       </button>
     </p>
     <p class="OAuth">
       <button
         matButton="outlined"
         type="button"
-        (click)="this.oAuthLogin.on42SignIn()"
+        (click)="this.account.on42SignIn()"
       >
         {{ "auth.loginWith" | transloco }} 42
         <img
+          aria-hidden="true"
+          alt=""
           [src]="
             this.themeToggel.theme
               ? 'icons/42_Logo_white.ico'
@@ -45,22 +45,28 @@
 	-->
     <input
       formControlName="email"
+      aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
       type="email"
       id="addr"
     />
     @if (isEmailInvalid) {
-      <span class="ErrorMsg">Email is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.emailInvalid" | transloco
+      }}</span>
     }
 
     <input
       formControlName="password"
+      aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
       type="password"
       id="pass"
     />
     @if (isPasswordInvalid) {
-      <span class="ErrorMsg">Password is invalid</span>
+      <span role="alert" class="ErrorMsg">{{
+        "auth.passwordInvalid" | transloco
+      }}</span>
     }
 
     <button matButton="outlined" type="submit">
