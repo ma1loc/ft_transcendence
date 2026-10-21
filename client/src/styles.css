@@ -8,3 +8,8 @@
 
 /* ???? */
 @tailwind utilities;
+
+
+.ErrorMsg {
+  @apply text-xs text-red-500;
+}

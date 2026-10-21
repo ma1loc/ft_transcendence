@@ -28,15 +28,19 @@ button {
   @apply h-5 w-5 rounded-full inline mx-2;
 }
 
-.loginFrom {
+.registerForm {
   @apply flex w-full flex-col gap-3;
 }
 
-.loginFrom input {
+.registerForm input {
   @apply rounded-md bg-transparent py-2 px-4 border border-gray-700
   border-opacity-60 shadow-md;
 }
 
 hr {
   @apply mx-auto;
+}
+
+.registerForm input.ng-touched.ng-invalid {
+  @apply border-red-500 bg-red-500 bg-opacity-20;
 }
