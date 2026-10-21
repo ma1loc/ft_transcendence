@@ -58,7 +58,7 @@
 }
 
 .separator {
-  @apply w-[1px] h-8 bg-current opacity-20;
+  @apply w-px h-8 bg-current opacity-20;
 }
 
 /* cart icon style */

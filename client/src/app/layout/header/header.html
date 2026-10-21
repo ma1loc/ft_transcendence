@@ -28,15 +28,25 @@
 
         <div class="sidenav-links">
           <!-- navigation -->
-          <a routerLink="/" (click)="sidenav.close()">{{ 'nav.home' | transloco }}</a>
-          <a routerLink="/shop" (click)="sidenav.close()">{{ 'nav.shop' | transloco }}</a>
-          <a routerLink="/contact" (click)="sidenav.close()">{{ 'nav.contact' | transloco }}</a>
+          <a routerLink="/" (click)="sidenav.close()"
+            >{{ 'nav.home' | transloco }}</a
+          >
+          <a routerLink="/shop" (click)="sidenav.close()"
+            >{{ 'nav.shop' | transloco }}</a
+          >
+          <a routerLink="/contact" (click)="sidenav.close()"
+            >{{ 'nav.contact' | transloco }}</a
+          >
 
           <hr class="divider" />
 
           <div class="sidenav-actions">
             <!-- cart -->
-            <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
+            <button
+              matIconButton
+              aria-label="Shopping cart"
+              routerLink="/checkout"
+            >
               <mat-icon
                 class="cart-icon"
                 [matBadge]="getUICartProductNum"
@@ -57,14 +67,20 @@
 
             <!-- theme -->
             <button matIconButton (click)="themeToggle.toggle()">
-              <mat-icon> {{ this.themeToggle.theme  ? 'dark_mode' : 'light_mode' }} </mat-icon>
+              <mat-icon>
+                {{ this.themeToggle.theme ? 'dark_mode' : 'light_mode' }}
+              </mat-icon>
             </button>
           </div>
 
           <hr class="divider" />
 
-          <a routerLink="/account/login" (click)="sidenav.close()">{{ 'nav.login' | transloco }}</a>
-          <a routerLink="/account/register" (click)="sidenav.close()">{{ 'nav.register' | transloco }}</a>
+          <a routerLink="/account/login" (click)="sidenav.close()"
+            >{{ 'nav.login' | transloco }}</a
+          >
+          <a routerLink="/account/register" (click)="sidenav.close()"
+            >{{ 'nav.register' | transloco }}</a
+          >
         </div>
       </mat-sidenav>
     </mat-sidenav-container>
@@ -79,8 +95,10 @@
     <!-- login/sign-in using materils -->
     <div class="nav-actions">
       <!-- theme -->
-      <button matIconButton (click)="themeToggle.toggle()	">
-        <mat-icon> {{ this.themeToggle.theme ? 'dark_mode' : 'light_mode' }} </mat-icon>
+      <button matIconButton (click)="themeToggle.toggle()">
+        <mat-icon>
+          {{ this.themeToggle.theme ? 'dark_mode' : 'light_mode' }}
+        </mat-icon>
       </button>
 
       <!-- language -->
@@ -98,7 +116,7 @@
       <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
         <mat-icon
           class="cart-icon"
-          [matBadge]=getUICartProductNum
+          [matBadge]="getUICartProductNum"
           aria-hidden="true"
           fontIcon="shopping_cart"
         ></mat-icon>
@@ -106,8 +124,12 @@
 
       <div class="separator"></div>
 
-      <button matButton="outlined" routerLink="/account/login">{{ 'nav.login' | transloco }}</button>
-      <button matButton="outlined" routerLink="/account/register">{{ 'nav.register' | transloco }}</button>
+      <button matButton="outlined" routerLink="/account/login">
+        {{ 'nav.login' | transloco }}
+      </button>
+      <button matButton="outlined" routerLink="/account/register">
+        {{ 'nav.register' | transloco }}
+      </button>
     </div>
   </div>
 </header>

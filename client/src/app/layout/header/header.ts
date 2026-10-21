@@ -32,7 +32,6 @@ export class Header {
   darkLogoUrl = "/logo/souqcraft-logo-dark.svg";
   lightLogoUrl = "/logo/souqcraft-logo-light.svg";
 
-  // TODO: CHECK.
   private cartProductNum = signal<number>(0);
 
   get getCartProductNum() {
