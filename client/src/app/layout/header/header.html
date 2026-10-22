@@ -1,0 +1,146 @@
+<header class="header">
+  <div class="header-content">
+    <!-- logo -->
+    <a class="logo" routerLink="/"><img
+        aria-hidden="false"
+        src="{{
+          this.themeToggleService.theme ? this.darkLogoUrl : this.lightLogoUrl
+        }}"
+        alt="SouqCraft"/></a>
+
+    <!-- Menu -->
+    <button matIconButton class="menu-btn" (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <mat-sidenav-container
+      [hasBackdrop]="true"
+      [class.is-open]="sidenav.opened"
+      class="sidenav-container">
+      <mat-sidenav #sidenav mode="over" class="sidenav">
+        <div class="sidenav-header">
+          <span class="sidenav-title">SouqCraft</span>
+          <button matIconButton (click)="sidenav.close()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="sidenav-links">
+          <!-- navigation -->
+          <a routerLink="/" (click)="sidenav.close()"
+            >{{ 'nav.home' | transloco }}</a>
+          <a routerLink="/shop" (click)="sidenav.close()"
+            >{{ 'nav.shop' | transloco }}</a>
+          <a routerLink="/contact" (click)="sidenav.close()"
+            >{{ 'nav.contact' | transloco }}</a>
+
+          <hr class="divider" />
+
+          <div class="sidenav-actions">
+            <!-- cart -->
+            <button
+              matIconButton
+              aria-label="Shopping cart"
+              routerLink="/checkout">
+              <mat-icon
+                class="cart-icon"
+                [matBadge]="getUICartProductNum"
+                aria-hidden="false"
+                fontIcon="shopping_cart"
+              ></mat-icon>
+            </button>
+
+            <!-- language -->
+            <button matIconButton [matMenuTriggerFor]="Menu">
+              <mat-icon> language </mat-icon>
+            </button>
+            <mat-menu #Menu="matMenu">
+              <button
+                mat-menu-item
+                (click)="this.languageService.ChangeLang('ar')">
+                العربية
+              </button>
+              <button
+                mat-menu-item
+                (click)="this.languageService.ChangeLang('en')">
+                English
+              </button>
+              <button
+                mat-menu-item
+                (click)="this.languageService.ChangeLang('fr')">
+                Français
+              </button>
+            </mat-menu>
+
+            <!-- theme -->
+            <button matIconButton (click)="themeToggleService.toggle()">
+              <mat-icon>
+                {{ this.themeToggleService.theme ? 'dark_mode' : 'light_mode' }}
+              </mat-icon>
+            </button>
+          </div>
+
+          <hr class="divider" />
+
+          <a routerLink="/account/login" (click)="sidenav.close()"
+            >{{ 'nav.login' | transloco }}</a>
+          <a routerLink="/account/register" (click)="sidenav.close()"
+            >{{ 'nav.register' | transloco }}</a>
+        </div>
+      </mat-sidenav>
+    </mat-sidenav-container>
+
+    <!-- nav -->
+    <div class="nav-links">
+      <a routerLink="/">{{ 'nav.home' | transloco }}</a>
+      <a routerLink="/shop">{{ 'nav.shop' | transloco }}</a>
+      <a routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
+    </div>
+
+    <!-- login/sign-in using materils -->
+    <div class="nav-actions">
+      <!-- theme -->
+      <button matIconButton (click)="themeToggleService.toggle()">
+        <mat-icon>
+          {{ this.themeToggleService.theme ? 'dark_mode' : 'light_mode' }}
+        </mat-icon>
+      </button>
+
+      <!-- language -->
+      <button matIconButton [matMenuTriggerFor]="Menu">
+        <mat-icon> language </mat-icon>
+      </button>
+
+      <mat-menu #Menu="matMenu">
+        <button mat-menu-item (click)="this.languageService.ChangeLang('ar')">
+          العربية
+        </button>
+        <button mat-menu-item (click)="this.languageService.ChangeLang('en')">
+          English
+        </button>
+        <button mat-menu-item (click)="this.languageService.ChangeLang('fr')">
+          Français
+        </button>
+      </mat-menu>
+
+      <!-- cart -->
+      <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
+        <mat-icon
+          class="cart-icon"
+          [matBadge]="getUICartProductNum"
+          aria-hidden="true"
+          fontIcon="shopping_cart"
+        ></mat-icon>
+      </button>
+
+      <div class="separator"></div>
+
+      <button matButton="outlined" routerLink="/account/login">
+        {{ 'nav.login' | transloco }}
+      </button>
+      <button matButton="outlined" routerLink="/account/register">
+        {{ 'nav.register' | transloco }}
+      </button>
+    </div>
+  </div>
+</header>

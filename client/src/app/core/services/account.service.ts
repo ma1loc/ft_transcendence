@@ -25,10 +25,6 @@ export class AccountService {
     console.log("it's logged in with google successfully");
   }
 
-  on42SignIn() {
-    console.log("it's logged in with 42 successfully");
-  }
-
   logout() {
     return this.http.post(this.BasedUrl + "account/logout", {});
   }
