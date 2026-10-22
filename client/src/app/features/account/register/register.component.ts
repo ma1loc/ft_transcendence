@@ -9,7 +9,7 @@ import {
 } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
-import { account } from "../../../core/services/account.service";
+import { AccountService } from "../../../core/services/account.service";
 import { themeToggle } from "../../../core/services/themeToggle.service";
 
 @Component({
@@ -25,7 +25,7 @@ import { themeToggle } from "../../../core/services/themeToggle.service";
   templateUrl: "./register.component.html",
 })
 export class RegisterComponent {
-  account = inject(account);
+  account = inject(AccountService);
   themeToggle = inject(themeToggle);
 
   registerForm = new FormGroup({
@@ -43,7 +43,7 @@ export class RegisterComponent {
         Validators.maxLength(15),
       ],
     }),
-    emailAddr: new FormControl("", {
+    email: new FormControl("", {
       validators: [
         Validators.required,
         Validators.email,
@@ -64,7 +64,7 @@ export class RegisterComponent {
     return (
       this.registerForm.controls.firstName.touched &&
       this.registerForm.controls.firstName.invalid &&
-	  this.registerForm.controls.firstName.dirty
+      this.registerForm.controls.firstName.dirty
     );
   }
 
@@ -72,21 +72,21 @@ export class RegisterComponent {
     return (
       this.registerForm.controls.lastName.touched &&
       this.registerForm.controls.lastName.invalid &&
-	  this.registerForm.controls.lastName.dirty
+      this.registerForm.controls.lastName.dirty
     );
   }
-  get isEmailAddrInvalid() {
+  get isEmailInvalid() {
     return (
-      this.registerForm.controls.emailAddr.touched &&
-      this.registerForm.controls.emailAddr.invalid &&
-	  this.registerForm.controls.emailAddr.dirty
+      this.registerForm.controls.email.touched &&
+      this.registerForm.controls.email.invalid &&
+      this.registerForm.controls.email.dirty
     );
   }
   get isPasswordInvalid() {
     return (
       this.registerForm.controls.password.touched &&
       this.registerForm.controls.password.invalid &&
-	  this.registerForm.controls.password.dirty
+      this.registerForm.controls.password.dirty
     );
   }
 
@@ -97,7 +97,14 @@ export class RegisterComponent {
     } else {
       // TODO: Register API call
       console.log("Basic Registration pressed");
-      this.account.register(this.registerForm.value);
+      this.account.register(this.registerForm.value).subscribe({
+        next: (response) => {
+          console.log(`Response: ${response}`);
+        },
+        error: (err) => {
+          console.log("Response error:", err.error || err);
+        },
+      });
     }
   }
 }

@@ -48,7 +48,6 @@
       aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
       type="email"
-      id="addr"
     />
     @if (isEmailInvalid) {
       <span role="alert" class="ErrorMsg">{{
@@ -61,7 +60,6 @@
       aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
       type="password"
-      id="pass"
     />
     @if (isPasswordInvalid) {
       <span role="alert" class="ErrorMsg">{{

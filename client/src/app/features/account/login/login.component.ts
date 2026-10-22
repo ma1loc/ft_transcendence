@@ -3,7 +3,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { MatButtonModule } from "@angular/material/button";
 import { themeToggle } from "../../../core/services/themeToggle.service";
 import { RouterLink } from "@angular/router";
-import { account } from "../../../core/services/account.service";
+import { AccountService } from "../../../core/services/account.service";
 import {
   FormControl,
   FormGroup,
@@ -20,7 +20,7 @@ import { ConstantPool } from "@angular/compiler";
 })
 export class LoginComponent {
   themeToggel = inject(themeToggle);
-  account = inject(account);
+  account = inject(AccountService);
 
   /*
 	FormGroup: grouping form key:value inputs as (Controller)
@@ -65,10 +65,9 @@ export class LoginComponent {
       console.log("Basic login failed"); // rm-me
     } else {
       console.log("Basic login pressed"); // rm-me
-      // TODO: Login API call
       this.account.login(this.loginForm.value).subscribe({
         next: (response) => {
-          console.log(`response ready => ${response}`);
+          console.log(`response ready => ${response.toString}`);
         },
         error: (error) => {
           console.log(`response it's an error => ${error.errorMessage}`);
