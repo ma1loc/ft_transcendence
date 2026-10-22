@@ -10,7 +10,7 @@ import {
 import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { account } from "../../../core/services/account.service";
-import { themeToggle } from "../../../core/services/themeToggle.service";
+import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 
 @Component({
   imports: [
@@ -26,7 +26,7 @@ import { themeToggle } from "../../../core/services/themeToggle.service";
 })
 export class RegisterComponent {
   oAuthLogin = inject(account);
-  themeToggle = inject(themeToggle);
+  themeToggle = inject(ThemeToggleService);
 
   registerForm = new FormGroup({
     firstName: new FormControl("", {

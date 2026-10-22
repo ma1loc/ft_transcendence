@@ -1,9 +1,7 @@
 import { Injectable, signal } from "@angular/core";
 
 @Injectable({ providedIn: "root" })
-export class themeToggle {
-  /*	>> true = Dark-mod(default)
-		>> false = Light-mod */
+export class ThemeToggleService {
   public themeToggle = signal<boolean>(false);
 
   constructor() {
@@ -19,7 +17,6 @@ export class themeToggle {
   toggle() {
     this.themeToggle.set(!this.themeToggle());
     localStorage.setItem("Theme", this.themeToggle().toString());
-    console.log(`Clicked >>> ${this.themeToggle().toString()}`);
     document.documentElement.classList.toggle("dark", this.themeToggle());
   }
 

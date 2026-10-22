@@ -2,11 +2,7 @@
 
 /* Resets browser defaults to clean slate */
 @tailwind base;
-
-/* ???? */
 @tailwind components;
-
-/* ???? */
 @tailwind utilities;
 
 

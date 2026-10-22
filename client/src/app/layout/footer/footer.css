@@ -1,0 +1,41 @@
+.footer {
+  @apply max-w-screen-xl mx-auto py-10 px-3;
+}
+
+.divider {
+  @apply w-full border-current opacity-40 my-10;
+}
+
+/* top part of the footer */
+.footer-top {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6;
+}
+
+.brand {
+  @apply text-lg font-bold text-[#F2894F];
+}
+
+.link-group {
+  @apply flex flex-col gap-y-2;
+
+  h2 {
+    @apply text-lg;
+  }
+
+  a {
+    @apply w-fit;
+  }
+}
+
+/* bottom part of the footer */
+.footer-bottom {
+  @apply my-4 flex flex-col gap-2;
+}
+
+.copyright {
+  @apply font-medium;
+}
+
+.license {
+  @apply text-xs opacity-60 leading-relaxed;
+}

@@ -1,4 +1,4 @@
-import { Component, Input, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Product } from '../../../shared/models/product';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
 import { CurrencyPipe } from '@angular/common';
@@ -17,13 +17,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
     TranslocoPipe,
   ],
   selector: 'app-product-item',
-  styleUrl: './product-item.component.css',
-  templateUrl: './product-item.component.html',
+  styleUrl: './product-item.css',
+  templateUrl: './product-item.html',
 })
-export class ProductItemComponent {
-  /* TODO: CHECK
-	@Input() used to provide argument during the selector called on the template
-	to define the argument during call -> app-product-item[ARG]
-	*/
-  @Input() product?: Product;
+export class ProductItem {
+  product = input.required<Product>();
 }
