@@ -21,8 +21,13 @@ export class AccountService {
     return this.http.post(this.BasedUrl + "account/register", body);
   }
 
+  // TODO: Waiting for the back-end to implement google OAuth.
   onGoogleSignIn() {
-    console.log("it's logged in with google successfully");
+    this.http
+      .post(this.BasedUrl + "account/oauth2", {
+        clientId: `${environment.googleClientId}`,
+      })
+      .subscribe({ next: (response) => {}, error: (err) => {} });
   }
 
   logout() {
