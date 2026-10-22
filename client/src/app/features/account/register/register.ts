@@ -9,7 +9,7 @@ import {
 } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
-import { account } from "../../../core/services/account.service";
+import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 
 @Component({
@@ -21,11 +21,11 @@ import { ThemeToggleService } from "../../../core/services/theme-toggle.service"
     ReactiveFormsModule,
   ],
   selector: "app-register",
-  styleUrl: "./register.component.css",
-  templateUrl: "./register.component.html",
+  styleUrl: "./register.css",
+  templateUrl: "./register.html",
 })
 export class RegisterComponent {
-  oAuthLogin = inject(account);
+  account = inject(AccountService);
   themeToggle = inject(ThemeToggleService);
 
   registerForm = new FormGroup({
@@ -43,7 +43,7 @@ export class RegisterComponent {
         Validators.maxLength(15),
       ],
     }),
-    emailAddr: new FormControl("", {
+    email: new FormControl("", {
       validators: [
         Validators.required,
         Validators.email,
@@ -57,37 +57,54 @@ export class RegisterComponent {
         Validators.minLength(8),
         Validators.maxLength(64),
       ],
-    }),	
+    }),
   });
 
   get isFirstNameInvalid() {
     return (
       this.registerForm.controls.firstName.touched &&
-      this.registerForm.controls.firstName.invalid
+      this.registerForm.controls.firstName.invalid &&
+      this.registerForm.controls.firstName.dirty
     );
   }
 
   get isLastNameInvalid() {
     return (
       this.registerForm.controls.lastName.touched &&
-      this.registerForm.controls.lastName.invalid
+      this.registerForm.controls.lastName.invalid &&
+      this.registerForm.controls.lastName.dirty
     );
   }
-  get isEmailAddrInvalid() {
+  get isEmailInvalid() {
     return (
-      this.registerForm.controls.emailAddr.touched &&
-      this.registerForm.controls.emailAddr.invalid
+      this.registerForm.controls.email.touched &&
+      this.registerForm.controls.email.invalid &&
+      this.registerForm.controls.email.dirty
     );
   }
   get isPasswordInvalid() {
     return (
       this.registerForm.controls.password.touched &&
-      this.registerForm.controls.password.invalid
+      this.registerForm.controls.password.invalid &&
+      this.registerForm.controls.password.dirty
     );
   }
 
-
   onBasicRegistration() {
-    console.log("Basic Registration pressed");
+    if (this.registerForm.invalid) {
+      /* TODO: Sign in with invalid inputs UI massage */
+      console.log("Basic Registration failed");
+    } else {
+      // TODO: Register API call
+      console.log("Basic Registration pressed");
+      this.account.register(this.registerForm.value).subscribe({
+        next: (response) => {
+          console.log(`Response: ${response}`);
+        },
+        error: (err) => {
+          console.log("Response error:", err.error || err);
+        },
+      });
+    }
   }
 }

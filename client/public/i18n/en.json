@@ -29,6 +29,10 @@
     "registerWith": "Sign up with",
     "signIn": "Sign in",
     "registerNow": "Register now",
-    "createAccount": "Create new account"
+    "createAccount": "Create new account",
+    "firstNameInvalid": "First name is invalid",
+    "lastNameInvalid": "Last name is invalid",
+    "emailInvalid": "Email is invalid",
+    "passwordInvalid": "Password is invalid"
   }
 }

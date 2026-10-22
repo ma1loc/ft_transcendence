@@ -29,6 +29,10 @@
     "registerWith": "S'inscrire avec",
     "signIn": "Se connecter",
     "registerNow": "S'inscrire maintenant",
-    "createAccount": "Créer un nouveau compte"
+    "createAccount": "Créer un nouveau compte",
+    "firstNameInvalid": "Le prénom est invalide",
+    "lastNameInvalid": "Le nom est invalide",
+    "emailInvalid": "L'adresse e-mail est invalide",
+    "passwordInvalid": "Le mot de passe est invalide"
   }
 }

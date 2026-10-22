@@ -3,26 +3,27 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { MatButtonModule } from "@angular/material/button";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { RouterLink } from "@angular/router";
-import { account } from "../../../core/services/account.service";
+import { AccountService } from "../../../core/services/account.service";
 import {
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
+import { ConstantPool } from "@angular/compiler";
 
 @Component({
   imports: [TranslocoPipe, MatButtonModule, RouterLink, ReactiveFormsModule],
   selector: "app-login",
-  styleUrl: "./login.component.css",
-  templateUrl: "./login.component.html",
+  styleUrl: "./login.css",
+  templateUrl: "./login.html",
 })
 export class LoginComponent {
   themeToggel = inject(ThemeToggleService);
-  oAuthLogin = inject(account);
+  account = inject(AccountService);
 
   /*
-	FormGroup: gruping form key:value inputs as (Controler)
+	FormGroup: grouping form key:value inputs as (Controller)
   */
   loginForm = new FormGroup({
     email: new FormControl("", {
@@ -45,18 +46,33 @@ export class LoginComponent {
   get isEmailInvalid() {
     return (
       this.loginForm.controls.email.touched &&
-      this.loginForm.controls.email.invalid
+      this.loginForm.controls.email.invalid &&
+      this.loginForm.controls.email.dirty
     );
   }
 
   get isPasswordInvalid() {
     return (
       this.loginForm.controls.password.touched &&
-      this.loginForm.controls.password.invalid
+      this.loginForm.controls.password.invalid &&
+      this.loginForm.controls.password.dirty
     );
   }
 
   onBasicSignIn() {
-    console.log("Basic login pressed");
+    if (this.loginForm.invalid) {
+      /* TODO: Sign in with invalid inputs UI massage */
+      console.log("Basic login failed"); // rm-me
+    } else {
+      console.log("Basic login pressed"); // rm-me
+      this.account.login(this.loginForm.value).subscribe({
+        next: (response) => {
+          console.log(`response ready => ${response.toString}`);
+        },
+        error: (error) => {
+          console.log(`response it's an error => ${error.errorMessage}`);
+        },
+      });
+    }
   }
 }
