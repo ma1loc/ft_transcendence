@@ -1,5 +1,15 @@
-<div class="product-grid">
-	@for (product of products(); track product.id) {
-		<app-product-item [product]="product"/>
-	}
-</div>
+<main >
+	<div class="filter">
+		<button mat-stroked-button (click)="openFiltersDialog()">
+			<mat-icon>filter_list</mat-icon>
+			Filters
+		</button>
+	</div>
+	
+	<div class="product-grid">
+		@for (product of shopService.productList(); track product.id) {
+			<app-product-item [product]="product"/>
+		}
+	</div>
+</main>
+	
