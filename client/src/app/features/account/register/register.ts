@@ -99,10 +99,10 @@ export class RegisterComponent {
       console.log("Basic Registration pressed");
       this.account.register(this.registerForm.value).subscribe({
         next: (response) => {
-          console.log(`Response: ${response}`);
+          console.log(`Login successfully`);
         },
         error: (err) => {
-          console.log("Response error:", err.error || err);
+          console.log("Response error:");
         },
       });
     }
