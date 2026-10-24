@@ -15,7 +15,7 @@ export class ShopService {
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
 
-  getProducts(brands?: string[], types?: string[]) {
+  getProducts(brands?: string[], types?: string[], selectedSort?: string) {
     let params = new HttpParams();
 
     if (types?.length) {
@@ -24,6 +24,10 @@ export class ShopService {
 
     if (brands?.length) {
       params = params.append('brands', brands.join(','))
+    }
+
+    if(selectedSort) {
+      params = params.append('sort', selectedSort);
     }
 
     params = params.append('pageSize', 25);

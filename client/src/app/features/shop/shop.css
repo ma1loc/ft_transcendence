@@ -8,5 +8,5 @@ main {
 }
 
 .filter {
-    @apply flex justify-end;
+    @apply flex justify-end gap-3;
 }
