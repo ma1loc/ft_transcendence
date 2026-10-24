@@ -5,7 +5,7 @@ export type User = {
   firstName: string;
   lastName: string;
   email: string;
-  address: Address;
+  address: Address | null;
 };
 
 export type Address = {

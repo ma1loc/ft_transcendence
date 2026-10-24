@@ -5,6 +5,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --primary-color-dark: #f2894f;
+  --primary-color-light: #c2562b;
+}
 
 .ErrorMsg {
   @apply text-xs text-red-500;

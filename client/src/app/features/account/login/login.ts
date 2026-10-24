@@ -78,6 +78,13 @@ export class LoginComponent {
 
     this.account.login(this.loginForm.value).subscribe({
       next: () => {
+        // TODO: setup the currentUser with correct data
+        this.account.currentUser.set({
+          firstName: "youness",
+          lastName: "anflous",
+          email: "anayouness51@gmail.com",
+          address: null,
+        });
         this.route.navigateByUrl("shop");
       },
       error: (err) => {
