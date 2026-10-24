@@ -24,11 +24,15 @@
   <hr class="divider" />
 
   <div class="footer-bottom">
-    <p class="copyright">
-      © 2026 SouqCraft. {{ "footer.rights" | transloco }}
-    </p>
-    <p class="license">
-      {{ "footer.license" | transloco }}
-    </p>
+    <div class="footer-legal">
+      <p class="copyright">
+        © 2026 SouqCraft. {{ "footer.rights" | transloco }}
+      </p>
+      <div class="legal-links">
+        <a class="link" routerLink="/privacy-policy">{{ "footer.privacy" | transloco }}</a>
+        <a class="link" routerLink="/terms-of-service">{{ "footer.terms" | transloco }}</a>
+      </div>
+    </div>
+    <p class="license">{{ "footer.license" | transloco }}</p>
   </div>
 </div>
