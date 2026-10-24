@@ -31,9 +31,9 @@
       placeholder="{{ 'auth.firstName' | transloco }}"
     />
     @if (isFirstNameInvalid) {
-      <span role="alert" class="ErrorMsg">{{
-        "auth.firstNameInvalid" | transloco
-      }}</span>
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.firstNameInvalid" | transloco }}</span
+    >
     }
 
     <input
@@ -43,9 +43,9 @@
       placeholder="{{ 'auth.lastName' | transloco }}"
     />
     @if (isLastNameInvalid) {
-      <span role="alert" class="ErrorMsg">{{
-        "auth.lastNameInvalid" | transloco
-      }}</span>
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.lastNameInvalid" | transloco }}</span
+    >
     }
 
     <input
@@ -55,9 +55,9 @@
       placeholder="{{ 'auth.email' | transloco }}"
     />
     @if (isEmailInvalid) {
-      <span role="alert" class="ErrorMsg">{{
-        "auth.emailInvalid" | transloco
-      }}</span>
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.emailInvalid" | transloco }}</span
+    >
     }
 
     <input
@@ -67,16 +67,20 @@
       placeholder="{{ 'auth.password' | transloco }}"
     />
     @if (isPasswordInvalid) {
-      <span role="alert" class="ErrorMsg">{{
-        "auth.passwordInvalid" | transloco
-      }}</span>
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.passwordInvalid" | transloco }}</span
+    >
+    } @if (authError()) {
+    <div role="alert" class="registerErrorBanner">
+      {{ authError() | transloco }}
+    </div>
     }
 
     <button matButton="outlined" type="submit">
       {{ "auth.registerNow" | transloco }}
     </button>
 
-  	<hr class="separator" />
+    <hr class="separator" />
 
     <button routerLink="/account/login" matButton="outlined" type="button">
       {{ "nav.BackTologin" | transloco }}
