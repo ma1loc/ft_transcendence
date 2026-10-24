@@ -1,18 +1,13 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-// > Import a header(navbar) components
-import { HeaderComponent } from './layout/header/header.component';
-import { ShopComponent } from './features/shop/shop.component';
-import { MatSidenavContainer } from '@angular/material/sidenav';
-import { FooterComponent } from './layout/footer/footer.component';
+import { Header } from './layout/header/header';
+import { Footer } from './layout/footer/footer';
 
 @Component({
-  imports: [RouterOutlet, HeaderComponent, ShopComponent, MatSidenavContainer, FooterComponent],
+  imports: [RouterOutlet, Header, Footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  // TODO: KNOW
-  protected readonly title = signal('client');
 }

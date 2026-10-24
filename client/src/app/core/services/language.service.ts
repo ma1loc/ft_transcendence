@@ -1,0 +1,27 @@
+import { inject, Injectable } from "@angular/core";
+import { TranslocoService } from "@jsverse/transloco";
+import { environment } from "../../../environments/environment";
+
+@Injectable({ providedIn: "root" })
+export class languageService {
+  translocoServ = inject(TranslocoService);
+  defaultLang = environment.defaultLang;
+  userLang = localStorage.getItem("language");
+  constructor() {
+    if (!this.userLang) {
+      localStorage.setItem("language", this.defaultLang);
+    } else if (this.userLang !== this.defaultLang) {
+      this.changeLang(this.userLang);
+    }
+  }
+
+  changeLang(lang: string): void {
+    this.translocoServ.setActiveLang(lang);
+
+    if (localStorage.getItem("language") !== lang) {
+      localStorage.setItem("language", lang);
+    }
+
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }
+}

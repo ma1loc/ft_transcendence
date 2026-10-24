@@ -1,0 +1,12 @@
+main {
+    @apply flex flex-col gap-4;
+}
+
+.product-grid {
+    --rows: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    @apply grid grid-cols-[--rows] gap-6;
+}
+
+.filter {
+    @apply flex justify-end;
+}

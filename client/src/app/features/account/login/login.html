@@ -1,0 +1,54 @@
+<div class="signInContainer">
+  <h1 id="login">{{ "nav.login" | transloco }}</h1>
+
+  <div class="loginWithOAuth">
+    <p class="OAuth">
+      <button
+        matButton="outlined"
+        type="button"
+        (click)="this.account.onGoogleSignIn()"
+      >
+        {{ "auth.loginWith" | transloco }} Google
+        <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
+      </button>
+    </p>
+  </div>
+
+  <hr class="separator" />
+
+  <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
+    <input
+      formControlName="email"
+      aria-label="{{ 'auth.email' | transloco }}"
+      placeholder="{{ 'auth.email' | transloco }}"
+      type="email"
+    />
+    @if (isEmailInvalid) {
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.emailInvalid" | transloco }}</span
+    >
+    }
+
+    <input
+      formControlName="password"
+      aria-label="{{ 'auth.password' | transloco }}"
+      placeholder="{{ 'auth.password' | transloco }}"
+      type="password"
+    />
+    @if (isPasswordInvalid) {
+    <span role="alert" class="ErrorMsg"
+      >{{ "auth.passwordInvalid" | transloco }}</span
+    >
+    }
+
+    <button matButton="outlined" type="submit">
+      {{ "auth.signIn" | transloco }}
+    </button>
+
+    <hr class="separator" />
+
+    <button routerLink="/account/register" matButton="outlined" type="button">
+      {{ "auth.createAccount" | transloco }}
+    </button>
+  </form>
+</div>

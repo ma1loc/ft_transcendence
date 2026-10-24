@@ -2,9 +2,10 @@
 
 /* Resets browser defaults to clean slate */
 @tailwind base;
-
-/* ???? */
 @tailwind components;
-
-/* ???? */
 @tailwind utilities;
+
+
+.ErrorMsg {
+  @apply text-xs text-red-500;
+}

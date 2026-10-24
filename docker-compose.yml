@@ -82,6 +82,7 @@ services:
         exec /tools/dotnet-ef database update \
           --project Infrastructure/Infrastructure.csproj \
           --startup-project API/API.csproj \
+          --context StoreContext \
           --configuration Release \
           --no-build
 
@@ -111,6 +112,7 @@ services:
       DB_USER: ${DB_USER}
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       REDIS_CONNECTION: redis:6379
+      ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
 
     secrets:
       - db_sa_password
@@ -119,7 +121,9 @@ services:
       - "8080"
 
     networks:
-      - backend
+      backend:
+      proxy:
+        ipv4_address: ${API_PROXY_IP:-172.30.0.3}
 
     depends_on:
       ef-update:
@@ -176,7 +180,8 @@ services:
       - ./secrets/certs:/etc/nginx/certs:ro
 
     networks:
-      - backend
+      proxy:
+        ipv4_address: ${NGINX_PROXY_IP:-172.30.0.2}
 
     depends_on:
       client:
@@ -197,6 +202,11 @@ services:
 networks:
   backend:
     driver: bridge
+  proxy:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.30.0.0/29}
 
 
 secrets:

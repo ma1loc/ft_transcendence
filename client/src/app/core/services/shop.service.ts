@@ -1,15 +1,56 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 
-@Service()
-export class ShopService {
-  // TODO: NEED TO CHANGE LATER ON!!!!!!
-  private http: HttpClient = inject(HttpClient);
-  private baseUrl: string = 'https://localhost:5001/api/';
+import { environment } from '../../../environments/environment';	
 
-  getProducts() {
-    return this.http.get<Pagination<Product>>(this.baseUrl + 'products?pageSize=25');
+@Injectable({
+	providedIn: 'root'
+})
+export class ShopService {
+  private http: HttpClient = inject(HttpClient);
+  private baseUrl: string = environment.ApiUrl;
+  productList = signal<Product[]>([]);
+  types = signal<string[]>([]);
+  brands = signal<string[]>([]);
+
+  getProducts(brands?: string[], types?: string[]) {
+    let params = new HttpParams();
+
+    if (types?.length) {
+      params = params.append("types", types.join(','));
+    }
+
+    if (brands?.length) {
+      params = params.append('brands', brands.join(','))
+    }
+
+    params = params.append('pageSize', 25);
+
+    this.http.get<Pagination<Product>>(this.baseUrl + 'products', {params}).subscribe({
+       next: (response) => {
+        this.productList.set(response.data);
+       },
+       error: err => console.log(err.message)
+    });
+  }
+
+  getBrands() {
+    this.http.get<string[]>(this.baseUrl + "products/brands").subscribe({
+      next: response => {
+        this.brands.set(response)
+      },
+      error: err => console.log(err.message)
+    })
+  }
+
+  getTypes() {
+    this.http.get<string[]>(this.baseUrl + "products/types").subscribe({
+      next: (response) => {
+        this.types.set(response);
+      },
+      error: err => console.log(err.message)
+    })
   }
 }

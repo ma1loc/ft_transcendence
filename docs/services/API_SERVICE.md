@@ -22,7 +22,7 @@ have not been added yet.
 At startup, `Program.cs`:
 
 1. Reads the database and Redis configuration.
-2. Registers `StoreContext` with SQL Server.
+2. Registers `AppDbContext` with SQL Server.
 3. Registers the Redis connection multiplexer.
 4. Registers SQL Server and Redis health checks.
 5. Starts the ASP.NET Core HTTP server.

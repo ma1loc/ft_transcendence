@@ -1,0 +1,26 @@
+import { Injectable, signal } from "@angular/core";
+
+@Injectable({ providedIn: "root" })
+export class ThemeToggleService {
+  public themeToggle = signal<boolean>(false);
+
+  constructor() {
+    if (localStorage.getItem("Theme")) {
+      // LocalStorage not empty
+      this.themeToggle.set(localStorage.getItem("Theme") === "true");
+    } else {
+      localStorage.setItem("Theme", this.themeToggle().toString());
+    }
+    document.documentElement.classList.toggle("dark", this.themeToggle());
+  }
+
+  toggle() {
+    this.themeToggle.set(!this.themeToggle());
+    localStorage.setItem("Theme", this.themeToggle().toString());
+    document.documentElement.classList.toggle("dark", this.themeToggle());
+  }
+
+  get theme() {
+    return this.themeToggle();
+  }
+}

@@ -1,21 +1,28 @@
-using Infrastructure;
+using Infrastructure.Data;
+using Core.Interfaces;
+using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
+using Infrastructure.Configuration;
+using API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddApiRateLimiting(builder.Configuration);
+builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
 var databaseConnection = builder.Configuration.GetConnectionString("Default")
     ?? DatabaseConnection.FromSecretFile(
         builder.Configuration["DB_SERVER"],
         builder.Configuration["DB_NAME"],
         builder.Configuration["DB_USER"],
-        builder.Configuration["DB_SA_PASSWORD_FILE"],
-        builder.Configuration["CONNECT_TIME_OUT"]);
+        builder.Configuration["DB_SA_PASSWORD_FILE"]);
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
 builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
@@ -24,6 +31,14 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionMiddleware>();
+app.UseForwardedHeaders();
+app.UseRouting();
+app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
+    .WithOrigins("http://localhost:4200", "https://localhost:4200")
+    .WithExposedHeaders("Retry-After"));
+app.UseRateLimiter();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -31,6 +46,16 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapHealthChecks("/health");
-app.MapControllers();
-
+app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+try
+{
+    using var scope = app.Services.CreateScope();
+    var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
+    await StoreContextSeed.SeedAsync(store);
+}
+catch (Exception ex)
+{
+    app.Logger.LogCritical(ex, "Product database initialization failed");
+    throw;
+}
 app.Run();

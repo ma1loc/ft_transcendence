@@ -42,7 +42,7 @@ E also owns Docker, Compose, nginx, HTTPS, secrets, build validation, README mai
 | HTTPS gateway | [nginx config](../nginx/nginx.conf), [entrypoint](../nginx/docker-entrypoint.sh) | Redirect, certificate trust, API proxying |
 | Environment and secret generation | [.env.example](../.env.example), [generator](../gen-secrets.sh), [.gitignore](../.gitignore) | Secret readability by non-root containers, existing-file permissions, history scan |
 | Automatic environment preparation | [Makefile](../Makefile) | Missing `.env` is copied before startup; verify the complete flow in a fresh clone |
-| Shared SQL Server connection handling | [DatabaseConnection](../backend/Infrastructure/DatabaseConnection.cs), [EF context factory](../backend/Infrastructure/StoreContextFactory.cs) | Runtime/tooling integration with real entities |
+| Shared SQL Server connection handling | [DatabaseConnection](../backend/Infrastructure/DatabaseConnection.cs), [EF context factory](../backend/Infrastructure/AppDbContextFactory.cs) | Runtime/tooling integration with real entities |
 | Controller support and product scaffold | [Program.cs](../backend/API/Program.cs), [ProductsController](../backend/API/Controllers/ProductsController.cs) | `AddControllers()`/`MapControllers()` exist; product actions still need implementation by their owner |
 | Dependency health checks | [Program.cs](../backend/API/Program.cs), [RedisHealthCheck](../backend/API/RedisHealthCheck.cs) | Separate liveness/readiness and usable status reporting |
 | Backend/frontend build workflow | [build.yml](../.github/workflows/build.yml) | Passing/failing GitHub runs and required branch checks |
@@ -173,7 +173,7 @@ Complete each exercise before editing that feature in the team repository. Recor
 
 **Tasks:**
 
-- [ ] Read `Program.cs`, `StoreContext`, `DatabaseConnection`, and the three backend project files.
+- [ ] Read `Program.cs`, `AppDbContext`, `DatabaseConnection`, and the three backend project files.
 - [ ] Trace HTTPS from nginx to `/health`, then from the API to SQL Server and Redis.
 - [ ] Trace where Angular build output goes and how nginx receives it.
 - [ ] Explain why `client` and `ef-update` should exit successfully while the other services keep running.
