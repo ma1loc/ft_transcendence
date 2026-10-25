@@ -10,7 +10,25 @@
     "cart": "عربة التسوق"
   },
   "shop": {
-    "addToCart": "أضف إلى السلة"
+    "addToCart": "أضف إلى السلة",
+    "filters": "التصفية",
+    "sort": "ترتيب",
+    "brand": "العلامة التجارية",
+    "types": "الأنواع",
+    "applyFilter": "تطبيق التصفية",
+    "sortOptions": {
+      "alphabetical": "أبجديًا",
+      "priceAsc": "السعر: من الأقل إلى الأعلى",
+      "priceDesc": "السعر: من الأعلى إلى الأقل"
+    }
+  },
+  "paginator": {
+    "itemsPerPage": "عدد العناصر في الصفحة:",
+    "firstPage": "الصفحة الأولى",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "lastPage": "الصفحة الأخيرة",
+    "range": "{{start}} – {{end}} من {{length}}"
   },
   "footer": {
     "explore": "استكشف",

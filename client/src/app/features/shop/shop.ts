@@ -8,28 +8,39 @@ import { MatDialog } from '@angular/material/dialog';
 import { FilterDialog } from './filter-dialog/filter-dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatSelectionList, MatListOption, MatSelectionListChange } from '@angular/material/list';
+import { ShopParams } from '../../shared/models/shopParms';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [ProductItem, MatIcon, MatAnchor, MatMenuTrigger, MatMenu, MatSelectionList, MatListOption],
+  imports: [
+    ProductItem,
+    MatIcon,
+    MatAnchor,
+    MatMenuTrigger,
+    MatMenu,
+    MatSelectionList,
+    MatListOption,
+    MatPaginator,
+    TranslocoPipe,
+  ],
   selector: "app-shop",
   styleUrl: "./shop.css",
   templateUrl: "./shop.html",
 })
 export class Shop implements OnInit {
   private dialogService = inject(MatDialog);
-  selectedBrands: string[] = [];
-  selectedTypes: string[] = [];
-  selectedSort = 'name';
+  shopParams = new ShopParams();
   sortOptions = [
-    { name: 'Alphabetical', value: 'name' },
-    { name: 'Price: Low-High', value: 'priceAsc' },
-    { name: 'Price: High-Low', value: 'priceDesc' },
+    { name: 'shop.sortOptions.alphabetical', value: 'name' },
+    { name: 'shop.sortOptions.priceAsc', value: 'priceAsc' },
+    { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
 
   shopService = inject(ShopService);
 
   ngOnInit(): void {
-    this.shopService.getProducts();
+    this.shopService.getProducts(this.shopParams);
     this.shopService.getBrands();
     this.shopService.getTypes();
   }
@@ -37,25 +48,32 @@ export class Shop implements OnInit {
   onSortChange(event: MatSelectionListChange) {
     const selectedOption = event.options[0];
     if (selectedOption) {
-      this.selectedSort = selectedOption.value;
-      this.shopService.getProducts(this.selectedBrands, this.selectedTypes, this.selectedSort);
+      this.shopParams.sort = selectedOption.value;
+      this.shopService.getProducts(this.shopParams);
     }
+  }
+
+  handlePageEvent(event: PageEvent) {
+    this.shopParams.pageSize = event.pageSize;
+    this.shopParams.pageIndex = event.pageIndex;
+    this.shopService.getProducts(this.shopParams);
   }
 
   openFiltersDialog() {
     const dialogRef = this.dialogService.open(FilterDialog, {
       minWidth: '500px',
+      direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
       data: {
-        selectedBrands: this.selectedBrands,
-        selectedTypes: this.selectedTypes
+        selectedBrands: this.shopParams.brands,
+        selectedTypes: this.shopParams.types
       }
     })
     dialogRef.afterClosed().subscribe({
       next: response => {
         if (response) {
-          this.selectedBrands = response.selectedBrands;
-          this.selectedTypes = response.selectedTypes;
-          this.shopService.getProducts(this.selectedBrands, this.selectedTypes, this.selectedSort);
+          this.shopParams.brands = response.selectedBrands;
+          this.shopParams.types = response.selectedTypes;
+          this.shopService.getProducts(this.shopParams);
         }
       }
     })
