@@ -3,6 +3,8 @@ import { AvatarService } from "../../../core/services/avatar.service";
 import { MatIcon } from "@angular/material/icon";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { TranslocoService } from "@jsverse/transloco";
 
 @Component({
   imports: [MatIcon, TranslocoPipe],
@@ -13,15 +15,29 @@ import { AccountService } from "../../../core/services/account.service";
 export class UserMenu {
   avatarService = inject(AvatarService);
   accountService = inject(AccountService);
+  toastService = inject(ToastService);
+  translocoService = inject(TranslocoService);
 
   onLogout() {
-    if (this.avatarService.getAvatarStat) this.avatarService.avatarToggle();
-    // TODO: subscribe to logout event
+    this.avatarService.avatarToggle();
+
     this.accountService.logout().subscribe({
       next: () => {
-        // TODO redirection and massage tell the user it's logout successfully
+        this.accountService.currentUser.set(null);
+        if (this.avatarService.getAvatarStat) {
+          this.avatarService.avatarToggle();
+        }
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.logoutSuccess"),
+          toastTypes.Success,
+        );
       },
-      error: (err) => {},
+      error: (err) => {
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.logoutFailed"),
+          toastTypes.Error,
+        );
+      },
     });
   }
 }

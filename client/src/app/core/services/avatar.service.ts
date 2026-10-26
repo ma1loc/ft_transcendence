@@ -8,7 +8,6 @@ export class AvatarService {
 
   avatarToggle() {
     this.avatarToggleStat.set(!this.avatarToggleStat());
-    console.log(`Avatar stat =>  ${this.avatarToggleStat()}`);
   }
 
   get getUserAvatar() {

@@ -31,8 +31,6 @@ export class AccountService {
   }
 
   logout() {
-    console.log("Logout button Clicked");
-    this.currentUser.set(null);
     return this.http.post(this.BasedUrl + "account/logout", {});
   }
 
