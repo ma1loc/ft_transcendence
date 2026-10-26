@@ -10,7 +10,25 @@
     "cart": "Shopping cart"
   },
   "shop": {
-    "addToCart": "Add to cart"
+    "addToCart": "Add to cart",
+    "filters": "Filters",
+    "sort": "Sort",
+    "brand": "Brand",
+    "types": "Types",
+    "applyFilter": "Apply Filter",
+    "sortOptions": {
+      "alphabetical": "Alphabetical",
+      "priceAsc": "Price: Low-High",
+      "priceDesc": "Price: High-Low"
+    }
+  },
+  "paginator": {
+    "itemsPerPage": "Items per page:",
+    "firstPage": "First page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
+    "range": "{{start}} – {{end}} of {{length}}"
   },
   "footer": {
     "explore": "Explore",

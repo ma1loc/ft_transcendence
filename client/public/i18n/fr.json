@@ -10,7 +10,25 @@
     "cart": "Panier"
   },
   "shop": {
-    "addToCart": "Ajouter au panier"
+    "addToCart": "Ajouter au panier",
+    "filters": "Filtres",
+    "sort": "Trier",
+    "brand": "Marque",
+    "types": "Types",
+    "applyFilter": "Appliquer les filtres",
+    "sortOptions": {
+      "alphabetical": "Ordre alphabétique",
+      "priceAsc": "Prix : croissant",
+      "priceDesc": "Prix : décroissant"
+    }
+  },
+  "paginator": {
+    "itemsPerPage": "Éléments par page :",
+    "firstPage": "Première page",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "lastPage": "Dernière page",
+    "range": "{{start}} – {{end}} sur {{length}}"
   },
   "footer": {
     "explore": "Explorer",
