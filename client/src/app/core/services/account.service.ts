@@ -9,9 +9,6 @@ import { User } from "../../shared/models/user";
 export class AccountService {
   private BasedUrl = environment.ApiUrl;
   private http = inject(HttpClient);
-  /*
-	single to toggel the user after the login/OAuth
-  */
   currentUser = signal<User | null>(null);
 
   login(body: any) {
@@ -34,10 +31,14 @@ export class AccountService {
   }
 
   logout() {
+    console.log("Logout button Clicked");
+    this.currentUser.set(null);
     return this.http.post(this.BasedUrl + "account/logout", {});
   }
 
+  // TODO:
   getUserInfo() {}
 
+  // TODO:
   updateUserAddress() {}
 }

@@ -3,24 +3,34 @@
   bg-white;
 }
 
+.user-card-info {
+  @apply flex items-center gap-x-4 p-2;
+}
+
+.menu-avatar {
+  @apply w-10 h-10 flex justify-center items-center
+  bg-[--primary-color-light] dark:bg-[--primary-color-dark]
+  dark:text-black text-white rounded-full;
+}
+
 .user-menu-nav {
   @apply flex flex-col gap-2;
 }
 
 .user-name {
-	@apply font-semibold
+  @apply font-medium capitalize;
 }
 
 .user-email {
-	@apply font-light text-xs
+  @apply font-light text-xs;
 }
 
 .menu-button {
   @apply flex items-center gap-2 rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10;
 }
 
-.user-card-info {
-  @apply flex gap-x-4 p-2;
+.menu-button p {
+	@apply text-xs font-sans
 }
 
 .mat-icon {
@@ -29,18 +39,13 @@
   height: 18px;
 }
 
+
 .uniforme-icon {
   @apply text-zinc-500 dark:text-zinc-400;
 }
 
 .separator {
   @apply my-1 w-full border-current opacity-40;
-}
-
-.menu-avatar {
-  @apply w-10 h-auto flex justify-center items-center
-  bg-[--primary-color-light] dark:bg-[--primary-color-dark]
-  dark:text-black text-white rounded-full;
 }
 
 .logout {

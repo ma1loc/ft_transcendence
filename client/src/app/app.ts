@@ -1,13 +1,16 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Header } from './layout/header/header';
-import { Footer } from './layout/footer/footer';
+import { Component, inject } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { Header } from "./layout/header/header";
+import { Footer } from "./layout/footer/footer";
+import { Toast } from "./shared/components/toast/toast";
+import { ToastService } from "./core/services/toast.service";
 
 @Component({
-  imports: [RouterOutlet, Header, Footer],
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [RouterOutlet, Header, Footer, Toast],
+  selector: "app-root",
+  styleUrl: "./app.css",
+  templateUrl: "./app.html",
 })
 export class App {
+  toastService = inject(ToastService);
 }

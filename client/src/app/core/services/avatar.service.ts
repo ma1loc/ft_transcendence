@@ -26,8 +26,8 @@ export class AvatarService {
   get getFullName() {
     const user = this.currentUser.currentUser();
     const firstNameChar = user ? user?.firstName : "";
-    const lastNameChar = user ? user?.lastName: "";
+    const lastNameChar = user ? user?.lastName : "";
 
-    return (firstNameChar + ' ' + lastNameChar).toUpperCase();
+    return (firstNameChar + " " + lastNameChar).toUpperCase();
   }
 }

@@ -157,16 +157,25 @@
         {{ 'nav.register' | transloco }}
       </button>
       } @else {
-      <button class="avatar" (click)="avatarService.avatarToggle()">
-        <!-- TODO: Avatar name hardcoded -->
-        <div class="user-avatar">{{avatarService.getUserAvatar}}</div>
+      <!-- new div -->
+      <div class="relative">
+        <button class="avatar" (click)="avatarService.avatarToggle()">
+          <!-- TODO: Avatar name hardcoded -->
+          <div class="user-avatar">{{avatarService.getUserAvatar}}</div>
+          @if (this.avatarService.getAvatarStat) {
+          <mat-icon> arrow_drop_down </mat-icon>
+          } @else {
+          <mat-icon> arrow_drop_up </mat-icon>
+          }
+        </button>
         @if (this.avatarService.getAvatarStat) {
-        <mat-icon> arrow_drop_down </mat-icon>
-        } @else {
-        <mat-icon> arrow_drop_up </mat-icon>
+        <div
+          (click)="avatarService.avatarToggle()"
+          class="avatar-menu-glass"
+        ></div>
+        <app-user-menu class="user-menu-position"></app-user-menu>
         }
-      </button>
-      <app-user-menu class="user-menu-position"></app-user-menu>
+      </div>
       }
     </div>
   </div>

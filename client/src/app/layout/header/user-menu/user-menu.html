@@ -3,6 +3,7 @@
     <div class="menu-avatar">
       <p>{{avatarService.getUserAvatar}}</p>
     </div>
+	<!-- TODO: Hardcoded values -->
     <div class="user-info">
       <p class="user-name">youness anflous</p>
       <p class="user-email">UserEmail@gmail.com</p>
@@ -13,23 +14,20 @@
 
   <div class="user-menu-nav">
     <button class="menu-button">
-      <!-- profile -->
       <mat-icon class="uniforme-icon">person</mat-icon>
-      <p>My profile</p>
+      <p>{{ "userMenu.profile" | transloco }}</p>
     </button>
+
     <button class="menu-button">
-      <!--  settings -->
       <mat-icon class="uniforme-icon">settings</mat-icon>
-      <p>Settings</p>
+      <p>{{ "userMenu.settings" | transloco }}</p>
     </button>
 
     <hr class="separator" />
 
-    <button class="menu-button logout">
-      <!--  logout -->
+    <button class="menu-button logout" (click)="onLogout()">
       <mat-icon>logout</mat-icon>
-      <p>Log out</p>
-	</button>
+      <p>{{ "userMenu.logout" | transloco }}</p>
+    </button>
   </div>
-  <!-- TODO I18N -->
 </div>

@@ -35,9 +35,16 @@
     "emailInvalid": "L'adresse e-mail est invalide",
     "passwordInvalid": "Le mot de passe doit contenir au moins 8 caractères avec une majuscule, une minuscule, un chiffre et un caractère spécial.",
     "invalidCredentials": "Adresse e-mail ou mot de passe incorrect",
+    "loginSuccess": "Connexion réussie !",
+    "logoutSuccess": "Déconnexion réussie !",
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
     "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer."
+  },
+  "userMenu": {
+    "profile": "Mon profil",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
   }
 }

@@ -1,9 +1,10 @@
 import { Component, inject, signal } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { MatButtonModule } from "@angular/material/button";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import {
   FormControl,
   FormGroup,
@@ -23,6 +24,8 @@ export class LoginComponent {
   route = inject(Router);
   authError = signal<string | null>(null);
   registered = signal<boolean>(false);
+  toastService = inject(ToastService);
+  translocoService = inject(TranslocoService);
 
   /*
 	FormGroup: grouping form key:value inputs as (Controller)
@@ -78,14 +81,22 @@ export class LoginComponent {
 
     this.account.login(this.loginForm.value).subscribe({
       next: () => {
-        // TODO: setup the currentUser with correct data
+        // TODO: using getUserInfo
+
+        // Hardcoded values.
+        // ------------------------------------
         this.account.currentUser.set({
           firstName: "youness",
           lastName: "anflous",
           email: "anayouness51@gmail.com",
           address: null,
         });
+        // ------------------------------------
         this.route.navigateByUrl("shop");
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.loginSuccess"),
+          toastTypes.Success
+        );
       },
       error: (err) => {
         if (err.status === 401 || err.status === 400) {

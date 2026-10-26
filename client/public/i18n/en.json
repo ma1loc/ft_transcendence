@@ -35,9 +35,16 @@
     "emailInvalid": "Email is invalid",
     "passwordInvalid": "Password must be at least 8 characters with an uppercase, lowercase, number, and special character.",
     "invalidCredentials": "Invalid email or password",
+    "loginSuccess": "Logged in successfully!",
+    "logoutSuccess": "Logged out successfully!",
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
     "registrationFailed": "Registration failed. Please check your details and try again."
+  },
+  "userMenu": {
+    "profile": "My profile",
+    "settings": "Settings",
+    "logout": "Log out"
   }
 }

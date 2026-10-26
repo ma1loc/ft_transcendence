@@ -78,5 +78,9 @@
 
 .user-menu-position
 {
-	@apply absolute right-0 top-0 z-50
+	@apply absolute end-0 top-14 z-50
+}
+
+.avatar-menu-glass {
+	@apply fixed inset-0 z-40
 }

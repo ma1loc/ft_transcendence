@@ -1,0 +1,35 @@
+.toast-container {
+  @apply w-80 h-fit fixed bottom-5 end-5 z-30;
+}
+
+.toast {
+  @apply flex items-center rounded-md py-4 justify-around;
+}
+
+.toast-success {
+  @apply bg-green-400 border-s-4 border-green-600;
+}
+
+.toast-info {
+  @apply bg-blue-400 border-s-4 border-blue-600;
+}
+
+.toast-warning {
+  @apply bg-yellow-400 border-s-4 border-yellow-600;
+}
+
+.toast-error {
+  @apply bg-red-400 border-s-4 border-red-600;
+}
+
+.msg {
+  @apply max-w-52 text-black;
+}
+
+.icon {
+  @apply text-black;
+}
+
+button {
+  @apply flex flex-col text-black;
+}

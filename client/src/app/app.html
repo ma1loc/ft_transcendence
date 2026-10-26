@@ -1,5 +1,9 @@
 <app-header> </app-header>
 
+@if (toastService.getToastToggleStat) {
+	<app-toast></app-toast>
+}
+
 <div class="p-5 m-auto">
   <router-outlet />
 </div>
