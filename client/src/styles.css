@@ -1,9 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* Resets browser defaults to clean slate */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 
 .ErrorMsg {
@@ -12,7 +10,7 @@
 
 /* Paginator: one row from 640px, two full-width rows on phones */
 .mat-mdc-paginator {
-  @apply border-t border-[--mat-sys-outline-variant];
+  @apply border-t border-gray-500/65 pt-2;
 
   .mat-mdc-paginator-container {
     @apply max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:px-0 max-sm:py-2;

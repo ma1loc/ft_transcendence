@@ -1,3 +1,5 @@
+@reference "#styles";
+
 .footer {
   @apply max-w-screen-xl mx-auto py-10 px-3;
 }

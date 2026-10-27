@@ -1,3 +1,5 @@
+@reference "#styles";
+
 main {
     @apply p-6 flex flex-col ;
 }

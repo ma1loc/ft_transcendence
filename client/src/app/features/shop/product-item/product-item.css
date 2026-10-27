@@ -1,3 +1,5 @@
+@reference "#styles";
+
 .product-image {
   @apply w-full object-cover aspect-square;
 }

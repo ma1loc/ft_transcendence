@@ -1,3 +1,5 @@
+@reference "#styles";
+
 .main-container {
     @apply min-h-screen grid grid-rows-[auto_1fr_auto_auto];
 
