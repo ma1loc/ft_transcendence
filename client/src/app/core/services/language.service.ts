@@ -1,4 +1,4 @@
-import { inject, Injectable } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
 import { environment } from "../../../environments/environment";
 
@@ -7,6 +7,7 @@ export class languageService {
   translocoServ = inject(TranslocoService);
   defaultLang = environment.defaultLang;
   userLang = localStorage.getItem("language");
+  dir = signal<'ltr' | 'rtl'>('ltr');
   constructor() {
     if (!this.userLang) {
       localStorage.setItem("language", this.defaultLang);
@@ -17,11 +18,13 @@ export class languageService {
 
   changeLang(lang: string): void {
     this.translocoServ.setActiveLang(lang);
-
+    
     if (localStorage.getItem("language") !== lang) {
       localStorage.setItem("language", lang);
     }
 
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    this.dir.set((lang === "ar") ? "rtl" : "ltr");
   }
+
 }
