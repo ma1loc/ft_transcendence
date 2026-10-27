@@ -5,6 +5,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco } from '@jsverse/transloco';
 import { environment } from '../environments/environment';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { PaginatorIntl } from './core/services/paginator-intl.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,5 +22,6 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
+    {provide: MatPaginatorIntl, useClass: PaginatorIntl},
   ],
 };
