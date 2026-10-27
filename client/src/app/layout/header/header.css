@@ -1,3 +1,5 @@
+@reference "#styles";
+
 .header {
   @apply text-lg shadow-md w-full p-3;
 }
