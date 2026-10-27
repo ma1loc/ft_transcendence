@@ -287,6 +287,7 @@ The build-validation workflow is present; deployment automation is not included.
 - [Team plan](docs/TEAM_PLAN.md)
 - [Course sections](docs/COURSE.md)
 - [DevOps/backend handoff report](docs/DEVOPS_BACKEND_REPORT.md)
+- [OpenAPI and Swagger UI team guide](docs/services/OPENAPI_SWAGGER.md)
 - [Service explanations](docs/services/)
 
 Update this README when endpoints, configuration, Docker targets, migration

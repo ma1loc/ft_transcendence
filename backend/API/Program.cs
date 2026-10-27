@@ -27,7 +27,7 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("SouqCraft");
 
 var app = builder.Build();
 
@@ -43,6 +43,13 @@ app.UseRateLimiter();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI ( options =>
+    {
+        options.RoutePrefix = "swagger";
+        options.SwaggerEndpoint (
+            "/openapi/SouqCraft.json",
+            "SouqCraft API");
+    });
 }
 
 app.MapHealthChecks("/health");
