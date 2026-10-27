@@ -20,7 +20,11 @@
       "alphabetical": "Alphabetical",
       "priceAsc": "Price: Low-High",
       "priceDesc": "Price: High-Low"
-    }
+    },
+    "search": "Search",
+    "noProducts": "No products found.",
+    "noProductsDesc": "Try another search or remove fileters.",
+    "resetFilters": "Clear Filters"
   },
   "paginator": {
     "itemsPerPage": "Items per page:",

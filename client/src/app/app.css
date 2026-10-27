@@ -1,0 +1,10 @@
+.main-container {
+    @apply min-h-screen grid grid-rows-[auto_1fr_auto_auto];
+
+
+    div {
+        @apply min-w-full min-h-full p-5 pb-0 ;
+
+        min-height: calc(100dvh - 4.375rem);
+    }
+}

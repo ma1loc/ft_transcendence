@@ -9,3 +9,29 @@
 .ErrorMsg {
   @apply text-xs text-red-500;
 }
+
+/* Paginator: one row from 640px, two full-width rows on phones */
+.mat-mdc-paginator {
+  @apply border-t border-[--mat-sys-outline-variant];
+
+  .mat-mdc-paginator-container {
+    @apply max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:px-0 max-sm:py-2;
+  }
+
+  .mat-mdc-paginator-page-size {
+    @apply max-sm:justify-center max-sm:items-center max-sm:m-0;
+  }
+
+  .mat-mdc-paginator-range-actions {
+    @apply max-sm:justify-between;
+  }
+
+  /* Range label between the two arrows */
+  .mat-mdc-paginator-range-label {
+    @apply max-sm:order-1 max-sm:m-0;
+  }
+
+  .mat-mdc-paginator-navigation-next {
+    @apply max-sm:order-2;
+  }
+}

@@ -20,7 +20,11 @@
       "alphabetical": "أبجديًا",
       "priceAsc": "السعر: من الأقل إلى الأعلى",
       "priceDesc": "السعر: من الأعلى إلى الأقل"
-    }
+    },
+    "search": "بحث",
+    "noProducts": "لا توجد منتجات متوفرة.",
+    "noProductsDesc": "جرّب بحثاً آخر أو أزل التصفيات.",
+    "resetFilters": "إعادة تعيين التصفيات"
   },
   "paginator": {
     "itemsPerPage": "عدد العناصر في الصفحة:",

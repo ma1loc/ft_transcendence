@@ -20,7 +20,11 @@
       "alphabetical": "Ordre alphabétique",
       "priceAsc": "Prix : croissant",
       "priceDesc": "Prix : décroissant"
-    }
+    },
+    "search": "Rechercher",
+    "noProducts": "Aucun produit trouvé.",
+    "noProductsDesc": "Essayez une autre recherche ou supprimez les filtres.",
+    "resetFilters": "Réinitialiser les filtres"
   },
   "paginator": {
     "itemsPerPage": "Éléments par page :",
