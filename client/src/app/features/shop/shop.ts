@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { MatIcon } from '@angular/material/icon';
@@ -13,6 +13,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { MatInput, MatFormField, MatLabel } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { languageService } from '../../core/services/language.service';
+import { DialogHostService } from '../../core/services/dialog-host.service';
 
 @Component({
   imports: [
@@ -36,7 +37,7 @@ import { languageService } from '../../core/services/language.service';
   templateUrl: "./shop.html",
 })
 export class Shop implements OnInit {
-  private dialogService = inject(MatDialog);
+  private dialogService = inject(DialogHostService);
   shopParams = new ShopParams();
   sortOptions = [
     { name: 'shop.sortOptions.alphabetical', value: 'name' },
@@ -79,24 +80,6 @@ export class Shop implements OnInit {
   }
 
   openFiltersDialog() {
-    const dialogRef = this.dialogService.open(FilterDialog, {
-      width: '31.25rem',
-      maxWidth: '90vm',
-      direction: this.languageService.dir(),
-      data: {
-        selectedBrands: this.shopParams.brands,
-        selectedTypes: this.shopParams.types
-      }
-    })
-    dialogRef.afterClosed().subscribe({
-      next: response => {
-        if (response) {
-          this.shopParams.brands = response.selectedBrands;
-          this.shopParams.types = response.selectedTypes;
-          this.shopParams.pageIndex.set(0);
-          this.shopService.getProducts(this.shopParams);
-        }
-      }
-    })
+    this.dialogService.openDialog(FilterDialog);
   }
 }

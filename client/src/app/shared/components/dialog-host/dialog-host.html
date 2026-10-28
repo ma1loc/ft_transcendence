@@ -1,0 +1,9 @@
+@if (dialogService.component()) {
+  <div class="dialog-backdrop {{isDark()}}" (click)="dialogService.close()">
+    <div class="dialog-panel" [style.right]="right()" 
+    [style.bottom]="bottom()" [style.left]="left()" [style.top]="top()"
+    (click)="$event.stopPropagation()">
+      <ng-container  *ngComponentOutlet="dialogService.component()" />
+    </div>
+  </div>
+}

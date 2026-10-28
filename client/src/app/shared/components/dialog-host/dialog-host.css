@@ -1,0 +1,16 @@
+@reference "#styles";
+
+.dialog-backdrop {
+    @apply fixed w-screen h-screen z-50 flex items-center justify-center;
+}
+
+.dialog-panel {
+    @apply w-fit h-fit absolute ;
+}
+
+.dark-background {
+    @apply bg-black/20;
+}
+
+
+
