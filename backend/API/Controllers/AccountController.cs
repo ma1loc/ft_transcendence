@@ -1,0 +1,96 @@
+using API.DTOs;
+using API.Extensions;
+using Core.Entities;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace API.Controllers;
+
+public class AccountController(
+    UserManager<AppUser> userManager,
+    SignInManager<AppUser> signInManager
+) : BaseApiController
+{
+    [HttpPost("register")]
+    public async Task<ActionResult> Register(RegisterDto dto)
+    {
+        var user = new AppUser
+        {
+            UserName = dto.Email,
+            Email = dto.Email,
+            FirstName = dto.FirstName,
+            LastName = dto.LastName
+        };
+
+        var result = await userManager.CreateAsync(user, dto.Password);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        return Ok();
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<ActionResult> Logout()
+    {
+        await signInManager.SignOutAsync();
+        return NoContent();
+    }
+
+    [Authorize]
+    [HttpGet("user-info")]
+    public async Task<ActionResult> GetUserInfo()
+    {
+        var user = await userManager.GetUserByEmailWithAddress(User);
+
+        return Ok(new
+        {
+            user.Id,
+            user.FirstName,
+            user.LastName,
+            user.Email,
+            Address = user.Address?.ToDto()
+        });
+    }
+
+    [HttpGet("auth-status")]
+    public ActionResult GetAuthStatus()
+    {
+        return Ok(new
+        {
+            IsAuthenticated = User.Identity?.IsAuthenticated ?? false
+        });
+    }
+
+    [Authorize]
+    [HttpPost("address")]
+    public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(
+        AddressDto addressDto)
+    {
+        var user = await userManager.GetUserByEmailWithAddress(User);
+
+        if (user.Address == null)
+            user.Address = addressDto.ToEntity();
+        else
+            user.Address.UpdateFromDto(addressDto);
+
+        var result = await userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        return Ok(user.Address.ToDto());
+    }
+}

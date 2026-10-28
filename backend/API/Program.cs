@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
 using API.Extensions;
+using Core.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,11 @@ var databaseConnection = builder.Configuration.GetConnectionString("Default")
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
 builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
+
+builder.Services.AddAuthorization();
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddEntityFrameworkStores<StoreContext>();
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
@@ -38,15 +44,17 @@ app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
     .WithExposedHeaders("Retry-After"));
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseSwaggerUI ( options =>
+    app.UseSwaggerUI(options =>
     {
         options.RoutePrefix = "swagger";
-        options.SwaggerEndpoint (
+        options.SwaggerEndpoint(
             "/openapi/SouqCraft.json",
             "SouqCraft API");
     });
@@ -54,6 +62,11 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+
+var identityGroup = app.MapGroup("/api");
+identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+identityGroup.MapIdentityApi<AppUser>();
+
 try
 {
     using var scope = app.Services.CreateScope();
