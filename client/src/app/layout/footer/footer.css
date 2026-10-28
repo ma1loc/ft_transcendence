@@ -1,3 +1,5 @@
+@reference "#styles";
+
 .footer {
   @apply max-w-screen-xl mx-auto py-10 px-3;
 }
@@ -30,6 +32,18 @@
 /* bottom part of the footer */
 .footer-bottom {
   @apply my-4 flex flex-col gap-2;
+}
+
+.footer-legal {
+  @apply flex justify-between;
+}
+
+.legal-links {
+  @apply flex gap-5 text-[#F2894F];
+}
+
+.link {
+	@apply border-b-[0.1rem] border-[#F2894F]
 }
 
 .copyright {

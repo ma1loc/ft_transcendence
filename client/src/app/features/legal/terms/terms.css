@@ -1,0 +1,57 @@
+@reference "#styles";
+
+.legal-container {
+  @apply max-w-4xl mx-auto py-10 px-4 sm:px-6;
+}
+
+.legal-nav {
+  @apply mb-6;
+}
+
+.legal-link {
+  @apply text-[#F2894F] border-b-[0.1rem] border-[#F2894F] font-medium transition-opacity hover:opacity-80;
+}
+
+.legal-header {
+  @apply mb-8 border-b border-current opacity-90 pb-6;
+}
+
+.legal-badge-container {
+  @apply mb-2;
+}
+
+.legal-badge {
+  @apply inline-block bg-[#F2894F]/20 text-[#F2894F] border border-[#F2894F]/40 text-xs font-bold px-2 py-0.5 rounded tracking-wide uppercase;
+}
+
+.legal-demo-notice {
+  @apply mt-3 p-3 text-xs bg-amber-500/10 border-l-2 border-[#F2894F] text-current opacity-90 rounded-r;
+}
+
+.legal-title {
+  @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F2894F];
+}
+
+.legal-date {
+  @apply text-sm opacity-70 mt-2;
+}
+
+.legal-content {
+  @apply space-y-8 text-base leading-relaxed;
+}
+
+.legal-section-title {
+  @apply text-xl font-bold border-b border-current opacity-80 pb-2 mb-3 text-[#F2894F];
+}
+
+.legal-subheading {
+  @apply font-semibold text-lg mt-3 mb-1;
+}
+
+.legal-list {
+  @apply list-disc pl-6 space-y-1;
+}
+
+.legal-footer {
+  @apply mt-12 pt-6 border-t border-current opacity-80 flex justify-between items-center text-sm;
+}

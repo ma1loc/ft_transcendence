@@ -1,12 +1,46 @@
+@reference "#styles";
+
 main {
-    @apply flex flex-col gap-4;
+    @apply gap-4 grid min-w-full min-h-full grid-rows-[auto_1fr_auto];
 }
 
 .product-grid {
-    --rows: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-    @apply grid grid-cols-[--rows] gap-6;
+    --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+    @apply grid grid-cols-(--rows) gap-6;
 }
 
 .filter {
-    @apply flex justify-end;
+    @apply gap-4 grid sm:grid-cols-[1fr_auto] min-w-full;
+
+    div {
+        @apply sm:flex gap-4 grid grid-cols-2 min-w-full;
+    }
+
+    mat-form-field {
+        --mat-form-field-container-height: 2.75rem;
+        --mat-form-field-container-vertical-padding: 0.625rem;
+        @apply w-full sm:max-w-[28rem] h-10;
+    }
+   
+    mat-mdc-form-field-bottom-align {
+        @apply hidden;
+    }
+}
+
+
+
+.no-products {
+    @apply grid justify-center items-center;
+
+    div {
+        @apply flex flex-col items-center justify-center gap-4 w-full border border-gray-300 rounded-lg p-4 sm:p-10;
+    }
+
+    h3 {
+        @apply text-2xl font-semibold line-clamp-1;
+    }
+
+    p {
+        @apply text-gray-500 line-clamp-1;
+    }
 }

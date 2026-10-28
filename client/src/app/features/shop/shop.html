@@ -1,15 +1,69 @@
-<main >
-	<div class="filter">
-		<button mat-stroked-button (click)="openFiltersDialog()">
-			<mat-icon>filter_list</mat-icon>
-			Filters
-		</button>
-	</div>
-	
-	<div class="product-grid">
-		@for (product of shopService.productList(); track product.id) {
-			<app-product-item [product]="product"/>
-		}
-	</div>
+<main>
+  <div class="filter">
+    <form (ngSubmit)="onSearchChange()">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'shop.search' | transloco }}</mat-label>
+        <input
+          type="search"
+          matInput
+          [placeholder]="'shop.search' | transloco"
+          name="search"
+          [(ngModel)]="shopParams.search"
+        />
+      </mat-form-field>
+    </form>
+
+    <div>
+      <button mat-stroked-button (click)="openFiltersDialog()">
+        <mat-icon>filter_list</mat-icon>
+        {{ 'shop.filters' | transloco }}
+      </button>
+
+      <button mat-stroked-button [matMenuTriggerFor]="sortMenu">
+        <mat-icon>swap_vert</mat-icon>
+        {{ 'shop.sort' | transloco }}
+      </button>
+    </div>
+  </div>
+  <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
+    @if (shopService.productList().length === 0) {
+      <div> 
+        <h3>{{ 'shop.noProducts' | transloco }}</h3>
+        <p>{{ 'shop.noProductsDesc' | transloco }}</p>
+        <button mat-stroked-button (click)="resetFilters()">
+          {{ 'shop.resetFilters' | transloco }}
+        </button>
+      </div>
+    }
+    @for (product of shopService.productList(); track product.id) {
+      <app-product-item [product]="product" />
+    }
+  </div>
+  <mat-paginator
+    (page)="handlePageEvent($event)"
+    [length]="shopService.productsCount()"
+    [pageSizeOptions]="[8,12,16,24]"
+    [showFirstLastButtons]="false"
+    [pageIndex]="shopParams.pageIndex()"
+    [pageSize]="shopParams.pageSize"
+  >
+  </mat-paginator>
+
+  <mat-menu #sortMenu="matMenu" >
+    <mat-selection-list
+      [multiple]="false"
+      (selectionChange)="onSortChange($event)"
+    >
+      @for(sort of sortOptions; track $index) {
+      <mat-list-option
+        [value]="sort.value"
+        [selected]="shopParams.sort === sort.value"
+
+      >
+        {{ sort.name | transloco }}
+      </mat-list-option>
+      }
+    </mat-selection-list>
+  </mat-menu>
+  
 </main>
-	

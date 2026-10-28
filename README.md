@@ -83,6 +83,10 @@ ft_transcendence/
 
 ## Application architecture
 
+API controllers allow 60 requests per minute per client IP. Excess requests
+receive HTTP `429`; `/health` remains outside the limit. See
+[rate limiting](docs/services/RATE_LIMITING.md) for configuration and testing.
+
 ```text
 Browser / API client
         │ HTTPS
@@ -283,6 +287,7 @@ The build-validation workflow is present; deployment automation is not included.
 - [Team plan](docs/TEAM_PLAN.md)
 - [Course sections](docs/COURSE.md)
 - [DevOps/backend handoff report](docs/DEVOPS_BACKEND_REPORT.md)
+- [OpenAPI and Swagger UI team guide](docs/services/OPENAPI_SWAGGER.md)
 - [Service explanations](docs/services/)
 
 Update this README when endpoints, configuration, Docker targets, migration

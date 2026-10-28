@@ -4,10 +4,13 @@ using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
+using API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddApiRateLimiting(builder.Configuration);
+builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
 var databaseConnection = builder.Configuration.GetConnectionString("Default")
     ?? DatabaseConnection.FromSecretFile(
@@ -24,21 +27,33 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("SouqCraft");
 
 var app = builder.Build();
+
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseForwardedHeaders();
+app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
-    .WithOrigins("http://localhost:4200", "https://localhost:4200"));
+    .WithOrigins("http://localhost:4200", "https://localhost:4200")
+    .WithExposedHeaders("Retry-After"));
+app.UseRateLimiter();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI ( options =>
+    {
+        options.RoutePrefix = "swagger";
+        options.SwaggerEndpoint (
+            "/openapi/SouqCraft.json",
+            "SouqCraft API");
+    });
 }
 
 app.MapHealthChecks("/health");
-app.MapControllers();
+app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 try
 {
     using var scope = app.Services.CreateScope();
