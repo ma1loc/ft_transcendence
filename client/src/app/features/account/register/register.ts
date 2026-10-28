@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import {
   FormControl,
@@ -7,7 +7,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
@@ -27,6 +27,14 @@ import { ThemeToggleService } from "../../../core/services/theme-toggle.service"
 export class RegisterComponent {
   account = inject(AccountService);
   themeToggle = inject(ThemeToggleService);
+  route = inject(Router);
+  authError = signal<string | null>(null);
+
+  constructor() {
+    this.registerForm.valueChanges.subscribe(() => {
+      if (this.authError()) this.authError.set(null);
+    });
+  }
 
   registerForm = new FormGroup({
     firstName: new FormControl("", {
@@ -56,6 +64,9 @@ export class RegisterComponent {
         Validators.required,
         Validators.minLength(8),
         Validators.maxLength(64),
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/,
+        ),
       ],
     }),
   });
@@ -91,20 +102,21 @@ export class RegisterComponent {
   }
 
   onBasicRegistration() {
-    if (this.registerForm.invalid) {
-      /* TODO: Sign in with invalid inputs UI massage */
-      console.log("Basic Registration failed");
-    } else {
-      // TODO: Register API call
-      console.log("Basic Registration pressed");
-      this.account.register(this.registerForm.value).subscribe({
-        next: (response) => {
-          console.log(`Login successfully`);
-        },
-        error: (err) => {
-          console.log("Response error:");
-        },
-      });
-    }
+    if (this.registerForm.invalid) return;
+
+    this.account.register(this.registerForm.value).subscribe({
+      next: (response) => {
+        this.route.navigateByUrl("account/login", {
+          state: { registered: true },
+        });
+      },
+      error: (err) => {
+        if (err.status === 400) {
+          this.authError.set("auth.emailAlreadyExists");
+        } else {
+          this.authError.set("auth.serverError");
+        }
+      },
+    });
   }
 }

@@ -1,6 +1,7 @@
-import { inject, Injectable } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
 import { HttpClient } from "@angular/common/http";
+import { User } from "../../shared/models/user";
 
 @Injectable({
   providedIn: "root",
@@ -8,10 +9,9 @@ import { HttpClient } from "@angular/common/http";
 export class AccountService {
   private BasedUrl = environment.ApiUrl;
   private http = inject(HttpClient);
-  //   CurrentUser = signal<User | null>(null);
+  currentUser = signal<User | null>(null);
 
   login(body: any) {
-    console.log("Login Request is send........");
     return this.http.post(this.BasedUrl + "login", body, {
       params: { useCookies: true },
     });
@@ -27,14 +27,16 @@ export class AccountService {
       .post(this.BasedUrl + "account/oauth2", {
         clientId: `${environment.googleClientId}`,
       })
-      .subscribe({ next: (response) => {}, error: (err) => {} });
+      .subscribe({ next: () => {}, error: (err) => {} });
   }
 
   logout() {
     return this.http.post(this.BasedUrl + "account/logout", {});
   }
 
+  // TODO:
   getUserInfo() {}
 
+  // TODO:
   updateUserAddress() {}
 }

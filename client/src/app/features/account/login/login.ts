@@ -1,16 +1,16 @@
-import { Component, inject } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { Component, inject, signal } from "@angular/core";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { MatButtonModule } from "@angular/material/button";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import {
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { ConstantPool } from "@angular/compiler";
 
 @Component({
   imports: [TranslocoPipe, MatButtonModule, RouterLink, ReactiveFormsModule],
@@ -21,10 +21,24 @@ import { ConstantPool } from "@angular/compiler";
 export class LoginComponent {
   themeToggel = inject(ThemeToggleService);
   account = inject(AccountService);
+  route = inject(Router);
+  authError = signal<string | null>(null);
+  registered = signal<boolean>(false);
+  toastService = inject(ToastService);
+  translocoService = inject(TranslocoService);
 
   /*
 	FormGroup: grouping form key:value inputs as (Controller)
   */
+  constructor() {
+    if (history.state.registered) this.registered.set(true);
+
+    this.loginForm.valueChanges.subscribe(() => {
+      if (this.authError()) this.authError.set(null);
+      if (this.registered()) this.registered.set(false);
+    });
+  }
+
   loginForm = new FormGroup({
     email: new FormControl("", {
       validators: [
@@ -39,6 +53,9 @@ export class LoginComponent {
         Validators.required,
         Validators.minLength(8),
         Validators.maxLength(64),
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/,
+        ),
       ],
     }),
   });
@@ -60,19 +77,34 @@ export class LoginComponent {
   }
 
   onBasicSignIn() {
-    if (this.loginForm.invalid) {
-      /* TODO: Sign in with invalid inputs UI massage */
-      console.log("Basic login failed"); // rm-me
-    } else {
-      console.log("Basic login pressed"); // rm-me
-      this.account.login(this.loginForm.value).subscribe({
-        next: (response) => {
-          console.log(`response ready => ${response.toString}`);
-        },
-        error: (error) => {
-          console.log(`response it's an error => ${error.errorMessage}`);
-        },
-      });
-    }
+    if (this.loginForm.invalid) return;
+
+    this.account.login(this.loginForm.value).subscribe({
+      next: () => {
+        // TODO: using getUserInfo
+
+        // Hardcoded values.
+        // ------------------------------------
+        this.account.currentUser.set({
+          firstName: "youness",
+          lastName: "anflous",
+          email: "anayouness51@gmail.com",
+          address: null,
+        });
+        // ------------------------------------
+        this.route.navigateByUrl("shop");
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.loginSuccess"),
+          toastTypes.Success
+        );
+      },
+      error: (err) => {
+        if (err.status === 401 || err.status === 400) {
+          this.authError.set("auth.invalidCredentials");
+        } else {
+          this.authError.set("auth.serverError");
+        }
+      },
+    });
   }
 }

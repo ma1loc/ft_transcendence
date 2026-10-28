@@ -57,7 +57,21 @@
     "firstNameInvalid": "First name is invalid",
     "lastNameInvalid": "Last name is invalid",
     "emailInvalid": "Email is invalid",
-    "passwordInvalid": "Password is invalid"
+    "passwordInvalid": "Password must be at least 8 characters with an uppercase, lowercase, number, and special character.",
+    "invalidCredentials": "Invalid email or password",
+    "loginSuccess": "Logged in successfully!",
+    "loginFailed": "Login failed. Please try again.",
+    "logoutSuccess": "Logged out successfully!",
+    "logoutFailed": "Logout failed. Please try again.",
+    "serverError": "Unable to connect to the server. Please try again later.",
+    "registrationSuccess": "Account registered successfully! Please sign in.",
+    "emailAlreadyExists": "This email address is already in use.",
+    "registrationFailed": "Registration failed. Please check your details and try again."
+  },
+  "userMenu": {
+    "profile": "My profile",
+    "settings": "Settings",
+    "logout": "Log out"
   },
   "legal": {
     "backHome": "Back to Home",

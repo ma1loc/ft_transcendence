@@ -1,0 +1,35 @@
+<div class="user-menu-container">
+  <div class="user-card-info">
+    <div class="menu-avatar">
+      <p>{{avatarService.getUserAvatar}}</p>
+    </div>
+	<!-- TODO: Hardcoded values -->
+    <div class="user-info">
+      <p class="user-name">youness anflous</p>
+      <p class="user-email">UserEmail@gmail.com</p>
+    </div>
+  </div>
+
+  <hr class="separator" />
+
+  <div class="user-menu-nav">
+    <!-- profile button -->
+    <button class="menu-button" (click)="this.avatarService.avatarToggle()">
+      <mat-icon class="uniforme-icon">person</mat-icon>
+      <p>{{ "userMenu.profile" | transloco }}</p>
+    </button>
+
+    <!-- settings button -->
+    <button class="menu-button" (click)="this.avatarService.avatarToggle()">
+      <mat-icon class="uniforme-icon">settings</mat-icon>
+      <p>{{ "userMenu.settings" | transloco }}</p>
+    </button>
+
+    <hr class="separator" />
+
+    <button class="menu-button logout" (click)="onLogout()">
+      <mat-icon>logout</mat-icon>
+      <p>{{ "userMenu.logout" | transloco }}</p>
+    </button>
+  </div>
+</div>

@@ -67,3 +67,22 @@
 .cart-icon {
   @apply text-2xl w-7 h-7;
 }
+
+.user-avatar {
+  @apply w-10 h-10 flex justify-center items-center
+  bg-(--primary-color-light) dark:bg-(--primary-color-dark)
+  dark:text-black text-white rounded-md;
+}
+
+.avatar {
+  @apply flex items-center;
+}
+
+.user-menu-position
+{
+	@apply absolute end-0 top-14 z-50
+}
+
+.avatar-menu-glass {
+	@apply fixed inset-0 z-40
+}

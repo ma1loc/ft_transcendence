@@ -8,6 +8,9 @@ import { MatSidenavModule } from "@angular/material/sidenav";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../core/services/language.service";
+import { AccountService } from "../../core/services/account.service";
+import { AvatarService } from "../../core/services/avatar.service";
+import { UserMenu } from "./user-menu/user-menu";
 
 @Component({
   imports: [
@@ -18,6 +21,7 @@ import { languageService } from "../../core/services/language.service";
     TranslocoPipe,
     MatMenuModule,
     MatSidenavModule,
+    UserMenu,
   ],
 
   selector: "app-header",
@@ -29,6 +33,8 @@ export class Header {
   languageService = inject(languageService);
   darkLogoUrl = "/logo/souqcraft-logo-dark.svg";
   lightLogoUrl = "/logo/souqcraft-logo-light.svg";
+  currentUser = inject(AccountService);
+  avatarService = inject(AvatarService);
 
   private cartProductNum = signal<number>(0);
 
