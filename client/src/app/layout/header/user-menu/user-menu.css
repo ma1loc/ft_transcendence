@@ -1,5 +1,7 @@
+@reference "#styles";
+
 .user-menu-container {
-  @apply min-w-60 p-2 rounded-lg border border-gray-700 dark:border-zinc-500 border-opacity-40 dark:bg-zinc-900
+  @apply min-w-60 p-2 rounded-lg border border-gray-700/40 dark:border-zinc-500/40 dark:bg-zinc-900
   bg-white;
 }
 
@@ -9,7 +11,7 @@
 
 .menu-avatar {
   @apply w-10 h-10 flex justify-center items-center
-  bg-[--primary-color-light] dark:bg-[--primary-color-dark]
+  bg-(--primary-color-light) dark:bg-(--primary-color-dark)
   dark:text-black text-white rounded-full;
 }
 

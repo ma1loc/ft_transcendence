@@ -2,6 +2,7 @@
 
 /* Resets browser defaults to clean slate */
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --primary-color-dark: #f2894f;
