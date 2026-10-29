@@ -4,31 +4,45 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
+
 public static class StoreContextSeed
 {
     public static async Task SeedAsync(StoreContext context)
     {
-        // Avoid inserting duplicate seed data.
-        if (await context.Products.AnyAsync())
+        await SeedIfEmptyAsync(
+            context.Products,
+            "products.json"
+        );
+
+        await SeedIfEmptyAsync(
+            context.DeliveryMethods,
+            "delivery.json"
+        );
+
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedIfEmptyAsync<T>(
+        DbSet<T> dbSet,
+        string fileName
+    ) where T : class
+    {
+        if (await dbSet.AnyAsync())
             return;
 
         var path = Path.Combine(
             AppContext.BaseDirectory,
             "SeedData",
-            "products.json"
+            fileName
         );
 
-        var productsData = await File.ReadAllTextAsync(path);
+        var json = await File.ReadAllTextAsync(path);
 
-        var products = JsonSerializer.Deserialize<List<Product>>(
-            productsData
-        );
+        var entities = JsonSerializer.Deserialize<List<T>>(json);
 
-        if (products == null || products.Count == 0)
+        if (entities is null || entities.Count == 0)
             return;
 
-        context.Products.AddRange(products);
-
-        await context.SaveChangesAsync();
+        dbSet.AddRange(entities);
     }
 }
