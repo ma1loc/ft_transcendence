@@ -6,11 +6,10 @@ import { Toast } from './shared/components/toast/toast';
 import { ToastService } from './core/services/toast.service';
 import { BidiModule } from '@angular/cdk/bidi';
 import { languageService } from './core/services/language.service';
-// RM-ME
-import { ConfirmationDialog } from './shared/components/confirmation-dialog/confirmation-dialog';
+import { DialogHost } from './shared/components/dialog-host/dialog-host';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, Toast, BidiModule, ConfirmationDialog],
+  imports: [RouterOutlet, Header, Footer, Toast, BidiModule, DialogHost],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

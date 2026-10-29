@@ -1,4 +1,7 @@
+
 <div [dir]="languageService.dir()" class="main-container">
+  <app-dialog-host/>
+  
   @if (toastService.getToastToggleStat) {
   <app-toast></app-toast>
   }
