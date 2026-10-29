@@ -1,0 +1,54 @@
+using System.Globalization;
+using System.Threading.RateLimiting;
+using API.Errors;
+
+namespace API.Extensions;
+
+public static class RateLimitingExtensions
+{
+    public const string ApiPolicy = "api";
+
+    public static IServiceCollection AddApiRateLimiting(
+        this IServiceCollection services, IConfiguration configuration)
+    {
+        var permitLimit = configuration.GetValue("RateLimiting:PermitLimit", 60);
+        var windowSeconds = configuration.GetValue("RateLimiting:WindowSeconds", 60);
+
+        if (permitLimit <= 0 || windowSeconds <= 0)
+            throw new InvalidOperationException("Rate limiting permit limit and window seconds must be positive.");
+
+        services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.AddPolicy(ApiPolicy, context =>
+            {
+                // Normalize IPv4 and IPv4-mapped IPv6 so they share one allowance.
+                var clientIp = context.Connection.RemoteIpAddress?.MapToIPv6().ToString() ?? "unknown";
+
+                return RateLimitPartition.GetFixedWindowLimiter(clientIp, _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = permitLimit,
+                    Window = TimeSpan.FromSeconds(windowSeconds),
+                    QueueLimit = 0,
+                    AutoReplenishment = true
+                });
+            });
+
+            options.OnRejected = async (context, cancellationToken) =>
+            {
+                if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+                {
+                    context.HttpContext.Response.Headers.RetryAfter =
+                        Math.Max(1, (int)Math.Ceiling(retryAfter.TotalSeconds))
+                            .ToString(CultureInfo.InvariantCulture);
+                }
+
+                await context.HttpContext.Response.WriteAsJsonAsync(
+                    new ApiErrorResponse(StatusCodes.Status429TooManyRequests,
+                        "Too many requests. Please try again shortly.", null), cancellationToken);
+            };
+        });
+
+        return services;
+    }
+}

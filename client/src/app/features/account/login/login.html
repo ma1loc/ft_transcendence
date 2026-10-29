@@ -16,6 +16,12 @@
 
   <hr class="separator" />
 
+  @if (registered()) {
+  <div role="alert" class="registeredBanner">
+    {{ "auth.registrationSuccess" | transloco }}
+  </div>
+  }
+
   <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
     <input
       formControlName="email"
@@ -45,6 +51,11 @@
       {{ "auth.signIn" | transloco }}
     </button>
 
+    @if (this.authError()) {
+    <div role="alert" class="loginErrorBanner">
+      {{ authError() | transloco }}
+    </div>
+    }
     <hr class="separator" />
 
     <button routerLink="/account/register" matButton="outlined" type="button">

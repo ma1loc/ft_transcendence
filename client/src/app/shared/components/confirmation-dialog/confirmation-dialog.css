@@ -1,13 +1,40 @@
-/* RM-ME */
-.center-me {
-  @apply flex w-full h-full justify-center items-center;
-}
-/* RM-ME */
+@reference "#styles";
 
 .confirmation-dialog-container {
-  @variant md {
-    @apply bg-green-300;
+  @apply flex justify-center items-center fixed inset-0 z-10;
+}
+
+.confirmation-dialog-card {
+  @apply rounded-lg p-4 border border-gray-500 border-s-8
+   border-s-(--primary-color-light) bg-white;
+
+  @variant dark {
+    @apply border-s-(--primary-color-dark) bg-black;
   }
 
-  @apply h-72 w-[35rem] bg-red-300;
+  @variant sm {
+    @apply w-[30rem];
+  }
+  @variant md {
+    @apply w-[40rem];
+  }
+
+  @apply w-[20rem] h-fit;
+}
+
+.title {
+  @apply text-xl font-bold;
+}
+
+.message {
+  @apply opacity-70;
+}
+
+.buttons {
+  @apply flex justify-end my-2 gap-8;
+}
+
+/* RM-ME: HARD-CODED BUTTONS STYLE */
+.buttons button {
+	@apply border p-2
 }

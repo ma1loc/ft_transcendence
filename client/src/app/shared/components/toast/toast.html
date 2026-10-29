@@ -1,0 +1,35 @@
+<div class="toast-container">
+  @switch (this.toastService.getToastType) { @case (toastTypes.Success) {
+  <div class="toast toast-success">
+    <mat-icon class="icon">check_circle</mat-icon>
+    <p class="msg">{{toastService.getToastMassage}}</p>
+    <button (click)="closeToastEvent()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } @case (toastTypes.Info) {
+  <div class="toast toast-info">
+    <mat-icon class="icon">privacy_tip</mat-icon>
+    <p class="msg">{{toastService.getToastMassage}}</p>
+    <button (click)="closeToastEvent()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } @case (toastTypes.Warning) {
+  <div class="toast toast-warning">
+    <mat-icon class="icon">error</mat-icon>
+    <p class="msg">{{toastService.getToastMassage}}</p>
+    <button (click)="closeToastEvent()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } @case (toastTypes.Error) {
+  <div class="toast toast-error">
+    <mat-icon class="icon">cancel</mat-icon>
+    <p class="msg">{{toastService.getToastMassage}}</p>
+    <button (click)="closeToastEvent()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } }
+</div>

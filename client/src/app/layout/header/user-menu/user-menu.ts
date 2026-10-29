@@ -1,0 +1,62 @@
+import { Component, inject } from "@angular/core";
+import { AvatarService } from "../../../core/services/avatar.service";
+import { MatIcon } from "@angular/material/icon";
+import { TranslocoPipe } from "@jsverse/transloco";
+import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { TranslocoService } from "@jsverse/transloco";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
+import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
+
+@Component({
+  imports: [MatIcon, TranslocoPipe],
+  selector: "app-user-menu",
+  styleUrl: "./user-menu.css",
+  templateUrl: "./user-menu.html",
+})
+export class UserMenu {
+  avatarService = inject(AvatarService);
+  accountService = inject(AccountService);
+  toastService = inject(ToastService);
+  translocoService = inject(TranslocoService);
+  confirmationDialogService = inject(ConfirmationDialogService);
+
+  // is i have to define the DialogRequest object here?
+  dialogRequest: DialogRequest = {
+    title: "Logout?",
+    message: "Did you wanna logout!!!",
+    cancelButtonLabel: "no",
+    confirmButtonLabel: "yes",
+  };
+
+  onLogout() {
+    // if (this.avatarService.getAvatarStat) return;
+
+    this.avatarService.avatarToggle();
+
+    this.confirmationDialogService.open(this.dialogRequest, (answer) => {
+      if (answer) this.logout();
+    });
+  }
+
+  logout() {
+    this.accountService.logout().subscribe({
+      next: () => {
+        this.accountService.currentUser.set(null);
+        if (this.avatarService.getAvatarStat) {
+          this.avatarService.avatarToggle();
+        }
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.logoutSuccess"),
+          toastTypes.Success,
+        );
+      },
+      error: (err) => {
+        this.toastService.exposeToastEvent(
+          this.translocoService.translate("auth.logoutFailed"),
+          toastTypes.Error,
+        );
+      },
+    });
+  }
+}

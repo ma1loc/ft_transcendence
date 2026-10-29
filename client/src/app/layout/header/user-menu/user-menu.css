@@ -1,0 +1,55 @@
+@reference "#styles";
+
+.user-menu-container {
+  @apply min-w-60 p-2 rounded-lg border border-gray-700/40 dark:border-zinc-500/40 dark:bg-zinc-900
+  bg-white;
+}
+
+.user-card-info {
+  @apply flex items-center gap-x-4 p-2;
+}
+
+.menu-avatar {
+  @apply w-10 h-10 flex justify-center items-center
+  bg-(--primary-color-light) dark:bg-(--primary-color-dark)
+  dark:text-black text-white rounded-full;
+}
+
+.user-menu-nav {
+  @apply flex flex-col gap-2;
+}
+
+.user-name {
+  @apply font-medium capitalize;
+}
+
+.user-email {
+  @apply font-light text-xs;
+}
+
+.menu-button {
+  @apply flex items-center gap-2 rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10;
+}
+
+.menu-button p {
+	@apply text-xs font-sans
+}
+
+.mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+
+.uniforme-icon {
+  @apply text-zinc-500 dark:text-zinc-400;
+}
+
+.separator {
+  @apply my-1 w-full border-current opacity-40;
+}
+
+.logout {
+  @apply text-red-500;
+}

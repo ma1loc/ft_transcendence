@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { DialogRequest, DialogType } from "../../models/confirmation-dialog.model";
+import { Component, inject } from "@angular/core";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 
 @Component({
   imports: [],
@@ -8,11 +8,5 @@ import { DialogRequest, DialogType } from "../../models/confirmation-dialog.mode
   templateUrl: "./confirmation-dialog.html",
 })
 export class ConfirmationDialog {
-  dialogAnswer: DialogRequest = {
-    title: "Logout",
-    message: "are you sure want to logout!!!",
-    confirmButtonLabel: "Logout",
-    cancelButtonLabel: "cancel",
-    type: DialogType.normal,
-  };
+  CurrentDialog = inject(ConfirmationDialogService);
 }

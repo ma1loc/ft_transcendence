@@ -1,6 +1,9 @@
 {
   "name": "client",
   "version": "0.0.0",
+  "imports": {
+    "#styles": "./src/styles.css"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -27,11 +30,15 @@
     "@angular/build": "^22.1.8",
     "@angular/cli": "^22.1.8",
     "@angular/compiler-cli": "^22.1.0",
+    "@tailwindcss/postcss": "^4.3.3",
     "jsdom": "^28.0.0",
+    "postcss": "^8.5.32",
     "prettier": "^3.8.1",
-    "tailwindcss": "^3.4.19",
-    "typescript": "~6.0.2",
-    "vitest": "^4.0.8"
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2"
+  },
+  "overrides": {
+    "vite": "^8.3.3"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,

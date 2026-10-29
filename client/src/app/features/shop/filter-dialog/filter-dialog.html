@@ -1,5 +1,5 @@
 <main>
-    {{ 'shop.filters' | transloco }}
+    <h3>{{ 'shop.filters' | transloco }}</h3>
     <mat-divider></mat-divider>
     <section>
         <div class="brands">
@@ -10,7 +10,7 @@
                 }
             </mat-selection-list>
         </div>
-        <mat-divider></mat-divider>
+        <mat-divider ></mat-divider>
         <div class="types">
             <h4>{{ 'shop.types' | transloco }}</h4>
             <mat-selection-list [(ngModel)]="selectedTypes" [multiple]="true">

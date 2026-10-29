@@ -1,12 +1,14 @@
 <header class="header">
   <div class="header-content">
     <!-- logo -->
-    <a class="logo" routerLink="/"><img
+    <a class="logo" routerLink="/"
+      ><img
         aria-hidden="false"
         src="{{
           this.themeToggleService.theme ? this.darkLogoUrl : this.lightLogoUrl
         }}"
-        alt="SouqCraft"/></a>
+        alt="SouqCraft"
+    /></a>
 
     <!-- Menu -->
     <button matIconButton class="menu-btn" (click)="sidenav.toggle()">
@@ -16,7 +18,8 @@
     <mat-sidenav-container
       [hasBackdrop]="true"
       [class.is-open]="sidenav.opened"
-      class="sidenav-container">
+      class="sidenav-container"
+    >
       <mat-sidenav #sidenav mode="over" class="sidenav">
         <div class="sidenav-header">
           <span class="sidenav-title">SouqCraft</span>
@@ -28,11 +31,14 @@
         <div class="sidenav-links">
           <!-- navigation -->
           <a routerLink="/" (click)="sidenav.close()"
-            >{{ 'nav.home' | transloco }}</a>
+            >{{ 'nav.home' | transloco }}</a
+          >
           <a routerLink="/shop" (click)="sidenav.close()"
-            >{{ 'nav.shop' | transloco }}</a>
+            >{{ 'nav.shop' | transloco }}</a
+          >
           <a routerLink="/contact" (click)="sidenav.close()"
-            >{{ 'nav.contact' | transloco }}</a>
+            >{{ 'nav.contact' | transloco }}</a
+          >
 
           <hr class="divider" />
 
@@ -41,7 +47,8 @@
             <button
               matIconButton
               aria-label="Shopping cart"
-              routerLink="/checkout">
+              routerLink="/checkout"
+            >
               <mat-icon
                 class="cart-icon"
                 [matBadge]="getUICartProductNum"
@@ -57,17 +64,20 @@
             <mat-menu #Menu="matMenu">
               <button
                 mat-menu-item
-                (click)="this.languageService.changeLang('ar')">
+                (click)="this.languageService.changeLang('ar')"
+              >
                 العربية
               </button>
               <button
                 mat-menu-item
-                (click)="this.languageService.changeLang('en')">
+                (click)="this.languageService.changeLang('en')"
+              >
                 English
               </button>
               <button
                 mat-menu-item
-                (click)="this.languageService.changeLang('fr')">
+                (click)="this.languageService.changeLang('fr')"
+              >
                 Français
               </button>
             </mat-menu>
@@ -82,10 +92,14 @@
 
           <hr class="divider" />
 
+          @if (!this.currentUser.currentUser()) {
           <a routerLink="/account/login" (click)="sidenav.close()"
-            >{{ 'nav.login' | transloco }}</a>
+            >{{ 'nav.login' | transloco }}</a
+          >
           <a routerLink="/account/register" (click)="sidenav.close()"
-            >{{ 'nav.register' | transloco }}</a>
+            >{{ 'nav.register' | transloco }}</a
+          >
+          }
         </div>
       </mat-sidenav>
     </mat-sidenav-container>
@@ -135,12 +149,34 @@
 
       <div class="separator"></div>
 
+      @if (!this.currentUser.currentUser()) {
       <button matButton="outlined" routerLink="/account/login">
         {{ 'nav.login' | transloco }}
       </button>
       <button matButton="outlined" routerLink="/account/register">
         {{ 'nav.register' | transloco }}
       </button>
+      } @else {
+      <!-- new div -->
+      <div class="relative">
+        <button class="avatar" (click)="avatarService.avatarToggle()">
+          <!-- TODO: Avatar name hardcoded -->
+          <div class="user-avatar">{{avatarService.getUserAvatar}}</div>
+          @if (this.avatarService.getAvatarStat) {
+          <mat-icon> arrow_drop_down </mat-icon>
+          } @else {
+          <mat-icon> arrow_drop_up </mat-icon>
+          }
+        </button>
+        @if (this.avatarService.getAvatarStat) {
+        <div
+          (click)="avatarService.avatarToggle()"
+          class="avatar-menu-glass"
+        ></div>
+        <app-user-menu class="user-menu-position"></app-user-menu>
+        }
+      </div>
+      }
     </div>
   </div>
 </header>
