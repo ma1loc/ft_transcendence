@@ -6,6 +6,7 @@ import { ShopService } from "../../../core/services/shop.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormsModule } from "@angular/forms";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { DialogHostService } from "../../../core/services/dialog-host.service";
 
 @Component({
   imports: [
@@ -22,19 +23,12 @@ import { TranslocoPipe } from "@jsverse/transloco";
 })
 export class FilterDialog {
   shopService = inject(ShopService);
+  dialogHostService = inject(DialogHostService);
 
-  private dialogRef = inject(MatDialogRef<FilterDialog>);
-  data = inject(MAT_DIALOG_DATA);
-
-  selectedBrands = this.data.selectedBrands;
-  selectedTypes = this.data.selectedTypes;
+  selectedBrands: string[] = [];
+  selectedTypes: string[] = [];
 
   applyFilter() {
-    this.dialogRef.close({
-      selectedBrands: this.selectedBrands,
-      selectedTypes: this.selectedTypes
-    })
-    console.log("hello from class FilterDialog");
-    console.log(this.selectedBrands, this.selectedTypes);
+    this.dialogHostService.close();
   }
 }

@@ -6,9 +6,10 @@ import { Toast } from './shared/components/toast/toast';
 import { ToastService } from './core/services/toast.service';
 import { BidiModule } from '@angular/cdk/bidi';
 import { languageService } from './core/services/language.service';
+import { DialogHost } from './shared/components/dialog-host/dialog-host';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, Toast, BidiModule],
+  imports: [RouterOutlet, Header, Footer, Toast, BidiModule, DialogHost],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
