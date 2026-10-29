@@ -1,12 +1,9 @@
-
 <div [dir]="languageService.dir()" class="main-container">
-  <app-dialog-host/>
-  
+  <app-dialog-host />
+
   @if (toastService.getToastToggleStat) {
   <app-toast></app-toast>
   }
-  <!-- TODO: dialog -->
-  <app-confirmation-dialog />
 
   <app-header></app-header>
 

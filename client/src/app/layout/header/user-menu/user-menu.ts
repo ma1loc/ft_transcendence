@@ -30,8 +30,6 @@ export class UserMenu {
   };
 
   onLogout() {
-    // if (this.avatarService.getAvatarStat) return;
-
     this.avatarService.avatarToggle();
 
     this.confirmationDialogService.open(this.dialogRequest, (answer) => {
