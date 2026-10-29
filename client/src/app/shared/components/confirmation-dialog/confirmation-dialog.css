@@ -1,0 +1,13 @@
+/* RM-ME */
+.center-me {
+  @apply flex w-full h-full justify-center items-center;
+}
+/* RM-ME */
+
+.confirmation-dialog-container {
+  @variant md {
+    @apply bg-green-300;
+  }
+
+  @apply h-72 w-[35rem] bg-red-300;
+}
