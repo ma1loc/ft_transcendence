@@ -73,6 +73,13 @@
     "settings": "Settings",
     "logout": "Log out"
   },
+  "profileMenu": {
+    "profile": "Profile",
+    "security": "Security",
+    "addresses": "Addresses",
+    "settings": "Settings",
+    "settingsDesc": "Manage your profile and account preferences"
+  },
   "legal": {
     "backHome": "Back to Home",
     "lastUpdated": "Last updated: October 2026",

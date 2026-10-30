@@ -5,9 +5,10 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { AccountService } from "../../../core/services/account.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { TranslocoService } from "@jsverse/transloco";
+import { RouterLink } from "@angular/router";
 
 @Component({
-  imports: [MatIcon, TranslocoPipe],
+  imports: [MatIcon, TranslocoPipe, RouterLink],
   selector: "app-user-menu",
   styleUrl: "./user-menu.css",
   templateUrl: "./user-menu.html",

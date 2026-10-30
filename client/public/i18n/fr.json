@@ -73,6 +73,13 @@
     "settings": "Paramètres",
     "logout": "Déconnexion"
   },
+  "profileMenu": {
+    "profile": "Profil",
+    "security": "Sécurité",
+    "addresses": "Adresses",
+    "settings": "Paramètres",
+    "settingsDesc": "Gérez votre profil et les préférences de votre compte"
+  },
   "legal": {
     "backHome": "Retour à l'accueil",
     "lastUpdated": "Dernière mise à jour : Octobre 2026",

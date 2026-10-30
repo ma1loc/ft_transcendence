@@ -1,0 +1,26 @@
+<!-- TODO: RM Hardcoded values -->
+
+<div class="settings-container">
+  <header class="settings-header">
+    <h1 class="title">{{"profileMenu.settings" | transloco}}</h1>
+    <p class="description">{{"profileMenu.settingsDesc" | transloco}}</p>
+  </header>
+  <div class="settings-body">
+    <nav class="settings-menu">
+      <ul>
+        <li>
+          <button routerLink="/account/settings/profile">{{"profileMenu.profile" | transloco }}</button>
+        </li>
+        <li>
+          <button>{{"profileMenu.security" | transloco }}</button>
+        </li>
+        <li>
+          <button>{{"profileMenu.addresses" | transloco }}</button>
+        </li>
+      </ul>
+    </nav>
+    <div class="settings-content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

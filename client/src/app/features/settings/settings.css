@@ -1,0 +1,42 @@
+@reference "#styles";
+
+.settings-container {
+  @apply bg-red-500/50 max-w-5xl h-fit p-5 flex flex-col gap-3;
+}
+
+.settings-header {
+  @apply bg-blue-500/50;
+}
+
+.title {
+  @apply font-bold text-2xl;
+}
+
+.description {
+  @apply opacity-75;
+}
+
+/* ------------------------------------------------- */
+
+.settings-body {
+  @apply flex w-[15rem] w-full h-fit gap-8
+   bg-green-500;
+}
+
+.settings-menu {
+  @apply bg-purple-500 min-w-72;
+}
+
+.settings-content {
+  @apply p-3 
+   bg-orange-500;
+}
+
+ul {
+  @apply flex flex-col gap-1.5;
+}
+
+/* RM-ME */
+button {
+  @apply bg-red-500;
+}

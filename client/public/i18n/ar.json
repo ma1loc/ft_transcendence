@@ -73,6 +73,13 @@
     "settings": "الإعدادات",
     "logout": "تسجيل الخروج"
   },
+  "profileMenu": {
+    "profile": "الملف الشخصي",
+    "security": "الأمان",
+    "addresses": "العناوين",
+    "settings": "الإعدادات",
+    "settingsDesc": "إدارة ملفك الشخصي وتفضيلات حسابك"
+  },
   "legal": {
     "backHome": "العودة إلى الرئيسية",
     "lastUpdated": "آخر تحديث: أكتوبر 2026",
