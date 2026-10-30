@@ -21,17 +21,25 @@ export class UserMenu {
   translocoService = inject(TranslocoService);
   confirmationDialogService = inject(ConfirmationDialogService);
 
-  dialogRequest: DialogRequest = {
-    title: "Logout?",
-    message: "Did you wanna logout!!!",
-    cancelButtonLabel: "no",
-    confirmButtonLabel: "yes",
-  };
-
   onLogout() {
     this.avatarService.avatarToggle();
 
-    this.confirmationDialogService.open(this.dialogRequest, (answer) => {
+    const dialogRequest: DialogRequest = {
+      title: this.translocoService.translate(
+        "userMenu.logoutConfirmation.title",
+      ),
+      message: this.translocoService.translate(
+        "userMenu.logoutConfirmation.message",
+      ),
+      cancelButtonLabel: this.translocoService.translate(
+        "userMenu.logoutConfirmation.cancel",
+      ),
+      confirmButtonLabel: this.translocoService.translate(
+        "userMenu.logoutConfirmation.confirm",
+      ),
+    };
+
+    this.confirmationDialogService.open(dialogRequest, (answer) => {
       if (answer) this.logout();
     });
   }
