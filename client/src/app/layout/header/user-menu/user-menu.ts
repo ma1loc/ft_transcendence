@@ -21,7 +21,6 @@ export class UserMenu {
   translocoService = inject(TranslocoService);
   confirmationDialogService = inject(ConfirmationDialogService);
 
-  // is i have to define the DialogRequest object here?
   dialogRequest: DialogRequest = {
     title: "Logout?",
     message: "Did you wanna logout!!!",
