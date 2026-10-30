@@ -71,7 +71,13 @@
   "userMenu": {
     "profile": "My profile",
     "settings": "Settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "logoutConfirmation": {
+      "title": "Log out?",
+      "message": "Are you sure you want to log out?",
+      "cancel": "Cancel",
+      "confirm": "Log out"
+    }
   },
   "legal": {
     "backHome": "Back to Home",
