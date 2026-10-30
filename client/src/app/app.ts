@@ -20,6 +20,9 @@ import { DialogHost } from "./shared/components/dialog-host/dialog-host";
   selector: "app-root",
   styleUrl: "./app.css",
   templateUrl: "./app.html",
+  host: {
+    class: "h-screen",
+  },
 })
 export class App {
   toastService = inject(ToastService);
