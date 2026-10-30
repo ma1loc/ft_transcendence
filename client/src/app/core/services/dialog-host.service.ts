@@ -1,4 +1,4 @@
-import { Service, signal, Type } from "@angular/core";
+import { Service, signal } from "@angular/core";
 import { Subject } from "rxjs";
 
 @Service()
@@ -16,13 +16,13 @@ export class DialogHostService {
   closed = this.closedSubject.asObservable();
 
   openDialog(component: any) {
-    console.log(component);
     this.component.set(component);
   }
 
   close() {
+    if (!this.component()) return;
+
     this.component.set(null);
-    
     this.closedSubject.next();
   }
 }
