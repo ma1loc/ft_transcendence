@@ -12,6 +12,9 @@ export class ConfirmationDialogService {
   open(dialog: DialogRequest, onAnswer: (answer: boolean) => void) {
     if (this.CurrentDialog()) return;
 
+    this.dialogHostService.closed.subscribe(() => {
+      this.close(false);
+    });
     this.dialogHostService.openDialog(ConfirmationDialog);
 
     this.onAnswer = onAnswer;

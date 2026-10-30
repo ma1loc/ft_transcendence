@@ -1,7 +1,7 @@
 @reference "#styles";
 
 .confirmation-dialog-container {
-  @apply flex justify-center items-center fixed inset-0 z-10;
+  @apply flex justify-center items-center inset-0 z-10;
 }
 
 .confirmation-dialog-card {
