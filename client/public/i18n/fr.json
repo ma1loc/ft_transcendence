@@ -71,7 +71,13 @@
   "userMenu": {
     "profile": "Mon profil",
     "settings": "Paramètres",
-    "logout": "Déconnexion"
+    "logout": "Déconnexion",
+    "logoutConfirmation": {
+      "title": "Se déconnecter ?",
+      "message": "Voulez-vous vraiment vous déconnecter ?",
+      "cancel": "Annuler",
+      "confirm": "Se déconnecter"
+    }
   },
   "legal": {
     "backHome": "Retour à l'accueil",
