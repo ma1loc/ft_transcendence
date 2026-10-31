@@ -1,16 +1,9 @@
 @reference "#styles";
 
-.confirmation-dialog-container {
-  @apply flex justify-center items-center fixed inset-0 z-10;
-}
 
 .confirmation-dialog-card {
-  @apply rounded-lg p-4 border border-gray-500 border-s-8
-   border-s-(--primary-color-light) bg-white;
-
-  @variant dark {
-    @apply border-s-(--primary-color-dark) bg-black;
-  }
+  @apply rounded-lg p-4 border border-outline-variant border-s-8
+   border-s-primary bg-surface-container;
 
   @variant sm {
     @apply w-[30rem];

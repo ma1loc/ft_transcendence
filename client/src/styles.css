@@ -4,18 +4,53 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --primary-color-dark: #f2894f;
-  --primary-color-light: #c2562b;
+/* Theme variables (light). Components take every color from here. */
+@theme static {
+  --font-sans: Roboto, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-surface: #fef8fc;
+  --color-on-surface: #1d1b1e;
+  --color-surface-container: #ffffff;
+  --color-muted: #71717a;
+  --color-outline: #7b757f;
+  --color-outline-variant: #cbc4cf;
+  --color-primary: #bd5329;
+  --color-on-primary: #ffffff;
+  --color-error: #ba1a1a;
+  --color-success: #15803d;
+}
+
+@layer base {
+  /* Same variables, dark values */
+  .dark {
+    --color-surface: #151316;
+    --color-on-surface: #e6e1e6;
+    --color-surface-container: #211f22;
+    --color-muted: #a1a1aa;
+    --color-outline: #958e99;
+    --color-outline-variant: #49454e;
+    --color-primary: #f2894f;
+    --color-on-primary: #000000;
+    --color-error: #ffb4ab;
+    --color-success: #4ade80;
+  }
+
+  html {
+    @apply scheme-light dark:scheme-dark;
+  }
+
+  body {
+    @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
+  }
 }
 
 .ErrorMsg {
-  @apply text-xs text-red-500;
+  @apply text-xs text-error;
 }
 
 /* Paginator: one row from 640px, two full-width rows on phones */
 .mat-mdc-paginator {
-  @apply border-t border-gray-500/65 pt-2;
+  @apply border-t border-outline-variant pt-2;
 
   .mat-mdc-paginator-container {
     @apply max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:px-0 max-sm:py-2;
