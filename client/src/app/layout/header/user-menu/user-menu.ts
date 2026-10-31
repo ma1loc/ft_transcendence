@@ -1,15 +1,15 @@
 import { Component, inject } from "@angular/core";
 import { AvatarService } from "../../../core/services/avatar.service";
-import { MatIcon } from "@angular/material/icon";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { AccountService } from "../../../core/services/account.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { TranslocoService } from "@jsverse/transloco";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
+import { Icon } from "../../../shared/components/icon/icon";
 
 @Component({
-  imports: [MatIcon, TranslocoPipe],
+  imports: [TranslocoPipe, Icon],
   selector: "app-user-menu",
   styleUrl: "./user-menu.css",
   templateUrl: "./user-menu.html",

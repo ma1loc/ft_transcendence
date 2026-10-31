@@ -40,6 +40,7 @@
   }
 
   body {
+    --icon-size: 1.5rem;
     @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
   }
 }

@@ -11,10 +11,6 @@
    /* bg-blue-300; */;
 }
 
-button {
-  @apply px-4 border shadow-lg min-h-10 h-auto py-2;
-}
-
 /* OAuth login style */
 
 .loginWithOAuth {

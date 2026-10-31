@@ -1,7 +1,7 @@
 @reference "#styles";
 
 .toast-container {
-  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30;
+  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30 bg-surface-container shadow-lg;
 }
 
 .toast {

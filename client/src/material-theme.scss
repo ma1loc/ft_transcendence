@@ -32,24 +32,6 @@ $theme-bridge: (
     )
   );
 
-  @include mat.button-overrides(
-    (
-      // > Same height for every text button
-      filled-container-height: 2.75rem,
-      outlined-container-height: 2.75rem,
-      protected-container-height: 2.75rem,
-      text-container-height: 2.75rem,
-      tonal-container-height: 2.75rem,
-
-      // > Border Radius
-      outlined-container-shape: 0.375rem,
-      outlined-label-text-color: var(--mat-sys-on-surface),
-      // > Hover color
-      outlined-state-layer-color: var(--mat-sys-on-surface),
-      // 3. on click:
-      outlined-ripple-color: #F2894F
-    )
-  );
 
   @include mat.paginator-overrides(
     (
@@ -60,14 +42,6 @@ $theme-bridge: (
     )
   );
 
-  // Keep the text of every Material button on one line
-  .mat-mdc-button-base {
-    white-space: nowrap;
-  
-    .mdc-button__label {
-      white-space: nowrap;
-    }
-  }
 
 
 }

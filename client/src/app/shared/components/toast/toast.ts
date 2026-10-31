@@ -1,9 +1,9 @@
 import { Component, inject } from "@angular/core";
-import { MatIcon } from "@angular/material/icon";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { Icon } from "../icon/icon";
 
 @Component({
-  imports: [MatIcon],
+  imports: [Icon],
   selector: "app-toast",
   styleUrl: "./toast.css",
   templateUrl: "./toast.html",

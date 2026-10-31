@@ -11,8 +11,8 @@
     /></a>
 
     <!-- Menu -->
-    <button matIconButton class="menu-btn" (click)="sidenav.toggle()">
-      <mat-icon>menu</mat-icon>
+    <button class="menu-btn" (click)="sidenav.toggle()">
+      <app-icon name="menu"/>
     </button>
 
     <mat-sidenav-container
@@ -23,8 +23,8 @@
       <mat-sidenav #sidenav mode="over" class="sidenav">
         <div class="sidenav-header">
           <span class="sidenav-title">SouqCraft</span>
-          <button matIconButton (click)="sidenav.close()">
-            <mat-icon>close</mat-icon>
+          <button (click)="sidenav.close()">
+            <app-icon name="close"/>
           </button>
         </div>
 
@@ -45,21 +45,15 @@
           <div class="sidenav-actions">
             <!-- cart -->
             <button
-              matIconButton
               aria-label="Shopping cart"
               routerLink="/checkout"
             >
-              <mat-icon
-                class="cart-icon"
-                [matBadge]="getUICartProductNum"
-                aria-hidden="false"
-                fontIcon="shopping_cart"
-              ></mat-icon>
+              <app-icon name="shopping_cart"/>
             </button>
 
             <!-- language -->
-            <button matIconButton [matMenuTriggerFor]="Menu">
-              <mat-icon> language </mat-icon>
+            <button [matMenuTriggerFor]="Menu">
+              <app-icon name="language"/>
             </button>
             <mat-menu #Menu="matMenu">
               <button
@@ -83,10 +77,8 @@
             </mat-menu>
 
             <!-- theme -->
-            <button matIconButton (click)="themeToggleService.toggle()">
-              <mat-icon>
-                {{ this.themeToggleService.theme ? 'dark_mode' : 'light_mode' }}
-              </mat-icon>
+            <button (click)="themeToggleService.toggle()">
+              <app-icon [name]="this.themeToggleService.theme ? 'dark_mode' : 'light_mode'"/>
             </button>
           </div>
 
@@ -114,15 +106,13 @@
     <!-- login/sign-in using materils -->
     <div class="nav-actions">
       <!-- theme -->
-      <button matIconButton (click)="themeToggleService.toggle()">
-        <mat-icon>
-          {{ this.themeToggleService.theme ? 'dark_mode' : 'light_mode' }}
-        </mat-icon>
+      <button (click)="themeToggleService.toggle()">
+        <app-icon [name]="this.themeToggleService.theme ? 'dark_mode' : 'light_mode'"/>
       </button>
 
       <!-- language -->
-      <button matIconButton [matMenuTriggerFor]="Menu">
-        <mat-icon> language </mat-icon>
+      <button [matMenuTriggerFor]="Menu">
+        <app-icon name="language"/>
       </button>
 
       <mat-menu #Menu="matMenu">
@@ -138,24 +128,19 @@
       </mat-menu>
 
       <!-- cart -->
-      <button matIconButton aria-label="Shopping cart" routerLink="/checkout">
-        <mat-icon
-          class="cart-icon"
-          [matBadge]="getUICartProductNum"
-          aria-hidden="true"
-          fontIcon="shopping_cart"
-        ></mat-icon>
+      <button aria-label="Shopping cart" routerLink="/checkout">
+        <app-icon name="shopping_cart"/>
       </button>
 
       <div class="separator"></div>
 
       @if (!this.currentUser.currentUser()) {
-      <button matButton="outlined" routerLink="/account/login">
+      <a appButton routerLink="/account/login">
         {{ 'nav.login' | transloco }}
-      </button>
-      <button matButton="outlined" routerLink="/account/register">
+      </a>
+      <a appButton routerLink="/account/register">
         {{ 'nav.register' | transloco }}
-      </button>
+      </a>
       } @else {
       <!-- new div -->
       <div class="relative">
@@ -163,9 +148,9 @@
           <!-- TODO: Avatar name hardcoded -->
           <div class="user-avatar">{{avatarService.getUserAvatar}}</div>
           @if (this.avatarService.getAvatarStat) {
-          <mat-icon> arrow_drop_down </mat-icon>
+          <app-icon name="arrow_drop_down" />
           } @else {
-          <mat-icon> arrow_drop_up </mat-icon>
+          <app-icon name="arrow_drop_up" />
           }
         </button>
         @if (this.avatarService.getAvatarStat) {

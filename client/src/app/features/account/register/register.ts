@@ -8,15 +8,15 @@ import {
   Validators,
 } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
-import { MatButtonModule } from "@angular/material/button";
 import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
+import { Button } from "../../../shared/components/button/button";
 
 @Component({
   imports: [
     TranslocoPipe,
-    MatButtonModule,
     RouterLink,
+    Button,
     FormsModule,
     ReactiveFormsModule,
   ],

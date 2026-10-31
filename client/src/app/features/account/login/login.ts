@@ -1,6 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { MatButtonModule } from "@angular/material/button";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
@@ -11,9 +10,10 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
+import { Button } from "../../../shared/components/button/button";
 
 @Component({
-  imports: [TranslocoPipe, MatButtonModule, RouterLink, ReactiveFormsModule],
+  imports: [TranslocoPipe, RouterLink, ReactiveFormsModule, Button],
   selector: "app-login",
   styleUrl: "./login.css",
   templateUrl: "./login.html",

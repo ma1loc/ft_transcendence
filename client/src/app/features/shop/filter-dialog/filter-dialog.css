@@ -17,7 +17,7 @@ button {
 }
 
 h3 {
-    @apply text-2xl mb-2 mx-auto;
+    @apply text-2xl mb-2  inline-block;
 }
 
 h4 {

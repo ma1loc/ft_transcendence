@@ -5,7 +5,7 @@
   <div class="loginWithOAuth">
     <p class="OAuth">
       <button
-        matButton="outlined"
+        appButton
         type="button"
         (click)="this.account.onGoogleSignIn()"
       >
@@ -76,14 +76,14 @@
     </div>
     }
 
-    <button matButton="outlined" type="submit">
+    <button appButton type="submit">
       {{ "auth.registerNow" | transloco }}
     </button>
 
     <hr class="separator" />
 
-    <button routerLink="/account/login" matButton="outlined" type="button">
+    <a routerLink="/account/login" appButton>
       {{ "nav.BackTologin" | transloco }}
-    </button>
+    </a>
   </form>
 </div>
