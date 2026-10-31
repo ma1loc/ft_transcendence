@@ -10,6 +10,7 @@ import { AvatarService } from "../../core/services/avatar.service";
 import { UserMenu } from "./user-menu/user-menu";
 import { Icon } from "../../shared/components/icon/icon";
 import { Button } from "../../shared/components/button/button";
+import { IconButton } from "../../shared/components/icon-button/icon-button";
 
 @Component({
   imports: [
@@ -19,7 +20,8 @@ import { Button } from "../../shared/components/button/button";
     MatSidenavModule,
     UserMenu,
     Icon,
-    Button
+    Button,
+    IconButton
 ],
 
   selector: "app-header",

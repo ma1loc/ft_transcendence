@@ -3,11 +3,11 @@
   <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>
 
   <div class="buttons">
-    <button (click)="this.CurrentDialog.close(false)">
+    <button appButton (click)="this.CurrentDialog.close(false)">
       <app-icon name="cancel"/>
       {{CurrentDialog.CurrentDialog()?.cancelButtonLabel}}
     </button>
-    <button (click)="this.CurrentDialog.close(true)">
+    <button appButton (click)="this.CurrentDialog.close(true)">
       <app-icon name="check_circle"/>
       {{CurrentDialog.CurrentDialog()?.confirmButtonLabel}}
     </button>

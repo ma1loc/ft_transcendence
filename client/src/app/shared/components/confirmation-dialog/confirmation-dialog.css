@@ -27,7 +27,3 @@
   @apply flex justify-end my-2 gap-8;
 }
 
-/* RM-ME: HARD-CODED BUTTONS STYLE */
-.buttons button {
-	@apply border p-2
-}

@@ -3,7 +3,7 @@
   <div class="toast toast-success">
     <app-icon class="icon" name="check_circle"/>
     <p class="msg">{{toastService.getToastMassage}}</p>
-    <button (click)="closeToastEvent()">
+    <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
       <app-icon name="close"/>
     </button>
   </div>
@@ -11,7 +11,7 @@
   <div class="toast toast-info">
     <app-icon class="icon" name="privacy_tip"/>
     <p class="msg">{{toastService.getToastMassage}}</p>
-    <button (click)="closeToastEvent()">
+    <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
       <app-icon name="close"/>
     </button>
   </div>
@@ -19,7 +19,7 @@
   <div class="toast toast-warning">
     <app-icon class="icon" name="error"/>
     <p class="msg">{{toastService.getToastMassage}}</p>
-    <button (click)="closeToastEvent()">
+    <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
       <app-icon name="close"/>
     </button>
   </div>
@@ -27,7 +27,7 @@
   <div class="toast toast-error">
     <app-icon class="icon" name="cancel"/>
     <p class="msg">{{toastService.getToastMassage}}</p>
-    <button (click)="closeToastEvent()">
+    <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
       <app-icon name="close"/>
     </button>
   </div>

@@ -21,18 +21,6 @@ $theme-bridge: (
 
 // Customize the entire app. Change :root to your selector if you want to scope the styles.
 :root {
-  @include mat.badge-overrides(
-    (
-      //   background-color: #64748b,
-      // > define width/height
-      container-size: 1.25rem,
-      // > define height number to center based on it
-      line-height: 1.25rem,
-      text-size: 0.8125rem
-    )
-  );
-
-
   @include mat.paginator-overrides(
     (
       container-text-size: var(--mat-sys-body-medium-size),
@@ -41,9 +29,6 @@ $theme-bridge: (
       page-size-select-width: 5.5rem,
     )
   );
-
-
-
 }
 
 html {

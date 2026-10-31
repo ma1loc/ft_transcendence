@@ -11,3 +11,7 @@
 :host(.filled) {
   @apply border-transparent bg-primary text-on-primary hover:bg-primary/90;
 }
+
+:host(.none) {
+  @apply border-none text-lg;
+}
