@@ -7,14 +7,12 @@ main {
 section {
     @apply flex gap-4 sm:gap-4 flex-col sm:flex-row overflow-auto max-h-[calc(100dvh-15rem)] max-w-[calc(100dvw-4rem)] w-72;
 
-    div {
-        @apply sm:w-1/2 flex flex-col gap-2;
+    > div {
+        @apply sm:w-1/2 flex flex-col gap-3;
     }
 }
 
-.list {
-    @apply flex flex-col gap-5;
-}
+
 
 button {
     @apply self-end;

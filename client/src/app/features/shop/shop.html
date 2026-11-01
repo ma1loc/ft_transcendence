@@ -3,67 +3,51 @@
     <form (ngSubmit)="onSearchChange()">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'shop.search' | transloco }}</mat-label>
-        <input
-          type="search"
-          matInput
-          [placeholder]="'shop.search' | transloco"
-          name="search"
-          [(ngModel)]="shopParams.search"
-        />
+        <input type="search" matInput [placeholder]="'shop.search' | transloco" name="search"
+          [(ngModel)]="shopParams.search" />
       </mat-form-field>
     </form>
 
     <div>
       <button appButton (click)="openFiltersDialog()">
-        <app-icon name="filter_list"/>
+        <app-icon name="filter_list" />
         {{ 'shop.filters' | transloco }}
       </button>
 
       <button appButton [matMenuTriggerFor]="sortMenu">
-        <app-icon name="swap_vert"/>
+        <app-icon name="swap_vert" />
         {{ 'shop.sort' | transloco }}
       </button>
     </div>
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
     @if (shopService.productList().length === 0) {
-      <div> 
-        <h3>{{ 'shop.noProducts' | transloco }}</h3>
-        <p>{{ 'shop.noProductsDesc' | transloco }}</p>
-        <button appButton (click)="resetFilters()">
-          {{ 'shop.resetFilters' | transloco }}
-        </button>
-      </div>
+    <div>
+      <h3>{{ 'shop.noProducts' | transloco }}</h3>
+      <p>{{ 'shop.noProductsDesc' | transloco }}</p>
+      <button appButton (click)="resetFilters()">
+        {{ 'shop.resetFilters' | transloco }}
+      </button>
+    </div>
     }
     @for (product of shopService.productList(); track product.id) {
-      <app-product-item [product]="product" />
+    <app-product-item [product]="product" />
     }
   </div>
-  <mat-paginator
-    (page)="handlePageEvent($event)"
-    [length]="shopService.productsCount()"
-    [pageSizeOptions]="[8,12,16,24]"
-    [showFirstLastButtons]="false"
-    [pageIndex]="shopParams.pageIndex()"
-    [pageSize]="shopParams.pageSize"
-  >
+  <mat-paginator (page)="handlePageEvent($event)" [length]="shopService.productsCount()"
+    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopParams.pageIndex()"
+    [pageSize]="shopParams.pageSize">
   </mat-paginator>
 
-  <mat-menu #sortMenu="matMenu" >
-    <mat-selection-list
-      [multiple]="false"
-      (selectionChange)="onSortChange($event)"
-    >
-      @for(sort of sortOptions; track $index) {
-      <mat-list-option
-        [value]="sort.value"
-        [selected]="shopParams.sort === sort.value"
-
-      >
+  <mat-menu #sortMenu="matMenu">
+    <div class="surface-container p-4" role="radiogroup" aria-label="{{ 'shop.sort' | transloco }}">
+      @for (sort of sortOptions; track sort.value) {
+      <label class="radio-row">
+        <input type="radio" appRadio name="sort" [value]="sort.value" [(ngModel)]="shopParams.sort" (ngModelChange)="onSortChange()" />
         {{ sort.name | transloco }}
-      </mat-list-option>
+      </label>
       }
-    </mat-selection-list>
+    </div>
   </mat-menu>
-  
+
 </main>

@@ -105,11 +105,17 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
   }
 }
 
-.app-checkbox {
+.app-checkbox,
+.app-radio {
   @apply size-4.5 shrink-0 cursor-pointer accent-primary
   disabled:cursor-not-allowed disabled:opacity-50;
 }
 
-.check-row {
+.check-row,
+.radio-row {
   @apply flex items-center gap-2 cursor-pointer text-base;
+}
+
+.surface-container {
+  @apply bg-surface-container text-on-surface flex flex-col gap-5 rounded-lg;
 }

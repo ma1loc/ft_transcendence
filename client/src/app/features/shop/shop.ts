@@ -3,7 +3,6 @@ import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
-import { MatSelectionList, MatListOption, MatSelectionListChange } from '@angular/material/list';
 import { ShopParams } from '../../shared/models/shopParms';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -13,14 +12,13 @@ import { languageService } from '../../core/services/language.service';
 import { DialogHostService } from '../../core/services/dialog-host.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { Button } from '../../shared/components/button/button';
+import { Radio } from '../../shared/directives/radio';
 
 @Component({
   imports: [
     ProductItem,
     MatMenuTrigger,
     MatMenu,
-    MatSelectionList,
-    MatListOption,
     MatPaginator,
     TranslocoPipe,
     MatInput,
@@ -29,7 +27,8 @@ import { Button } from '../../shared/components/button/button';
     FormsModule,
     ReactiveFormsModule,
     Icon,
-    Button
+    Button,
+    Radio
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",
@@ -59,14 +58,6 @@ export class Shop implements OnInit {
     this.shopService.getProducts(this.shopParams);
   }
 
-  onSortChange(event: MatSelectionListChange) {
-    const selectedOption = event.options[0];
-    if (selectedOption) {
-      this.shopParams.sort = selectedOption.value;
-      this.shopService.getProducts(this.shopParams);
-    }
-  }
-
   handlePageEvent(event: PageEvent) {
     this.shopParams.pageSize = event.pageSize;
     this.shopParams.pageIndex.set(event.pageIndex);
@@ -80,5 +71,10 @@ export class Shop implements OnInit {
 
   openFiltersDialog() {
     this.dialogService.openDialog(FilterDialog);
+  }
+
+  onSortChange() {
+    this.shopParams.pageIndex.set(0);
+    this.shopService.getProducts(this.shopParams);
   }
 }
