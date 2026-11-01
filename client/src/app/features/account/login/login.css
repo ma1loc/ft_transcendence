@@ -21,20 +21,12 @@
   @apply h-5 w-5 rounded-full inline mx-2;
 }
 
-.loginFrom {
+.loginForm {
   @apply flex w-full flex-col gap-3;
-}
-
-.loginFrom input {
-  @apply rounded-md bg-transparent py-2 px-4 border border-outline shadow-md;
 }
 
 hr {
   @apply mx-auto;
-}
-
-.loginFrom input.ng-touched.ng-invalid.ng-dirty {
-  @apply border-error bg-error/20;
 }
 
 .separator {
