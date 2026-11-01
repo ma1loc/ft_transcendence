@@ -1,9 +1,8 @@
 @reference "#styles";
 
-
 .confirmation-dialog-card {
-  @apply rounded-lg p-4 border border-outline-variant border-s-8
-   border-s-primary bg-surface-container;
+@apply rounded-e-lg p-4 border border-outline-variant border-s-8
+  border-s-primary bg-surface-container;
 
   @variant sm {
     @apply w-[30rem];
