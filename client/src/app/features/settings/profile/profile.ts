@@ -1,7 +1,8 @@
 import { Component } from "@angular/core";
+import { Button } from "../../../shared/components/button/button";
 
 @Component({
-  imports: [],
+  imports: [Button],
   selector: "app-profile",
   styleUrl: "./profile.css",
   templateUrl: "./profile.html",

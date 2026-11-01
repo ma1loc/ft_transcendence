@@ -1,4 +1,3 @@
-<!-- TODO: RM Hardcoded values -->
 
 <div class="settings-container">
   <header class="settings-header">
@@ -9,13 +8,24 @@
     <nav class="settings-menu">
       <ul>
         <li>
-          <button routerLink="/account/settings/profile">{{"profileMenu.profile" | transloco }}</button>
+          <button
+		  	appButton="outlined"
+            class="settings-menu-button"
+            routerLink="/account/settings/profile"
+          >
+            <app-icon name="person" />
+            {{"profileMenu.profile" | transloco }}
+          </button>
         </li>
         <li>
-          <button>{{"profileMenu.security" | transloco }}</button>
+          <button class="settings-menu-button" appButton>
+            {{"profileMenu.security" | transloco }}
+          </button>
         </li>
         <li>
-          <button>{{"profileMenu.addresses" | transloco }}</button>
+          <button class="settings-menu-button" appButton>
+            {{"profileMenu.addresses" | transloco }}
+          </button>
         </li>
       </ul>
     </nav>

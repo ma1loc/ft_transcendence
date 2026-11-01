@@ -1,9 +1,26 @@
 @reference "#styles";
 
 .profile-card {
-    @apply flex flex-col gap-5;
+  @apply flex flex-col gap-5;
 }
 
 .title {
   @apply font-bold text-2xl;
+}
+
+/* TODO: HARDCODED */
+.avatar {
+  @apply w-32 h-32 bg-primary;
+}
+
+.profile-avatar {
+  @apply flex items-center gap-8;
+}
+
+.avatar-rm {
+  @apply bg-red-500;
+}
+
+button {
+  @apply border-outline/30;
 }
