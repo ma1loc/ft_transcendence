@@ -104,3 +104,12 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
     @apply max-sm:order-2;
   }
 }
+
+.app-checkbox {
+  @apply size-4.5 shrink-0 cursor-pointer accent-primary
+  disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.check-row {
+  @apply flex items-center gap-2 cursor-pointer text-base;
+}
