@@ -1,0 +1,5 @@
+@reference "#styles";
+
+:host {
+  @apply inline-block size-(--icon-size) shrink-0 align-middle bg-current mask-contain mask-center mask-no-repeat;
+}

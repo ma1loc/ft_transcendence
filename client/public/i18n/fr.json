@@ -7,7 +7,11 @@
     "login": "Connexion",
     "BackTologin": "Retour à la connexion",
     "register": "Inscription",
-    "cart": "Panier"
+    "cart": "Panier",
+    "menu": "Menu",
+    "close": "Fermer",
+    "language": "Sélection de la langue",
+    "theme": "Changer de thème"
   },
   "shop": {
     "addToCart": "Ajouter au panier",
@@ -71,7 +75,13 @@
   "userMenu": {
     "profile": "Mon profil",
     "settings": "Paramètres",
-    "logout": "Déconnexion"
+    "logout": "Déconnexion",
+    "logoutConfirmation": {
+      "title": "Se déconnecter ?",
+      "message": "Voulez-vous vraiment vous déconnecter ?",
+      "cancel": "Annuler",
+      "confirm": "Se déconnecter"
+    }
   },
   "profileMenu": {
     "profile": "Profil",
@@ -230,5 +240,8 @@
     "s12_p1": "Nous pouvons mettre à jour ces Conditions. La date de 'Dernière mise à jour' sera révisée en conséquence. L'utilisation continue de SouqCraft après modification vaut acceptation.",
     "s13_title": "13. Nous contacter",
     "s13_p1": "Pour toute question ou signalement concernant ces Conditions d'utilisation, contactez-nous à legal@souqcraft.local ou via la page Contact de la plateforme."
+  },
+  "toast": {
+    "close": "Fermer"
   }
 }

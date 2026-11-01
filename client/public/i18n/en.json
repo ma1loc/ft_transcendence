@@ -7,7 +7,11 @@
     "login": "Login",
     "BackTologin": "Back to login",
     "register": "Registration",
-    "cart": "Shopping cart"
+    "cart": "Shopping cart",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language selection",
+    "theme": "Theme toggle"
   },
   "shop": {
     "addToCart": "Add to cart",
@@ -71,7 +75,13 @@
   "userMenu": {
     "profile": "My profile",
     "settings": "Settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "logoutConfirmation": {
+      "title": "Log out?",
+      "message": "Are you sure you want to log out?",
+      "cancel": "Cancel",
+      "confirm": "Log out"
+    }
   },
   "profileMenu": {
     "profile": "Profile",
@@ -230,5 +240,8 @@
     "s12_p1": "We may update these Terms from time to time. When changes occur, the 'Last Updated' date will be revised accordingly. Continued access or use of SouqCraft after modifications constitutes acceptance of the revised Terms.",
     "s13_title": "13. Contact Us",
     "s13_p1": "If you have questions, inquiries, or reports concerning these Terms of Service, contact us at legal@souqcraft.local or via the platform's Contact page."
+  },
+  "toast": {
+    "close": "Close"
   }
 }

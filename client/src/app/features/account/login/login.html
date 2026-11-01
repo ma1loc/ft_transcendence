@@ -4,7 +4,7 @@
   <div class="loginWithOAuth">
     <p class="OAuth">
       <button
-        matButton="outlined"
+        appButton
         type="button"
         (click)="this.account.onGoogleSignIn()"
       >
@@ -25,7 +25,7 @@
   <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
     <input
       formControlName="email"
-      aria-label="{{ 'auth.email' | transloco }}"
+      attr.aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
       type="email"
     />
@@ -37,7 +37,7 @@
 
     <input
       formControlName="password"
-      aria-label="{{ 'auth.password' | transloco }}"
+      attr.aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
       type="password"
     />
@@ -47,7 +47,7 @@
     >
     }
 
-    <button matButton="outlined" type="submit">
+    <button appButton type="submit">
       {{ "auth.signIn" | transloco }}
     </button>
 
@@ -58,8 +58,8 @@
     }
     <hr class="separator" />
 
-    <button routerLink="/account/register" matButton="outlined" type="button">
+    <a routerLink="/account/register" appButton>
       {{ "auth.createAccount" | transloco }}
-    </button>
+    </a>
   </form>
 </div>

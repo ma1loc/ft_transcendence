@@ -1,8 +1,7 @@
 @reference "#styles";
 
 .user-menu-container {
-  @apply min-w-60 p-2 rounded-lg border border-gray-700/40 dark:border-zinc-500/40 dark:bg-zinc-900
-  bg-white;
+  @apply min-w-60 p-2 rounded-lg  border border-outline-variant bg-surface-container;
 }
 
 .user-card-info {
@@ -11,8 +10,7 @@
 
 .menu-avatar {
   @apply w-10 h-10 flex justify-center items-center
-  bg-(--primary-color-light) dark:bg-(--primary-color-dark)
-  dark:text-black text-white rounded-full;
+  rounded-full bg-primary text-on-primary;
 }
 
 .user-menu-nav {
@@ -28,22 +26,17 @@
 }
 
 .menu-button {
-  @apply flex items-center gap-2 rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10;
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-2 rounded-lg p-2 hover:bg-on-surface/8;
 }
 
 .menu-button p {
 	@apply text-xs font-sans
 }
 
-.mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-}
-
 
 .uniforme-icon {
-  @apply text-zinc-500 dark:text-zinc-400;
+  @apply text-muted;
 }
 
 .separator {
@@ -51,5 +44,5 @@
 }
 
 .logout {
-  @apply text-red-500;
+  @apply text-error;
 }
