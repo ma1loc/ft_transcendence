@@ -18,7 +18,27 @@
   --color-on-primary: #ffffff;
   --color-error: #ba1a1a;
   --color-success: #15803d;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+  --color-info-container: #dbeafe;
+  --color-on-info-container: #1e3a8a;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+  --color-info: #1D4ED8;
+  --color-warning: #A15C01;
+
 }
+
+
+/*
+info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
+| `success-container` / `on-success-container` | `#dcfce7` / `#14532d` | `#14532d` / `#dcfce7` |
+| `info-container` / `on-info-container` | `#dbeafe` / `#1e3a8a` | `#1e3a8a` / `#dbeafe` |
+| `warning-container` / `on-warning-container` | `#fef3c7` / `#78350f` | `#78350f` / `#fef3c7` |
+| `error-container` / `on-error-container` | `#ffdad6` / `#410002` | `#93000a` / `#ffdad6
+*/
 
 @layer base {
   /* Same variables, dark values */
@@ -33,6 +53,16 @@
     --color-on-primary: #000000;
     --color-error: #ffb4ab;
     --color-success: #4ade80;
+    --color-success-container: #14532d;
+    --color-on-success-container: #dcfce7;
+    --color-info-container: #1e3a8a;
+    --color-on-info-container: #dbeafe;
+    --color-warning-container: #78350f;
+    --color-on-warning-container: #fef3c7;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+    --color-info: #60A5FA;
+    --color-warning: #FBBF24;
   }
 
   html {
@@ -40,6 +70,7 @@
   }
 
   body {
+    --icon-size: 1.5rem;
     @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
   }
 }

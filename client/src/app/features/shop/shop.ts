@@ -1,9 +1,6 @@
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
-import { MatIcon } from '@angular/material/icon';
-import { MatAnchor } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { FilterDialog } from './filter-dialog/filter-dialog';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatSelectionList, MatListOption, MatSelectionListChange } from '@angular/material/list';
@@ -14,12 +11,12 @@ import { MatInput, MatFormField, MatLabel } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { languageService } from '../../core/services/language.service';
 import { DialogHostService } from '../../core/services/dialog-host.service';
+import { Icon } from '../../shared/components/icon/icon';
+import { Button } from '../../shared/components/button/button';
 
 @Component({
   imports: [
     ProductItem,
-    MatIcon,
-    MatAnchor,
     MatMenuTrigger,
     MatMenu,
     MatSelectionList,
@@ -30,7 +27,9 @@ import { DialogHostService } from '../../core/services/dialog-host.service';
     MatFormField,
     MatLabel,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    Icon,
+    Button
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",

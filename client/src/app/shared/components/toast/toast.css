@@ -1,7 +1,7 @@
 @reference "#styles";
 
 .toast-container {
-  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30;
+  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30 shadow-lg;
 }
 
 .toast {
@@ -9,29 +9,21 @@
 }
 
 .toast-success {
-  @apply bg-green-400 border-s-4 border-green-600;
+  @apply bg-success-container border-s-4 text-on-success-container border-success;
 }
 
 .toast-info {
-  @apply bg-blue-400 border-s-4 border-blue-600;
+  @apply bg-info-container border-s-4 text-on-info-container border-info;
 }
 
 .toast-warning {
-  @apply bg-yellow-400 border-s-4 border-yellow-600;
+  @apply bg-warning-container border-s-4 text-on-warning-container border-warning;
 }
 
 .toast-error {
-  @apply bg-error/20 border-s-4 border-error;
+  @apply bg-error-container border-s-4 text-on-error-container border-error;
 }
 
 .msg {
-  @apply max-w-52 text-black;
-}
-
-.icon {
-  @apply text-black;
-}
-
-button {
-  @apply flex flex-col text-black;
+  @apply max-w-52 ;
 }

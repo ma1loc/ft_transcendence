@@ -5,7 +5,7 @@
   <div class="loginWithOAuth">
     <p class="OAuth">
       <button
-        matButton="outlined"
+        appButton
         type="button"
         (click)="this.account.onGoogleSignIn()"
       >
@@ -27,7 +27,7 @@
       formControlName="firstName"
       id="firstName"
       type="text"
-      aria-label="{{ 'auth.firstName' | transloco }}"
+      attr.aria-label="{{ 'auth.firstName' | transloco }}"
       placeholder="{{ 'auth.firstName' | transloco }}"
     />
     @if (isFirstNameInvalid) {
@@ -39,7 +39,7 @@
     <input
       formControlName="lastName"
       type="text"
-      aria-label="{{ 'auth.lastName' | transloco }}"
+      attr.aria-label="{{ 'auth.lastName' | transloco }}"
       placeholder="{{ 'auth.lastName' | transloco }}"
     />
     @if (isLastNameInvalid) {
@@ -51,7 +51,7 @@
     <input
       formControlName="email"
       type="email"
-      aria-label="{{ 'auth.email' | transloco }}"
+      attr.aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
     />
     @if (isEmailInvalid) {
@@ -63,7 +63,7 @@
     <input
       formControlName="password"
       type="password"
-      aria-label="{{ 'auth.password' | transloco }}"
+      attr.aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
     />
     @if (isPasswordInvalid) {
@@ -76,14 +76,14 @@
     </div>
     }
 
-    <button matButton="outlined" type="submit">
+    <button appButton type="submit">
       {{ "auth.registerNow" | transloco }}
     </button>
 
     <hr class="separator" />
 
-    <button routerLink="/account/login" matButton="outlined" type="button">
+    <a routerLink="/account/login" appButton>
       {{ "nav.BackTologin" | transloco }}
-    </button>
+    </a>
   </form>
 </div>

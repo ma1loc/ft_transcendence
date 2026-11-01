@@ -26,17 +26,12 @@
 }
 
 .menu-button {
+  --icon-size: 1.25rem;
   @apply flex items-center gap-2 rounded-lg p-2 hover:bg-on-surface/8;
 }
 
 .menu-button p {
 	@apply text-xs font-sans
-}
-
-.mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
 }
 
 

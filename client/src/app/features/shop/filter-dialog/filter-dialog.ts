@@ -1,22 +1,21 @@
 import { Component, inject } from "@angular/core";
 import { MatDivider } from "@angular/material/divider";
-import { MatAnchor } from "@angular/material/button";
 import { MatSelectionList, MatListOption } from "@angular/material/list";
 import { ShopService } from "../../../core/services/shop.service";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormsModule } from "@angular/forms";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
+import { Button } from "../../../shared/components/button/button";
 
 @Component({
   imports: [
-    MatDivider, 
-    MatAnchor, 
-    MatSelectionList, 
-    MatListOption, 
+    MatDivider,
+    MatSelectionList,
+    MatListOption,
     FormsModule,
-    TranslocoPipe
-  ],
+    TranslocoPipe,
+    Button
+],
   selector: "app-filter-dialog",
   styleUrl: "./filter-dialog.css",
   templateUrl: "./filter-dialog.html",

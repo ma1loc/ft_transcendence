@@ -9,10 +9,6 @@
   @apply flex text-2xl font-bold w-fit mx-auto;
 }
 
-button {
-  @apply px-4 border shadow-lg min-h-10 h-auto py-2;
-}
-
 .loginWithOAuth {
   @apply flex flex-col w-full gap-2;
 }
