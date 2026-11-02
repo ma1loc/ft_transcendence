@@ -4,11 +4,7 @@
   <!-- > Login using OAuth -->
   <div class="loginWithOAuth">
     <p class="OAuth">
-      <button
-        appButton
-        type="button"
-        (click)="this.account.onGoogleSignIn()"
-      >
+      <button appButton type="button" (click)="this.account.onGoogleSignIn()">
         {{ "auth.registerWith" | transloco }} Google
         <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
       </button>
@@ -24,6 +20,7 @@
     (ngSubmit)="onBasicRegistration()"
   >
     <input
+      appInput
       formControlName="firstName"
       id="firstName"
       type="text"
@@ -37,6 +34,7 @@
     }
 
     <input
+      appInput
       formControlName="lastName"
       type="text"
       attr.aria-label="{{ 'auth.lastName' | transloco }}"
@@ -49,6 +47,7 @@
     }
 
     <input
+      appInput
       formControlName="email"
       type="email"
       attr.aria-label="{{ 'auth.email' | transloco }}"
@@ -61,6 +60,7 @@
     }
 
     <input
+      appInput
       formControlName="password"
       type="password"
       attr.aria-label="{{ 'auth.password' | transloco }}"

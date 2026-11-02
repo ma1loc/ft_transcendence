@@ -5,11 +5,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { IconButton } from "../icon-button/icon-button";
 
 @Component({
-  imports: [
-    Icon, 
-    TranslocoPipe,
-    IconButton
-  ],
+  imports: [Icon, TranslocoPipe, IconButton],
   selector: "app-toast",
   styleUrl: "./toast.css",
   templateUrl: "./toast.html",
@@ -19,6 +15,6 @@ export class Toast {
   toastTypes = toastTypes;
 
   closeToastEvent() {
-	  this.toastService.toggleToastEvent();
+    this.toastService.toggleToastEvent();
   }
 }

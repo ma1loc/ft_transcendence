@@ -11,6 +11,7 @@ import { Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Button } from "../../../shared/components/button/button";
+import { InputField } from "../../../shared/directives/input";
 
 @Component({
   imports: [
@@ -19,6 +20,7 @@ import { Button } from "../../../shared/components/button/button";
     Button,
     FormsModule,
     ReactiveFormsModule,
+    InputField,
   ],
   selector: "app-register",
   styleUrl: "./register.css",
