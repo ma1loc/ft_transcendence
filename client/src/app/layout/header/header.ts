@@ -21,7 +21,7 @@ import { IconButton } from "../../shared/components/icon-button/icon-button";
     UserMenu,
     Icon,
     Button,
-    IconButton
+    IconButton,
 ],
 
   selector: "app-header",

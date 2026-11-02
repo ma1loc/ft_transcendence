@@ -6,23 +6,42 @@
   <div class="profile-avatar">
     <div class="avatar">AVATAR LOGO</div>
     <div class="upload-section">
-      <button appButton>Upload photo</button>
-      <button class="avatar-rm" appButton>Remove</button>
+      <div>Profile photo</div>
+      <p class="upload-desc">JPG or PNG, max 2 MB</p>
+      <div class="buttons">
+        <button appButton="soft-outlines">Upload photo</button>
+        <button class="avatar-rm" appButton="soft-outlines">Remove</button>
+      </div>
     </div>
-    <p class="upload-desc">JPG or PNG, max 2 MB</p>
   </div>
 
-  <div>
-
   <div class="profile-details">
-	<form>
-		<input placeholder="A1">
+    <form class="profile-form">
+      <!-- TODO-KNOW: Input will be a grid based -->
+      <div class="field">
+        <label for="f-name">First name</label>
+        <input appInput id="f-name" />
+      </div>
 
-		<input placeholder="A2">
+      <div class="field">
+        <label for="l-name">Last name</label>
+        <input appInput id="l-name" />
+      </div>
 
-		<input placeholder="A3">
+      <div class="field">
+        <label for="username">Username</label>
+        <input appInput id="username" />
+      </div>
 
-		<input placeholder="A4">
-	</form>
+      <div class="field">
+        <label for="email">Email</label>
+        <input appInput id="email" type="email" />
+      </div>
+
+      <div class="form-buttons">
+        <button appButton="soft-outlines" type="button">Cancel</button>
+        <button appButton="filled" type="submit">Save changes</button>
+      </div>
+    </form>
   </div>
 </div>

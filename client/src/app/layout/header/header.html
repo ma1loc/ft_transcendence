@@ -8,10 +8,10 @@
     </a>
 
     <!-- Menu -->
-    <button 
-      appIconButton 
-      [attr.aria-label]="'nav.menu' | transloco" 
-      class="menu-btn" 
+    <button
+      appIconButton
+      [attr.aria-label]="'nav.menu' | transloco"
+      class="menu-btn"
       (click)="sidenav.toggle()">
       <app-icon name="menu" />
     </button>
@@ -35,10 +35,10 @@
 
           <div class="sidenav-actions">
             <!-- cart -->
-            <a 
-              appIconButton 
-              [badge]="getUICartProductNum" 
-              [attr.aria-label]="'nav.cart' | transloco" 
+            <a
+              appIconButton
+              [badge]="getUICartProductNum"
+              [attr.aria-label]="'nav.cart' | transloco"
               routerLink="/checkout">
               <app-icon name="shopping_cart" />
             </a>
@@ -107,8 +107,8 @@
       </mat-menu>
 
       <!-- cart -->
-      <a 
-        appIconButton 
+      <a
+        appIconButton
         [badge]="getUICartProductNum"
         [attr.aria-label]="'nav.cart' | transloco"
         routerLink="/checkout">

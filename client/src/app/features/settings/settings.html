@@ -1,4 +1,3 @@
-
 <div class="settings-container">
   <header class="settings-header">
     <h1 class="title">{{"profileMenu.settings" | transloco}}</h1>
@@ -8,24 +7,32 @@
     <nav class="settings-menu">
       <ul>
         <li>
-          <button
-		  	appButton="outlined"
+          <a
+            appButton="soft-outlines"
             class="settings-menu-button"
             routerLink="/account/settings/profile"
           >
             <app-icon name="person" />
             {{"profileMenu.profile" | transloco }}
-          </button>
+          </a>
         </li>
         <li>
-          <button class="settings-menu-button" appButton>
+          <a class="settings-menu-button" appButton="soft-outlines">
+            <app-icon name="settings" />
+            Preferences
+          </a>
+        </li>
+        <li>
+          <a class="settings-menu-button" appButton="soft-outlines">
+            <app-icon name="lock" />
             {{"profileMenu.security" | transloco }}
-          </button>
+          </a>
         </li>
         <li>
-          <button class="settings-menu-button" appButton>
-            {{"profileMenu.addresses" | transloco }}
-          </button>
+          <a class="settings-menu-button" appButton="soft-outlines">
+            <app-icon name="key" />
+            API keys
+          </a>
         </li>
       </ul>
     </nav>

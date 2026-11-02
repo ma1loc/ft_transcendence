@@ -9,17 +9,15 @@
 }
 
 .description {
-  @apply opacity-75;
+  @apply text-muted;
 }
 
 .settings-menu-button {
-  @apply w-full border-outline/30;
+  @apply w-full justify-start;
 }
 
-/* ------------------------------------------------- */
-
 .settings-body {
-  @apply flex w-[15rem] w-full h-fit gap-8;
+  @apply flex w-full h-fit gap-8;
 }
 
 .settings-menu {
