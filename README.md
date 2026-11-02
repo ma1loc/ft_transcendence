@@ -52,11 +52,72 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
 | `make env` | Copy `.env.example` to `.env` only when missing. |
 | `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make backup` | Back up the configured database and remove expired backups. |
+| `make backup-logs` | Show output from the backup container. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
 | `make re` | Fully reset local data/secrets and start again. |
 
 `make fclean` and `make re` delete local database and Redis data.
+They preserve the external `mssql-backups` volume.
+
+## Daily database backup
+
+See the [DevOps database backup guide](docs/DEVOPS_DATABASE_BACKUPS.md) for the
+file-by-file explanation, configuration, cleanup behavior, and test results.
+
+Start the application and its backup container:
+
+```sh
+make up
+```
+
+Configure these settings in `.env` (defaults are in `.env.example`):
+
+```dotenv
+DB_SERVER=mssql,1433
+DB_NAME=Ecommerce
+DB_USER=sa
+DB_SA_PASSWORD_FILE=/run/secrets/db_sa_password
+BACKUP_SCHEDULE="0 4 * * *"
+BACKUP_RETENTION_DAYS=7
+```
+
+`0 4 * * *` means **4 AM every day, Africa/Casablanca time**. Retention is
+the number of days to keep backups. The password is read from the secret file
+configured by `DB_SA_PASSWORD_FILE`. Run `make up` after changing these values.
+
+The `backup` service uses the `backup` target in `sqlServer/Dockerfile`.
+Its entrypoint passes the settings to cron, then keeps cron running with
+`cron -f`. No host cron job is needed.
+The container uses its own timezone data; a host with older timezone data may
+show a different time.
+
+Run a backup now or view the logs:
+
+```sh
+make backup
+make backup-logs
+```
+
+The shell script uses the configured connection, password secret, and database
+name to run `BACKUP DATABASE`. SQL Server writes the backup
+into the volume shared by both containers. The script contains no Docker
+commands; those are in the Makefile.
+
+`COPY_ONLY` keeps the normal backup base unchanged. `CHECKSUM` adds integrity
+checks. `sqlcmd -b` and `set -e` stop the script on failure.
+
+After a successful backup, the script deletes that database's backup files
+older than `BACKUP_RETENTION_DAYS`. If the backup fails, it keeps the old
+backups. The computer, SQL Server, and backup container must be running at 4 AM.
+
+Backups are stored in the external Docker volume `mssql-backups`, mounted at
+`/var/opt/mssql/backup`. Container replacement and project cleanup preserve it,
+including `docker compose down -v`. To deliberately delete backups, remove
+containers using the volume, then run `docker volume rm mssql-backups`.
+`docker volume prune -a` can also delete it when unused. Both volumes share the
+same host, so host/disk failure can still lose both.
 
 ## Repository layout
 

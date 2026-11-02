@@ -4,6 +4,7 @@ services:
     build:
       context: ./sqlServer
       dockerfile: Dockerfile
+      target: server
 
     container_name: mssql
 
@@ -21,6 +22,7 @@ services:
 
     volumes:
       - mssql-data:/var/opt/mssql
+      - mssql-backups:/var/opt/mssql/backup
 
     networks:
       - backend
@@ -37,6 +39,31 @@ services:
       timeout: 5s
       retries: 30
       start_period: 30s
+
+
+  backup:
+    build:
+      context: ./sqlServer
+      dockerfile: Dockerfile
+      target: backup
+
+    env_file:
+      - .env
+
+    secrets:
+      - db_sa_password
+
+    volumes:
+      - mssql-backups:/var/opt/mssql/backup
+
+    networks:
+      - backend
+
+    depends_on:
+      mssql:
+        condition: service_healthy
+
+    restart: unless-stopped
 
 
   redis:
@@ -216,5 +243,9 @@ secrets:
 
 volumes:
   mssql-data:
+  # External volumes survive even `docker compose down -v`.
+  mssql-backups:
+    name: mssql-backups
+    external: true
   redis-data:
   angular-assets:
