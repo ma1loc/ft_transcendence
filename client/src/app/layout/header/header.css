@@ -64,7 +64,7 @@
 }
 
 .avatar {
-  @apply flex items-center;
+  @apply flex items-center cursor-pointer;
 }
 
 .user-menu-position
