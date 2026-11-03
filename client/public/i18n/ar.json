@@ -86,9 +86,24 @@
   "profileMenu": {
     "profile": "الملف الشخصي",
     "security": "الأمان",
+    "preferences": "التفضيلات",
+    "apiKeys": "مفاتيح API",
     "addresses": "العناوين",
     "settings": "الإعدادات",
     "settingsDesc": "إدارة ملفك الشخصي وتفضيلات حسابك"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "photo": "صورة الملف الشخصي",
+    "photoHint": "JPG أو PNG، بحد أقصى 2 ميغابايت",
+    "uploadPhoto": "رفع صورة",
+    "removePhoto": "إزالة",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "username": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "cancel": "إلغاء",
+    "save": "حفظ التغييرات"
   },
   "legal": {
     "backHome": "العودة إلى الرئيسية",

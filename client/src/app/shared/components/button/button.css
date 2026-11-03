@@ -16,6 +16,6 @@
   @apply border-none text-lg;
 }
 
-:host(.soft-outlines) {
-	@apply border-outline-variant;
+:host(.soft) {
+  @apply border-outline-variant;
 }

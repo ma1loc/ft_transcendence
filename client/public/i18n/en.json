@@ -86,9 +86,24 @@
   "profileMenu": {
     "profile": "Profile",
     "security": "Security",
+    "preferences": "Preferences",
+    "apiKeys": "API keys",
     "addresses": "Addresses",
     "settings": "Settings",
     "settingsDesc": "Manage your profile and account preferences"
+  },
+  "profile": {
+    "title": "Profile",
+    "photo": "Profile photo",
+    "photoHint": "JPG or PNG, max 2 MB",
+    "uploadPhoto": "Upload photo",
+    "removePhoto": "Remove",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "email": "Email",
+    "cancel": "Cancel",
+    "save": "Save changes"
   },
   "legal": {
     "backHome": "Back to Home",

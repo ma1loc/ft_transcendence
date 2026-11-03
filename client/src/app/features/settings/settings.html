@@ -6,34 +6,19 @@
   <div class="settings-body">
     <nav class="settings-menu">
       <ul>
+        @for(tab of tabs; track tab.path) {
         <li>
           <a
-            appButton="soft-outlines"
+            appButton="soft"
             class="settings-menu-button"
-            routerLink="/account/settings/profile"
+            routerLinkActive="active"
+            [routerLink]="tab.path"
           >
-            <app-icon name="person" />
-            {{"profileMenu.profile" | transloco }}
+            <app-icon [name]="tab.icon" />
+            {{tab.label| transloco }}
           </a>
         </li>
-        <li>
-          <a class="settings-menu-button" appButton="soft-outlines">
-            <app-icon name="settings" />
-            Preferences
-          </a>
-        </li>
-        <li>
-          <a class="settings-menu-button" appButton="soft-outlines">
-            <app-icon name="lock" />
-            {{"profileMenu.security" | transloco }}
-          </a>
-        </li>
-        <li>
-          <a class="settings-menu-button" appButton="soft-outlines">
-            <app-icon name="key" />
-            API keys
-          </a>
-        </li>
+        }
       </ul>
     </nav>
     <div class="settings-content">

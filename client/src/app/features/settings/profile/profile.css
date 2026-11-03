@@ -5,25 +5,37 @@
 }
 
 .title {
-  @apply font-bold text-2xl;
+  @apply hidden font-bold text-2xl;
+
+  @variant md {
+    @apply block;
+  }
 }
 
 .profile-avatar {
-  @apply flex items-center gap-8;
+  @apply flex flex-wrap items-center gap-8;
 }
 
 .upload-section {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-2 text-muted;
 }
 
 .buttons {
-  @apply flex gap-2;
+  @apply flex flex-wrap gap-2;
+}
+
+.buttons button {
+  @apply text-xs;
+
+  @variant md {
+    @apply text-sm;
+  }
 }
 
 .profile-form {
   @apply grid grid-cols-1 gap-2;
 
-  @variant md {
+  @variant lg {
     @apply grid-cols-2 gap-4;
   }
 }
