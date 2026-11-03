@@ -7,9 +7,10 @@ import { TranslocoService } from "@jsverse/transloco";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
 import { Icon } from "../../../shared/components/icon/icon";
+import { Avatar } from "../../../shared/components/avatar/avatar";
 
 @Component({
-  imports: [TranslocoPipe, Icon],
+  imports: [TranslocoPipe, Icon, Avatar],
   selector: "app-user-menu",
   styleUrl: "./user-menu.css",
   templateUrl: "./user-menu.html",

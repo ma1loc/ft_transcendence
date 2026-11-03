@@ -8,11 +8,6 @@
   @apply flex items-center gap-x-4 p-2;
 }
 
-.menu-avatar {
-  @apply w-10 h-10 flex justify-center items-center
-  rounded-full bg-primary text-on-primary;
-}
-
 .user-menu-nav {
   @apply flex flex-col gap-2;
 }
