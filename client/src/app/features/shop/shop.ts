@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
-import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { ShopParams } from '../../shared/models/shopParms';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -12,13 +11,13 @@ import { languageService } from '../../core/services/language.service';
 import { DialogHostService } from '../../core/services/dialog-host.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { Button } from '../../shared/components/button/button';
-import { Radio } from '../../shared/directives/radio';
+import { Menu } from '../../shared/components/menu/menu';
+import { ListOption } from '../../shared/components/list-option/list-option';
+import { ItemList } from '../../shared/components/item-list/item-list';
 
 @Component({
   imports: [
     ProductItem,
-    MatMenuTrigger,
-    MatMenu,
     MatPaginator,
     TranslocoPipe,
     MatInput,
@@ -28,7 +27,9 @@ import { Radio } from '../../shared/directives/radio';
     ReactiveFormsModule,
     Icon,
     Button,
-    Radio
+    Menu,
+    ListOption,
+    ItemList
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",
@@ -72,8 +73,8 @@ export class Shop implements OnInit {
     this.dialogService.openDialog(FilterDialog);
   }
 
-  onSortChange() {
-    this.shopService.shopParams.pageIndex.set(0);
-    this.shopService.getProducts(this.shopService.shopParams);
-  }
+onSortChange(sort: string) {
+  this.shopService.shopParams.sort = sort;
+  this.shopService.getProducts(this.shopService.shopParams);
+}
 }

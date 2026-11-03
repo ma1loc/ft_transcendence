@@ -12,6 +12,8 @@ import { Icon } from "../../shared/components/icon/icon";
 import { Button } from "../../shared/components/button/button";
 import { IconButton } from "../../shared/components/icon-button/icon-button";
 import { Avatar } from "../../shared/components/avatar/avatar";
+import { Menu } from "../../shared/components/menu/menu";
+import { MenuItem } from "../../shared/components/menu-item/menu-item";
 
 @Component({
   imports: [
@@ -23,7 +25,9 @@ import { Avatar } from "../../shared/components/avatar/avatar";
     Icon,
     Button,
     IconButton,
-    Avatar
+    Avatar,
+    Menu,
+    MenuItem
 ],
 
   selector: "app-header",

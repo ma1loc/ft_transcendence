@@ -14,11 +14,22 @@
         {{ 'shop.filters' | transloco }}
       </button>
 
-      <button appButton [matMenuTriggerFor]="sortMenu">
-        <app-icon name="swap_vert" />
-        {{ 'shop.sort' | transloco }}
-      </button>
+      <app-menu>
+        <button appButton menuTrigger aria-haspopup="menu">
+          <app-icon name="swap_vert" />
+          {{ 'shop.sort' | transloco }}
+        </button>
+
+        <app-item-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+          @for (sort of sortOptions; track sort.value) {
+          <app-list-option [value]="sort.value">
+            {{ sort.name | transloco }}
+          </app-list-option>
+          }
+        </app-item-list>
+      </app-menu>
     </div>
+
     
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
@@ -30,8 +41,7 @@
         {{ 'shop.resetFilters' | transloco }}
       </button>
     </div>
-    }
-    @for (product of shopService.productList(); track product.id) {
+    } @for (product of shopService.productList(); track product.id) {
     <app-product-item [product]="product" />
     }
   </div>
@@ -39,16 +49,4 @@
     [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopService.shopParams.pageIndex()"
     [pageSize]="shopService.shopParams.pageSize">
   </mat-paginator>
-
-  <mat-menu #sortMenu="matMenu">
-    <div class="surface-container p-4" role="radiogroup" aria-label="{{ 'shop.sort' | transloco }}">
-      @for (sort of sortOptions; track sort.value) {
-      <label class="radio-row">
-        <input type="radio" appRadio name="sort" [value]="sort.value" [(ngModel)]="shopService.shopParams.sort" (ngModelChange)="onSortChange()" />
-        {{ sort.name | transloco }}
-      </label>
-      }
-    </div>
-  </mat-menu>
-
 </main>
