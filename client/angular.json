@@ -16,6 +16,9 @@
         "@schematics/angular:service": {
           "skipTests": true,
           "type": "service"
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
         }
       },
       "root": "",

@@ -7,6 +7,7 @@ main {
 .product-grid {
     --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
     @apply grid grid-cols-(--rows) gap-6;
+
 }
 
 .filter {
@@ -27,8 +28,6 @@ main {
     }
 }
 
-
-
 .no-products {
     @apply grid justify-center items-center;
 
@@ -44,3 +43,4 @@ main {
         @apply text-muted line-clamp-1;
     }
 }
+

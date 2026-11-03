@@ -3,11 +3,7 @@
 
   <div class="loginWithOAuth">
     <p class="OAuth">
-      <button
-        appButton
-        type="button"
-        (click)="this.account.onGoogleSignIn()"
-      >
+      <button appButton type="button" (click)="this.account.onGoogleSignIn()">
         {{ "auth.loginWith" | transloco }} Google
         <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
       </button>
@@ -22,8 +18,9 @@
   </div>
   }
 
-  <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
+  <form [formGroup]="loginForm" class="loginForm" (ngSubmit)="onBasicSignIn()">
     <input
+      appInput
       formControlName="email"
       attr.aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
@@ -36,6 +33,7 @@
     }
 
     <input
+      appInput
       formControlName="password"
       attr.aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
@@ -47,9 +45,7 @@
     >
     }
 
-    <button appButton type="submit">
-      {{ "auth.signIn" | transloco }}
-    </button>
+    <button appButton type="submit">{{ "auth.signIn" | transloco }}</button>
 
     @if (this.authError()) {
     <div role="alert" class="loginErrorBanner">

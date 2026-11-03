@@ -36,7 +36,6 @@ import { Radio } from '../../shared/directives/radio';
 })
 export class Shop implements OnInit {
   private dialogService = inject(DialogHostService);
-  shopParams = new ShopParams();
   sortOptions = [
     { name: 'shop.sortOptions.alphabetical', value: 'name' },
     { name: 'shop.sortOptions.priceAsc', value: 'priceAsc' },
@@ -48,25 +47,25 @@ export class Shop implements OnInit {
   shopService = inject(ShopService);
 
   ngOnInit(): void {
-    this.shopService.getProducts(this.shopParams);
+    this.shopService.getProducts(this.shopService.shopParams);
     this.shopService.getBrands();
     this.shopService.getTypes();
   }
 
   resetFilters() {
-    this.shopParams = new ShopParams();
-    this.shopService.getProducts(this.shopParams);
+    this.shopService.shopParams = new ShopParams();
+    this.shopService.getProducts(this.shopService.shopParams);
   }
 
   handlePageEvent(event: PageEvent) {
-    this.shopParams.pageSize = event.pageSize;
-    this.shopParams.pageIndex.set(event.pageIndex);
-    this.shopService.getProducts(this.shopParams);
+    this.shopService.shopParams.pageSize = event.pageSize;
+    this.shopService.shopParams.pageIndex.set(event.pageIndex);
+    this.shopService.getProducts(this.shopService.shopParams);
   }
 
   onSearchChange() {
-    this.shopParams.pageIndex.set(0);
-    this.shopService.getProducts(this.shopParams);
+    this.shopService.shopParams.pageIndex.set(0);
+    this.shopService.getProducts(this.shopService.shopParams);
   }
 
   openFiltersDialog() {
@@ -74,7 +73,7 @@ export class Shop implements OnInit {
   }
 
   onSortChange() {
-    this.shopParams.pageIndex.set(0);
-    this.shopService.getProducts(this.shopParams);
+    this.shopService.shopParams.pageIndex.set(0);
+    this.shopService.getProducts(this.shopService.shopParams);
   }
 }

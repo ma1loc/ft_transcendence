@@ -15,6 +15,7 @@ export class ShopService {
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
   productsCount = signal(0);
+  shopParams = new ShopParams();
 
   getProducts(shopParams: ShopParams) {
     let params = new HttpParams();

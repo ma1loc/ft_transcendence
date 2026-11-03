@@ -4,7 +4,7 @@
       <mat-form-field appearance="outline">
         <mat-label>{{ 'shop.search' | transloco }}</mat-label>
         <input type="search" matInput [placeholder]="'shop.search' | transloco" name="search"
-          [(ngModel)]="shopParams.search" />
+          [(ngModel)]="shopService.shopParams.search" />
       </mat-form-field>
     </form>
 
@@ -19,6 +19,7 @@
         {{ 'shop.sort' | transloco }}
       </button>
     </div>
+    
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
     @if (shopService.productList().length === 0) {
@@ -35,15 +36,15 @@
     }
   </div>
   <mat-paginator (page)="handlePageEvent($event)" [length]="shopService.productsCount()"
-    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopParams.pageIndex()"
-    [pageSize]="shopParams.pageSize">
+    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopService.shopParams.pageIndex()"
+    [pageSize]="shopService.shopParams.pageSize">
   </mat-paginator>
 
   <mat-menu #sortMenu="matMenu">
     <div class="surface-container p-4" role="radiogroup" aria-label="{{ 'shop.sort' | transloco }}">
       @for (sort of sortOptions; track sort.value) {
       <label class="radio-row">
-        <input type="radio" appRadio name="sort" [value]="sort.value" [(ngModel)]="shopParams.sort" (ngModelChange)="onSortChange()" />
+        <input type="radio" appRadio name="sort" [value]="sort.value" [(ngModel)]="shopService.shopParams.sort" (ngModelChange)="onSortChange()" />
         {{ sort.name | transloco }}
       </label>
       }
