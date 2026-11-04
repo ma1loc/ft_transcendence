@@ -1,0 +1,22 @@
+@reference "#styles";
+
+:host {
+  @apply relative inline-block;
+}
+
+.trigger {
+  @apply flex;
+}
+
+.backdrop {
+  @apply fixed inset-0 z-40;
+}
+
+.panel {
+  @apply absolute top-full inset-e-0 z-50 mt-1 flex min-w-40 flex-col py-2
+  rounded-lg border border-outline-variant bg-surface-container shadow-lg;
+}
+
+:host(.align-start) .panel {
+  @apply inset-s-0 inset-e-auto;
+}

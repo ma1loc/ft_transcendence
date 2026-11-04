@@ -8,15 +8,11 @@
     </a>
 
     <!-- Menu -->
-    <button
-      appIconButton
-      [attr.aria-label]="'nav.menu' | transloco"
-      class="menu-btn"
-      (click)="sidenav.toggle()">
+    <button appIconButton [attr.aria-label]="'nav.menu' | transloco" class="menu-btn" (click)="sidenav.toggle()">
       <app-icon name="menu" />
     </button>
 
-    <mat-sidenav-container  [hasBackdrop]="true" [class.is-open]="sidenav.opened" class="sidenav-container">
+    <mat-sidenav-container [hasBackdrop]="true" [class.is-open]="sidenav.opened" class="sidenav-container">
       <mat-sidenav #sidenav mode="over" class="sidenav">
         <div class="sidenav-header">
           <span class="sidenav-title">SouqCraft</span>
@@ -35,29 +31,24 @@
 
           <div class="sidenav-actions">
             <!-- cart -->
-            <a
-              appIconButton
-              [badge]="getUICartProductNum"
-              [attr.aria-label]="'nav.cart' | transloco"
+            <a appIconButton [badge]="getUICartProductNum" [attr.aria-label]="'nav.cart' | transloco"
               routerLink="/checkout">
               <app-icon name="shopping_cart" />
             </a>
 
             <!-- language -->
-            <button appIconButton [matMenuTriggerFor]="Menu" [attr.aria-label]="'nav.language' | transloco">
+            <!-- <button appIconButton [matMenuTriggerFor]="Menu" [attr.aria-label]="'nav.language' | transloco">
               <app-icon name="language" />
-            </button>
-            <mat-menu #Menu="matMenu">
-              <button mat-menu-item (click)="this.languageService.changeLang('ar')">
-                العربية
+            </button> -->
+
+            <app-menu>
+              <button appIconButton menuTrigger aria-haspopup="menu" aria-label="{{ 'nav.language' | transloco }}">
+                <app-icon name="language" />
               </button>
-              <button mat-menu-item (click)="this.languageService.changeLang('en')">
-                English
-              </button>
-              <button mat-menu-item (click)="this.languageService.changeLang('fr')">
-                Français
-              </button>
-            </mat-menu>
+              <button appMenuItem (click)="languageService.changeLang('ar')">العربية</button>
+              <button appMenuItem (click)="languageService.changeLang('en')">English</button>
+              <button appMenuItem (click)="languageService.changeLang('fr')">Français</button>
+            </app-menu>
 
             <!-- theme -->
             <button appIconButton [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.toggle()">
@@ -89,29 +80,23 @@
         <app-icon [name]="this.themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
       </button>
 
-      <!-- language -->
-      <button appIconButton [attr.aria-label]="'nav.language' | transloco" [matMenuTriggerFor]="Menu">
-        <app-icon name="language" />
-      </button>
-
-      <mat-menu #Menu="matMenu">
-        <button mat-menu-item (click)="this.languageService.changeLang('ar')">
+      <app-menu>
+        <button appIconButton menuTrigger aria-haspopup="menu" aria-label="{{ 'nav.language' | transloco }}">
+          <app-icon name="language" />
+        </button>
+        <button appMenuItem (click)="languageService.changeLang('ar')">
           العربية
         </button>
-        <button mat-menu-item (click)="this.languageService.changeLang('en')">
+        <button appMenuItem (click)="languageService.changeLang('en')">
           English
         </button>
-        <button mat-menu-item (click)="this.languageService.changeLang('fr')">
+        <button appMenuItem (click)="languageService.changeLang('fr')">
           Français
         </button>
-      </mat-menu>
+      </app-menu>
 
       <!-- cart -->
-      <a
-        appIconButton
-        [badge]="getUICartProductNum"
-        [attr.aria-label]="'nav.cart' | transloco"
-        routerLink="/checkout">
+      <a appIconButton [badge]="getUICartProductNum" [attr.aria-label]="'nav.cart' | transloco" routerLink="/checkout">
         <app-icon name="shopping_cart" />
       </a>
 
