@@ -124,7 +124,8 @@
     "created": "Created at {{date}}",
     "lastUsed": "Last used {{date}}",
     "neverUsed": "Never used",
-    "empty": "No API keys yet. Create one to connect an app."
+    "empty": "No API keys yet. Create one to connect an app.",
+    "formHint": "{{count}} keys. Create as many as you need."
   },
   "legal": {
     "backHome": "Back to Home",

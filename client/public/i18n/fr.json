@@ -124,7 +124,8 @@
     "created": "Créée le {{date}}",
     "lastUsed": "Dernière utilisation le {{date}}",
     "neverUsed": "Jamais utilisée",
-    "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application."
+    "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application.",
+    "formHint": "{{count}} clés. Créez-en autant que nécessaire."
   },
   "legal": {
     "backHome": "Retour à l'accueil",

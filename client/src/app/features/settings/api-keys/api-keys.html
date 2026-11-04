@@ -29,15 +29,14 @@
                 <p>{{maskedKey(key)}}</p>
                 <p class="api-key-meta">
                   <span>
-                    {{"apiKeys.created" | transloco: { date: key.createdAt | date } }}
+                    {{"apiKeys.created" | transloco: { date: key.createdAt |
+                    date } }}
                   </span>
                   ·
                   <span>
-                    @if (key.lastUsedAt) {
-                    {{"apiKeys.lastUsed" | transloco: { date: key.lastUsedAt | date } }}
-                    } @else {
-                    {{"apiKeys.neverUsed" | transloco }}
-                    }
+                    @if (key.lastUsedAt) { {{"apiKeys.lastUsed" | transloco: {
+                    date: key.lastUsedAt | date } }} } @else {
+                    {{"apiKeys.neverUsed" | transloco }} }
                   </span>
                 </p>
               </div>
@@ -64,4 +63,7 @@
     </div>
     }
   </div>
+  <p class="form-hint">
+    {{"apiKeys.formHint" | transloco: { count: apiKeysList.length } }}
+  </p>
 </div>
