@@ -1,14 +1,16 @@
 <div class="profile-card">
-  <h1 class="title">{{"profile.title" | transloco }}</h1>
+  <header>
+    <h1 class="title">{{"profile.title" | transloco }}</h1>
+	<p class="desc">{{"profile.desc" | transloco }}</p>
+  </header>
   <div class="profile-avatar">
+	<!-- TODO: Setup avatar -->
     <div class="avatar">AVATAR LOGO</div>
     <div class="upload-section">
       <div>{{"profile.photo" | transloco }}</div>
       <p class="upload-desc">{{"profile.photoHint" | transloco }}</p>
       <div class="buttons">
-        <button appButton="soft">
-          {{"profile.uploadPhoto" | transloco }}
-        </button>
+        <button appButton="soft">{{"profile.uploadPhoto" | transloco }}</button>
         <button class="avatar-rm" appButton="soft">
           {{"profile.removePhoto" | transloco }}
         </button>

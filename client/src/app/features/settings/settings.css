@@ -12,10 +12,9 @@
   @apply text-muted;
 }
 
-/* mobile: icon above a small label; md+: regular button row */
 .settings-menu-button {
   @apply w-full h-auto flex-col gap-1 px-1 py-2 text-xs text-center
-  whitespace-normal border-transparent;
+  whitespace-normal border-transparent hover:bg-on-surface/8;
 
   @variant md {
     @apply h-11 flex-row justify-start gap-2 px-4 py-0 text-sm text-start

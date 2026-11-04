@@ -5,11 +5,11 @@
 }
 
 .title {
-  @apply hidden font-bold text-2xl;
+  @apply font-bold text-2xl;
+}
 
-  @variant md {
-    @apply block;
-  }
+.desc {
+  @apply text-muted;
 }
 
 .profile-avatar {

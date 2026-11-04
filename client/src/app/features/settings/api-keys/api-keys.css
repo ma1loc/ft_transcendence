@@ -1,0 +1,70 @@
+@reference "#styles";
+
+.api-key-card {
+  @apply flex flex-col gap-8;
+}
+
+.title {
+  @apply font-bold text-2xl;
+}
+
+.desc {
+  @apply text-muted;
+  @variant md {
+    @apply max-w-prose;
+  }
+}
+
+.settings-head {
+  @apply flex items-end flex-col gap-4;
+  @variant md {
+    @apply flex flex-row justify-between;
+  }
+}
+
+.api-keys-list {
+  @apply border rounded-lg border-outline-variant;
+
+  &.empty {
+    @apply border-dashed;
+  }
+}
+
+.empty-state {
+  @apply py-20 px-5 flex flex-col items-center gap-4;
+}
+
+.empty-state-desc {
+  @apply text-muted;
+}
+
+.api-key {
+  @apply flex items-center justify-between px-4 py-3;
+}
+
+.api-key-detils {
+  @apply flex items-center gap-6;
+}
+
+.api-key-name {
+  @apply font-medium;
+}
+
+.api-key-meta {
+  @apply text-muted;
+}
+
+.api-key-icon {
+  --icon-size: 1.25rem;
+  @apply size-10 shrink-0 flex justify-center items-center
+  bg-primary/10 text-primary rounded-md;
+}
+
+.key-icon {
+  --icon-size: 2rem;
+  @apply text-muted;
+}
+
+.api-key button:hover {
+  @apply text-error;
+}
