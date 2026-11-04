@@ -11,9 +11,11 @@ import { Button } from "../../shared/components/button/button";
 import { IconButton } from "../../shared/components/icon-button/icon-button";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Menu } from "../../shared/components/menu/menu";
-import { MenuItem } from "../../shared/components/menu-item/menu-item";
 import { DialogHostService } from "../../core/services/dialog-host.service";
 import { SidenavMenu } from "./sidenav-menu/sidenav-menu";
+import { ItemList } from "../../shared/components/item-list/item-list";
+import { ListOption } from "../../shared/components/list-option/list-option";
+import { FormsModule } from "@angular/forms";
 
 @Component({
   imports: [
@@ -25,7 +27,9 @@ import { SidenavMenu } from "./sidenav-menu/sidenav-menu";
     IconButton,
     Avatar,
     Menu,
-    MenuItem
+    ItemList,
+    ListOption, 
+    FormsModule
 ],
 
   selector: "app-header",

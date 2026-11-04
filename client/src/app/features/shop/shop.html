@@ -32,13 +32,18 @@
         </app-item-list>
       </app-menu>
 
-      <app-dropdown
-        class="page-size"
-        [label]="'paginator.itemsPerPage' | transloco"
-        [options]="pageSizeOptions"
-        [value]="shopService.shopParams.pageSize"
-        (valueChange)="onPageSizeChange($event)"
-      />
+      <app-menu class="page-size">
+        <button appButton menuTrigger aria-haspopup="menu">
+          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams.pageSize }}
+          <app-icon name="arrow_drop_down" />
+        </button>
+      
+        <app-item-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+          @for (size of pageSizeOptions; track size) {
+          <app-list-option [value]="size">{{ size }}</app-list-option>
+          }
+        </app-item-list>
+      </app-menu>
     </div>
 
     

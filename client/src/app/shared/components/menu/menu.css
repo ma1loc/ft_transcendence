@@ -13,7 +13,7 @@
 }
 
 .panel {
-  @apply absolute top-full inset-e-0 z-50 mt-1 flex min-w-40 flex-col py-2
+  @apply absolute top-full inset-e-0 z-50 mt-1 flex min-w-40 flex-col p-1
   rounded-lg border border-outline-variant bg-surface-container shadow-lg;
 }
 

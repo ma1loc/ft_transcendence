@@ -1,6 +1,29 @@
 @reference "#styles";
 
 .option {
-  @apply flex min-h-12 items-center justify-between gap-4 px-4 whitespace-nowrap cursor-pointer
-  hover:bg-on-surface/8;
+  @apply relative flex min-h-12 items-center justify-between gap-4 px-4
+  text-sm font-medium whitespace-nowrap cursor-pointer hover:bg-on-surface/8;
+
+  /* Rows with a radio (a list without `multiple`) */
+  &:has(input[type="radio"]) {
+    /* Hide the circle, keep the input for the keyboard and screen readers */
+    input {
+      @apply sr-only;
+    }
+
+    /* The chosen row */
+    &:has(input:checked) {
+      @apply bg-primary/10 text-primary;
+    }
+
+    /* The input is hidden, so its focus ring is too: show it on the row */
+    &:has(input:focus-visible) {
+      @apply outline-2 -outline-offset-2 outline-primary;
+    }
+  }
 }
+
+.option-label {
+  @apply flex items-center gap-2;
+}
+

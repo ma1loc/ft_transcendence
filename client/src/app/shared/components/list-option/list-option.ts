@@ -2,12 +2,14 @@ import { Component, computed, inject, input } from "@angular/core";
 import { Checkbox } from "../../directives/checkbox";
 import { Radio } from "../../directives/radio";
 import { ItemList } from "../item-list/item-list";
+import { Icon } from "../icon/icon";
 
 @Component({
   selector: "app-list-option",
-  imports: [Checkbox, Radio],
+  imports: [Checkbox, Radio, Icon],
   styleUrl: "./list-option.css",
   templateUrl: "./list-option.html",
+
 })
 export class ListOption {
   // The parent <app-item-list>. The option uses it to know the mode

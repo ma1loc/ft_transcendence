@@ -1,5 +1,6 @@
 <label class="option">
-  <span class="check-row"> <ng-content /></span>
+  
+  <span class="check-row option-label"> <ng-content /></span>
 
   @if (list.multiple()) {
     <input
@@ -10,6 +11,7 @@
       (change)="list.select(value())"
     />
   } @else {
+    <app-icon name="check" [style.opacity]="selected() ? 1 : 0"/>
     <input
       type="radio"
       appRadio

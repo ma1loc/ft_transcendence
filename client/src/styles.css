@@ -98,12 +98,6 @@
   }
 }
 
-/* <select appSelect> (shared/directives/select.ts) */
-.app-select {
-  @apply h-11 appearance-none rounded-md border border-outline bg-transparent
-  ps-3 pe-9 text-sm font-medium text-on-surface cursor-pointer
-  hover:bg-on-surface/8;
-}
 
 /* Global separator style object */
 .app-separator {
