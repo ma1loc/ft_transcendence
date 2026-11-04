@@ -23,7 +23,7 @@ import { Avatar } from "../../shared/components/avatar/avatar";
     Icon,
     Button,
     IconButton,
-    Avatar
+    Avatar,
     IconButton,
 ],
 

@@ -51,3 +51,9 @@
 .form-buttons {
   @apply flex col-span-full justify-end w-full gap-2 pt-5;
 }
+
+.profile-avatar app-avatar {
+  @variant max-md {
+    @apply w-18 h-18 text-xl;
+  }
+}

@@ -10,7 +10,7 @@ export class AvatarService {
     this.avatarToggleStat.set(!this.avatarToggleStat());
   }
 
-  // TODO-LATER: by fetching the image first
+  // TODO: fetching the image || default
   get getUserAvatar() {
     const user = this.currentUser.currentUser();
     const firstNameChar = user ? user?.firstName.charAt(0) : "";

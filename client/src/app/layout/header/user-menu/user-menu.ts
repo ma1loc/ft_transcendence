@@ -11,7 +11,7 @@ import { Avatar } from "../../../shared/components/avatar/avatar";
 import { RouterLink } from "@angular/router";
 
 @Component({
-  imports: [TranslocoPipe, Icon],
+  imports: [TranslocoPipe, Icon, Avatar, RouterLink],
   selector: "app-user-menu",
   styleUrl: "./user-menu.css",
   templateUrl: "./user-menu.html",
