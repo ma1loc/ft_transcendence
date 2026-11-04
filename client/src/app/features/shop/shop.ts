@@ -3,7 +3,6 @@ import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
 import { ShopParams } from '../../shared/models/shopParms';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatInput, MatFormField, MatLabel } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -14,11 +13,11 @@ import { Button } from '../../shared/components/button/button';
 import { Menu } from '../../shared/components/menu/menu';
 import { ListOption } from '../../shared/components/list-option/list-option';
 import { ItemList } from '../../shared/components/item-list/item-list';
+import { Paginator } from '../../shared/components/paginator/paginator';
 
 @Component({
   imports: [
     ProductItem,
-    MatPaginator,
     TranslocoPipe,
     MatInput,
     MatFormField,
@@ -29,7 +28,8 @@ import { ItemList } from '../../shared/components/item-list/item-list';
     Button,
     Menu,
     ListOption,
-    ItemList
+    ItemList,
+    Paginator
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",
@@ -58,9 +58,8 @@ export class Shop implements OnInit {
     this.shopService.getProducts(this.shopService.shopParams);
   }
 
-  handlePageEvent(event: PageEvent) {
-    this.shopService.shopParams.pageSize = event.pageSize;
-    this.shopService.shopParams.pageIndex.set(event.pageIndex);
+  onPageChange(pageIndex: number) {
+    this.shopService.shopParams.pageIndex.set(pageIndex);
     this.shopService.getProducts(this.shopService.shopParams);
   }
 

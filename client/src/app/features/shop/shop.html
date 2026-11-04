@@ -45,8 +45,11 @@
     <app-product-item [product]="product" />
     }
   </div>
-  <mat-paginator (page)="handlePageEvent($event)" [length]="shopService.productsCount()"
-    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopService.shopParams.pageIndex()"
-    [pageSize]="shopService.shopParams.pageSize">
-  </mat-paginator>
+    <app-paginator
+      class="shop-pages"
+      [length]="shopService.productsCount()"
+      [pageIndex]="shopService.shopParams.pageIndex()"
+      [pageSize]="shopService.shopParams.pageSize"
+      (pageIndexChange)="onPageChange($event)"
+    />
 </main>

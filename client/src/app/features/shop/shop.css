@@ -47,3 +47,8 @@ main {
 app-menu button {
   @apply w-full;
 }
+
+/* The pages, under the products */
+.shop-pages {
+    @apply border-t border-outline-variant pt-6;
+}

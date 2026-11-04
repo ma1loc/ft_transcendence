@@ -19,17 +19,6 @@ $theme-bridge: (
   error: var(--color-error),
 );
 
-// Customize the entire app. Change :root to your selector if you want to scope the styles.
-:root {
-  @include mat.paginator-overrides(
-    (
-      container-text-size: var(--mat-sys-body-medium-size),
-      container-text-line-height: var(--mat-sys-body-medium-line-height),
-      select-trigger-text-size: var(--mat-sys-body-medium-size),
-      page-size-select-width: 5.5rem,
-    )
-  );
-}
 
 html {
   min-height: 100dvh;
