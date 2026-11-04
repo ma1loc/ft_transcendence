@@ -24,6 +24,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="../Infrastructure/Data/SeedData/products.json" Link="SeedData/products.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-  </ItemGroup>
+  <Content Include="../Infrastructure/Data/SeedData/products.json"
+           Link="SeedData/products.json"
+           CopyToOutputDirectory="PreserveNewest"
+           CopyToPublishDirectory="PreserveNewest" />
+
+  <Content Include="../Infrastructure/Data/SeedData/delivery.json"
+           Link="SeedData/delivery.json"
+           CopyToOutputDirectory="PreserveNewest"
+           CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup>
 </Project>
