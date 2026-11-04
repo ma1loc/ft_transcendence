@@ -31,7 +31,7 @@
     "resetFilters": "Réinitialiser les filtres"
   },
   "paginator": {
-    "itemsPerPage": "Éléments par page :",
+    "itemsPerPage": "Par page",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
     "range": "{{start}} – {{end}} sur {{length}}",

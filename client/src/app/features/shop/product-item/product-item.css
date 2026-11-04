@@ -1,15 +1,28 @@
 @reference "#styles";
 
+:host {
+  @apply block;
+}
+
+.product-card {
+  @apply flex flex-col overflow-hidden rounded-lg
+  border border-outline-variant bg-surface-container;
+}
+
 .product-image {
   @apply w-full object-cover aspect-square;
 }
 
 .product-info {
-  @apply mt-2;
+  @apply mt-2 px-4;
 }
 
 .product-name {
   @apply font-semibold line-clamp-1;
+}
+
+.product-actions {
+  @apply mt-auto p-2;
 }
 
 .add-to-cart-btn {

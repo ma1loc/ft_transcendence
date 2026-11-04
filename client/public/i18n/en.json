@@ -31,7 +31,7 @@
     "resetFilters": "Clear Filters"
   },
   "paginator": {
-    "itemsPerPage": "Items per page:",
+    "itemsPerPage": "Per page",
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "range": "{{start}} – {{end}} of {{length}}",

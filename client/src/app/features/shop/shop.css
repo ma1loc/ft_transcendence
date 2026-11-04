@@ -17,14 +17,8 @@ main {
         @apply sm:flex gap-4 grid grid-cols-2 min-w-full;
     }
 
-    mat-form-field {
-        --mat-form-field-container-height: 2.75rem;
-        --mat-form-field-container-vertical-padding: 0.625rem;
-        @apply w-full sm:max-w-[28rem] h-10;
-    }
-   
-    mat-mdc-form-field-bottom-align {
-        @apply hidden;
+    input {
+        @apply sm:max-w-[28rem];
     }
 }
 
@@ -51,4 +45,8 @@ app-menu button {
 /* The pages, under the products */
 .shop-pages {
     @apply border-t border-outline-variant pt-6;
+}
+
+.page-size {
+    @apply max-sm:hidden;
 }

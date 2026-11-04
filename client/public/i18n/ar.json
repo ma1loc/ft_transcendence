@@ -31,7 +31,7 @@
     "resetFilters": "إعادة تعيين التصفيات"
   },
   "paginator": {
-    "itemsPerPage": "عدد العناصر في الصفحة:",
+    "itemsPerPage": "لكل صفحة",
     "previousPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية",
     "range": "{{start}} – {{end}} من {{length}}",
