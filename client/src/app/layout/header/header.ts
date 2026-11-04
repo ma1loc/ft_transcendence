@@ -1,7 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { MatMenuModule } from "@angular/material/menu";
-import { MatSidenavModule } from "@angular/material/sidenav";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../core/services/language.service";
@@ -14,13 +12,13 @@ import { IconButton } from "../../shared/components/icon-button/icon-button";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Menu } from "../../shared/components/menu/menu";
 import { MenuItem } from "../../shared/components/menu-item/menu-item";
+import { DialogHostService } from "../../core/services/dialog-host.service";
+import { SidenavMenu } from "./sidenav-menu/sidenav-menu";
 
 @Component({
   imports: [
     RouterLink,
     TranslocoPipe,
-    MatMenuModule,
-    MatSidenavModule,
     UserMenu,
     Icon,
     Button,
@@ -41,6 +39,7 @@ export class Header {
   lightLogoUrl = "/logo/souqcraft-logo-light.svg";
   currentUser = inject(AccountService);
   avatarService = inject(AvatarService);
+  dialogService = inject(DialogHostService);
 
   private cartProductNum = signal<number>(0);
 
@@ -50,5 +49,9 @@ export class Header {
 
   get getUICartProductNum() {
     return this.cartProductNum() >= 9 ? "+9" : this.cartProductNum().toString();
+  }
+
+  openSidenav() {
+    this.dialogService.openDialog(SidenavMenu);
   }
 }
