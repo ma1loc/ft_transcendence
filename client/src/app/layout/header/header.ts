@@ -27,7 +27,7 @@ import { MenuItem } from "../../shared/components/menu-item/menu-item";
     IconButton,
     Avatar,
     Menu,
-    MenuItem
+    MenuItem,
     IconButton,
 ],
 
