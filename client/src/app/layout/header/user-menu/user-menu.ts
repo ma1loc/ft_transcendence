@@ -8,9 +8,10 @@ import { ConfirmationDialogService } from "../../../core/services/confirmation-d
 import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Avatar } from "../../../shared/components/avatar/avatar";
+import { RouterLink } from "@angular/router";
 
 @Component({
-  imports: [TranslocoPipe, Icon, Avatar],
+  imports: [TranslocoPipe, Icon, Avatar, RouterLink],
   selector: "app-user-menu",
   styleUrl: "./user-menu.css",
   templateUrl: "./user-menu.html",

@@ -1,0 +1,52 @@
+<div class="profile-card">
+  <header>
+    <h1 class="title">{{"profile.title" | transloco }}</h1>
+    <p class="desc">{{"profile.desc" | transloco }}</p>
+  </header>
+  <div class="profile-avatar">
+    <app-avatar size="lg"> </app-avatar>
+    <div class="upload-section">
+      <div>{{"profile.photo" | transloco }}</div>
+      <p class="upload-desc">{{"profile.photoHint" | transloco }}</p>
+      <div class="buttons">
+        <button appButton="soft">{{"profile.uploadPhoto" | transloco }}</button>
+        <button class="avatar-rm" appButton="soft">
+          {{"profile.removePhoto" | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-details">
+    <form class="profile-form">
+      <div class="field">
+        <label for="f-name">{{"profile.firstName" | transloco }}</label>
+        <input appInput id="f-name" />
+      </div>
+
+      <div class="field">
+        <label for="l-name">{{"profile.lastName" | transloco }}</label>
+        <input appInput id="l-name" />
+      </div>
+
+      <div class="field">
+        <label for="username">{{"profile.username" | transloco }}</label>
+        <input appInput id="username" />
+      </div>
+
+      <div class="field">
+        <label for="email">{{"profile.email" | transloco }}</label>
+        <input appInput id="email" type="email" />
+      </div>
+
+      <div class="form-buttons">
+        <button appButton="soft" type="button">
+          {{"profile.cancel" | transloco }}
+        </button>
+        <button appButton="filled" type="submit">
+          {{"profile.save" | transloco }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

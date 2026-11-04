@@ -1,7 +1,7 @@
 <div class="user-menu-container">
   <div class="user-card-info">
     <app-avatar />
-    <!-- TODO: Hardcoded values -->
+    <!-- TODO: RM Hardcoded values -->
     <div class="user-info">
       <p class="user-name">youness anflous</p>
       <p class="user-email">UserEmail@gmail.com</p>
@@ -11,14 +11,16 @@
   <hr class="separator" />
 
   <div class="user-menu-nav">
-    <!-- profile button -->
     <button class="menu-button" (click)="this.avatarService.avatarToggle()">
       <app-icon class="uniforme-icon" name="person" />
       <p>{{ "userMenu.profile" | transloco }}</p>
     </button>
 
-    <!-- settings button -->
-    <button class="menu-button" (click)="this.avatarService.avatarToggle()">
+    <button
+      routerLink="/account/settings"
+      class="menu-button"
+      (click)="this.avatarService.avatarToggle()"
+    >
       <app-icon class="uniforme-icon" name="settings" />
       <p>{{ "userMenu.settings" | transloco }}</p>
     </button>

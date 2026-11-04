@@ -70,3 +70,6 @@ drow.tldr
 .devcontainer
 en.subject.pdf
 AI-md-files
+.vscode
+# personal per-component TODO trackers
+TODO.md

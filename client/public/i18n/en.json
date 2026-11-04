@@ -83,6 +83,49 @@
       "confirm": "Log out"
     }
   },
+  "profileMenu": {
+    "profile": "Profile",
+    "security": "Security",
+    "preferences": "Preferences",
+    "apiKeys": "API keys",
+    "addresses": "Addresses",
+    "settings": "Settings",
+    "settingsDesc": "Manage your profile and account preferences"
+  },
+  "profile": {
+    "title": "Profile",
+    "desc": "How the app looks, reads and contacts you.",
+    "photo": "Profile photo",
+    "photoHint": "JPG or PNG, max 2 MB",
+    "uploadPhoto": "Upload photo",
+    "removePhoto": "Remove",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "email": "Email",
+    "cancel": "Cancel",
+    "save": "Save changes"
+  },
+  "security": {
+    "title": "Security",
+    "desc": "Change your password and add a second step when you sign in.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "updatePassword": "Update password",
+    "twoFactorTitle": "Two-factor authentication",
+    "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
+    "setUp": "Set up"
+  },
+  "apiKeys": {
+    "title": "API keys",
+    "desc": "Keys let your apps call the SouqCraft API as your account. Name each key after the app that uses it. Delete a key at any time: an app that uses it stops working right away.",
+    "create": "Create API key",
+    "created": "Created at {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "neverUsed": "Never used",
+    "empty": "No API keys yet. Create one to connect an app."
+  },
   "legal": {
     "backHome": "Back to Home",
     "lastUpdated": "Last updated: October 2026",
