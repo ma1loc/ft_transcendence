@@ -5,7 +5,7 @@
 }
 
 .product-card {
-  @apply flex flex-col overflow-hidden rounded-lg
+  @apply flex h-full flex-col overflow-hidden rounded-lg
   border border-outline-variant bg-surface-container;
 }
 

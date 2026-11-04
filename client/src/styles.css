@@ -32,14 +32,6 @@
   --color-warning: #a15c01;
 }
 
-/*
-info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
-| `success-container` / `on-success-container` | `#dcfce7` / `#14532d` | `#14532d` / `#dcfce7` |
-| `info-container` / `on-info-container` | `#dbeafe` / `#1e3a8a` | `#1e3a8a` / `#dbeafe` |
-| `warning-container` / `on-warning-container` | `#fef3c7` / `#78350f` | `#78350f` / `#fef3c7` |
-| `error-container` / `on-error-container` | `#ffdad6` / `#410002` | `#93000a` / `#ffdad6
-*/
-
 @layer base {
   /* Same variables, dark values */
   .dark {
@@ -112,6 +104,7 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
   ps-3 pe-9 text-sm font-medium text-on-surface cursor-pointer
   hover:bg-on-surface/8;
 }
+
 /* Global separator style object */
 .app-separator {
   @apply w-full border-current opacity-40;

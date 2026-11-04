@@ -6,8 +6,7 @@ main {
 
 .product-grid {
     --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
-    @apply grid grid-cols-(--rows) gap-6;
-
+    @apply grid grid-cols-(--rows) content-start gap-6;
 }
 
 .filter {
