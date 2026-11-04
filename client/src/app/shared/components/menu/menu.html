@@ -1,0 +1,11 @@
+<div class="trigger" (click)="toggle()">
+  <ng-content select="[menuTrigger]" />
+</div>
+
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()"></div>
+}
+
+<div class="panel" role="menu" [hidden]="!isOpen()" (click)="close()">
+  <ng-content />
+</div>

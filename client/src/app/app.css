@@ -3,7 +3,6 @@
 .main-container {
     @apply  min-h-screen grid grid-rows-[auto_1fr_auto_auto];
 
-
     div {
         @apply mx-auto max-w-screen-xl w-full min-h-full py-5 px-3 pb-0 ;
 

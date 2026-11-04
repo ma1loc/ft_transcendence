@@ -1,0 +1,6 @@
+@reference "#styles";
+
+.option {
+  @apply flex min-h-12 items-center justify-between gap-4 px-4 whitespace-nowrap cursor-pointer
+  hover:bg-on-surface/8;
+}
