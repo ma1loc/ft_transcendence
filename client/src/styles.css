@@ -108,7 +108,7 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
 /* Global input style object */
 .app-input {
   @apply h-11 w-full rounded-md border border-outline bg-transparent px-4
-  shadow-md placeholder:opacity-60 focus:outline-hidden;
+	placeholder:opacity-60 focus:outline-hidden;
 
   &.ng-touched.ng-invalid.ng-dirty {
     @apply border-error bg-error/20;
