@@ -128,8 +128,7 @@
       <!-- new div -->
       <div class="relative">
         <button class="avatar" (click)="avatarService.avatarToggle()">
-          <!-- TODO: Avatar name hardcoded -->
-          <div class="user-avatar">{{avatarService.getUserAvatar}}</div>
+          <app-avatar />
           @if (this.avatarService.getAvatarStat) {
           <app-icon name="arrow_drop_down" />
           } @else {

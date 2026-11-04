@@ -11,6 +11,7 @@ import { UserMenu } from "./user-menu/user-menu";
 import { Icon } from "../../shared/components/icon/icon";
 import { Button } from "../../shared/components/button/button";
 import { IconButton } from "../../shared/components/icon-button/icon-button";
+import { Avatar } from "../../shared/components/avatar/avatar";
 
 @Component({
   imports: [
@@ -21,6 +22,8 @@ import { IconButton } from "../../shared/components/icon-button/icon-button";
     UserMenu,
     Icon,
     Button,
+    IconButton,
+    Avatar
     IconButton,
 ],
 

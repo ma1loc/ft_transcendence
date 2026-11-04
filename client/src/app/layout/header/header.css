@@ -63,13 +63,8 @@
   @apply w-px h-8 bg-current opacity-20;
 }
 
-.user-avatar {
-  @apply w-10 h-10 flex justify-center items-center
-  rounded-md bg-primary text-on-primary;
-}
-
 .avatar {
-  @apply flex items-center;
+  @apply flex items-center cursor-pointer;
 }
 
 .user-menu-position
@@ -77,6 +72,7 @@
 	@apply absolute inset-e-0 top-14 z-50
 }
 
+/* TODO: use dialog host */
 .avatar-menu-glass {
 	@apply fixed inset-0 z-40
 }
