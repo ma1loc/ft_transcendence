@@ -83,6 +83,49 @@
       "confirm": "Se déconnecter"
     }
   },
+  "profileMenu": {
+    "profile": "Profil",
+    "security": "Sécurité",
+    "preferences": "Préférences",
+    "apiKeys": "Clés API",
+    "addresses": "Adresses",
+    "settings": "Paramètres",
+    "settingsDesc": "Gérez votre profil et les préférences de votre compte"
+  },
+  "profile": {
+    "title": "Profil",
+    "desc": "L'apparence de l'application, sa langue et la façon dont elle vous contacte.",
+    "photo": "Photo de profil",
+    "photoHint": "JPG ou PNG, 2 Mo max",
+    "uploadPhoto": "Importer une photo",
+    "removePhoto": "Supprimer",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "username": "Nom d'utilisateur",
+    "email": "E-mail",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "security": {
+    "title": "Sécurité",
+    "desc": "Modifiez votre mot de passe et ajoutez une étape supplémentaire à la connexion.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "twoFactorTitle": "Authentification à deux facteurs",
+    "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
+    "setUp": "Configurer"
+  },
+  "apiKeys": {
+    "title": "Clés API",
+    "desc": "Les clés permettent à vos applications d'appeler l'API SouqCraft avec votre compte. Nommez chaque clé d'après l'application qui l'utilise. Supprimez une clé à tout moment : une application qui l'utilise cesse immédiatement de fonctionner.",
+    "create": "Créer une clé API",
+    "created": "Créée le {{date}}",
+    "lastUsed": "Dernière utilisation le {{date}}",
+    "neverUsed": "Jamais utilisée",
+    "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application."
+  },
   "legal": {
     "backHome": "Retour à l'accueil",
     "lastUpdated": "Dernière mise à jour : Octobre 2026",

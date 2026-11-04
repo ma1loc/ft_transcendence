@@ -28,6 +28,7 @@ import { MenuItem } from "../../shared/components/menu-item/menu-item";
     Avatar,
     Menu,
     MenuItem
+    IconButton,
 ],
 
   selector: "app-header",
