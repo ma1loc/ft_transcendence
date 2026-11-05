@@ -59,20 +59,15 @@
             {{ "nav.register" | transloco }}
           </a>
         } @else {
-          <div class="relative">
-            <button type="button" class="avatar-btn"
+          <app-menu #accountMenu>
+            <button menuTrigger type="button" class="avatar-btn"
               [attr.aria-label]="'nav.account' | transloco"
-              [attr.aria-expanded]="avatarService.getAvatarStat"
-              (click)="avatarService.avatarToggle()">
+              [attr.aria-expanded]="accountMenu.isOpen()">
               <app-avatar />
-              <app-icon [name]="avatarService.getAvatarStat ? 'arrow_drop_up' : 'arrow_drop_down'" />
+              <app-icon [name]="accountMenu.isOpen() ? 'arrow_drop_up' : 'arrow_drop_down'" />
             </button>
-          
-            @if (avatarService.getAvatarStat) {
-              <div class="avatar-menu-glass" (click)="avatarService.avatarToggle()"></div>
-              <app-user-menu class="user-menu-position" />
-            }
-          </div>
+            <app-user-menu />
+          </app-menu>
         }
       </div>
 
