@@ -1,4 +1,14 @@
 {
+  "home": {
+    "categories": {
+      "title": "Shop by category",
+      "all": "All products"
+    },
+    "products": {
+      "title": "New arrivals",
+      "seeAll": "See all"
+    }
+  },
   "hello": "Hello world",
   "nav": {
     "home": "Home",

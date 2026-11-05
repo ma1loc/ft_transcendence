@@ -1,4 +1,14 @@
 {
+  "home": {
+    "categories": {
+      "title": "Acheter par catégorie",
+      "all": "Tous les produits"
+    },
+    "products": {
+      "title": "Nouveautés",
+      "seeAll": "Tout voir"
+    }
+  },
   "hello": "Bonjour monde!",
   "nav": {
     "home": "Accueil",
