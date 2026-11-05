@@ -1,0 +1,25 @@
+@reference "#styles";
+
+:host {
+  @apply inline-block;
+}
+
+svg {
+  @apply block h-10 w-auto;
+}
+
+.logo-mark {
+  @apply fill-primary;
+}
+
+/* Arabic: the mark moves to the right end (where the reader starts) */
+.logo-icon {
+  @apply rtl:[translate:148px];
+}
+
+/* "Souq": the text color of the parent.
+   Arabic: the name ends just before the mark */
+.logo-word {
+  @apply font-sans font-semibold fill-current
+  rtl:[translate:68px] rtl:[text-anchor:end];
+}

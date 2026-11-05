@@ -9,7 +9,7 @@
 }
 
 .logo {
-  @apply w-36;
+  @apply shrink-0 rounded-md;
 }
 
 /* Menu */

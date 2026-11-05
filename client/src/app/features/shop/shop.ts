@@ -41,7 +41,7 @@ export class Shop implements OnInit {
     { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
 
-  pageSizeOptions = [8, 12, 24, 48];
+  pageSizeOptions = [5, 10, 15, 20, 25, 50];
 
   languageService = inject(languageService);
 
