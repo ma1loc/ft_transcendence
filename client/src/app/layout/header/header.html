@@ -1,74 +1,42 @@
 <header class="header">
   <div class="header-content">
-    <!-- logo -->
     <a class="logo" routerLink="/" aria-label="SouqCraft">
       <app-logo />
     </a>
 
-    <!-- Menu -->
-    <button appIconButton [attr.aria-label]="'nav.menu' | transloco" class="menu-btn" (click)="openSidenav()">
-      <app-icon name="menu" />
-    </button>
+    <!-- 07 -->
+    <nav class="nav-links" [attr.aria-label]="'nav.main' | transloco">
+      nav
+    </nav>
 
-    <!-- nav -->
-    <div class="nav-links">
-      <a appButton="text" routerLink="/">{{ 'nav.home' | transloco }}</a>
-      <a appButton="text" routerLink="/shop">{{ 'nav.shop' | transloco }}</a>
-      <a appButton="text" routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
-    </div>
-
-    <!-- login/sign-in using materils -->
     <div class="nav-actions">
-      <!-- theme -->
-      <button appIconButton [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.toggle()">
-        <app-icon [name]="this.themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
-      </button>
-
-      <app-menu>
-        <button appIconButton menuTrigger aria-haspopup="menu" aria-label="{{ 'nav.language' | transloco }}">
-          <app-icon name="language" />
+      <div class="nav-tools">
+        <button appIconButton type="button" [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.toggle()">
+          <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
         </button>
 
-        <app-single-list [ngModel]="languageService.lang()" (ngModelChange)="languageService.changeLang($event)">
-          <app-single-option value="ar">العربية</app-single-option>
-          <app-single-option value="en">English</app-single-option>
-          <app-single-option value="fr">Français</app-single-option>
-        </app-single-list>
-      </app-menu>
-
-      <!-- cart -->
-      <a appIconButton [badge]="getUICartProductNum" [attr.aria-label]="'nav.cart' | transloco" routerLink="/checkout">
-        <app-icon name="shopping_cart" />
-      </a>
-
-      <div class="separator"></div>
-
-      @if (!this.currentUser.currentUser()) {
-        <a appButton="text" routerLink="/account/login">
-          <app-icon class="flip-rtl" name="login" />
-          {{ "nav.login" | transloco }}
-        </a>
-        <a appButton routerLink="/account/register">
-          <app-icon name="person_add" />
-          {{ "nav.register" | transloco }}
-        </a>
-      } @else {
-      <!-- new div -->
-      <div class="relative">
-        <button class="avatar" (click)="avatarService.avatarToggle()">
-          <app-avatar />
-          @if (this.avatarService.getAvatarStat) {
-          <app-icon name="arrow_drop_down" />
-          } @else {
-          <app-icon name="arrow_drop_up" />
-          }
-        </button>
-        @if (this.avatarService.getAvatarStat) {
-        <div (click)="avatarService.avatarToggle()" class="avatar-menu-glass"></div>
-        <app-user-menu class="user-menu-position"></app-user-menu>
-        }
+        <app-menu>
+          <button appIconButton menuTrigger type="button" aria-haspopup="menu" [attr.aria-label]="'nav.language' | transloco">
+            <app-icon name="language" />
+          </button>
+          <app-single-list [ngModel]="languageService.lang()" (ngModelChange)="languageService.changeLang($event)">
+            <app-single-option value="ar">العربية</app-single-option>
+            <app-single-option value="en">English</app-single-option>
+            <app-single-option value="fr">Français</app-single-option>
+          </app-single-list>
+        </app-menu>
       </div>
-      }
+
+      <!-- 09: cart -->
+
+      <!-- 08 -->
+      <div class="auth-links">
+        auth-links
+      </div>
+
+      <button appIconButton type="button" class="menu-btn" [attr.aria-label]="'nav.menu' | transloco" (click)="openSidenav()">
+        <app-icon name="menu" />
+      </button>
     </div>
   </div>
 </header>
