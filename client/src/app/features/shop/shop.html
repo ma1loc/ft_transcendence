@@ -23,24 +23,30 @@
           {{ 'shop.sort' | transloco }}
         </button>
 
-        <app-item-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
           @for (sort of sortOptions; track sort.value) {
-          <app-list-option [value]="sort.value">
+          <app-single-option [value]="sort.value">
             {{ sort.name | transloco }}
-          </app-list-option>
+          </app-single-option>
           }
-        </app-item-list>
+        </app-single-list>
       </app-menu>
 
-      <app-dropdown
-        class="page-size"
-        [label]="'paginator.itemsPerPage' | transloco"
-        [options]="pageSizeOptions"
-        [value]="shopService.shopParams.pageSize"
-        (valueChange)="onPageSizeChange($event)"
-      />
+      <app-menu class="page-size">
+        <button appButton menuTrigger aria-haspopup="menu">
+          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams.pageSize }}
+          <app-icon name="arrow_drop_down" />
+        </button>
+      
+        <app-single-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+          @for (size of pageSizeOptions; track size) {
+            <app-single-option [value]="size">
+              {{ size }}
+            </app-single-option>
+          }
+        </app-single-list>
+      </app-menu>
     </div>
-
     
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">

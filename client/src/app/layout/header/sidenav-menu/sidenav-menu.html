@@ -25,9 +25,11 @@
         <button appIconButton menuTrigger aria-haspopup="menu" aria-label="{{ 'nav.language' | transloco }}">
           <app-icon name="language" />
         </button>
-        <button appMenuItem (click)="languageService.changeLang('ar')">العربية</button>
-        <button appMenuItem (click)="languageService.changeLang('en')">English</button>
-        <button appMenuItem (click)="languageService.changeLang('fr')">Français</button>
+        <app-single-list [ngModel]="languageService.lang()" (ngModelChange)="languageService.changeLang($event)">
+          <app-single-option value="ar">العربية</app-single-option>
+          <app-single-option value="en">English</app-single-option>
+          <app-single-option value="fr">Français</app-single-option>
+        </app-single-list>
       </app-menu>
 
       <!-- theme -->

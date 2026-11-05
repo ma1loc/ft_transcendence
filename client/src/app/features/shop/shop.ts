@@ -10,11 +10,10 @@ import { DialogHostService } from '../../core/services/dialog-host.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { Button } from '../../shared/components/button/button';
 import { Menu } from '../../shared/components/menu/menu';
-import { ListOption } from '../../shared/components/list-option/list-option';
-import { ItemList } from '../../shared/components/item-list/item-list';
 import { Paginator } from '../../shared/components/paginator/paginator';
-import { Dropdown, DropdownOption } from '../../shared/components/dropdown/dropdown';
 import { InputField } from '../../shared/directives/input';
+import { SingleList } from "../../shared/components/lists/single-list/single-list";
+import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 
 @Component({
   imports: [
@@ -25,11 +24,10 @@ import { InputField } from '../../shared/directives/input';
     Icon,
     Button,
     Menu,
-    ListOption,
-    ItemList,
-    Dropdown,
     Paginator,
-    InputField
+    InputField,
+    SingleList,
+    SingleOption,
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",
@@ -43,12 +41,7 @@ export class Shop implements OnInit {
     { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
 
-  pageSizeOptions: DropdownOption[] = [
-    { value: 8, label: '8' },
-    { value: 12, label: '12' },
-    { value: 24, label: '24' },
-    { value: 48, label: '48' },
-  ];
+  pageSizeOptions = [8, 12, 24, 48];
 
   languageService = inject(languageService);
 
@@ -84,8 +77,8 @@ export class Shop implements OnInit {
     this.shopService.getProducts(this.shopService.shopParams);
   }
 
-  onPageSizeChange(value: string | number) {
-    const pageSize = Number(value);
+  onPageSizeChange(value: number) {
+    const pageSize = value;
     const shopParams = this.shopService.shopParams;
     // Stay on the page that has the first product you were looking at
     const firstProduct = shopParams.pageIndex() * shopParams.pageSize;

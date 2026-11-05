@@ -1,0 +1,10 @@
+@reference "#styles";
+
+.option {
+  @apply relative flex min-h-12 items-center justify-between gap-4 px-4
+  text-base font-medium whitespace-nowrap cursor-pointer hover:bg-on-surface/8;
+}
+
+.option-label {
+  @apply flex items-center gap-2;
+}
