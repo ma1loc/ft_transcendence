@@ -127,6 +127,16 @@
     "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application.",
     "formHint": "{{count}} clés. Créez-en autant que nécessaire."
   },
+  "preferences": {
+    "title": "Préférences",
+    "desc": "L'apparence de l'application, sa langue et la façon dont elle vous contacte.",
+    "language": "Langue",
+    "languageDesc": "Langue de l'application.",
+    "theme": "Thème",
+    "themeDesc": "Mode clair ou sombre.",
+    "dark": "Sombre",
+    "light": "Clair"
+  },
   "legal": {
     "backHome": "Retour à l'accueil",
     "lastUpdated": "Dernière mise à jour : Octobre 2026",

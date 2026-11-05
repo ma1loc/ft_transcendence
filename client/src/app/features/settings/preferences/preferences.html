@@ -1,8 +1,70 @@
 <div class="preferences-card">
-  <h1 class="title">Preferences</h1>
-  <div class="preferences flex justify-center items-center h-60">
-    <!-- TODO -->
-    <p class="">Skipped</p>
-    <!--  -->
+  <header>
+    <h1 class="title">{{"preferences.title" | transloco }}</h1>
+    <p class="desc">{{"preferences.desc" | transloco }}</p>
+  </header>
+
+  <div class="preferences-list">
+    <ul>
+      <li>
+        <div class="section">
+          <div class="preference-title">
+            <h5 class="title">{{"preferences.language" | transloco }}</h5>
+            <p class="desc">{{"preferences.languageDesc" | transloco }}</p>
+          </div>
+
+          <app-menu>
+            <button menuTrigger appButton>
+              {{langNames[langService.lang()]}}
+              <app-icon name="arrow_drop_down"></app-icon>
+            </button>
+
+            <button appMenuItem (click)="langService.changeLang('en')">
+              {{langNames['en']}}
+            </button>
+            <button appMenuItem (click)="langService.changeLang('fr')">
+              {{langNames['fr']}}
+            </button>
+            <button appMenuItem (click)="langService.changeLang('ar')">
+              {{langNames['ar']}}
+            </button>
+          </app-menu>
+        </div>
+        <hr appSeparator />
+      </li>
+      <li>
+        <div class="section">
+          <div class="preference-title">
+            <h5 class="title">{{"preferences.theme" | transloco }}</h5>
+            <p class="desc">{{"preferences.themeDesc" | transloco }}</p>
+          </div>
+          <div class="choice-group">
+            <div class="theme-option">
+              <input
+                type="radio"
+                appRadio
+                id="dark"
+                name="theme"
+                [checked]="themeService.theme"
+                (change)="themeService.toggle()"
+              />
+              <label for="dark">{{"preferences.dark" | transloco }}</label>
+            </div>
+
+            <div class="theme-option">
+              <input
+                type="radio"
+                appRadio
+                id="light"
+                name="theme"
+                [checked]="!themeService.theme"
+                (change)="themeService.toggle()"
+              />
+              <label for="light">{{"preferences.light" | transloco }}</label>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
   </div>
 </div>

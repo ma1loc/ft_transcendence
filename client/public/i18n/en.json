@@ -127,6 +127,16 @@
     "empty": "No API keys yet. Create one to connect an app.",
     "formHint": "{{count}} keys. Create as many as you need."
   },
+  "preferences": {
+    "title": "Preferences",
+    "desc": "How the app looks, reads and contacts you.",
+    "language": "Language",
+    "languageDesc": "App language.",
+    "theme": "Theme",
+    "themeDesc": "Light or dark mode.",
+    "dark": "Dark",
+    "light": "Light"
+  },
   "legal": {
     "backHome": "Back to Home",
     "lastUpdated": "Last updated: October 2026",
