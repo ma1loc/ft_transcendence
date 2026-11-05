@@ -1,43 +1,35 @@
 @reference "#styles";
 
-.user-menu-container {
-  @apply min-w-60 p-2 rounded-lg  border border-outline-variant bg-surface-container;
+.user-menu {
+  @apply flex w-64 flex-col;
 }
 
-.user-card-info {
-  @apply flex items-center gap-x-4 p-2;
+.user-card {
+  @apply flex items-center gap-3 px-3 py-3;
 }
 
-.user-menu-nav {
-  @apply flex flex-col gap-2;
+/* min-w-0 lets the text shrink, so truncate can cut it */
+.user-text {
+  @apply min-w-0;
 }
 
 .user-name {
-  @apply font-medium capitalize;
+  @apply truncate text-base font-medium;
 }
 
 .user-email {
-  @apply font-light text-xs;
+  @apply truncate text-sm text-muted;
 }
 
-.menu-button {
+.menu-row {
   --icon-size: 1.25rem;
-  @apply flex items-center gap-2 rounded-lg p-2 hover:bg-on-surface/8;
+  @apply flex h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-base hover:bg-on-surface/8;
+
+  &.logout {
+    @apply text-error hover:bg-error/8;
+  }
 }
 
-.menu-button p {
-	@apply text-xs font-sans
-}
-
-
-.uniforme-icon {
+.menu-icon {
   @apply text-muted;
-}
-
-.separator {
-  @apply my-1 w-full border-current opacity-40;
-}
-
-.logout {
-  @apply text-error;
 }
