@@ -16,9 +16,9 @@ RUN apt-get update \
     && ln -snf /usr/share/zoneinfo/Africa/Casablanca /etc/localtime \
     && echo Africa/Casablanca > /etc/timezone
 
-COPY backup.sh backup-entrypoint.sh /usr/local/bin/
+COPY backup.sh backup-entrypoint.sh restore.sh /usr/local/bin/
 
-RUN chmod 755 /usr/local/bin/backup.sh /usr/local/bin/backup-entrypoint.sh
+RUN chmod 755 /usr/local/bin/backup.sh /usr/local/bin/backup-entrypoint.sh /usr/local/bin/restore.sh
 
 ENTRYPOINT ["/usr/local/bin/backup-entrypoint.sh"]
 

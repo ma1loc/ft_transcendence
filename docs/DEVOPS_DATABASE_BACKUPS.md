@@ -31,7 +31,8 @@ do not change its connection settings, recovery model, tables, or data.
 | `sqlServer/Dockerfile` | Defines the shared `base`, scheduled `backup`, and SQL Server `server` build targets. |
 | `sqlServer/backup-entrypoint.sh` | Creates the cron configuration from environment variables, then starts cron. |
 | `sqlServer/backup.sh` | Reads the password secret, creates the SQL backup, and removes expired backups. |
-| `Makefile` | Creates the backup volume during startup and provides manual backup and log commands. |
+| `sqlServer/restore.sh` | Finds, verifies, and restores the newest full backup for the configured database. |
+| `Makefile` | Creates the backup volume during startup and provides backup, restore, and log commands. |
 | `README.md` | Gives a short setup and usage guide. |
 | `docs/DEVOPS_DATABASE_BACKUPS.md` | Explains the complete change. |
 
@@ -126,7 +127,7 @@ seed application data. Connection or backup errors appear in the job output.
 
 ```sh
 make up           # Prepare secrets/volume, build images, and start the stack.
-make backup       # Run a backup immediately through the backup container.
+make backup       # Run a backup immediately through a temporary backup container.
 make backup-logs  # Follow the backup container's logs; Ctrl+C exits log viewing.
 ```
 
@@ -159,8 +160,39 @@ not part of routine backup cleanup.
 
 Both volumes remain on the same Docker host. Container replacement preserves
 them, but host/disk failure or deletion of Docker storage can lose both. This
-change adds local full backups and retention; it does not include restore
-automation, transaction-log backups, or off-host storage.
+change adds local full backups, retention, and manual restore; it does not
+include transaction-log backups or off-host storage.
+
+## Manual recovery
+
+Run `make up` to build the updated backup image and start SQL Server, then run
+`make restore`. The script finds `${DB_NAME}_*.bak` files in the backup volume
+and selects the newest by the timestamp in its filename. No restore filename
+setting is needed. It fails with a message if no matching backup exists; it
+does not fall back to an older file if the newest backup fails verification.
+
+This **overwrites `DB_NAME`**, discarding changes since the selected backup.
+The Make target first checks that a matching backup exists. If none exists,
+it exits without stopping services. `make backup` uses a temporary container
+and works even when the scheduler is stopped, provided SQL Server is running.
+The restore target then stops `api` and `backup` and runs `restore.sh` in a temporary
+container using the existing backup image, settings, secret, and volume.
+SQL Server must already be running. No additional service is needed.
+Only letters, numbers, `_`, `-`, and `.` are accepted in database and backup
+names, keeping SQL construction simple without escape expressions.
+
+The script verifies backup checksums before changing the database, disconnects
+existing sessions with `SINGLE_USER WITH ROLLBACK IMMEDIATE`, and runs
+`RESTORE DATABASE ... WITH REPLACE, RECOVERY, CHECKSUM`. It restores the
+backup's original file paths, which match this stack. It also supports a
+missing database on a fresh SQL Server data volume. Use backups of the same
+configured database from this stack, not backups from arbitrary servers.
+
+After success, the database is set to `MULTI_USER` and the Make target starts
+the API and scheduler again. On SQL failure, the script attempts to return an
+online database to `MULTI_USER` and exits unsuccessfully; the services stay
+stopped for investigation and retry. Redis, server logins, and secrets are
+outside this database restore.
 
 ## Validation completed
 
@@ -183,6 +215,16 @@ isolated Compose stacks, using temporary databases and volumes:
   rejected.
 - Confirmed the external backup volume survived routine container cleanup and
   `down -v`, with backup-file hashes unchanged.
+- Built the updated backup image and restored backed-up rows into both an
+  existing and a missing test database in a disposable SQL Server container.
+- Confirmed corrupt backups leave existing data intact, invalid filenames
+  fail, and a failed restore returns an online database to `MULTI_USER`.
+- Confirmed automatic restore selects the newest matching filename timestamp,
+  ignores unrelated database backups and file modification times, and fails
+  clearly when no matching backup exists.
+- Confirmed manual backup succeeds with the scheduler stopped. Checked Make
+  command ordering with a simulated Docker command: a missing backup does not
+  stop services, a failed restore does not restart them, and success does.
 
 The every-minute schedule was only a test setting. The project defaults remain
 4 AM and seven days. Test containers and disposable volumes were removed; the

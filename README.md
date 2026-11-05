@@ -54,6 +54,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
 | `make backup` | Back up the configured database and remove expired backups. |
 | `make backup-logs` | Show output from the backup container. |
+| `make restore` | Restore the newest backup for the configured database. |
+| `make ps` | Show all Compose containers, including stopped services. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
 | `make re` | Fully reset local data/secrets and start again. |
@@ -118,6 +120,30 @@ including `docker compose down -v`. To deliberately delete backups, remove
 containers using the volume, then run `docker volume rm mssql-backups`.
 `docker volume prune -a` can also delete it when unused. Both volumes share the
 same host, so host/disk failure can still lose both.
+
+## Restore a database backup
+
+Run `make up` first so SQL Server is running and the backup image includes the
+restore script. Then run:
+
+```sh
+make restore
+```
+
+**This replaces the database configured by `DB_NAME`, losing changes made after
+that backup.** The script automatically selects the newest `${DB_NAME}_*.bak`
+by the timestamp in its filename. No restore filename is needed in `.env`.
+Database and backup names accept only letters, numbers, `_`, `-`, and `.`.
+The command checks that a backup exists before stopping the API and backup
+scheduler, then checks the backup with
+`RESTORE VERIFYONLY`, restores it, and restarts both services after success.
+If it fails, they stay stopped so you can inspect the error and retry.
+If no backup exists, services are left as they are. Run `make backup` before
+trying again. Manual backups use a temporary container, so the scheduler can
+be stopped; SQL Server must be running.
+
+This restores SQL data from this stack's full backups using their original file
+paths. Redis data and secrets are not restored.
 
 ## Repository layout
 
@@ -339,7 +365,7 @@ notifications using the repository's `DISCORD_WEBHOOK_URL` secret.
 ## Remaining work and team documents
 
 Product/listing CRUD, users/authentication, orders/payments, file management,
-2FA, notifications, status UI, and backup/restore procedures remain planned.
+2FA, notifications, and status UI remain planned.
 The build-validation workflow is present; deployment automation is not included.
 
 - [Modules and responsibilities](docs/Modules.md)

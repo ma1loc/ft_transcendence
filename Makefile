@@ -5,10 +5,20 @@ up: secrets
 	docker compose up -d --build
 
 backup:
-	docker compose exec -T backup /usr/local/bin/backup.sh
+	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
 
 backup-logs:
 	docker compose logs -f backup
+
+restore:
+	docker compose run --rm --no-deps --entrypoint /bin/sh backup -c \
+		'find /var/opt/mssql/backup -maxdepth 1 -type f -name "$${DB_NAME}_*.bak" -print -quit | grep -q . || { echo "No backup found. Run make backup first." >&2; exit 1; }'
+	docker compose stop api backup
+	docker compose run --rm --no-deps --entrypoint /usr/local/bin/restore.sh backup
+	docker compose start api backup
+
+ps:
+	docker compose ps -a
 
 down:
 	docker compose down
@@ -28,4 +38,4 @@ env:
 secrets: env
 	./gen-secrets.sh
 
-.PHONY: all up down clean fclean re env secrets backup backup-logs
+.PHONY: all up down clean fclean re env secrets backup backup-logs restore ps
