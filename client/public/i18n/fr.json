@@ -11,7 +11,8 @@
     "menu": "Menu",
     "close": "Fermer",
     "language": "Sélection de la langue",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "cartItems": "Panier, {{count}} articles"
   },
   "shop": {
     "addToCart": "Ajouter au panier",

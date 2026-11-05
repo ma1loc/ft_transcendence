@@ -11,7 +11,8 @@
     "menu": "Menu",
     "close": "Close",
     "language": "Language selection",
-    "theme": "Theme toggle"
+    "theme": "Theme toggle",
+    "cartItems": "Shopping cart, {{count}} items"
   },
   "shop": {
     "addToCart": "Add to cart",

@@ -29,3 +29,42 @@
 .menu-btn {
   @apply -me-2 lg:hidden;
 }
+
+.nav-links {
+  @apply ms-6 hidden items-center gap-1 lg:flex;
+}
+
+/* Icon 20 + word (Foundations 18) */
+.nav-link {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-on-surface/8;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+.auth-links {
+  @apply hidden items-center gap-2 lg:flex;
+}
+
+.separator {
+  @apply mx-2 h-6 w-px bg-outline-variant;
+}
+
+.avatar-btn {
+  @apply flex cursor-pointer items-center rounded-full;
+
+  app-avatar {
+    @apply size-9;
+  }
+}
+
+.user-menu-position {
+  @apply absolute inset-e-0 top-full z-50 mt-4;
+}
+
+/* TODO: use dialog host */
+.avatar-menu-glass {
+  @apply fixed inset-0 z-40;
+}

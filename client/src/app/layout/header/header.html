@@ -5,8 +5,20 @@
     </a>
 
     <!-- 07 -->
-    <nav class="nav-links" [attr.aria-label]="'nav.main' | transloco">
-      nav
+    <nav class="nav-links" [attr.aria-label]="'nav.menu' | transloco">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <app-icon name="home" />
+        {{ "nav.home" | transloco }}
+      </a>
+      <a class="nav-link" routerLink="/shop" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <app-icon name="storefront" />
+        {{ "nav.shop" | transloco }}
+      </a>
+      <a class="nav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <app-icon name="mail" />
+        {{ "nav.contact" | transloco }}
+      </a>
     </nav>
 
     <div class="nav-actions">
@@ -28,10 +40,40 @@
       </div>
 
       <!-- 09: cart -->
+      <a appIconButton routerLink="/checkout" [badge]="cartBadge()"
+        [attr.aria-label]="'nav.cartItems' | transloco: { count: cartCount() }">
+        <app-icon name="shopping_cart" />
+      </a>
 
       <!-- 08 -->
       <div class="auth-links">
-        auth-links
+        <span class="separator"></span>
+      
+        @if (!currentUser.currentUser()) {
+          <a appButton="text" routerLink="/account/login">
+            <app-icon class="flip-rtl" name="login" />
+            {{ "nav.login" | transloco }}
+          </a>
+          <a appButton routerLink="/account/register">
+            <app-icon name="person_add" />
+            {{ "nav.register" | transloco }}
+          </a>
+        } @else {
+          <div class="relative">
+            <button type="button" class="avatar-btn"
+              [attr.aria-label]="'nav.account' | transloco"
+              [attr.aria-expanded]="avatarService.getAvatarStat"
+              (click)="avatarService.avatarToggle()">
+              <app-avatar />
+              <app-icon [name]="avatarService.getAvatarStat ? 'arrow_drop_up' : 'arrow_drop_down'" />
+            </button>
+          
+            @if (avatarService.getAvatarStat) {
+              <div class="avatar-menu-glass" (click)="avatarService.avatarToggle()"></div>
+              <app-user-menu class="user-menu-position" />
+            }
+          </div>
+        }
       </div>
 
       <button appIconButton type="button" class="menu-btn" [attr.aria-label]="'nav.menu' | transloco" (click)="openSidenav()">

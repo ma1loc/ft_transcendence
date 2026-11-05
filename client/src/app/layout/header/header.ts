@@ -1,5 +1,5 @@
-import { Component, inject, signal } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Component, computed, inject, signal } from "@angular/core";
+import { RouterLink, RouterLinkActive } from "@angular/router";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../core/services/language.service";
@@ -31,7 +31,8 @@ import { Logo } from "../../shared/logo/logo";
     FormsModule,
     SingleOption,
     SingleList,
-    Logo
+    Logo,
+    RouterLinkActive
 ],
 
   selector: "app-header",
@@ -45,15 +46,14 @@ export class Header {
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
 
-  private cartProductNum = signal<number>(0);
+  cartCount = signal(1);
 
-  get getCartProductNum() {
-    return this.cartProductNum();
-  }
-
-  get getUICartProductNum() {
-    return this.cartProductNum() >= 9 ? "+9" : this.cartProductNum().toString();
-  }
+  // null hides the badge (IconButton shows it only when it's not null)
+  cartBadge = computed(() => {
+    const count = this.cartCount();
+    if (count === 0) return null;
+    return count > 9 ? "9+" : count;
+  });
 
   openSidenav() {
     this.dialogService.openDialog(SidenavMenu);
