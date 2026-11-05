@@ -1,11 +1,14 @@
 <main>
   <div class="filter">
     <form (ngSubmit)="onSearchChange()">
-      <mat-form-field appearance="outline">
-        <mat-label>{{ 'shop.search' | transloco }}</mat-label>
-        <input type="search" matInput [placeholder]="'shop.search' | transloco" name="search"
-          [(ngModel)]="shopService.shopParams.search" />
-      </mat-form-field>
+      <input
+        appInput
+        type="search"
+        name="search"
+        [placeholder]="'shop.search' | transloco"
+        [attr.aria-label]="'shop.search' | transloco"
+        [(ngModel)]="shopService.shopParams.search"
+      />
     </form>
 
     <div>
@@ -28,6 +31,14 @@
           }
         </app-item-list>
       </app-menu>
+
+      <app-dropdown
+        class="page-size"
+        [label]="'paginator.itemsPerPage' | transloco"
+        [options]="pageSizeOptions"
+        [value]="shopService.shopParams.pageSize"
+        (valueChange)="onPageSizeChange($event)"
+      />
     </div>
 
     
@@ -45,8 +56,11 @@
     <app-product-item [product]="product" />
     }
   </div>
-  <mat-paginator (page)="handlePageEvent($event)" [length]="shopService.productsCount()"
-    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopService.shopParams.pageIndex()"
-    [pageSize]="shopService.shopParams.pageSize">
-  </mat-paginator>
+    <app-paginator
+      class="shop-pages"
+      [length]="shopService.productsCount()"
+      [pageIndex]="shopService.shopParams.pageIndex()"
+      [pageSize]="shopService.shopParams.pageSize"
+      (pageIndexChange)="onPageChange($event)"
+    />
 </main>

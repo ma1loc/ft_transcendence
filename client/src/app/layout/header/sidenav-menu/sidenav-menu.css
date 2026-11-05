@@ -1,0 +1,33 @@
+@reference "#styles";
+
+.sidenav {
+  @apply fixed inset-y-0 inset-s-0 w-64 overflow-y-auto p-5
+  bg-surface-container shadow-xl
+  transition-transform duration-300
+  starting:-translate-x-full rtl:starting:translate-x-full;
+}
+
+/* Closing: the dialog host adds .dialog-leave to its backdrop (Step 1b) */
+:host-context(.dialog-leave) .sidenav {
+  @apply -translate-x-full rtl:translate-x-full;
+}
+
+.sidenav-header {
+  @apply flex justify-between items-center mb-6;
+}
+
+.sidenav-title {
+  @apply font-bold text-lg;
+}
+
+.sidenav-links {
+  @apply flex flex-col gap-4 text-base uppercase;
+}
+
+.sidenav-actions {
+  @apply flex gap-5;
+}
+
+.divider {
+  @apply opacity-20 my-2;
+}

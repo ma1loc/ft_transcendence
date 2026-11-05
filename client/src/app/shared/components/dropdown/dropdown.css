@@ -1,0 +1,18 @@
+@reference "#styles";
+
+:host {
+  @apply flex;
+}
+
+.dropdown {
+  @apply flex items-center gap-2 text-sm text-muted whitespace-nowrap;
+}
+
+
+.field {
+  @apply relative flex items-center;
+}
+
+app-icon {
+  @apply absolute inset-e-2 pointer-events-none text-on-surface;
+}

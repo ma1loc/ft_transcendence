@@ -1,17 +1,17 @@
-<mat-card appearance="raised">
+<article class="product-card">
   <img
     [src]="product().pictureUrl"
     [alt]="product().name"
     class="product-image"
   />
-  <mat-card-content class="product-info">
+  <div class="product-info">
     <h3 class="product-name">{{ product().name }}</h3>
     <p>{{ product().price | currency }}</p>
-  </mat-card-content>
-  <mat-card-actions>
+  </div>
+  <div class="product-actions">
     <button appButton class="add-to-cart-btn">
-      <app-icon name="add_shopping_cart"/> 
+      <app-icon name="add_shopping_cart" />
       {{ "shop.addToCart" | transloco }}
     </button>
-  </mat-card-actions>
-</mat-card>
+  </div>
+</article>

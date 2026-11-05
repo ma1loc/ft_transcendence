@@ -32,14 +32,6 @@
   --color-warning: #a15c01;
 }
 
-/*
-info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
-| `success-container` / `on-success-container` | `#dcfce7` / `#14532d` | `#14532d` / `#dcfce7` |
-| `info-container` / `on-info-container` | `#dbeafe` / `#1e3a8a` | `#1e3a8a` / `#dbeafe` |
-| `warning-container` / `on-warning-container` | `#fef3c7` / `#78350f` | `#78350f` / `#fef3c7` |
-| `error-container` / `on-error-container` | `#ffdad6` / `#410002` | `#93000a` / `#ffdad6
-*/
-
 @layer base {
   /* Same variables, dark values */
   .dark {
@@ -65,8 +57,9 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
     --color-warning: #fbbf24;
   }
 
+
   html {
-    @apply scheme-light dark:scheme-dark;
+    @apply min-h-dvh scheme-light dark:scheme-dark;
   }
 
   body {
@@ -79,31 +72,7 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
   @apply text-xs text-error;
 }
 
-/* Paginator: one row from 640px, two full-width rows on phones */
-.mat-mdc-paginator {
-  @apply border-t border-outline-variant pt-2;
 
-  .mat-mdc-paginator-container {
-    @apply max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:px-0 max-sm:py-2;
-  }
-
-  .mat-mdc-paginator-page-size {
-    @apply max-sm:justify-center max-sm:items-center max-sm:m-0;
-  }
-
-  .mat-mdc-paginator-range-actions {
-    @apply max-sm:justify-between;
-  }
-
-  /* Range label between the two arrows */
-  .mat-mdc-paginator-range-label {
-    @apply max-sm:order-1 max-sm:m-0;
-  }
-
-  .mat-mdc-paginator-navigation-next {
-    @apply max-sm:order-2;
-  }
-}
 
 .app-checkbox,
 .app-radio {
@@ -122,7 +91,7 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
 /* Global input style object */
 .app-input {
   @apply h-11 w-full rounded-md border border-outline bg-transparent px-4
-  shadow-md placeholder:opacity-60 focus:outline-hidden;
+  shadow-xs placeholder:opacity-60 focus:outline-hidden;
 
   &.ng-touched.ng-invalid.ng-dirty {
     @apply border-error bg-error/20;
@@ -131,7 +100,9 @@ info` (new, for the bar) | `#1d4ed8` | `#60a5fa` |
 
 /* <select appSelect> (shared/directives/select.ts) */
 .app-select {
-  @apply h-10 rounded-md border border-outline bg-transparent ps-3 pe-2 cursor-pointer;
+  @apply h-11 appearance-none rounded-md border border-outline bg-transparent
+  ps-3 pe-9 text-sm font-medium text-on-surface cursor-pointer
+  hover:bg-on-surface/8;
 }
 
 /* Global separator style object */
