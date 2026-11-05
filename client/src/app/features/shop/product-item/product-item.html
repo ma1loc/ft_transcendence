@@ -9,8 +9,8 @@
     <p>{{ product().price | currency }}</p>
   </mat-card-content>
   <mat-card-actions>
-    <button mat-stroked-button class="add-to-cart-btn">
-      <mat-icon> add_shopping_cart</mat-icon>
+    <button appButton class="add-to-cart-btn">
+      <app-icon name="add_shopping_cart"/> 
       {{ "shop.addToCart" | transloco }}
     </button>
   </mat-card-actions>

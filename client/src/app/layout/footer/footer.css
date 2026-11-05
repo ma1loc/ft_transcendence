@@ -14,7 +14,7 @@
 }
 
 .brand {
-  @apply text-lg font-bold text-[--primary-color];
+  @apply text-lg font-bold text-primary;
 }
 
 .link-group {
@@ -39,11 +39,11 @@
 }
 
 .legal-links {
-  @apply flex gap-5 text-[#F2894F];
+  @apply flex gap-5 text-primary;
 }
 
 .link {
-	@apply border-b-[0.1rem] border-[#F2894F]
+	@apply border-b-[0.1rem] border-primary
 }
 
 .copyright {
@@ -51,5 +51,5 @@
 }
 
 .license {
-  @apply text-xs opacity-60 leading-relaxed;
+  @apply text-xs leading-relaxed;
 }

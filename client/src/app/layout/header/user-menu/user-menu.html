@@ -1,9 +1,7 @@
 <div class="user-menu-container">
   <div class="user-card-info">
-    <div class="menu-avatar">
-      <p>{{avatarService.getUserAvatar}}</p>
-    </div>
-	<!-- TODO: Hardcoded values -->
+    <app-avatar />
+    <!-- TODO: RM Hardcoded values -->
     <div class="user-info">
       <p class="user-name">youness anflous</p>
       <p class="user-email">UserEmail@gmail.com</p>
@@ -13,22 +11,24 @@
   <hr class="separator" />
 
   <div class="user-menu-nav">
-    <!-- profile button -->
     <button class="menu-button" (click)="this.avatarService.avatarToggle()">
-      <mat-icon class="uniforme-icon">person</mat-icon>
+      <app-icon class="uniforme-icon" name="person" />
       <p>{{ "userMenu.profile" | transloco }}</p>
     </button>
 
-    <!-- settings button -->
-    <button class="menu-button" (click)="this.avatarService.avatarToggle()">
-      <mat-icon class="uniforme-icon">settings</mat-icon>
+    <button
+      routerLink="/account/settings"
+      class="menu-button"
+      (click)="this.avatarService.avatarToggle()"
+    >
+      <app-icon class="uniforme-icon" name="settings" />
       <p>{{ "userMenu.settings" | transloco }}</p>
     </button>
 
     <hr class="separator" />
 
     <button class="menu-button logout" (click)="onLogout()">
-      <mat-icon>logout</mat-icon>
+      <app-icon name="logout" />
       <p>{{ "userMenu.logout" | transloco }}</p>
     </button>
   </div>

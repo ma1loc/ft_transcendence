@@ -5,7 +5,7 @@
 }
 
 .header-content {
-  @apply flex justify-between items-center max-w-screen-2xl mx-auto;
+  @apply flex justify-between items-center max-w-screen-xl mx-auto;
 }
 
 .logo {
@@ -63,26 +63,16 @@
   @apply w-px h-8 bg-current opacity-20;
 }
 
-/* cart icon style */
-.cart-icon {
-  @apply text-2xl w-7 h-7;
-}
-
-.user-avatar {
-  @apply w-10 h-10 flex justify-center items-center
-  bg-(--primary-color-light) dark:bg-(--primary-color-dark)
-  dark:text-black text-white rounded-md;
-}
-
 .avatar {
-  @apply flex items-center;
+  @apply flex items-center cursor-pointer;
 }
 
 .user-menu-position
 {
-	@apply absolute end-0 top-14 z-50
+	@apply absolute inset-e-0 top-14 z-50
 }
 
+/* TODO: use dialog host */
 .avatar-menu-glass {
 	@apply fixed inset-0 z-40
 }

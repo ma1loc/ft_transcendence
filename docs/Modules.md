@@ -40,7 +40,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] Order aggregate and Unit of Work
 - [ ] ⚑ API key authentication handler
 - [x] ⚑ Rate limiting configuration
-- [ ] ⚑ Swagger / OpenAPI documentation
+- [x] ⚑ Swagger / OpenAPI documentation
 - [ ] ⚑ Export and import endpoints with validation
 - [ ] ⚑ EF Core SaveChanges interceptor raising notification events
 - [ ] ⚑ Database schema diagram for the README

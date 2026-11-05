@@ -1,0 +1,15 @@
+<div class="confirmation-dialog-card">
+  <div class="title">{{CurrentDialog.CurrentDialog()?.title}}</div>
+  <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>
+
+  <div class="buttons">
+    <button appButton (click)="this.CurrentDialog.close(false)">
+      <app-icon name="cancel"/>
+      {{CurrentDialog.CurrentDialog()?.cancelButtonLabel}}
+    </button>
+    <button appButton (click)="this.CurrentDialog.close(true)">
+      <app-icon name="check_circle"/>
+      {{CurrentDialog.CurrentDialog()?.confirmButtonLabel}}
+    </button>
+  </div>
+</div>

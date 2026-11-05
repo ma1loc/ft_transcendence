@@ -1,0 +1,67 @@
+<div class="api-key-card">
+  <header>
+    <h1 class="title">{{"apiKeys.title" | transloco }}</h1>
+    <div class="settings-head">
+      <p class="desc">{{"apiKeys.desc" | transloco }}</p>
+      @if (apiKeysList.length) {
+      <button appButton="filled">
+        <app-icon name="add"></app-icon>
+        {{"apiKeys.create" | transloco }}
+      </button>
+      }
+    </div>
+  </header>
+
+  <div class="api-keys-list" [class.empty]="!apiKeysList.length">
+    @if (apiKeysList.length) {
+
+    <ul>
+      @for (key of apiKeysList; track key.id) {
+      <li class="api-key-list">
+        <div class="api-key">
+          <div class="api-key-detils">
+            <div class="api-key-icon">
+              <app-icon name="key" />
+            </div>
+            <div class="api-key-info">
+              <p class="api-key-name">{{key.name}}</p>
+              <div class="api-key-meta">
+                <p>{{maskedKey(key)}}</p>
+                <p class="api-key-meta">
+                  <span>
+                    {{"apiKeys.created" | transloco: { date: key.createdAt | date } }}
+                  </span>
+                  ·
+                  <span>
+                    @if (key.lastUsedAt) {
+                    {{"apiKeys.lastUsed" | transloco: { date: key.lastUsedAt | date } }}
+                    } @else {
+                    {{"apiKeys.neverUsed" | transloco }}
+                    }
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <button appIconButton>
+            <app-icon name="delete" />
+          </button>
+        </div>
+        @if (!$last) {
+        <hr appSeparator />
+        }
+      </li>
+      }
+    </ul>
+    } @else {
+    <div class="empty-state">
+      <app-icon class="key-icon" name="key" />
+      <p class="empty-state-desc">{{"apiKeys.empty" | transloco }}</p>
+      <button appButton="filled">
+        <app-icon name="add" />
+        {{"apiKeys.create" | transloco }}
+      </button>
+    </div>
+    }
+  </div>
+</div>

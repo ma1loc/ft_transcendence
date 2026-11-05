@@ -7,6 +7,7 @@ main {
 .product-grid {
     --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
     @apply grid grid-cols-(--rows) gap-6;
+
 }
 
 .filter {
@@ -27,13 +28,11 @@ main {
     }
 }
 
-
-
 .no-products {
     @apply grid justify-center items-center;
 
     div {
-        @apply flex flex-col items-center justify-center gap-4 w-full border border-gray-300 rounded-lg p-4 sm:p-10;
+        @apply flex flex-col items-center justify-center gap-4 w-full border border-outline-variant rounded-lg p-4 sm:p-10;
     }
 
     h3 {
@@ -41,6 +40,10 @@ main {
     }
 
     p {
-        @apply text-gray-500 line-clamp-1;
+        @apply text-muted line-clamp-1;
     }
+}
+
+app-menu button {
+  @apply w-full;
 }

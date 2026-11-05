@@ -3,11 +3,7 @@
 
   <div class="loginWithOAuth">
     <p class="OAuth">
-      <button
-        matButton="outlined"
-        type="button"
-        (click)="this.account.onGoogleSignIn()"
-      >
+      <button appButton type="button" (click)="this.account.onGoogleSignIn()">
         {{ "auth.loginWith" | transloco }} Google
         <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
       </button>
@@ -22,10 +18,11 @@
   </div>
   }
 
-  <form [formGroup]="loginForm" class="loginFrom" (ngSubmit)="onBasicSignIn()">
+  <form [formGroup]="loginForm" class="loginForm" (ngSubmit)="onBasicSignIn()">
     <input
+      appInput
       formControlName="email"
-      aria-label="{{ 'auth.email' | transloco }}"
+      attr.aria-label="{{ 'auth.email' | transloco }}"
       placeholder="{{ 'auth.email' | transloco }}"
       type="email"
     />
@@ -36,8 +33,9 @@
     }
 
     <input
+      appInput
       formControlName="password"
-      aria-label="{{ 'auth.password' | transloco }}"
+      attr.aria-label="{{ 'auth.password' | transloco }}"
       placeholder="{{ 'auth.password' | transloco }}"
       type="password"
     />
@@ -47,9 +45,7 @@
     >
     }
 
-    <button matButton="outlined" type="submit">
-      {{ "auth.signIn" | transloco }}
-    </button>
+    <button appButton type="submit">{{ "auth.signIn" | transloco }}</button>
 
     @if (this.authError()) {
     <div role="alert" class="loginErrorBanner">
@@ -58,8 +54,8 @@
     }
     <hr class="separator" />
 
-    <button routerLink="/account/register" matButton="outlined" type="button">
+    <a routerLink="/account/register" appButton>
       {{ "auth.createAccount" | transloco }}
-    </button>
+    </a>
   </form>
 </div>

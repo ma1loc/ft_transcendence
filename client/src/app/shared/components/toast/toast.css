@@ -1,37 +1,29 @@
 @reference "#styles";
 
 .toast-container {
-  @apply w-80 h-fit fixed bottom-5 end-5 z-30;
+  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30 shadow-lg;
 }
 
 .toast {
-  @apply flex items-center rounded-md py-4 justify-around;
+  @apply flex items-center rounded-s-md py-4 justify-around;
 }
 
 .toast-success {
-  @apply bg-green-400 border-s-4 border-green-600;
+  @apply bg-success-container border-e-4 text-on-success-container border-success;
 }
 
 .toast-info {
-  @apply bg-blue-400 border-s-4 border-blue-600;
+  @apply bg-info-container border-e-4 text-on-info-container border-info;
 }
 
 .toast-warning {
-  @apply bg-yellow-400 border-s-4 border-yellow-600;
+  @apply bg-warning-container border-e-4 text-on-warning-container border-warning;
 }
 
 .toast-error {
-  @apply bg-red-400 border-s-4 border-red-600;
+  @apply bg-error-container border-e-4 text-on-error-container border-error;
 }
 
 .msg {
-  @apply max-w-52 text-black;
-}
-
-.icon {
-  @apply text-black;
-}
-
-button {
-  @apply flex flex-col text-black;
+  @apply max-w-52 ;
 }

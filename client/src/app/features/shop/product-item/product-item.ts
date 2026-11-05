@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 import { Product } from '../../../shared/models/product';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
 import { CurrencyPipe } from '@angular/common';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Icon } from '../../../shared/components/icon/icon';
+import { Button } from '../../../shared/components/button/button';
 
 @Component({
   imports: [
@@ -12,10 +12,10 @@ import { TranslocoPipe } from '@jsverse/transloco';
     MatCardContent,
     CurrencyPipe,
     MatCardActions,
-    MatButton,
-    MatIcon,
     TranslocoPipe,
-  ],
+    Icon,
+    Button
+],
   selector: 'app-product-item',
   styleUrl: './product-item.css',
   templateUrl: './product-item.html',

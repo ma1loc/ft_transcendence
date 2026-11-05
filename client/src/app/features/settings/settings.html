@@ -1,0 +1,28 @@
+<div class="settings-container">
+  <header class="settings-header">
+    <h1 class="title">{{"profileMenu.settings" | transloco}}</h1>
+    <p class="description">{{"profileMenu.settingsDesc" | transloco}}</p>
+  </header>
+  <div class="settings-body">
+    <nav class="settings-menu">
+      <ul>
+        @for(tab of tabs; track tab.path) {
+        <li>
+          <a
+            appButton="soft"
+            class="settings-menu-button"
+            routerLinkActive="active"
+            [routerLink]="tab.path"
+          >
+            <app-icon [name]="tab.icon" />
+            {{tab.label| transloco }}
+          </a>
+        </li>
+        }
+      </ul>
+    </nav>
+    <div class="settings-content">
+      <router-outlet />
+    </div>
+  </div>
+</div>
