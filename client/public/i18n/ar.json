@@ -31,12 +31,12 @@
     "resetFilters": "إعادة تعيين التصفيات"
   },
   "paginator": {
-    "itemsPerPage": "عدد العناصر في الصفحة:",
-    "firstPage": "الصفحة الأولى",
+    "itemsPerPage": "لكل صفحة",
     "previousPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية",
-    "lastPage": "الصفحة الأخيرة",
-    "range": "{{start}} – {{end}} من {{length}}"
+    "range": "{{start}} – {{end}} من {{length}}",
+    "page": "الصفحة {{n}} من {{total}}",
+    "pages": "الصفحات"
   },
   "footer": {
     "explore": "استكشف",

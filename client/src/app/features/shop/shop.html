@@ -1,11 +1,14 @@
 <main>
   <div class="filter">
     <form (ngSubmit)="onSearchChange()">
-      <mat-form-field appearance="outline">
-        <mat-label>{{ 'shop.search' | transloco }}</mat-label>
-        <input type="search" matInput [placeholder]="'shop.search' | transloco" name="search"
-          [(ngModel)]="shopService.shopParams.search" />
-      </mat-form-field>
+      <input
+        appInput
+        type="search"
+        name="search"
+        [placeholder]="'shop.search' | transloco"
+        [attr.aria-label]="'shop.search' | transloco"
+        [(ngModel)]="shopService.shopParams.search"
+      />
     </form>
 
     <div>
@@ -20,16 +23,30 @@
           {{ 'shop.sort' | transloco }}
         </button>
 
-        <app-item-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
           @for (sort of sortOptions; track sort.value) {
-          <app-list-option [value]="sort.value">
+          <app-single-option [value]="sort.value">
             {{ sort.name | transloco }}
-          </app-list-option>
+          </app-single-option>
           }
-        </app-item-list>
+        </app-single-list>
+      </app-menu>
+
+      <app-menu class="page-size">
+        <button appButton menuTrigger aria-haspopup="menu">
+          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams.pageSize }}
+          <app-icon name="arrow_drop_down" />
+        </button>
+      
+        <app-single-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+          @for (size of pageSizeOptions; track size) {
+            <app-single-option [value]="size">
+              {{ size }}
+            </app-single-option>
+          }
+        </app-single-list>
       </app-menu>
     </div>
-
     
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
@@ -45,8 +62,11 @@
     <app-product-item [product]="product" />
     }
   </div>
-  <mat-paginator (page)="handlePageEvent($event)" [length]="shopService.productsCount()"
-    [pageSizeOptions]="[8,12,16,24]" [showFirstLastButtons]="false" [pageIndex]="shopService.shopParams.pageIndex()"
-    [pageSize]="shopService.shopParams.pageSize">
-  </mat-paginator>
+    <app-paginator
+      class="shop-pages"
+      [length]="shopService.productsCount()"
+      [pageIndex]="shopService.shopParams.pageIndex()"
+      [pageSize]="shopService.shopParams.pageSize"
+      (pageIndexChange)="onPageChange($event)"
+    />
 </main>

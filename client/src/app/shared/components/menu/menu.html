@@ -6,6 +6,6 @@
   <div class="backdrop" (click)="close()"></div>
 }
 
-<div class="panel" role="menu" [hidden]="!isOpen()" (click)="close()">
+<div class="panel" [hidden]="!isOpen()" (click)="close()">
   <ng-content />
 </div>
