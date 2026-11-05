@@ -24,3 +24,68 @@
   @apply inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium
   text-primary underline-offset-4 hover:underline;
 }
+
+
+.hero {
+  @apply grid items-center gap-10 lg:grid-cols-2 lg:py-6;
+}
+
+.hero-text {
+  @apply flex flex-col gap-6;
+}
+
+.hero-title {
+  @apply text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl;
+}
+
+.hero-lead {
+  @apply max-w-prose text-base text-muted;
+}
+
+.hero-search {
+  @apply flex max-w-xl gap-2;
+}
+
+/* min-w-0: a flex child won't shrink under its content width without it */
+.search-input {
+  @apply min-w-0 flex-1;
+}
+
+.popular {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.popular-label {
+  @apply text-xs text-muted;
+}
+
+.chip {
+  @apply inline-flex h-8 items-center rounded-full border border-outline-variant px-3
+  text-xs font-medium hover:bg-on-surface/8;
+}
+
+/* Hidden under lg: on a phone the search comes first */
+.hero-art {
+  @apply hidden grid-cols-3 items-end gap-4 lg:grid;
+}
+
+/* The arch of the logo, as a frame for a photo */
+.arch {
+  @apply overflow-hidden rounded-t-full;
+
+  img {
+    @apply size-full object-cover;
+  }
+}
+
+.arch-short {
+  @apply h-64 bg-primary/10;
+}
+
+.arch-tall {
+  @apply h-88 bg-on-surface/5;
+}
+
+.arch-mid {
+  @apply h-72 bg-primary/20;
+}

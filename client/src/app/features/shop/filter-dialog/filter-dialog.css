@@ -5,11 +5,12 @@ main {
 }
 
 section {
-    @apply flex gap-4 sm:gap-4 flex-col sm:flex-row overflow-auto max-h-[calc(100dvh-15rem)] max-w-[calc(100dvw-4rem)] w-80;
+  @apply flex gap-4 flex-col sm:flex-row overflow-auto
+  max-h-[calc(100dvh-15rem)] max-w-[calc(100dvw-4rem)] w-80 sm:w-md;
 
-    > div {
-        @apply sm:w-1/2 flex flex-col gap-3;
-    }
+  > div {
+    @apply min-w-0 sm:w-1/2 flex flex-col gap-3;
+  }
 }
 
 .separator {
