@@ -7,10 +7,19 @@ using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
 using Infrastructure.Services;
+using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services
+    .AddAuthentication()
+    .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
+        ApiKeyAuthenticationHandler.SchemeName,
+        options =>
+        {
+            options.HeaderName = "X-Api-Key";
+        });
 builder.Services.AddApiRateLimiting(builder.Configuration);
 builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
