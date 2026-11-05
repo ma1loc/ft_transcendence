@@ -4,7 +4,7 @@
     <div class="settings-head">
       <p class="desc">{{"apiKeys.desc" | transloco }}</p>
       @if (apiKeysList.length) {
-      <button appButton="filled">
+      <button appButton="filled" (click)="openCreateApiKeyDialog()">
         <app-icon name="add"></app-icon>
         {{"apiKeys.create" | transloco }}
       </button>
@@ -42,9 +42,11 @@
               </div>
             </div>
           </div>
+          <!-- TODO: later on -->
           <button appIconButton>
             <app-icon name="delete" />
           </button>
+          <!--  -->
         </div>
         @if (!$last) {
         <hr appSeparator />
@@ -56,7 +58,7 @@
     <div class="empty-state">
       <app-icon class="key-icon" name="key" />
       <p class="empty-state-desc">{{"apiKeys.empty" | transloco }}</p>
-      <button appButton="filled">
+      <button appButton="filled" (click)="openCreateApiKeyDialog()">
         <app-icon name="add" />
         {{"apiKeys.create" | transloco }}
       </button>
