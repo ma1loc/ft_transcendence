@@ -1,11 +1,18 @@
 {
   "home": {
+    "hero": {
+      "title": "Achetez et vendez, auprès de personnes à qui vous pouvez parler",
+      "lead": "Des produits neufs et d'occasion, vendus par des vendeurs indépendants. Posez vos questions au vendeur, puis payez en ligne en toute sécurité.",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Rechercher des téléphones, chaussures, livres…",
+      "popular": "Populaire :"
+    },
     "categories": {
       "title": "Acheter par catégorie",
       "all": "Tous les produits"
     },
     "products": {
-      "title": "Nouveautés",
+      "title": "À découvrir",
       "seeAll": "Tout voir"
     }
   },

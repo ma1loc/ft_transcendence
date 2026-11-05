@@ -74,7 +74,7 @@
   @apply overflow-hidden rounded-t-full;
 
   img {
-    @apply size-full object-cover;
+    @apply size-full object-contain p-6;
   }
 }
 

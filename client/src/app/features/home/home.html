@@ -1,45 +1,42 @@
 <div class="home">
   <!-- 12: hero, the page's only h1 -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1 class="hero-title">{{ "home.hero.title" | transloco }}</h1>
-        <p class="hero-lead">{{ "home.hero.lead" | transloco }}</p>
-    
-        <form class="hero-search" role="search" (ngSubmit)="search()">
-          <label class="sr-only" for="home-search">{{ "home.hero.searchLabel" | transloco }}</label>
-          <input
-            appInput
-            class="search-input"
-            id="home-search"
-            type="search"
-            name="search"
-            [(ngModel)]="query"
-            [placeholder]="'home.hero.searchPlaceholder' | transloco"
-          />
-          <button appButton="filled" type="submit">
-            <app-icon name="search" />
-            {{ "shop.search" | transloco }}
-          </button>
-        </form>
-    
-        @if (popularTypes().length) {
-          <div class="popular">
-            <span class="popular-label">{{ "home.hero.popular" | transloco }}</span>
-            @for (type of popularTypes(); track type) {
-              <a class="chip" routerLink="/shop" [queryParams]="{ types: type }">
-                {{ "types." + type | transloco }}
-              </a>
-            }
-          </div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">{{ "home.hero.title" | transloco }}</h1>
+      <p class="hero-lead">{{ "home.hero.lead" | transloco }}</p>
+
+      <form class="hero-search" role="search" (ngSubmit)="search()">
+        <label class="sr-only" for="home-search">{{ "home.hero.searchLabel" | transloco }}</label>
+        <input appInput class="search-input" id="home-search" type="search" name="search" [(ngModel)]="query"
+          [placeholder]="'home.hero.searchPlaceholder' | transloco" />
+        <button appButton="filled" type="submit">
+          <app-icon name="search" />
+          {{ "shop.search" | transloco }}
+        </button>
+      </form>
+
+      @if (popularTypes().length) {
+      <div class="popular">
+        <span class="popular-label">{{ "home.hero.popular" | transloco }}</span>
+        @for (type of popularTypes(); track type) {
+        <a class="chip" routerLink="/shop" (click)="filterByType(type)">
+          {{ type }}
+        </a>
         }
       </div>
-  
-      <div class="hero-art" aria-hidden="true">
-        <div class="arch arch-short"><img src="/images/products/fragrances-chanel-coco-noir-eau-de.webp" alt="" /></div>
-        <div class="arch arch-tall"><img src="/images/products/mens-shoes-nike-air-jordan-1-red-and-black.webp" alt="" /></div>
-        <div class="arch arch-mid"><img src="/images/products/womens-bags-prada-women-bag.webp" alt="" /></div>
+      }
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      @for (shape of archShapes; track shape) {
+      <div class="arch" [class]="shape">
+        @if (heroProducts()[$index]; as product) {
+        <img [src]="product.pictureUrl" alt="" />
+        }
       </div>
-    </section>
+      }
+    </div>
+  </section>
 
   <!-- 13 -->
   <section class="section" aria-labelledby="home-categories">

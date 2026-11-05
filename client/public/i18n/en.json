@@ -1,11 +1,18 @@
 {
   "home": {
+    "hero": {
+      "title": "Buy and sell, from people you can talk to",
+      "lead": "New and used products from independent sellers. Ask the seller your questions, then pay safely online.",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search phones, shoes, books…",
+      "popular": "Popular:"
+    },
     "categories": {
       "title": "Shop by category",
       "all": "All products"
     },
     "products": {
-      "title": "New arrivals",
+      "title": "Discover",
       "seeAll": "See all"
     }
   },
