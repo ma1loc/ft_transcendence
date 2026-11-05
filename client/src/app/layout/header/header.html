@@ -1,10 +1,8 @@
 <header class="header">
   <div class="header-content">
     <!-- logo -->
-    <a class="logo" routerLink="/">
-      <img aria-hidden="false" src="{{
-          this.themeToggleService.theme ? this.darkLogoUrl : this.lightLogoUrl
-        }}" alt="SouqCraft" />
+    <a class="logo" routerLink="/" aria-label="SouqCraft">
+      <app-logo />
     </a>
 
     <!-- Menu -->
@@ -14,9 +12,9 @@
 
     <!-- nav -->
     <div class="nav-links">
-      <a appButton="none" routerLink="/">{{ 'nav.home' | transloco }}</a>
-      <a appButton="none" routerLink="/shop">{{ 'nav.shop' | transloco }}</a>
-      <a appButton="none" routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
+      <a appButton="text" routerLink="/">{{ 'nav.home' | transloco }}</a>
+      <a appButton="text" routerLink="/shop">{{ 'nav.shop' | transloco }}</a>
+      <a appButton="text" routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
     </div>
 
     <!-- login/sign-in using materils -->
@@ -46,12 +44,14 @@
       <div class="separator"></div>
 
       @if (!this.currentUser.currentUser()) {
-      <a appButton routerLink="/account/login">
-        {{ 'nav.login' | transloco }}
-      </a>
-      <a appButton routerLink="/account/register">
-        {{ 'nav.register' | transloco }}
-      </a>
+        <a appButton="text" routerLink="/account/login">
+          <app-icon class="flip-rtl" name="login" />
+          {{ "nav.login" | transloco }}
+        </a>
+        <a appButton routerLink="/account/register">
+          <app-icon name="person_add" />
+          {{ "nav.register" | transloco }}
+        </a>
       } @else {
       <!-- new div -->
       <div class="relative">

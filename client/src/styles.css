@@ -7,8 +7,8 @@
 /* Theme variables (light). Components take every color from here. */
 @theme static {
   --font-sans:
-    Roboto, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    Roboto, "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --color-surface: #fef8fc;
   --color-on-surface: #1d1b1e;
@@ -66,13 +66,22 @@
     --icon-size: 1.5rem;
     @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
   }
+
+  /* One focus ring for every link and button (Foundations 11) */
+  :where(a, button, [tabindex]):focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
 }
 
 .ErrorMsg {
   @apply text-xs text-error;
 }
 
-
+/* Arrows point the other way in Arabic. Don't use it on the logo, photos,
+   prices, or the search and cart icons. */
+.flip-rtl {
+  @apply rtl:-scale-x-100;
+}
 
 .app-checkbox,
 .app-radio {
@@ -88,20 +97,24 @@
 .surface-container {
   @apply bg-surface-container text-on-surface flex flex-col gap-5 rounded-lg;
 }
+
 /* Global input style object */
 .app-input {
   @apply h-11 w-full rounded-md border border-outline bg-transparent px-4
-  shadow-xs placeholder:opacity-60 focus:outline-hidden;
+  placeholder:text-muted;
+
+  @variant focus {
+    @apply ring-on-surface outline-hidden border-on-surface ring-1;
+  }
 
   &.ng-touched.ng-invalid.ng-dirty {
-    @apply border-error bg-error/20;
+    @apply border-error bg-error/20 focus:ring-error;
   }
 }
 
-
 /* Global separator style object */
 .app-separator {
-  @apply w-full border-current opacity-40;
+  @apply w-full border-outline-variant;
 
   &.short {
     @apply w-1/2 mx-auto;

@@ -1,6 +1,6 @@
 import { Component, input } from "@angular/core";
 
-type ButtonVariant = "outlined" | "filled" | "soft" | "none";
+type ButtonVariant = "outlined" | "filled" | "soft" | "text";
 
 @Component({
   selector: "button[appButton], a[appButton]",
@@ -9,13 +9,14 @@ type ButtonVariant = "outlined" | "filled" | "soft" | "none";
   host: {
     "[class.filled]": "variant() === 'filled'",
     "[class.soft]": "variant() === 'soft'",
-    "[class.none]": "variant() === 'none'",
+    "[class.text]": "variant() === 'text'",
   },
 })
 export class Button {
   // <button appButton>          -> "outlined"
   // <button appButton="filled"> -> "filled"
-  // <button appButton="soft"> -> "soft"
+  // <button appButton="soft">   -> "soft"
+  // <button appButton="text">   -> "text"
   variant = input<ButtonVariant, ButtonVariant | "">("outlined", {
     alias: "appButton",
     transform: (value) => value || "outlined",

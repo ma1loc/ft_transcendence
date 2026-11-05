@@ -16,6 +16,7 @@ import { SidenavMenu } from "./sidenav-menu/sidenav-menu";
 import { FormsModule } from "@angular/forms";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
+import { Logo } from "../../shared/logo/logo";
 
 @Component({
   imports: [
@@ -29,7 +30,8 @@ import { SingleList } from "../../shared/components/lists/single-list/single-lis
     Menu,
     FormsModule,
     SingleOption,
-    SingleList
+    SingleList,
+    Logo
 ],
 
   selector: "app-header",
@@ -39,8 +41,6 @@ import { SingleList } from "../../shared/components/lists/single-list/single-lis
 export class Header {
   themeToggleService = inject(ThemeToggleService);
   languageService = inject(languageService);
-  darkLogoUrl = "/logo/souqcraft-logo-dark.svg";
-  lightLogoUrl = "/logo/souqcraft-logo-light.svg";
   currentUser = inject(AccountService);
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
