@@ -80,7 +80,7 @@ export class ShopService {
     return this.http.get<Pagination<Product>>(this.baseUrl + "products", { params });
   }
   
-  getRandomProducts(count: number) {
+  getRandomProducts() {
     this.getHomePage(1)
       .pipe(
         switchMap((first) => {
@@ -92,7 +92,7 @@ export class ShopService {
         }),
       )
       .subscribe({
-        next: (response) => this.homeProducts.set(shuffle(response.data).slice(0, count)),
+        next: (response) => this.homeProducts.set(shuffle(response.data)),
         error: (err) => console.log(err.message),
       });
   }

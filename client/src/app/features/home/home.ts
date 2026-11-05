@@ -8,6 +8,7 @@ import { Button } from "../../shared/components/button/button";
 import { InputField } from "../../shared/directives/input";
 import { ShopParams } from "../../shared/models/shopParms";
 import { shuffle } from "../../shared/utils/shuffle";
+import { Product } from "../../shared/models/product";
 
 @Component({
   selector: "app-home",
@@ -30,10 +31,10 @@ export class Home implements OnInit {
   gridProducts = computed(() => this.shopService.homeProducts().slice(3));
 
   ngOnInit(): void {
-    // 13 and 14 add their calls here
     this.shopService.getTypes();
-    this.shopService.getRandomProducts(11);
+    this.shopService.getRandomProducts();
   }
+
   search() {
     // New ShopParams: old filters, sort and page from a past visit are cleared
     const params = new ShopParams();
@@ -41,9 +42,26 @@ export class Home implements OnInit {
     this.shopService.shopParams = params;
     this.router.navigate(["/shop"]);
   }
+  
   filterByType(type: string) {
     const params = new ShopParams();
     params.types = [type];
     this.shopService.shopParams = params;
+  }
+
+  // The first product of each type, 6 types. From product 11 on: those are not
+  // in the arches or the grid, so no photo is on the page twice
+  categoryTiles = computed(() => {
+    const byType = new Map<string, Product>();
+    for (const product of this.shopService.homeProducts().slice(11)) {
+      if (!byType.has(product.type)) {
+        byType.set(product.type, product);
+      }
+    }
+    return [...byType.values()].slice(0, 6);
+  });
+
+  showAllProducts() {
+    this.shopService.shopParams = new ShopParams();
   }
 }

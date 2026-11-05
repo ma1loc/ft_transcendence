@@ -89,3 +89,29 @@
 .arch-mid {
   @apply h-72 bg-primary/20;
 }
+
+/* 3 columns on phones, 6 from md */
+.category-grid {
+  @apply grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6;
+}
+
+.category-tile {
+  @apply flex flex-col items-center gap-2 rounded-lg text-center;
+
+  &:hover .category-image {
+    @apply bg-primary/20;
+  }
+}
+
+.category-image {
+  @apply flex aspect-square w-full items-center justify-center overflow-hidden
+  rounded-lg bg-primary/10 transition-colors;
+
+  img {
+    @apply size-full object-contain p-3;
+  }
+}
+
+.category-name {
+  @apply line-clamp-2 text-sm font-medium text-balance;
+}

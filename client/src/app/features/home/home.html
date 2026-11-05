@@ -6,9 +6,18 @@
       <p class="hero-lead">{{ "home.hero.lead" | transloco }}</p>
 
       <form class="hero-search" role="search" (ngSubmit)="search()">
-        <label class="sr-only" for="home-search">{{ "home.hero.searchLabel" | transloco }}</label>
-        <input appInput class="search-input" id="home-search" type="search" name="search" [(ngModel)]="query"
-          [placeholder]="'home.hero.searchPlaceholder' | transloco" />
+        <label class="sr-only" for="home-search"
+          >{{ "home.hero.searchLabel" | transloco }}</label
+        >
+        <input
+          appInput
+          class="search-input"
+          id="home-search"
+          type="search"
+          name="search"
+          [(ngModel)]="query"
+          [placeholder]="'home.hero.searchPlaceholder' | transloco"
+        />
         <button appButton="filled" type="submit">
           <app-icon name="search" />
           {{ "shop.search" | transloco }}
@@ -42,12 +51,27 @@
   <section class="section" aria-labelledby="home-categories">
     <div class="section-head">
       <h2 class="section-title" id="home-categories">{{ "home.categories.title" | transloco }}</h2>
-      <a class="see-all" routerLink="/shop">
+      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
         {{ "home.categories.all" | transloco }}
         <app-icon class="flip-rtl" name="arrow_forward" />
       </a>
-    </div>
+    </div>  
 
+    <ul class="category-grid">
+      @for (product of categoryTiles(); track product.type) {
+        <li>
+          <a class="category-tile" routerLink="/shop" (click)="filterByType(product.type)">
+            <span class="category-image"><img [src]="product.pictureUrl" alt="" /></span>
+            <span class="category-name">{{ product.type }}</span>
+          </a>
+        </li>
+      } @empty {
+        <!-- While loading: 6 empty tints, so the page doesn't jump when the photos come -->
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <li class="category-image" aria-hidden="true"></li>
+        }
+      }
+    </ul>
   </section>
 
   <!-- 14: New arrivals, same head with "See all" -->
