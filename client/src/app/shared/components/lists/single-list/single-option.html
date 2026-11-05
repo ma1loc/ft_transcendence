@@ -1,0 +1,12 @@
+<label class="option">
+  <input
+    type="radio"
+    appRadio
+    [name]="list.name"
+    [checked]="selected()"
+    [disabled]="list.disabled()"
+    (change)="list.select(value())"
+  />
+  <app-icon name="check" class="option-check" />
+  <span class="option-label"><ng-content /></span>
+</label>

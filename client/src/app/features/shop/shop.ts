@@ -10,10 +10,10 @@ import { DialogHostService } from '../../core/services/dialog-host.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { Button } from '../../shared/components/button/button';
 import { Menu } from '../../shared/components/menu/menu';
-import { ListOption } from '../../shared/components/list-option/list-option';
 import { Paginator } from '../../shared/components/paginator/paginator';
 import { InputField } from '../../shared/directives/input';
-import { ItemList } from '../../shared/components/item-list/item-list';
+import { SingleList } from "../../shared/components/lists/single-list/single-list";
+import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 
 @Component({
   imports: [
@@ -24,10 +24,10 @@ import { ItemList } from '../../shared/components/item-list/item-list';
     Icon,
     Button,
     Menu,
-    ListOption,
-    ItemList,
     Paginator,
-    InputField
+    InputField,
+    SingleList,
+    SingleOption,
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",

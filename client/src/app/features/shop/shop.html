@@ -23,13 +23,13 @@
           {{ 'shop.sort' | transloco }}
         </button>
 
-        <app-item-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
           @for (sort of sortOptions; track sort.value) {
-          <app-list-option [value]="sort.value">
+          <app-single-option [value]="sort.value">
             {{ sort.name | transloco }}
-          </app-list-option>
+          </app-single-option>
           }
-        </app-item-list>
+        </app-single-list>
       </app-menu>
 
       <app-menu class="page-size">
@@ -38,14 +38,15 @@
           <app-icon name="arrow_drop_down" />
         </button>
       
-        <app-item-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
           @for (size of pageSizeOptions; track size) {
-          <app-list-option [value]="size">{{ size }}</app-list-option>
+            <app-single-option [value]="size">
+              {{ size }}
+            </app-single-option>
           }
-        </app-item-list>
+        </app-single-list>
       </app-menu>
     </div>
-
     
   </div>
   <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
