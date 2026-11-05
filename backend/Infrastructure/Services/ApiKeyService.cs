@@ -37,20 +37,36 @@ public class ApiKeyService : IApiKeyService
     }
 
     public async Task<bool> RevokeApiKeyAsync(string key)
-{
-    var hashKey = HashApiKey(key);
-
-    var apiKey = await _context.Apikeys
-        .FirstOrDefaultAsync(k => k.KeyHash == hashKey && k.IsActive);
-
-    if (apiKey == null)
-        return false;
-
-    apiKey.IsActive = false;
-
-    await _context.SaveChangesAsync();
-
-    return true;
-}
+    {
+        var hashKey = HashApiKey(key);
     
+        var apiKey = await _context.Apikeys
+            .FirstOrDefaultAsync(k => k.KeyHash == hashKey && k.IsActive);
+    
+        if (apiKey == null)
+            return false;
+    
+        apiKey.IsActive = false;
+    
+        await _context.SaveChangesAsync();
+    
+        return true;
+    }
+  public async Task<bool> UpdateLastUsedAsync(int id)
+    {
+        ApiKey? apiKey = await _context.Apikeys
+            .FirstOrDefaultAsync(k => k.Id == id);
+    
+        if (apiKey == null)
+            return false;
+    
+        apiKey.LastUsedAt = DateTime.UtcNow;
+    
+        int rows = await _context.SaveChangesAsync();
+    
+        Console.WriteLine($"Rows affected: {rows}");
+        Console.WriteLine($"Last used: {apiKey.LastUsedAt}");
+    
+        return rows > 0;
+    }
 }

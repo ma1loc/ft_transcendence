@@ -9,4 +9,6 @@ public class ApiKey : BaseEntity
     public bool IsActive { get; set; } = true;
     public string KeyPrefix { get; set; } = "";
     public string KeySuffix { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? LastUsedAt { get; set; } = null;
 }

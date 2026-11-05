@@ -28,7 +28,8 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             KeyHash = HashedKey,
             IsActive = true,
             KeyPrefix = Key.Substring(0, 6),
-            KeySuffix = Key.Substring(Key.Length - 4)
+            KeySuffix = Key.Substring(Key.Length - 4),
+            CreatedAt = DateTime.UtcNow
         };
         repository.Add(ApikeyEntity);
         var result = await repository.SaveAllAsync();
@@ -37,8 +38,9 @@ public class ApiKeysController(IApiKeyService apikeyservice,
         var returnedObj = new
         {
             Id = ApikeyEntity.Id,
+            Name = request.Name,
             ApiKey = Key,
-            Name = request.Name
+            CreatedAt = ApikeyEntity.CreatedAt
         };
         return Created("", returnedObj);
     }
@@ -81,7 +83,9 @@ public class ApiKeysController(IApiKeyService apikeyservice,
                 k.Id,
                 k.Name,
                 ApiKey = $"{k.KeyPrefix}****************{k.KeySuffix}",
-                k.IsActive
+                k.IsActive,
+                k.CreatedAt,
+                k.LastUsedAt
             });
 
         return Ok(result);

@@ -32,13 +32,13 @@ public class ApiKeyAuthenticationHandler
     protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if(!Request.Headers.TryGetValue(Options.HeaderName, out StringValues Key))
-            return AuthenticateResult.Fail("Invalid Api Key!");
+            return AuthenticateResult.NoResult();
         if(Key.IsNullOrEmpty())
             return AuthenticateResult.Fail("Invalid Api Key!");
         ApiKey? apikey = await _apiKeyService.ValidateApiKeyAsync(Key.ToString());
         if(apikey == null)
             return AuthenticateResult.Fail("Invalid Api Key!");
-
+        await _apiKeyService.UpdateLastUsedAsync(apikey.Id);
         var Claims = new List<Claim> 
         {
             new (ClaimTypes.NameIdentifier, apikey.Id.ToString()),
@@ -49,6 +49,6 @@ public class ApiKeyAuthenticationHandler
         var Principal = new ClaimsPrincipal(Identity);
         var Ticket = new AuthenticationTicket(Principal, SchemeName);
        
-        return AuthenticateResult.Success(Ticket);    
+        return AuthenticateResult.Success(Ticket);
     }
 }
