@@ -27,5 +27,6 @@ export class languageService {
 
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     this.dir.set((lang === "ar") ? "rtl" : "ltr");
+	this.lang.set(lang);
   }
 }

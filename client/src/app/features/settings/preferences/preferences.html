@@ -18,16 +18,22 @@
               {{langNames[langService.lang()]}}
               <app-icon name="arrow_drop_down"></app-icon>
             </button>
-
-            <button appMenuItem (click)="langService.changeLang('en')">
-              {{langNames['en']}}
-            </button>
-            <button appMenuItem (click)="langService.changeLang('fr')">
-              {{langNames['fr']}}
-            </button>
-            <button appMenuItem (click)="langService.changeLang('ar')">
-              {{langNames['ar']}}
-            </button>
+            <!--  -->
+            <app-single-list
+              [ngModel]="langService.lang()"
+              (ngModelChange)="langService.changeLang($event)"
+            >
+              <app-single-option value="en"
+                >{{langNames['en']}}</app-single-option
+              >
+              <app-single-option value="fr"
+                >{{langNames['fr']}}</app-single-option
+              >
+              <app-single-option value="ar"
+                >{{langNames['ar']}}</app-single-option
+              >
+            </app-single-list>
+            <!--  -->
           </app-menu>
         </div>
         <hr appSeparator />

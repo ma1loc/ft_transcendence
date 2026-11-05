@@ -5,11 +5,14 @@ import { languageService } from "../../../core/services/language.service";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Menu } from "../../../shared/components/menu/menu";
-import { MenuItem } from "../../../shared/components/menu-item/menu-item";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Radio } from "../../../shared/directives/radio";
+import { FormsModule } from "@angular/forms";
+import { SingleList } from "../../../shared/components/lists/single-list/single-list";
+import { SingleOption } from "../../../shared/components/lists/single-list/single-option";
+
 @Component({
-  imports: [TranslocoPipe, Separator, Button, Icon, Menu, MenuItem, Radio],
+  imports: [TranslocoPipe, Separator, Button, Icon, Menu, Radio, SingleList, SingleOption, FormsModule],
   selector: "app-preferences",
   styleUrl: "./preferences.css",
   templateUrl: "./preferences.html",
