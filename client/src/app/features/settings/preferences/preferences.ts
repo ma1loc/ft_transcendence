@@ -12,7 +12,17 @@ import { SingleList } from "../../../shared/components/lists/single-list/single-
 import { SingleOption } from "../../../shared/components/lists/single-list/single-option";
 
 @Component({
-  imports: [TranslocoPipe, Separator, Button, Icon, Menu, Radio, SingleList, SingleOption, FormsModule],
+  imports: [
+    TranslocoPipe,
+    Separator,
+    Button,
+    Icon,
+    Menu,
+    Radio,
+    SingleList,
+    SingleOption,
+    FormsModule,
+  ],
   selector: "app-preferences",
   styleUrl: "./preferences.css",
   templateUrl: "./preferences.html",
