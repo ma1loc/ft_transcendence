@@ -12,7 +12,11 @@
     "close": "Close",
     "language": "Language selection",
     "theme": "Theme toggle",
-    "cartItems": "Shopping cart, {{count}} items"
+    "cartItems": "Shopping cart, {{count}} items",
+    "themeRow": "Theme",
+    "languageRow": "Language",
+    "account": "Account menu",
+    "main": "Main"
   },
   "shop": {
     "addToCart": "Add to cart",

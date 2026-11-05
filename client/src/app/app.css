@@ -4,8 +4,8 @@
     @apply grid;
 
     .main-content {
-        @apply px-3 mx-auto max-w-[81.5rem] w-full min-h-full pt-5;
+        @apply px-4 mx-auto max-w-screen-xl w-full pt-5;
         
-        min-height: calc(100dvh - 5rem);
+        min-height: calc(100dvh - 4.0625rem);
     }
 }

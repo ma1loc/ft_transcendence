@@ -13,29 +13,24 @@
 }
 
 .user-name {
-  @apply font-medium capitalize;
+  @apply font-medium capitalize text-base;
 }
 
 .user-email {
-  @apply font-light text-xs;
+  @apply text-sm;
 }
 
 .menu-button {
   --icon-size: 1.25rem;
-  @apply flex items-center gap-2 rounded-lg p-2 hover:bg-on-surface/8;
+  @apply flex h-12 items-center gap-3 rounded-md px-3 text-base hover:bg-on-surface/8;
 }
-
-.menu-button p {
-	@apply text-xs font-sans
-}
-
 
 .uniforme-icon {
   @apply text-muted;
 }
 
 .separator {
-  @apply my-1 w-full border-current opacity-40;
+  @apply my-1 w-full border-outline-variant;
 }
 
 .logout {

@@ -1,35 +1,31 @@
 <div class="user-menu-container">
   <div class="user-card-info">
     <app-avatar />
-    <!-- TODO: RM Hardcoded values -->
-    <div class="user-info">
-      <p class="user-name">youness anflous</p>
-      <p class="user-email">UserEmail@gmail.com</p>
-    </div>
+    @if (accountService.currentUser(); as user) {
+      <div class="user-info">
+        <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+    }
   </div>
 
   <hr class="separator" />
 
   <div class="user-menu-nav">
-    <button class="menu-button" (click)="this.avatarService.avatarToggle()">
+    <a class="menu-button" routerLink="/account/settings/profile" (click)="avatarService.avatarToggle()">
       <app-icon class="uniforme-icon" name="person" />
-      <p>{{ "userMenu.profile" | transloco }}</p>
-    </button>
-
-    <button
-      routerLink="/account/settings"
-      class="menu-button"
-      (click)="this.avatarService.avatarToggle()"
-    >
+      {{ "userMenu.profile" | transloco }}
+    </a>
+    <a class="menu-button" routerLink="/account/settings/preferences" (click)="avatarService.avatarToggle()">
       <app-icon class="uniforme-icon" name="settings" />
-      <p>{{ "userMenu.settings" | transloco }}</p>
-    </button>
-
+      {{ "userMenu.settings" | transloco }}
+    </a>
+  
     <hr class="separator" />
-
-    <button class="menu-button logout" (click)="onLogout()">
-      <app-icon name="logout" />
-      <p>{{ "userMenu.logout" | transloco }}</p>
+  
+    <button class="menu-button logout" type="button" (click)="onLogout()">
+      <app-icon class="flip-rtl" name="logout" />
+      {{ "userMenu.logout" | transloco }}
     </button>
   </div>
 </div>

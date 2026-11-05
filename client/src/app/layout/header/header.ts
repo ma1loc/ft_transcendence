@@ -46,7 +46,7 @@ export class Header {
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
 
-  cartCount = signal(1);
+  cartCount = signal(0);
 
   // null hides the badge (IconButton shows it only when it's not null)
   cartBadge = computed(() => {

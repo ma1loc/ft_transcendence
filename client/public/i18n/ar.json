@@ -12,7 +12,11 @@
     "close": "إغلاق",
     "language": "اختيار اللغة",
     "theme": "تبديل السمة",
-    "cartItems": "عربة التسوق، {{count}} عناصر"
+    "cartItems": "عربة التسوق، {{count}} عناصر",
+    "themeRow": "المظهر",
+    "languageRow": "اللغة",
+    "account": "قائمة الحساب",
+    "main": "القائمة الرئيسية"
   },
   "shop": {
     "addToCart": "أضف إلى السلة",
