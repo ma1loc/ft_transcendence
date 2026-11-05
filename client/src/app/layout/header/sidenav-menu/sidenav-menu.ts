@@ -1,5 +1,5 @@
 import { Component, inject } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { RouterLink, RouterLinkActive } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
@@ -11,6 +11,8 @@ import { Menu } from "../../../shared/components/menu/menu";
 import { FormsModule } from "@angular/forms";
 import { SingleList } from "../../../shared/components/lists/single-list/single-list";
 import { SingleOption } from "../../../shared/components/lists/single-list/single-option";
+import { Logo } from "../../../shared/logo/logo";
+import { LogoutService } from "../../../core/services/logout.service";
 
 @Component({
   imports: [
@@ -21,8 +23,10 @@ import { SingleOption } from "../../../shared/components/lists/single-list/singl
     Menu,
     FormsModule,
     SingleList,
-    SingleOption
-  ],
+    SingleOption,
+    RouterLinkActive,
+    Logo
+],
   selector: "app-sidenav-menu",
   styleUrl: "./sidenav-menu.css",
   templateUrl: "./sidenav-menu.html",
@@ -32,11 +36,14 @@ export class SidenavMenu {
   themeToggleService = inject(ThemeToggleService);
   languageService = inject(languageService);
   currentUser = inject(AccountService);
-
-  // TODO: read it from the cart service when it exists (the header has the same stub)
-  cartProductNum = "0";
+  logoutService = inject(LogoutService);
 
   close() {
     this.dialogService.close();
+  }
+
+  onLogout() {
+    this.close();
+    this.logoutService.confirm();
   }
 }
