@@ -136,6 +136,15 @@
       "message": "Les applications qui utilisent {{name}} cessent de fonctionner immédiatement. Cette action est irréversible.",
       "cancel": "Annuler",
       "confirm": "Supprimer"
+    },
+    "createDialog": {
+      "title": "Créer une clé API",
+      "name": "Nom",
+      "placeholder": "Nom de la clé API",
+      "hint": "L'application qui utilise la clé. 40 caractères maximum. {{count}} / 40",
+      "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
+      "cancel": "Annuler",
+      "create": "Créer"
     }
   },
   "preferences": {

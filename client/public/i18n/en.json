@@ -136,6 +136,15 @@
       "message": "Apps that use {{name}} stop working right away. This can't be undone.",
       "cancel": "Cancel",
       "confirm": "Delete"
+    },
+    "createDialog": {
+      "title": "Create API key",
+      "name": "Name",
+      "placeholder": "API key name",
+      "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
+      "error": "Use 2 to 40 characters: letters, numbers and _ only.",
+      "cancel": "Cancel",
+      "create": "Create"
     }
   },
   "preferences": {

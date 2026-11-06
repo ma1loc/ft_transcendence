@@ -1,24 +1,36 @@
 <div class="dialog-panel">
-  <h1 class="dialog-title">Create API key</h1>
+  <h1 class="dialog-title">{{"apiKeys.createDialog.title" | transloco }}</h1>
 
-  <form class="form">
+  <form class="form" [formGroup]="apiKeyForm" (ngSubmit)="onCreate()">
     <div class="form-field">
-      <label for="api-key-name">Name</label>
+      <label for="api-key-name"
+        >{{"apiKeys.createDialog.name" | transloco }}</label
+      >
       <input
         appInput
         type="text"
         id="api-key-name"
-        placeholder="API key name"
+        formControlName="apiKeyName"
+        [placeholder]="'apiKeys.createDialog.placeholder' | transloco"
       />
-      <div class="form-hint">
-        The app that uses the key. 40 characters at most. 0 / 40
-      </div>
+      @if (isApiKeyNameInvalid) {
+      <span role="alert" class="error-hint">
+        {{"apiKeys.createDialog.error" | transloco }}
+      </span>
+      } @else {
+      <span class="form-hint">
+        {{"apiKeys.createDialog.hint" | transloco: { count:
+        apiKeyForm.value.apiKeyName?.length } }}
+      </span>
+      }
     </div>
     <div class="dialog-actions">
       <button appButton type="button" (click)="dialogHostServ.close()">
-        Cancel
+        {{"apiKeys.createDialog.cancel" | transloco }}
       </button>
-      <button appButton="filled" type="submit">Create</button>
+      <button appButton="filled" type="submit">
+        {{"apiKeys.createDialog.create" | transloco }}
+      </button>
     </div>
   </form>
 </div>

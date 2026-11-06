@@ -73,7 +73,7 @@
   }
 }
 
-.ErrorMsg {
+.error-hint {
   @apply text-xs text-error;
 }
 
