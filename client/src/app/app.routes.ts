@@ -9,8 +9,10 @@ import { Profile } from "./features/settings/profile/profile";
 import { Preferences } from "./features/settings/preferences/preferences";
 import { Security } from "./features/settings/security/security";
 import { ApiKeys } from "./features/settings/api-keys/api-keys";
+import { Home } from "./features/home/home";
 
 export const routes: Routes = [
+  { path: "", component: Home },
   { path: "shop", component: Shop },
   { path: "account/login", component: LoginComponent },
   { path: "account/register", component: RegisterComponent },

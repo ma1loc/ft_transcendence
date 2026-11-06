@@ -1,4 +1,48 @@
 {
+  "home": {
+    "hero": {
+      "title": "Achetez et vendez, auprès de personnes à qui vous pouvez parler",
+      "lead": "Des produits neufs et d'occasion, vendus par des vendeurs indépendants. Posez vos questions au vendeur, puis payez en ligne en toute sécurité.",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Rechercher des téléphones, chaussures, livres…",
+      "popular": "Populaire :"
+    },
+    "categories": {
+      "title": "Acheter par catégorie",
+      "all": "Tous les produits"
+    },
+    "products": {
+      "title": "À découvrir",
+      "seeAll": "Tout voir"
+    },
+    "why": {
+      "title": "Pourquoi acheter sur SouqCraft",
+      "seller": {
+        "title": "Connaître le vendeur",
+        "text": "Chaque page produit montre qui le vend, et d'où."
+      },
+      "chat": {
+        "title": "Demander avant d'acheter",
+        "text": "Écrivez au vendeur pour la taille, l'état ou la livraison."
+      },
+      "payment": {
+        "title": "Paiement sécurisé",
+        "text": "Stripe gère votre carte. Nous ne voyons jamais son numéro et ne le gardons pas."
+      },
+      "language": {
+        "title": "Dans votre langue",
+        "text": "English, Français et العربية, avec l'écriture de droite à gauche."
+      }
+    },
+    "sell": {
+      "title": "Vous avez quelque chose à vendre ?",
+      "lead": "Ouvrez une boutique en quelques minutes. Ajoutez vos produits, parlez avec les acheteurs et soyez payé avec Stripe.",
+      "step1": "Créez un compte",
+      "step2": "Ajoutez vos produits",
+      "step3": "Soyez payé",
+      "button": "Commencer à vendre"
+    }
+  },
   "hello": "Bonjour monde!",
   "nav": {
     "home": "Accueil",

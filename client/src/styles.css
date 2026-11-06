@@ -71,6 +71,10 @@
   :where(a, button, [tabindex]):focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+
+  * {
+    @apply scrollbar-thin scrollbar-thumb-outline;
+  }
 }
 
 .error-hint {
