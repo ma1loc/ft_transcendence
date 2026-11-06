@@ -74,7 +74,28 @@
     </ul>
   </section>
 
-  <!-- 14: New arrivals, same head with "See all" -->
+  <!-- 14: Discover -->
+  <section class="section" aria-labelledby="home-products">
+    <div class="section-head">
+      <h2 class="section-title" id="home-products">{{ "home.products.title" | transloco }}</h2>
+      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
+        {{ "home.products.seeAll" | transloco }}
+        <app-icon class="flip-rtl" name="arrow_forward" />
+      </a>
+    </div>
+
+    <ul class="product-grid">
+      @for (product of gridProducts(); track product.id) {
+        <li><app-product-item [product]="product" /></li>
+      } @empty {
+        <!-- While loading: 8 empty tints, like the categories -->
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <li class="product-placeholder" aria-hidden="true"></li>
+        }
+      }
+    </ul>
+  </section>
+
   <!-- 16: Meet the sellers, inside @if -->
   <!-- 17: Why SouqCraft -->
   <!-- 18: Sell band -->

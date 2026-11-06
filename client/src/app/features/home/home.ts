@@ -9,10 +9,11 @@ import { InputField } from "../../shared/directives/input";
 import { ShopParams } from "../../shared/models/shopParms";
 import { shuffle } from "../../shared/utils/shuffle";
 import { Product } from "../../shared/models/product";
+import { ProductItem } from "../shop/product-item/product-item";
 
 @Component({
   selector: "app-home",
-  imports: [RouterLink, TranslocoPipe, Icon, FormsModule, Button, InputField],
+  imports: [RouterLink, TranslocoPipe, Icon, FormsModule, Button, InputField, ProductItem],
   templateUrl: "./home.html",
   styleUrl: "./home.css",
 })
@@ -28,7 +29,7 @@ export class Home implements OnInit {
   archShapes = ["arch-short", "arch-tall", "arch-mid"];
 
   heroProducts = computed(() => this.shopService.homeProducts().slice(0, 3));
-  gridProducts = computed(() => this.shopService.homeProducts().slice(3));
+  gridProducts = computed(() => this.shopService.homeProducts().slice(3, 11));
 
   ngOnInit(): void {
     this.shopService.getTypes();

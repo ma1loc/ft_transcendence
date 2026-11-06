@@ -115,3 +115,13 @@
 .category-name {
   @apply line-clamp-2 text-sm font-medium text-balance;
 }
+
+/* 2 columns on phones, 3 from md, 4 from lg */
+.product-grid {
+  @apply grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4;
+}
+
+/* A grey square while the products load */
+.product-placeholder {
+  @apply aspect-square rounded-lg bg-on-surface/5;
+}
