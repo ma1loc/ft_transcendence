@@ -1,0 +1,133 @@
+<div class="home">
+  <!-- 12: hero, the page's only h1 -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">{{ "home.hero.title" | transloco }}</h1>
+      <p class="hero-lead">{{ "home.hero.lead" | transloco }}</p>
+
+      <form class="hero-search" role="search" (ngSubmit)="search()">
+        <label class="sr-only" for="home-search"
+          >{{ "home.hero.searchLabel" | transloco }}</label
+        >
+        <input
+          appInput
+          class="search-input"
+          id="home-search"
+          type="search"
+          name="search"
+          [(ngModel)]="query"
+          [placeholder]="'home.hero.searchPlaceholder' | transloco"
+        />
+        <button appButton="filled" type="submit">
+          <app-icon name="search" />
+          {{ "shop.search" | transloco }}
+        </button>
+      </form>
+
+      @if (popularTypes().length) {
+      <div class="popular">
+        <span class="popular-label">{{ "home.hero.popular" | transloco }}</span>
+        @for (type of popularTypes(); track type) {
+        <a class="chip" routerLink="/shop" (click)="filterByType(type)">
+          {{ type }}
+        </a>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      @for (shape of archShapes; track shape) {
+      <div class="arch" [class]="shape">
+        @if (heroProducts()[$index]; as product) {
+        <img [src]="product.pictureUrl" alt="" />
+        }
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="section" aria-labelledby="home-categories">
+    <div class="section-head">
+      <h2 class="section-title" id="home-categories">{{ "home.categories.title" | transloco }}</h2>
+      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
+        {{ "home.categories.all" | transloco }}
+        <app-icon class="flip-rtl" name="arrow_forward" />
+      </a>
+    </div>  
+
+    <ul class="category-grid">
+      @for (product of categoryTiles(); track product.type) {
+        <li>
+          <a class="category-tile" routerLink="/shop" (click)="filterByType(product.type)">
+            <span class="category-image"><img [src]="product.pictureUrl" alt="" /></span>
+            <span class="category-name">{{ product.type }}</span>
+          </a>
+        </li>
+      } @empty {
+        <!-- While loading: 6 empty tints, so the page doesn't jump when the photos come -->
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <li class="category-image" aria-hidden="true"></li>
+        }
+      }
+    </ul>
+  </section>
+
+  <!-- 14: Discover -->
+  <section class="section" aria-labelledby="home-products">
+    <div class="section-head">
+      <h2 class="section-title" id="home-products">{{ "home.products.title" | transloco }}</h2>
+      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
+        {{ "home.products.seeAll" | transloco }}
+        <app-icon class="flip-rtl" name="arrow_forward" />
+      </a>
+    </div>
+
+    <ul class="product-grid">
+      @for (product of gridProducts(); track product.id) {
+        <li><app-product-item [product]="product" /></li>
+      } @empty {
+        <!-- While loading: 8 empty tints, like the categories -->
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <li class="product-placeholder" aria-hidden="true"></li>
+        }
+      }
+    </ul>
+  </section>
+
+  <!-- 16: Meet the sellers, inside @if -->
+  <!-- 17 -->
+  <section class="section" aria-labelledby="home-why">
+    <h2 class="section-title" id="home-why">{{ "home.why.title" | transloco }}</h2>
+
+    <ul class="why-grid">
+      @for (item of whyItems; track item.key) {
+        <li class="why-item">
+          <span class="why-icon"><app-icon [name]="item.icon" /></span>
+          <h3 class="why-title">{{ "home.why." + item.key + ".title" | transloco }}</h3>
+          <p class="why-text">{{ "home.why." + item.key + ".text" | transloco }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 18 -->
+  <section class="sell" aria-labelledby="home-sell">
+    <div class="sell-text">
+      <h2 class="sell-title" id="home-sell">{{ "home.sell.title" | transloco }}</h2>
+      <p class="sell-lead">{{ "home.sell.lead" | transloco }}</p>
+      <ol class="sell-steps">
+        @for (step of [1, 2, 3]; track step) {
+          <li class="sell-step">
+            <span class="step-number" aria-hidden="true">{{ step }}</span>
+            {{ "home.sell.step" + step | transloco }}
+          </li>
+        }
+      </ol>
+    </div>
+    <a appButton="filled" class="sell-btn" routerLink="/account/register">
+      {{ "home.sell.button" | transloco }}
+    </a>
+  </section>
+</div>

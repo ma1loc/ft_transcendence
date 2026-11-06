@@ -1,4 +1,48 @@
 {
+  "home": {
+    "hero": {
+      "title": "Buy and sell, from people you can talk to",
+      "lead": "New and used products from independent sellers. Ask the seller your questions, then pay safely online.",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search phones, shoes, books…",
+      "popular": "Popular:"
+    },
+    "categories": {
+      "title": "Shop by category",
+      "all": "All products"
+    },
+    "products": {
+      "title": "Discover",
+      "seeAll": "See all"
+    },
+    "why": {
+      "title": "Why buy on SouqCraft",
+      "seller": {
+        "title": "Know the seller",
+        "text": "Each product page shows who sells it and where."
+      },
+      "chat": {
+        "title": "Ask before you buy",
+        "text": "Message the seller about size, condition or delivery."
+      },
+      "payment": {
+        "title": "Safe payment",
+        "text": "Stripe handles your card. We never see or store its number."
+      },
+      "language": {
+        "title": "In your language",
+        "text": "English, Français and العربية, right to left included."
+      }
+    },
+    "sell": {
+      "title": "Have something to sell?",
+      "lead": "Open a shop in a few minutes. Add your products, talk with buyers, and get paid through Stripe.",
+      "step1": "Create an account",
+      "step2": "Add your products",
+      "step3": "Get paid",
+      "button": "Start selling"
+    }
+  },
   "hello": "Hello world",
   "nav": {
     "home": "Home",
@@ -11,7 +55,12 @@
     "menu": "Menu",
     "close": "Close",
     "language": "Language selection",
-    "theme": "Theme toggle"
+    "theme": "Theme toggle",
+    "cartItems": "Shopping cart, {{count}} items",
+    "themeRow": "Theme",
+    "languageRow": "Language",
+    "account": "Account menu",
+    "main": "Main"
   },
   "shop": {
     "addToCart": "Add to cart",
@@ -31,12 +80,12 @@
     "resetFilters": "Clear Filters"
   },
   "paginator": {
-    "itemsPerPage": "Items per page:",
-    "firstPage": "First page",
+    "itemsPerPage": "Per page",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "lastPage": "Last page",
-    "range": "{{start}} – {{end}} of {{length}}"
+    "range": "{{start}} – {{end}} of {{length}}",
+    "page": "Page {{n}} of {{total}}",
+    "pages": "Pages"
   },
   "footer": {
     "explore": "Explore",
@@ -82,6 +131,77 @@
       "cancel": "Cancel",
       "confirm": "Log out"
     }
+  },
+  "profileMenu": {
+    "profile": "Profile",
+    "security": "Security",
+    "preferences": "Preferences",
+    "apiKeys": "API keys",
+    "addresses": "Addresses",
+    "settings": "Settings",
+    "settingsDesc": "Manage your profile and account preferences"
+  },
+  "profile": {
+    "title": "Profile",
+    "desc": "How the app looks, reads and contacts you.",
+    "photo": "Profile photo",
+    "photoHint": "JPG or PNG, max 2 MB",
+    "uploadPhoto": "Upload photo",
+    "removePhoto": "Remove",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "email": "Email",
+    "cancel": "Cancel",
+    "save": "Save changes"
+  },
+  "security": {
+    "title": "Security",
+    "desc": "Change your password and add a second step when you sign in.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "updatePassword": "Update password",
+    "twoFactorTitle": "Two-factor authentication",
+    "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
+    "setUp": "Set up",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "apiKeys": {
+    "title": "API keys",
+    "desc": "Keys let your apps call the SouqCraft API as your account. Name each key after the app that uses it. Delete a key at any time: an app that uses it stops working right away.",
+    "create": "Create API key",
+    "created": "Created at {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "neverUsed": "Never used",
+    "empty": "No API keys yet. Create one to connect an app.",
+    "formHint": "Keys: {{count}}. Create as many as you need.",
+    "deleteConfirmation": {
+      "title": "Delete API Key?",
+      "message": "Apps that use {{name}} stop working right away. This can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "createDialog": {
+      "title": "Create API key",
+      "name": "Name",
+      "placeholder": "API key name",
+      "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
+      "error": "Use 2 to 40 characters: letters, numbers and _ only.",
+      "cancel": "Cancel",
+      "create": "Create"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "desc": "How the app looks, reads and contacts you.",
+    "language": "Language",
+    "languageDesc": "App language.",
+    "theme": "Theme",
+    "themeDesc": "Light or dark mode.",
+    "dark": "Dark",
+    "light": "Light"
   },
   "legal": {
     "backHome": "Back to Home",

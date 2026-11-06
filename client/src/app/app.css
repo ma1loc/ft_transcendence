@@ -1,12 +1,11 @@
 @reference "#styles";
 
 .main-container {
-    @apply  min-h-screen grid grid-rows-[auto_1fr_auto_auto];
+    @apply grid;
 
-
-    div {
-        @apply mx-auto max-w-screen-xl w-full min-h-full py-5 px-3 pb-0 ;
-
-        min-height: calc(100dvh - 4.375rem);
+    .main-content {
+        @apply px-4 mx-auto max-w-screen-xl w-full pt-5;
+        
+        min-height: calc(100dvh - 4.0625rem);
     }
 }

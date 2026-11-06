@@ -1,0 +1,13 @@
+@reference "#styles";
+
+.form-hint {
+  @apply text-muted text-xs;
+}
+
+.form {
+  @apply flex flex-col gap-8;
+}
+
+.form-field {
+  @apply flex flex-col gap-1;
+}

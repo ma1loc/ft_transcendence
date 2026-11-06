@@ -1,0 +1,7 @@
+@reference "#styles";
+
+/* The list only stacks its rows. The padding comes from where it sits:
+   the menu panel (p-1) */
+:host {
+  @apply flex flex-col;
+}

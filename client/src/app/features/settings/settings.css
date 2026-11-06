@@ -1,0 +1,57 @@
+@reference "#styles";
+
+.settings-container {
+  @apply w-full h-fit p-5 flex flex-col gap-10;
+}
+
+.title {
+  @apply font-bold text-2xl;
+}
+
+.description {
+  @apply text-muted;
+}
+
+.settings-menu-button {
+  @apply w-full h-auto flex-col gap-1 px-1 py-2 text-xs text-center
+  whitespace-normal border-transparent hover:bg-on-surface/8;
+
+  @variant md {
+    @apply h-11 flex-row justify-start gap-2 px-4 py-0 text-sm text-start
+    whitespace-nowrap border-outline-variant;
+  }
+}
+
+.settings-body {
+  @apply flex flex-col gap-8;
+
+  @variant md {
+    @apply flex flex-row w-full h-fit gap-8;
+  }
+}
+
+.settings-menu {
+  @apply min-w-40;
+
+  @variant lg {
+    @apply min-w-72;
+  }
+}
+
+.settings-content {
+  @variant md {
+    @apply w-full border border-outline/30 rounded-2xl p-8;
+  }
+}
+
+ul {
+  @apply gap-2 grid grid-cols-4;
+
+  @variant md {
+    @apply grid-cols-1;
+  }
+}
+
+.settings-menu-button.active {
+  @apply bg-primary/10 text-primary;
+}

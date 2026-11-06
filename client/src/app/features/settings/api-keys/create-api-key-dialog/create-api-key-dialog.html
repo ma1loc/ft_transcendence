@@ -1,0 +1,40 @@
+<div class="dialog-card">
+  <h1 class="dialog-title">{{"apiKeys.createDialog.title" | transloco }}</h1>
+
+  <form class="form" [formGroup]="apiKeyForm" (ngSubmit)="onCreate()">
+    <div class="form-field">
+      <label for="api-key-name"
+        >{{"apiKeys.createDialog.name" | transloco }}</label
+      >
+      <input
+        appInput
+        type="text"
+        id="api-key-name"
+        formControlName="apiKeyName"
+        [placeholder]="'apiKeys.createDialog.placeholder' | transloco"
+      />
+      @if (isApiKeyNameInvalid) {
+      <span role="alert" class="error-hint">
+        {{"apiKeys.createDialog.error" | transloco }}
+      </span>
+      } @else {
+      <span class="form-hint">
+        {{"apiKeys.createDialog.hint" | transloco: { count:
+        apiKeyForm.value.apiKeyName?.length } }}
+      </span>
+      }
+    </div>
+    <div class="dialog-actions">
+      <button appButton type="button" (click)="dialogHostServ.close()">
+        {{"apiKeys.createDialog.cancel" | transloco }}
+      </button>
+      <button
+        appButton="filled"
+        type="submit"
+        [disabled]="!apiKeyForm.value.apiKeyName?.length"
+      >
+        {{"apiKeys.createDialog.create" | transloco }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,71 @@
+@reference "#styles";
+
+.profile-card {
+  @apply flex flex-col gap-5;
+}
+
+.title {
+  @apply font-bold text-2xl;
+}
+
+.desc {
+  @apply text-muted;
+}
+
+.profile-avatar {
+  @apply flex flex-wrap items-center gap-8;
+}
+
+.upload-section {
+  @apply flex flex-col gap-2 text-muted;
+}
+
+.buttons {
+  @apply flex flex-wrap gap-2;
+}
+
+.buttons button {
+  @apply text-xs;
+
+  @variant md {
+    @apply text-sm;
+  }
+}
+
+.profile-form {
+  @apply grid grid-cols-1 gap-2;
+
+  @variant lg {
+    @apply grid-cols-2 gap-4;
+  }
+}
+
+.field {
+  @apply flex flex-col gap-1;
+}
+
+.avatar-rm {
+  @apply border-error text-error hover:bg-error/10;
+}
+
+.form-buttons {
+  @apply flex col-span-full justify-end w-full gap-2 pt-5;
+}
+
+.avatar-edit {
+  @apply relative;
+}
+
+.avatar-badge {
+  --icon-size: 1rem;
+  @apply absolute bottom-0 end-0 bg-surface-container size-9
+  border border-outline-variant shadow-md;
+}
+
+.field input[disabled] {
+  @apply bg-on-surface/5 cursor-not-allowed text-muted;
+}
+
+.avatar-edit app-avatar {
+  @apply size-20 text-2xl;
+}

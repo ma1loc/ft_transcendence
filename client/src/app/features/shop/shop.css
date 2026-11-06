@@ -6,7 +6,7 @@ main {
 
 .product-grid {
     --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
-    @apply grid grid-cols-(--rows) gap-6;
+    @apply grid grid-cols-(--rows) content-start gap-6;
 }
 
 .filter {
@@ -16,18 +16,10 @@ main {
         @apply sm:flex gap-4 grid grid-cols-2 min-w-full;
     }
 
-    mat-form-field {
-        --mat-form-field-container-height: 2.75rem;
-        --mat-form-field-container-vertical-padding: 0.625rem;
-        @apply w-full sm:max-w-[28rem] h-10;
-    }
-   
-    mat-mdc-form-field-bottom-align {
-        @apply hidden;
+    input {
+        @apply sm:max-w-[28rem];
     }
 }
-
-
 
 .no-products {
     @apply grid justify-center items-center;
@@ -43,4 +35,17 @@ main {
     p {
         @apply text-muted line-clamp-1;
     }
+}
+
+app-menu button {
+  @apply w-full;
+}
+
+/* The pages, under the products */
+.shop-pages {
+    @apply border-t border-outline-variant pt-6;
+}
+
+.page-size {
+    @apply max-sm:hidden;
 }

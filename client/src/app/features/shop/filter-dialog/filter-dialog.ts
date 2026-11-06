@@ -1,21 +1,21 @@
 import { Component, inject } from "@angular/core";
-import { MatDivider } from "@angular/material/divider";
-import { MatSelectionList, MatListOption } from "@angular/material/list";
-import { ShopService } from "../../../core/services/shop.service";
 import { FormsModule } from "@angular/forms";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { ShopService } from "../../../core/services/shop.service";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { Button } from "../../../shared/components/button/button";
+import { MultiList } from "../../../shared/components/lists/multi-list/multi-list";
+import { MultiOption } from "../../../shared/components/lists/multi-list/multi-option";
+
 
 @Component({
   imports: [
-    MatDivider,
-    MatSelectionList,
-    MatListOption,
     FormsModule,
     TranslocoPipe,
-    Button
-],
+    Button,
+    MultiList,
+    MultiOption
+  ],
   selector: "app-filter-dialog",
   styleUrl: "./filter-dialog.css",
   templateUrl: "./filter-dialog.html",
@@ -24,10 +24,19 @@ export class FilterDialog {
   shopService = inject(ShopService);
   dialogHostService = inject(DialogHostService);
 
-  selectedBrands: string[] = [];
-  selectedTypes: string[] = [];
+  // Copies: nothing changes in the shop until you click Apply.
+  // Bound with [(ngModel)] to the two item lists.
+  selectedBrands = [...this.shopService.shopParams.brands];
+  selectedTypes = [...this.shopService.shopParams.types];
 
+  // Apply button: copies the selection into the shared shopParams,
+  // goes back to page 1, reloads the products, and closes the dialog.
   applyFilter() {
+    const shopParams = this.shopService.shopParams;
+    shopParams.brands = this.selectedBrands;
+    shopParams.types = this.selectedTypes;
+    shopParams.pageIndex.set(0);
+    this.shopService.getProducts(shopParams);
     this.dialogHostService.close();
   }
 }

@@ -1,0 +1,69 @@
+<div class="sidenav">
+  <div class="sidenav-header">
+    <app-logo />
+    <button appIconButton type="button" [attr.aria-label]="'nav.close' | transloco" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <nav class="sidenav-links" [attr.aria-label]="'nav.main' | transloco">
+    <a class="sidenav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }" (click)="close()">
+      <app-icon name="home" />
+      {{ "nav.home" | transloco }}
+    </a>
+    <a class="sidenav-link" routerLink="/shop" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="close()">
+      <app-icon name="storefront" />
+      {{ "nav.shop" | transloco }}
+    </a>
+    <a class="sidenav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="close()">
+      <app-icon name="mail" />
+      {{ "nav.contact" | transloco }}
+    </a>
+  </nav>
+
+  <hr class="divider" />
+
+  @if (!currentUser.currentUser()) {
+    <a class="sidenav-link" routerLink="/account/login" (click)="close()">
+      <app-icon class="flip-rtl" name="login" />
+      {{ "nav.login" | transloco }}
+    </a>
+    <a class="sidenav-link" routerLink="/account/register" (click)="close()">
+      <app-icon name="person_add" />
+      {{ "nav.register" | transloco }}
+    </a>
+  } @else {
+    <a class="sidenav-link" routerLink="/account/settings/profile" (click)="close()">
+      <app-icon name="person" />
+      {{ "userMenu.profile" | transloco }}
+    </a>
+    <a class="sidenav-link" routerLink="/account/settings/preferences" (click)="close()">
+      <app-icon name="settings" />
+      {{ "userMenu.settings" | transloco }}
+    </a>
+    <button class="sidenav-link" type="button" (click)="onLogout()">
+      <app-icon class="flip-rtl" name="logout" />
+      {{ "userMenu.logout" | transloco }}
+    </button>
+  }
+
+  <hr class="divider" />
+
+  <button class="sidenav-link" type="button" (click)="themeToggleService.setTheme(!themeToggleService.theme)">
+    <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
+    {{ "nav.themeRow" | transloco }}
+  </button>
+
+  <app-menu class="lang-menu" align="start">
+    <button class="sidenav-link" menuTrigger type="button" aria-haspopup="menu">
+      <app-icon name="language" />
+      {{ "nav.languageRow" | transloco }}
+    </button>
+    <app-single-list [ngModel]="languageService.lang()" (ngModelChange)="languageService.changeLang($event)">
+      <app-single-option value="ar">العربية</app-single-option>
+      <app-single-option value="en">English</app-single-option>
+      <app-single-option value="fr">Français</app-single-option>
+    </app-single-list>
+  </app-menu>
+</div>

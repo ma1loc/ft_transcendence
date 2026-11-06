@@ -1,4 +1,48 @@
 {
+  "home": {
+    "hero": {
+      "title": "Achetez et vendez, auprès de personnes à qui vous pouvez parler",
+      "lead": "Des produits neufs et d'occasion, vendus par des vendeurs indépendants. Posez vos questions au vendeur, puis payez en ligne en toute sécurité.",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Rechercher des téléphones, chaussures, livres…",
+      "popular": "Populaire :"
+    },
+    "categories": {
+      "title": "Acheter par catégorie",
+      "all": "Tous les produits"
+    },
+    "products": {
+      "title": "À découvrir",
+      "seeAll": "Tout voir"
+    },
+    "why": {
+      "title": "Pourquoi acheter sur SouqCraft",
+      "seller": {
+        "title": "Connaître le vendeur",
+        "text": "Chaque page produit montre qui le vend, et d'où."
+      },
+      "chat": {
+        "title": "Demander avant d'acheter",
+        "text": "Écrivez au vendeur pour la taille, l'état ou la livraison."
+      },
+      "payment": {
+        "title": "Paiement sécurisé",
+        "text": "Stripe gère votre carte. Nous ne voyons jamais son numéro et ne le gardons pas."
+      },
+      "language": {
+        "title": "Dans votre langue",
+        "text": "English, Français et العربية, avec l'écriture de droite à gauche."
+      }
+    },
+    "sell": {
+      "title": "Vous avez quelque chose à vendre ?",
+      "lead": "Ouvrez une boutique en quelques minutes. Ajoutez vos produits, parlez avec les acheteurs et soyez payé avec Stripe.",
+      "step1": "Créez un compte",
+      "step2": "Ajoutez vos produits",
+      "step3": "Soyez payé",
+      "button": "Commencer à vendre"
+    }
+  },
   "hello": "Bonjour monde!",
   "nav": {
     "home": "Accueil",
@@ -11,7 +55,12 @@
     "menu": "Menu",
     "close": "Fermer",
     "language": "Sélection de la langue",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "cartItems": "Panier, {{count}} articles",
+    "themeRow": "Thème",
+    "languageRow": "Langue",
+    "account": "Menu du compte",
+    "main": "Principal"
   },
   "shop": {
     "addToCart": "Ajouter au panier",
@@ -31,12 +80,12 @@
     "resetFilters": "Réinitialiser les filtres"
   },
   "paginator": {
-    "itemsPerPage": "Éléments par page :",
-    "firstPage": "Première page",
+    "itemsPerPage": "Par page",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
-    "lastPage": "Dernière page",
-    "range": "{{start}} – {{end}} sur {{length}}"
+    "range": "{{start}} – {{end}} sur {{length}}",
+    "page": "Page {{n}} sur {{total}}",
+    "pages": "Pages"
   },
   "footer": {
     "explore": "Explorer",
@@ -82,6 +131,77 @@
       "cancel": "Annuler",
       "confirm": "Se déconnecter"
     }
+  },
+  "profileMenu": {
+    "profile": "Profil",
+    "security": "Sécurité",
+    "preferences": "Préférences",
+    "apiKeys": "Clés API",
+    "addresses": "Adresses",
+    "settings": "Paramètres",
+    "settingsDesc": "Gérez votre profil et les préférences de votre compte"
+  },
+  "profile": {
+    "title": "Profil",
+    "desc": "L'apparence de l'application, sa langue et la façon dont elle vous contacte.",
+    "photo": "Photo de profil",
+    "photoHint": "JPG ou PNG, 2 Mo max",
+    "uploadPhoto": "Importer une photo",
+    "removePhoto": "Supprimer",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "username": "Nom d'utilisateur",
+    "email": "E-mail",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "security": {
+    "title": "Sécurité",
+    "desc": "Modifiez votre mot de passe et ajoutez une étape supplémentaire à la connexion.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "twoFactorTitle": "Authentification à deux facteurs",
+    "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
+    "setUp": "Configurer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
+  },
+  "apiKeys": {
+    "title": "Clés API",
+    "desc": "Les clés permettent à vos applications d'appeler l'API SouqCraft avec votre compte. Nommez chaque clé d'après l'application qui l'utilise. Supprimez une clé à tout moment : une application qui l'utilise cesse immédiatement de fonctionner.",
+    "create": "Créer une clé API",
+    "created": "Créée le {{date}}",
+    "lastUsed": "Dernière utilisation le {{date}}",
+    "neverUsed": "Jamais utilisée",
+    "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application.",
+    "formHint": "Clés : {{count}}. Créez-en autant que nécessaire.",
+    "deleteConfirmation": {
+      "title": "Supprimer la clé API ?",
+      "message": "Les applications qui utilisent {{name}} cessent de fonctionner immédiatement. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "createDialog": {
+      "title": "Créer une clé API",
+      "name": "Nom",
+      "placeholder": "Nom de la clé API",
+      "hint": "L'application qui utilise la clé. 40 caractères maximum. {{count}} / 40",
+      "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
+      "cancel": "Annuler",
+      "create": "Créer"
+    }
+  },
+  "preferences": {
+    "title": "Préférences",
+    "desc": "L'apparence de l'application, sa langue et la façon dont elle vous contacte.",
+    "language": "Langue",
+    "languageDesc": "Langue de l'application.",
+    "theme": "Thème",
+    "themeDesc": "Mode clair ou sombre.",
+    "dark": "Sombre",
+    "light": "Clair"
   },
   "legal": {
     "backHome": "Retour à l'accueil",

@@ -1,11 +1,11 @@
 @reference "#styles";
 
 .footer {
-  @apply max-w-screen-xl mx-auto py-10 px-3;
+  @apply max-w-screen-xl mx-auto py-10 px-4;
 }
 
 .divider {
-  @apply w-full border-current opacity-40 my-10;
+  @apply w-full border-outline-variant my-10;
 }
 
 /* top part of the footer */

@@ -73,3 +73,9 @@ AI-md-files
 
 #http
 request.http
+.vscode
+# personal per-component TODO trackers
+TODO.md
+
+
+.claude

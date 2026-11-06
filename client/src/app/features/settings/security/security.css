@@ -1,0 +1,58 @@
+@reference "#styles";
+
+.security-card {
+  @apply flex flex-col gap-8;
+}
+
+.security-details {
+  @apply flex flex-col gap-5;
+}
+
+.title {
+  @apply font-bold text-2xl;
+}
+
+.desc {
+  @apply text-muted;
+}
+
+.text p {
+  @apply text-muted;
+}
+
+.password-change-form {
+  @apply grid grid-cols-1 gap-3;
+
+  @variant lg {
+    @apply grid-cols-2 gap-4;
+  }
+}
+
+.cu-password {
+  @apply col-span-full;
+}
+
+.field {
+  @apply flex flex-col gap-1;
+}
+
+.form-buttons {
+  @apply flex justify-end col-span-full;
+}
+
+.two-factor {
+  @apply border border-outline-variant rounded-lg
+ flex flex-wrap px-4 py-3 justify-between gap-2 items-center;
+}
+
+.password-input {
+  @apply flex items-center relative;
+}
+
+.password-input button {
+  @apply absolute end-1;
+}
+
+.password-input input {
+  @apply pe-12;
+}
