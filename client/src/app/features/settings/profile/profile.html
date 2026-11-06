@@ -4,12 +4,17 @@
     <p class="desc">{{"profile.desc" | transloco }}</p>
   </header>
   <div class="profile-avatar">
-	<div class="avatar-edit">
-		<app-avatar size="lg"> </app-avatar>
-		<a appIconButton class="avatar-badge">
-			<app-icon name="add_a_photo" />
-		</a>
-	</div>
+    <div class="avatar-edit">
+      <app-avatar size="lg"> </app-avatar>
+      <button
+        [attr.aria-label]="'profile.uploadPhoto' | transloco"
+        appIconButton
+        type="button"
+        class="avatar-badge"
+      >
+        <app-icon name="add_a_photo" />
+      </button>
+    </div>
     <div class="upload-section">
       <div>{{"profile.photo" | transloco }}</div>
       <p class="upload-desc">{{"profile.photoHint" | transloco }}</p>
@@ -41,7 +46,7 @@
 
       <div class="field">
         <label for="email">{{"profile.email" | transloco }}</label>
-        <input appInput id="email" type="email" disabled/>
+        <input appInput id="email" type="email" disabled />
       </div>
 
       <div class="form-buttons">

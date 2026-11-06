@@ -25,5 +25,5 @@ header .title {
 }
 
 .theme-option {
-	@apply flex gap-1 items-center;
+  @apply flex gap-1 items-center;
 }

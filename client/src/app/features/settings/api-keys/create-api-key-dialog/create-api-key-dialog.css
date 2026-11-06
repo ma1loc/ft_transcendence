@@ -1,28 +1,7 @@
 @reference "#styles";
 
-.dialog-panel {
-  @apply flex flex-col p-6 border border-outline-variant rounded-xl
-  bg-surface-container gap-4 w-xs;
-
-  @variant sm {
-    @apply w-lg;
-  }
-
-  @variant md {
-    @apply w-2xl;
-  }
-}
-
-.dialog-title {
-  @apply text-lg font-bold;
-}
-
 .form-hint {
   @apply text-muted text-xs;
-}
-
-.dialog-actions {
-  @apply flex gap-2 justify-end;
 }
 
 .form {

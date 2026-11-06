@@ -13,31 +13,7 @@ import { IconButton } from "../../../shared/components/icon-button/icon-button";
   templateUrl: "./security.html",
 })
 export class Security {
-  private currentVisible = signal(false);
-  private newVisible = signal(false);
-  private confirmVisible = signal(false);
-
-  toggleCurrent() {
-    this.currentVisible.set(!this.currentVisible());
-  }
-
-  toggleNew() {
-    this.newVisible.set(!this.newVisible());
-  }
-
-  toggleConfirm() {
-    this.confirmVisible.set(!this.confirmVisible());
-  }
-
-  get showCurrent() {
-    return this.currentVisible();
-  }
-
-  get showNew() {
-    return this.newVisible();
-  }
-
-  get showConfirm() {
-    return this.confirmVisible();
-  }
+  showCurrent = signal(false);
+  showNew = signal(false);
+  showConfirm = signal(false);
 }

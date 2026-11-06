@@ -23,7 +23,7 @@
 
     <div class="nav-actions">
       <div class="nav-tools">
-        <button appIconButton type="button" [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.toggle()">
+        <button appIconButton type="button" [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.setTheme(!themeToggleService.theme)">
           <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
         </button>
 
@@ -48,7 +48,7 @@
       <!-- 08 -->
       <div class="auth-links">
         <span class="separator"></span>
-      
+
         @if (!currentUser.currentUser()) {
           <a appButton="text" routerLink="/account/login">
             <app-icon class="flip-rtl" name="login" />
