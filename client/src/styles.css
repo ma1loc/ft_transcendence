@@ -120,3 +120,25 @@
     @apply w-1/2 mx-auto;
   }
 }
+
+/* General style */
+.dialog-title {
+  @apply text-lg font-bold;
+}
+
+.dialog-actions {
+  @apply flex gap-2 justify-end;
+}
+
+.dialog-card {
+  @apply flex flex-col p-6 border border-outline-variant rounded-xl
+  bg-surface-container gap-4 w-xs;
+
+  @variant sm {
+    @apply w-lg;
+  }
+
+  @variant md {
+    @apply w-2xl;
+  }
+}

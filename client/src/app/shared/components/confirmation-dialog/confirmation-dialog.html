@@ -1,4 +1,4 @@
-<div class="confirmation-dialog-card">
+<div class="dialog-card">
   <div class="confirmation-dialog-body">
     @if (CurrentDialog.CurrentDialog()?.iconName; as icon) {
     <div class="confirmation-dialog-icon">
@@ -10,7 +10,7 @@
       <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>
     </div>
   </div>
-  <div class="confirmation-dialog-actions">
+  <div class="dialog-actions">
     <button appButton (click)="this.CurrentDialog.close(false)">
       {{CurrentDialog.CurrentDialog()?.cancelButtonLabel}}
     </button>
