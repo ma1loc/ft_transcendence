@@ -50,7 +50,7 @@
     "contact": "Contact",
     "login": "Connexion",
     "BackTologin": "Retour à la connexion",
-    "register": "Inscription",
+    "register": "S'inscrire",
     "cart": "Panier",
     "menu": "Menu",
     "close": "Fermer",
@@ -88,13 +88,13 @@
     "pages": "Pages"
   },
   "footer": {
+    "tagline": "Une place de marché où chacun peut acheter et vendre, réalisée pour le projet ft_transcendence de 42.",
     "explore": "Explorer",
-    "support": "Support",
     "account": "Compte",
-    "rights": "Tous droits réservés.",
+    "sell": "Vendre sur SouqCraft",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
-    "license": "Il est accordé gratuitement à toute personne obtenant une copie de ce logiciel et des fichiers de documentation associés (le \"Logiciel\"), de traiter le Logiciel sans restriction, y compris, sans limitation, les droits d'utiliser, de copier, de modifier, de fusionner, de publier, de distribuer, de concéder des sous-licences et/ou de vendre des copies du Logiciel, sous réserve des conditions suivantes : L'avis de droit d'auteur ci-dessus et cet avis d'autorisation doivent être inclus dans toutes les copies ou parties substantielles du Logiciel."
+    "license": "Licence MIT"
   },
   "auth": {
     "firstName": "Prénom",

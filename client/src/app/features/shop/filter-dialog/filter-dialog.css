@@ -1,6 +1,6 @@
 @reference "#styles";
 
-main {
+.filter-dialog {
     @apply p-6 flex flex-col bg-surface-container rounded-2xl shadow-lg gap-4;
 }
 
