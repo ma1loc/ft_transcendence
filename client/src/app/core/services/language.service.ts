@@ -20,14 +20,13 @@ export class languageService {
 
   changeLang(lang: string): void {
     this.translocoServ.setActiveLang(lang);
-    
+
     if (localStorage.getItem("language") !== lang) {
       localStorage.setItem("language", lang);
     }
 
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     this.dir.set((lang === "ar") ? "rtl" : "ltr");
-    this.lang.set(lang);
+	this.lang.set(lang);
   }
-
 }
