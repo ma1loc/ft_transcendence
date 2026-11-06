@@ -1,28 +1,11 @@
 @reference "#styles";
 
-.confirmation-dialog-card {
-  @apply flex flex-col rounded-lg p-6 border border-outline-variant
-   bg-surface-container w-xs gap-4;
-
-  @variant sm {
-    @apply w-lg;
-  }
-
-  @variant md {
-    @apply w-2xl;
-  }
-}
-
 .title {
   @apply text-xl font-bold;
 }
 
 .message {
   @apply opacity-70;
-}
-
-.confirmation-dialog-actions {
-  @apply flex justify-end gap-2;
 }
 
 .confirmation-dialog-body {

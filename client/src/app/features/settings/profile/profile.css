@@ -65,3 +65,7 @@
 .field input[disabled] {
   @apply bg-on-surface/5 cursor-not-allowed text-muted;
 }
+
+.avatar-edit app-avatar {
+  @apply size-20 text-2xl;
+}

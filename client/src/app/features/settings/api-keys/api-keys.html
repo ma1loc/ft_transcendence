@@ -34,19 +34,17 @@
                   </span>
                   ·
                   <span>
-                    @if (key.lastUsedAt) { {{"apiKeys.lastUsed" | transloco: {
-                    date: key.lastUsedAt | date } }} } @else {
+                    @if (key.lastUsedAt) { {{"apiKeys.lastUsed" | transloco:
+                    {date: key.lastUsedAt | date } }} } @else {
                     {{"apiKeys.neverUsed" | transloco }} }
                   </span>
                 </p>
               </div>
             </div>
           </div>
-          <!-- TODO: later on -->
           <button appIconButton (click)="onDelete(key)">
             <app-icon name="delete" />
           </button>
-          <!--  -->
         </div>
         @if (!$last) {
         <hr appSeparator />
@@ -65,7 +63,10 @@
     </div>
     }
   </div>
+  @if (apiKeysList.length) {
   <p class="form-hint">
     {{"apiKeys.formHint" | transloco: { count: apiKeysList.length } }}
   </p>
+
+  }
 </div>

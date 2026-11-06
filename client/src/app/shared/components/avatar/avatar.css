@@ -10,5 +10,5 @@
 }
 
 :host(.lg) {
-  @apply w-20 h-20 text-4xl;
+  @apply w-32 h-32 text-4xl;
 }

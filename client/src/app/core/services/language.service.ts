@@ -7,7 +7,7 @@ export class languageService {
   translocoServ = inject(TranslocoService);
   defaultLang = environment.defaultLang;
   userLang = localStorage.getItem("language");
-  dir = signal<'ltr' | 'rtl'>('ltr');
+  dir = signal<"ltr" | "rtl">("ltr");
   lang = signal(this.userLang ?? this.defaultLang);
 
   constructor() {
@@ -25,8 +25,8 @@ export class languageService {
       localStorage.setItem("language", lang);
     }
 
-    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
-    this.dir.set((lang === "ar") ? "rtl" : "ltr");
-	this.lang.set(lang);
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    this.dir.set(lang === "ar" ? "rtl" : "ltr");
+    this.lang.set(lang);
   }
 }
