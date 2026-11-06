@@ -9,7 +9,7 @@
       <li>
         <div class="section">
           <div class="preference-title">
-            <h5 class="title">{{"preferences.language" | transloco }}</h5>
+            <h2 class="title">{{"preferences.language" | transloco }}</h2>
             <p class="desc">{{"preferences.languageDesc" | transloco }}</p>
           </div>
 
@@ -41,7 +41,7 @@
       <li>
         <div class="section">
           <div class="preference-title">
-            <h5 class="title">{{"preferences.theme" | transloco }}</h5>
+            <h2 class="title">{{"preferences.theme" | transloco }}</h2>
             <p class="desc">{{"preferences.themeDesc" | transloco }}</p>
           </div>
           <div class="choice-group">
@@ -52,7 +52,7 @@
                 id="dark"
                 name="theme"
                 [checked]="themeService.theme"
-                (change)="themeService.toggle()"
+                (change)="themeService.setTheme(true)"
               />
               <label for="dark">{{"preferences.dark" | transloco }}</label>
             </div>
@@ -64,7 +64,7 @@
                 id="light"
                 name="theme"
                 [checked]="!themeService.theme"
-                (change)="themeService.toggle()"
+                (change)="themeService.setTheme(false)"
               />
               <label for="light">{{"preferences.light" | transloco }}</label>
             </div>

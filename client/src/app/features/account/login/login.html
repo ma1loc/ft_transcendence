@@ -27,7 +27,7 @@
       type="email"
     />
     @if (isEmailInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.emailInvalid" | transloco }}</span
     >
     }
@@ -40,7 +40,7 @@
       type="password"
     />
     @if (isPasswordInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.passwordInvalid" | transloco }}</span
     >
     }

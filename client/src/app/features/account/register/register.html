@@ -28,7 +28,7 @@
       placeholder="{{ 'auth.firstName' | transloco }}"
     />
     @if (isFirstNameInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.firstNameInvalid" | transloco }}</span
     >
     }
@@ -41,7 +41,7 @@
       placeholder="{{ 'auth.lastName' | transloco }}"
     />
     @if (isLastNameInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.lastNameInvalid" | transloco }}</span
     >
     }
@@ -54,7 +54,7 @@
       placeholder="{{ 'auth.email' | transloco }}"
     />
     @if (isEmailInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.emailInvalid" | transloco }}</span
     >
     }
@@ -67,7 +67,7 @@
       placeholder="{{ 'auth.password' | transloco }}"
     />
     @if (isPasswordInvalid) {
-    <span role="alert" class="ErrorMsg"
+    <span role="alert" class="error-hint"
       >{{ "auth.passwordInvalid" | transloco }}</span
     >
     } @if (authError()) {

@@ -120,7 +120,9 @@
     "updatePassword": "Mettre à jour le mot de passe",
     "twoFactorTitle": "Authentification à deux facteurs",
     "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
-    "setUp": "Configurer"
+    "setUp": "Configurer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "apiKeys": {
     "title": "Clés API",
@@ -130,12 +132,21 @@
     "lastUsed": "Dernière utilisation le {{date}}",
     "neverUsed": "Jamais utilisée",
     "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application.",
-    "formHint": "{{count}} clés. Créez-en autant que nécessaire.",
+    "formHint": "Clés : {{count}}. Créez-en autant que nécessaire.",
     "deleteConfirmation": {
       "title": "Supprimer la clé API ?",
       "message": "Les applications qui utilisent {{name}} cessent de fonctionner immédiatement. Cette action est irréversible.",
       "cancel": "Annuler",
       "confirm": "Supprimer"
+    },
+    "createDialog": {
+      "title": "Créer une clé API",
+      "name": "Nom",
+      "placeholder": "Nom de la clé API",
+      "hint": "L'application qui utilise la clé. 40 caractères maximum. {{count}} / 40",
+      "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
+      "cancel": "Annuler",
+      "create": "Créer"
     }
   },
   "preferences": {
