@@ -146,7 +146,24 @@
     "created": "Created at {{date}}",
     "lastUsed": "Last used {{date}}",
     "neverUsed": "Never used",
-    "empty": "No API keys yet. Create one to connect an app."
+    "empty": "No API keys yet. Create one to connect an app.",
+    "formHint": "{{count}} keys. Create as many as you need.",
+    "deleteConfirmation": {
+      "title": "Delete API Key?",
+      "message": "Apps that use {{name}} stop working right away. This can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "desc": "How the app looks, reads and contacts you.",
+    "language": "Language",
+    "languageDesc": "App language.",
+    "theme": "Theme",
+    "themeDesc": "Light or dark mode.",
+    "dark": "Dark",
+    "light": "Light"
   },
   "legal": {
     "backHome": "Back to Home",

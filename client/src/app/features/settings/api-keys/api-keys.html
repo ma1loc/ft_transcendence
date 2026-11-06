@@ -4,7 +4,7 @@
     <div class="settings-head">
       <p class="desc">{{"apiKeys.desc" | transloco }}</p>
       @if (apiKeysList.length) {
-      <button appButton="filled">
+      <button appButton="filled" (click)="openCreateApiKeyDialog()">
         <app-icon name="add"></app-icon>
         {{"apiKeys.create" | transloco }}
       </button>
@@ -29,23 +29,24 @@
                 <p>{{maskedKey(key)}}</p>
                 <p class="api-key-meta">
                   <span>
-                    {{"apiKeys.created" | transloco: { date: key.createdAt | date } }}
+                    {{"apiKeys.created" | transloco: { date: key.createdAt |
+                    date } }}
                   </span>
                   ·
                   <span>
-                    @if (key.lastUsedAt) {
-                    {{"apiKeys.lastUsed" | transloco: { date: key.lastUsedAt | date } }}
-                    } @else {
-                    {{"apiKeys.neverUsed" | transloco }}
-                    }
+                    @if (key.lastUsedAt) { {{"apiKeys.lastUsed" | transloco: {
+                    date: key.lastUsedAt | date } }} } @else {
+                    {{"apiKeys.neverUsed" | transloco }} }
                   </span>
                 </p>
               </div>
             </div>
           </div>
-          <button appIconButton>
+          <!-- TODO: later on -->
+          <button appIconButton (click)="onDelete(key)">
             <app-icon name="delete" />
           </button>
+          <!--  -->
         </div>
         @if (!$last) {
         <hr appSeparator />
@@ -57,11 +58,14 @@
     <div class="empty-state">
       <app-icon class="key-icon" name="key" />
       <p class="empty-state-desc">{{"apiKeys.empty" | transloco }}</p>
-      <button appButton="filled">
+      <button appButton="filled" (click)="openCreateApiKeyDialog()">
         <app-icon name="add" />
         {{"apiKeys.create" | transloco }}
       </button>
     </div>
     }
   </div>
+  <p class="form-hint">
+    {{"apiKeys.formHint" | transloco: { count: apiKeysList.length } }}
+  </p>
 </div>

@@ -44,3 +44,15 @@
   @apply border border-outline-variant rounded-lg
  flex flex-wrap px-4 py-3 justify-between gap-2 items-center;
 }
+
+.password-input {
+  @apply flex items-center relative;
+}
+
+.password-input a {
+  @apply absolute end-1;
+}
+
+.password-input input {
+  @apply pe-12;
+}
