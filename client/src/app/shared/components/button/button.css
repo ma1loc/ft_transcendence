@@ -19,3 +19,7 @@
 :host(.text) {
   @apply border-transparent;
 }
+
+:host(.danger) {
+  @apply border-error text-error;
+}
