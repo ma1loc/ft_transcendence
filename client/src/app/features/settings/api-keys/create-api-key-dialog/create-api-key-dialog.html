@@ -28,7 +28,11 @@
       <button appButton type="button" (click)="dialogHostServ.close()">
         {{"apiKeys.createDialog.cancel" | transloco }}
       </button>
-      <button appButton="filled" type="submit">
+      <button
+        appButton="filled"
+        type="submit"
+        [disabled]="!apiKeyForm.value.apiKeyName?.length"
+      >
         {{"apiKeys.createDialog.create" | transloco }}
       </button>
     </div>
