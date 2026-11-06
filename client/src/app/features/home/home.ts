@@ -43,7 +43,7 @@ export class Home implements OnInit {
     this.shopService.shopParams = params;
     this.router.navigate(["/shop"]);
   }
-  
+
   filterByType(type: string) {
     const params = new ShopParams();
     params.types = [type];

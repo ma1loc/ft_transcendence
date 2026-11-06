@@ -59,6 +59,7 @@
 
 
   html {
+    --header-height: 4.0625rem;
     @apply min-h-dvh scheme-light dark:scheme-dark;
   }
 
