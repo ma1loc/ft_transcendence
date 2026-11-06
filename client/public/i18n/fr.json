@@ -179,7 +179,7 @@
     "formHint": "Clés : {{count}}. Créez-en autant que nécessaire.",
     "deleteConfirmation": {
       "title": "Supprimer la clé API ?",
-      "message": "Les applications qui utilisent {{name}} cessent de fonctionner immédiatement. Cette action est irréversible.",
+      "message": "Les applications qui utilisent '{{name}}' cessent de fonctionner immédiatement. Cette action est irréversible.",
       "cancel": "Annuler",
       "confirm": "Supprimer"
     },

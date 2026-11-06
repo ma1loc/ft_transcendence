@@ -7,7 +7,10 @@ import { DatePipe } from "@angular/common";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { CreateApiKeyDialog } from "./create-api-key-dialog/create-api-key-dialog";
-import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
+import {
+  DialogRequest,
+  DialogType,
+} from "../../../shared/models/confirmation-dialog.model";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 
 type apiKeyDto = {
@@ -69,7 +72,6 @@ export class ApiKeys {
     return `${apiKey.prefix}${"•".repeat(12)}${apiKey.last4}`;
   }
 
-  // TODO: create meta of delete component
   onDelete(key: apiKeyDto) {
     const t = (path: string, params?: object) =>
       this.translocoService.translate(path, params);
@@ -79,6 +81,7 @@ export class ApiKeys {
       iconName: "delete",
       cancelButtonLabel: t("apiKeys.deleteConfirmation.cancel"),
       confirmButtonLabel: t("apiKeys.deleteConfirmation.confirm"),
+      type: DialogType.danger,
     };
 
     this.confirmationDialogSer.open(dialogRequest, (answer) => {

@@ -1,6 +1,6 @@
 import { Component, input } from "@angular/core";
 
-type ButtonVariant = "outlined" | "filled" | "soft" | "text";
+type ButtonVariant = "outlined" | "filled" | "soft" | "text" | "danger";
 
 @Component({
   selector: "button[appButton], a[appButton]",
@@ -10,6 +10,7 @@ type ButtonVariant = "outlined" | "filled" | "soft" | "text";
     "[class.filled]": "variant() === 'filled'",
     "[class.soft]": "variant() === 'soft'",
     "[class.text]": "variant() === 'text'",
+    "[class.danger]": "variant() === 'danger'",
   },
 })
 export class Button {

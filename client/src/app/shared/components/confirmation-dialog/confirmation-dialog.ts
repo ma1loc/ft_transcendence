@@ -2,6 +2,7 @@ import { Component, inject } from "@angular/core";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 import { Icon } from "../icon/icon";
 import { Button } from "../button/button";
+import { DialogType } from "../../models/confirmation-dialog.model";
 
 @Component({
   imports: [Icon, Button],
@@ -11,4 +12,8 @@ import { Button } from "../button/button";
 })
 export class ConfirmationDialog {
   CurrentDialog = inject(ConfirmationDialogService);
+
+    get isDanger(): boolean {
+	  return this.CurrentDialog.CurrentDialog()?.type === DialogType.danger;
+	}
 }
