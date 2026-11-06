@@ -14,7 +14,10 @@
     <button appButton (click)="this.CurrentDialog.close(false)">
       {{CurrentDialog.CurrentDialog()?.cancelButtonLabel}}
     </button>
-    <button appButton="filled" (click)="this.CurrentDialog.close(true)">
+    <button
+      [appButton]="isDanger ? 'danger' : 'filled'"
+      (click)="this.CurrentDialog.close(true)"
+    >
       {{CurrentDialog.CurrentDialog()?.confirmButtonLabel}}
     </button>
   </div>
