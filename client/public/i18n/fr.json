@@ -14,6 +14,25 @@
     "products": {
       "title": "À découvrir",
       "seeAll": "Tout voir"
+    },
+    "why": {
+      "title": "Pourquoi acheter sur SouqCraft",
+      "seller": {
+        "title": "Connaître le vendeur",
+        "text": "Chaque page produit montre qui le vend, et d'où."
+      },
+      "chat": {
+        "title": "Demander avant d'acheter",
+        "text": "Écrivez au vendeur pour la taille, l'état ou la livraison."
+      },
+      "payment": {
+        "title": "Paiement sécurisé",
+        "text": "Stripe gère votre carte. Nous ne voyons jamais son numéro et ne le gardons pas."
+      },
+      "language": {
+        "title": "Dans votre langue",
+        "text": "English, Français et العربية, avec l'écriture de droite à gauche."
+      }
     }
   },
   "hello": "Bonjour monde!",

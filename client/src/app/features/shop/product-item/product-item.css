@@ -11,12 +11,16 @@
 
   @variant hover {
     @apply motion-safe:-translate-y-1 shadow-md shadow-on-surface/5;
+
+    .product-image {
+      @apply motion-safe:scale-105;
+    }
   }
 }
 
 /* bg-on-surface/5: a grey square while the photo loads */
 .product-image {
-  @apply aspect-square w-full rounded-md bg-on-surface/5 object-cover;
+  @apply duration-300 aspect-square w-full rounded-md bg-on-surface/5 object-cover;
 }
 
 /* flex-1: the info takes the free height, so the buttons line up at the bottom */

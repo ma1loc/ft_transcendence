@@ -14,6 +14,25 @@
     "products": {
       "title": "Discover",
       "seeAll": "See all"
+    },
+    "why": {
+      "title": "Why buy on SouqCraft",
+      "seller": {
+        "title": "Know the seller",
+        "text": "Each product page shows who sells it and where."
+      },
+      "chat": {
+        "title": "Ask before you buy",
+        "text": "Message the seller about size, condition or delivery."
+      },
+      "payment": {
+        "title": "Safe payment",
+        "text": "Stripe handles your card. We never see or store its number."
+      },
+      "language": {
+        "title": "In your language",
+        "text": "English, Français and العربية, right to left included."
+      }
     }
   },
   "hello": "Hello world",

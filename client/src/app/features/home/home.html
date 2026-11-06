@@ -97,6 +97,20 @@
   </section>
 
   <!-- 16: Meet the sellers, inside @if -->
-  <!-- 17: Why SouqCraft -->
+  <!-- 17 -->
+  <section class="section" aria-labelledby="home-why">
+    <h2 class="section-title" id="home-why">{{ "home.why.title" | transloco }}</h2>
+
+    <ul class="why-grid">
+      @for (item of whyItems; track item.key) {
+        <li class="why-item">
+          <span class="why-icon"><app-icon [name]="item.icon" /></span>
+          <h3 class="why-title">{{ "home.why." + item.key + ".title" | transloco }}</h3>
+          <p class="why-text">{{ "home.why." + item.key + ".text" | transloco }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
   <!-- 18: Sell band -->
 </div>

@@ -62,6 +62,14 @@ export class Home implements OnInit {
     return [...byType.values()].slice(0, 6);
   });
 
+  // One row per item: its icon, and the start of its text keys
+  whyItems = [
+    { icon: "verified", key: "seller" },
+    { icon: "chat", key: "chat" },
+    { icon: "lock", key: "payment" },
+    { icon: "language", key: "language" },
+  ];
+
   showAllProducts() {
     this.shopService.shopParams = new ShopParams();
   }
