@@ -82,7 +82,8 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             {
                 k.Id,
                 k.Name,
-                ApiKey = $"{k.KeyPrefix}****************{k.KeySuffix}",
+                k.KeyPrefix,
+                k.KeySuffix,
                 k.IsActive,
                 k.CreatedAt,
                 k.LastUsedAt
