@@ -11,12 +11,17 @@
         >
         <div class="password-input">
           <input
-            [type]="showCurrent ? 'text' : 'password'"
+            [type]="showCurrent() ? 'text' : 'password'"
             id="cu-password"
             appInput
           />
-          <button appIconButton type="button" (click)="toggleCurrent()">
-            <app-icon [name]="showCurrent ? 'visibility_off': 'visibility'" />
+          <button
+            [attr.aria-label]="(showCurrent() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showCurrent.set(!showCurrent())"
+          >
+            <app-icon [name]="showCurrent() ? 'visibility_off': 'visibility'" />
           </button>
         </div>
       </div>
@@ -25,12 +30,17 @@
         <label for="n-password">{{"security.newPassword" | transloco }}</label>
         <div class="password-input">
           <input
-            [type]="showNew ? 'text' : 'password'"
+            [type]="showNew() ? 'text' : 'password'"
             id="n-password"
             appInput
           />
-          <button appIconButton type="button" (click)="toggleNew()">
-            <app-icon [name]="showNew ? 'visibility_off': 'visibility'" />
+          <button
+            [attr.aria-label]="(showNew() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showNew.set(!showNew())"
+          >
+            <app-icon [name]="showNew() ? 'visibility_off': 'visibility'" />
           </button>
         </div>
       </div>
@@ -41,12 +51,17 @@
         >
         <div class="password-input">
           <input
-            [type]="showConfirm ? 'text' : 'password'"
+            [type]="showConfirm() ? 'text' : 'password'"
             id="co-password"
             appInput
           />
-          <button appIconButton type="button" (click)="toggleConfirm()">
-            <app-icon [name]="showConfirm ? 'visibility_off': 'visibility'" />
+          <button
+            [attr.aria-label]="(showConfirm() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showConfirm.set(!showConfirm())"
+          >
+            <app-icon [name]="showConfirm() ? 'visibility_off': 'visibility'" />
           </button>
         </div>
       </div>

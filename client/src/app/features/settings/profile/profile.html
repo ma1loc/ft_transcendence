@@ -6,7 +6,12 @@
   <div class="profile-avatar">
     <div class="avatar-edit">
       <app-avatar size="lg"> </app-avatar>
-      <button appIconButton type="button" class="avatar-badge">
+      <button
+        [attr.aria-label]="'profile.uploadPhoto' | transloco"
+        appIconButton
+        type="button"
+        class="avatar-badge"
+      >
         <app-icon name="add_a_photo" />
       </button>
     </div>

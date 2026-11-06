@@ -120,7 +120,9 @@
     "updatePassword": "تحديث كلمة المرور",
     "twoFactorTitle": "المصادقة الثنائية",
     "twoFactorDesc": "معطّلة. اطلب رمزًا من تطبيق المصادقة عند تسجيل الدخول.",
-    "setUp": "إعداد"
+    "setUp": "إعداد",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور"
   },
   "apiKeys": {
     "title": "مفاتيح API",

@@ -120,7 +120,9 @@
     "updatePassword": "Update password",
     "twoFactorTitle": "Two-factor authentication",
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
-    "setUp": "Set up"
+    "setUp": "Set up",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "apiKeys": {
     "title": "API keys",

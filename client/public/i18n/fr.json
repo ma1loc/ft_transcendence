@@ -120,7 +120,9 @@
     "updatePassword": "Mettre à jour le mot de passe",
     "twoFactorTitle": "Authentification à deux facteurs",
     "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
-    "setUp": "Configurer"
+    "setUp": "Configurer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "apiKeys": {
     "title": "Clés API",
