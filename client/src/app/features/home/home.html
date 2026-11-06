@@ -112,5 +112,22 @@
     </ul>
   </section>
 
-  <!-- 18: Sell band -->
+  <!-- 18 -->
+  <section class="sell" aria-labelledby="home-sell">
+    <div class="sell-text">
+      <h2 class="sell-title" id="home-sell">{{ "home.sell.title" | transloco }}</h2>
+      <p class="sell-lead">{{ "home.sell.lead" | transloco }}</p>
+      <ol class="sell-steps">
+        @for (step of [1, 2, 3]; track step) {
+          <li class="sell-step">
+            <span class="step-number" aria-hidden="true">{{ step }}</span>
+            {{ "home.sell.step" + step | transloco }}
+          </li>
+        }
+      </ol>
+    </div>
+    <a appButton="filled" class="sell-btn" routerLink="/account/register">
+      {{ "home.sell.button" | transloco }}
+    </a>
+  </section>
 </div>

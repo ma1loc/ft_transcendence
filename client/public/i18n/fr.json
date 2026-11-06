@@ -33,6 +33,14 @@
         "title": "Dans votre langue",
         "text": "English, Français et العربية, avec l'écriture de droite à gauche."
       }
+    },
+    "sell": {
+      "title": "Vous avez quelque chose à vendre ?",
+      "lead": "Ouvrez une boutique en quelques minutes. Ajoutez vos produits, parlez avec les acheteurs et soyez payé avec Stripe.",
+      "step1": "Créez un compte",
+      "step2": "Ajoutez vos produits",
+      "step3": "Soyez payé",
+      "button": "Commencer à vendre"
     }
   },
   "hello": "Bonjour monde!",

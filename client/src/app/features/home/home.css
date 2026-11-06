@@ -147,3 +147,40 @@
 .why-text {
   @apply text-muted;
 }
+
+/* A tint, not a full color: normal text stays easy to read on it */
+.sell {
+  @apply grid gap-8 rounded-2xl bg-primary/10 p-6 sm:p-10
+  lg:grid-cols-[1fr_auto] lg:items-center;
+}
+
+.sell-text {
+  @apply flex max-w-2xl flex-col gap-4;
+}
+
+.sell-title {
+  @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
+}
+
+.sell-lead {
+  @apply text-base;
+}
+
+.sell-steps {
+  @apply flex flex-col gap-3 sm:flex-row sm:gap-6;
+}
+
+.sell-step {
+  @apply flex items-center gap-2 font-medium;
+}
+
+/* Light circles: the button stays the only strong orange in the band */
+.step-number {
+  @apply flex size-7 shrink-0 items-center justify-center rounded-full
+  bg-surface-container text-xs font-bold text-primary;
+}
+
+/* Full width on phones */
+.sell-btn {
+  @apply w-full sm:w-auto;
+}
