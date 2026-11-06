@@ -57,4 +57,18 @@ public class NotificationService : INotificationService
 
         return true;
     }
+
+    public async Task CreateNotificationAsync(string userId, string message)
+{
+    var notification = new Notification
+    {
+        UserId = userId,
+        Message = message,
+        IsRead = false,
+        CreatedAt = DateTime.UtcNow
+    };
+
+    _context.Notifications.Add(notification);
+    await _context.SaveChangesAsync();
+}
 }

@@ -1,0 +1,38 @@
+### Register a new user
+POST https://localhost:8443/api/register
+Content-Type: application/json
+
+{
+    "firstName": "imane",
+    "lastName": "jb",
+    "email": "jb@gmail.com",
+    "password": "JBi@123"
+}
+
+# lgin
+POST https://localhost:8443/api/login
+Content-Type: application/json
+
+{
+    "firstName": "imane",
+    "lastName": "jb",
+    "email": "jb@gmail.com",
+    "password": "JBi@123"
+}
+
+# create api key
+
+POST https://localhost:8443/api/apikeys
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+    "name" : "myapikey"
+}
+
+# get Api key
+GET https://localhost:8443/api/apikeys
+Authorization: Bearer 
+X-API-Key: J5rTOMSD1Pec_-QJeaU52M3gVYTdbFv-wlunlFv9H4M
+
+J5rTOMSD1Pec_-QJeaU52M3gVYTdbFv-wlunlFv9H4M

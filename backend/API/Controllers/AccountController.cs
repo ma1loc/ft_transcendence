@@ -12,6 +12,8 @@ public class AccountController(
     SignInManager<AppUser> signInManager
 ) : BaseApiController
 {
+    private readonly INotificationService _notificationService;
+
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
@@ -32,7 +34,10 @@ public class AccountController(
 
             return ValidationProblem();
         }
-
+        _notificationService
+            .CreateNotificationAsync(
+            user.Id, 
+            "Welcome! Your account has been created successfully.");
         return Ok();
     }
 

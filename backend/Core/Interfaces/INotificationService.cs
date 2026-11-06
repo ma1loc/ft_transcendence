@@ -11,4 +11,5 @@ public interface INotificationService
     Task<bool> MarkAsReadAsync(int notificationId, string userId);
 
     Task<bool> DeleteNotificationAsync(int notificationId, string userId);
+    Task CreateNotificationAsync(string userId, string message);
 }
