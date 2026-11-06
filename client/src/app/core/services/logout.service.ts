@@ -20,6 +20,7 @@ export class LogoutService {
     const dialogRequest: DialogRequest = {
       title: t("userMenu.logoutConfirmation.title"),
       message: t("userMenu.logoutConfirmation.message"),
+      iconName: t("logout"),
       cancelButtonLabel: t("userMenu.logoutConfirmation.cancel"),
       confirmButtonLabel: t("userMenu.logoutConfirmation.confirm"),
     };
