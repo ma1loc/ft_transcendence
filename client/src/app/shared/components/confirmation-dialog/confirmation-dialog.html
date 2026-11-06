@@ -1,10 +1,10 @@
 <div class="confirmation-dialog-card">
   <div class="confirmation-dialog-body">
+    @if (CurrentDialog.CurrentDialog()?.iconName; as icon) {
     <div class="confirmation-dialog-icon">
-      <app-icon
-        [name]="CurrentDialog.CurrentDialog()?.iconName ?? ''"
-      ></app-icon>
+      <app-icon [name]="icon"></app-icon>
     </div>
+    }
     <div class="confirmation-dialog-text">
       <div class="title">{{CurrentDialog.CurrentDialog()?.title}}</div>
       <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>

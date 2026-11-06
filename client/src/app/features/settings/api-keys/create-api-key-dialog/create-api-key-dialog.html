@@ -2,7 +2,7 @@
   <h1 class="dialog-title">Create API key</h1>
 
   <form class="form">
-    <div  class="form-field">
+    <div class="form-field">
       <label for="api-key-name">Name</label>
       <input
         appInput
@@ -10,13 +10,15 @@
         id="api-key-name"
         placeholder="API key name"
       />
-      <div class="form-hint"
-        >The app that uses the key. 40 characters at most. 0 / 40</div
-      >
+      <div class="form-hint">
+        The app that uses the key. 40 characters at most. 0 / 40
+      </div>
     </div>
     <div class="dialog-actions">
-      <button appButton type="button" (click)="dialogHostServ.close()">Cancel</button>
+      <button appButton type="button" (click)="dialogHostServ.close()">
+        Cancel
+      </button>
       <button appButton="filled" type="submit">Create</button>
-	</div>
+    </div>
   </form>
 </div>

@@ -14,10 +14,10 @@ export class ThemeToggleService {
     document.documentElement.classList.toggle("dark", this.themeToggle());
   }
 
-  toggle() {
-    this.themeToggle.set(!this.themeToggle());
-    localStorage.setItem("Theme", this.themeToggle().toString());
-    document.documentElement.classList.toggle("dark", this.themeToggle());
+  setTheme(dark: boolean) {
+    this.themeToggle.set(dark);
+    localStorage.setItem("Theme", dark.toString());
+    document.documentElement.classList.toggle("dark", dark);
   }
 
   get theme() {

@@ -50,7 +50,7 @@
 
   <hr class="divider" />
 
-  <button class="sidenav-link" type="button" (click)="themeToggleService.toggle()">
+  <button class="sidenav-link" type="button" (click)="themeToggleService.setTheme(!themeToggleService.theme)">
     <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
     {{ "nav.themeRow" | transloco }}
   </button>

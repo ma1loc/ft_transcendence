@@ -71,8 +71,8 @@ export class ApiKeys {
 
   // TODO: create meta of delete component
   onDelete(key: apiKeyDto) {
-    const t = (key: string, params?: object) =>
-      this.translocoService.translate(key, params);
+    const t = (path: string, params?: object) =>
+      this.translocoService.translate(path, params);
     const dialogRequest: DialogRequest = {
       title: t("apiKeys.deleteConfirmation.title"),
       message: t("apiKeys.deleteConfirmation.message", { name: key.name }),
@@ -82,8 +82,9 @@ export class ApiKeys {
     };
 
     this.confirmationDialogSer.open(dialogRequest, (answer) => {
-      // TODO: call the backend to delete key.id
-	  if (answer) {console.log('backend called to delete an API key :)')}
+      if (answer) {
+        // TODO: call the backend to delete key.id
+      }
     });
   }
 }

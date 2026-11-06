@@ -11,13 +11,13 @@
         >
         <div class="password-input">
           <input
-            [type]="showCurrent ? 'text': 'password'"
+            [type]="showCurrent ? 'text' : 'password'"
             id="cu-password"
             appInput
           />
-          <a appIconButton (click)="toggleCurrent()">
-            <app-icon [name]="showCurrent ? 'visibility': 'visibility_off'" />
-          </a>
+          <button appIconButton type="button" (click)="toggleCurrent()">
+            <app-icon [name]="showCurrent ? 'visibility_off': 'visibility'" />
+          </button>
         </div>
       </div>
 
@@ -29,9 +29,9 @@
             id="n-password"
             appInput
           />
-          <a appIconButton (click)="toggleNew()">
-            <app-icon [name]="showNew ? 'visibility': 'visibility_off'" />
-          </a>
+          <button appIconButton type="button" (click)="toggleNew()">
+            <app-icon [name]="showNew ? 'visibility_off': 'visibility'" />
+          </button>
         </div>
       </div>
 
@@ -45,9 +45,9 @@
             id="co-password"
             appInput
           />
-          <a appIconButton (click)="toggleConfirm()">
-            <app-icon [name]="showConfirm ? 'visibility': 'visibility_off'" />
-          </a>
+          <button appIconButton type="button" (click)="toggleConfirm()">
+            <app-icon [name]="showConfirm ? 'visibility_off': 'visibility'" />
+          </button>
         </div>
       </div>
       <div class="form-buttons">
