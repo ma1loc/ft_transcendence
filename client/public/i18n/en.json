@@ -130,7 +130,13 @@
     "lastUsed": "Last used {{date}}",
     "neverUsed": "Never used",
     "empty": "No API keys yet. Create one to connect an app.",
-    "formHint": "{{count}} keys. Create as many as you need."
+    "formHint": "{{count}} keys. Create as many as you need.",
+    "deleteConfirmation": {
+      "title": "Delete API Key?",
+      "message": "Apps that use {{name}} stop working right away. This can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    }
   },
   "preferences": {
     "title": "Preferences",

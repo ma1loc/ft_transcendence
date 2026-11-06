@@ -4,10 +4,11 @@ import { Icon } from "../../../shared/components/icon/icon";
 import { Separator } from "../../../shared/directives/separator";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
 import { DatePipe } from "@angular/common";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { CreateApiKeyDialog } from "./create-api-key-dialog/create-api-key-dialog";
 import { DialogRequest } from "../../../shared/models/confirmation-dialog.model";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 
 type apiKeyDto = {
   id: number; // unique
@@ -26,6 +27,8 @@ type apiKeyDto = {
 })
 export class ApiKeys {
   dialogHostServ = inject(DialogHostService);
+  confirmationDialogSer = inject(ConfirmationDialogService);
+  translocoService = inject(TranslocoService);
 
   openCreateApiKeyDialog() {
     this.dialogHostServ.openDialog(CreateApiKeyDialog);
@@ -68,12 +71,19 @@ export class ApiKeys {
 
   // TODO: create meta of delete component
   onDelete(key: apiKeyDto) {
+    const t = (key: string, params?: object) =>
+      this.translocoService.translate(key, params);
     const dialogRequest: DialogRequest = {
-      title: "Delete API Key?",
-      message:
-        "Apps that use {{API key name}} stop working right away. This can't be undone.",
-      cancelButtonLabel: "Cancel",
-      confirmButtonLabel: "Delete",
+      title: t("apiKeys.deleteConfirmation.title"),
+      message: t("apiKeys.deleteConfirmation.message", { name: key.name }),
+      iconName: "delete",
+      cancelButtonLabel: t("apiKeys.deleteConfirmation.cancel"),
+      confirmButtonLabel: t("apiKeys.deleteConfirmation.confirm"),
     };
+
+    this.confirmationDialogSer.open(dialogRequest, (answer) => {
+      // TODO: call the backend to delete key.id
+	  if (answer) {console.log('backend called to delete an API key :)')}
+    });
   }
 }

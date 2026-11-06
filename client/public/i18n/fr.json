@@ -130,7 +130,13 @@
     "lastUsed": "Dernière utilisation le {{date}}",
     "neverUsed": "Jamais utilisée",
     "empty": "Aucune clé API pour l'instant. Créez-en une pour connecter une application.",
-    "formHint": "{{count}} clés. Créez-en autant que nécessaire."
+    "formHint": "{{count}} clés. Créez-en autant que nécessaire.",
+    "deleteConfirmation": {
+      "title": "Supprimer la clé API ?",
+      "message": "Les applications qui utilisent {{name}} cessent de fonctionner immédiatement. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    }
   },
   "preferences": {
     "title": "Préférences",
