@@ -55,6 +55,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make backup` | Back up the configured database and remove expired backups. |
 | `make backup-logs` | Show output from the backup container. |
 | `make restore` | Restore the newest backup for the configured database. |
+| `make disaster-backup` | Create a portable archive with a fresh database backup, configuration, and secrets. |
+| `make disaster-restore` | Rebuild and restore from the newest portable archive. |
 | `make ps` | Show all Compose containers, including stopped services. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
@@ -144,6 +146,64 @@ be stopped; SQL Server must be running.
 
 This restores SQL data from this stack's full backups using their original file
 paths. Redis data and secrets are not restored.
+
+## Disaster recovery
+
+Normal backups live on the Docker host. To prepare for losing that host or its
+disk, run:
+
+```sh
+make disaster-backup
+```
+
+This creates `disaster-backup/disaster_<timestamp>.tar.gz`, containing a fresh
+SQL backup, `.env`, `secrets/`, and `source-commit.txt`. **Copy the archive to
+another computer or external drive.** Keeping it on this disk does not protect
+against losing the disk. The archive contains passwords and private keys;
+keep it private. The folder is ignored by Git and Docker builds.
+
+To use another folder, set it in `.env`:
+
+```dotenv
+DISASTER_BACKUP_DIR="/path/to/backups"
+```
+
+Both `make disaster-backup` and `make disaster-restore` read this setting.
+All Docker commands are in the `Makefile`. The shell scripts package archives
+and extract and check saved files; run them through the Make commands.
+You can override it for one command:
+
+```sh
+make disaster-backup DISASTER_BACKUP_DIR="/path/to/backups"
+make disaster-restore DISASTER_BACKUP_DIR="/path/to/backups"
+```
+
+Paths can be absolute or relative to the project root and can contain spaces.
+The backup command creates the folder if needed. Without a setting, it uses
+`disaster-backup/`. The destination must be
+writable and available on this computer, such as a mounted external drive.
+Restore uses the newest disaster archive in that folder.
+If `.env` was lost, pass `DISASTER_BACKUP_DIR` on the command line so recovery
+can find the archive before restoring `.env`.
+
+On a replacement computer with Git, Docker Compose, Bash, and Make installed:
+
+1. Clone this repository and check out the commit recorded in the archive's
+   `source-commit.txt`. Commit your recovery scripts before relying on this
+   procedure, so that checkout includes them.
+2. Put the saved archive in `disaster-backup/` or your chosen backup folder.
+3. Run `make disaster-restore` (with `DISASTER_BACKUP_DIR` if changed), then `make ps`.
+
+The command restores configuration and secrets, starts SQL Server, imports the
+archived database backup, then builds and starts the complete stack. Internet
+access is needed for images and dependencies that are not cached. The archive
+does not include application source, Docker images, or Redis data; Redis starts
+empty on a new host. There is no automatic transfer to another machine.
+
+**Disaster restore replaces the configured database and local configuration.**
+Test it on a disposable machine or isolated stack, keeping your original host
+and backups intact. In Swagger, confirm a known product from the saved backup
+exists after recovery. Data created after that backup will be absent.
 
 ## Repository layout
 

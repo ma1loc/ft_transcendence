@@ -2,7 +2,8 @@
 set -e
 
 # Backup filenames contain timestamps, so the last name is the newest backup.
-backup_file=$(find /var/opt/mssql/backup -maxdepth 1 -type f -name "${DB_NAME}_*.bak" -printf '%f\n' | sort | tail -n 1)
+# Disaster recovery passes its archived filename; normal restore uses the newest.
+backup_file=${1:-$(find /var/opt/mssql/backup -maxdepth 1 -type f -name "${DB_NAME}_*.bak" -printf '%f\n' | sort | tail -n 1)}
 
 # Simple names let us use the settings directly in SQL.
 case "$DB_NAME$backup_file" in

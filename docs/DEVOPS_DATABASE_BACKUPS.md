@@ -32,6 +32,8 @@ do not change its connection settings, recovery model, tables, or data.
 | `sqlServer/backup-entrypoint.sh` | Creates the cron configuration from environment variables, then starts cron. |
 | `sqlServer/backup.sh` | Reads the password secret, creates the SQL backup, and removes expired backups. |
 | `sqlServer/restore.sh` | Finds, verifies, and restores the newest full backup for the configured database. |
+| `scripts/disaster-backup.sh` | Packages an exported SQL backup, settings, secrets, and source revision into a portable archive. |
+| `scripts/disaster-restore.sh` | Extracts and validates a portable archive, then copies settings and secrets back into the project. |
 | `Makefile` | Creates the backup volume during startup and provides backup, restore, and log commands. |
 | `README.md` | Gives a short setup and usage guide. |
 | `docs/DEVOPS_DATABASE_BACKUPS.md` | Explains the complete change. |
@@ -160,8 +162,8 @@ not part of routine backup cleanup.
 
 Both volumes remain on the same Docker host. Container replacement preserves
 them, but host/disk failure or deletion of Docker storage can lose both. This
-change adds local full backups, retention, and manual restore; it does not
-include transaction-log backups or off-host storage.
+change adds local full backups, retention, manual restore, and portable disaster
+archives. Off-host transfer is manual; transaction-log backups are not included.
 
 ## Manual recovery
 
@@ -193,6 +195,26 @@ the API and scheduler again. On SQL failure, the script attempts to return an
 online database to `MULTI_USER` and exits unsuccessfully; the services stay
 stopped for investigation and retry. Redis, server logins, and secrets are
 outside this database restore.
+
+## Disaster recovery
+
+All Docker commands are in the Makefile. It exports the database backup before
+running the archive script. During recovery, it runs the extraction script
+first, then builds the images, starts SQL Server, imports the backup, and starts
+the application. Make also creates and cleans up each temporary work folder.
+
+Use `make disaster-backup` on the working stack, then copy the resulting
+`disaster-backup/disaster_<timestamp>.tar.gz` to another computer or drive.
+Set `DISASTER_BACKUP_DIR="/path/to/backups"` in `.env` to change the folder.
+Passing it to a Make command overrides `.env`. If `.env` is missing, pass the
+path explicitly when restoring. Without a setting, it uses `disaster-backup/`.
+Relative paths
+start at the project root; absolute paths and paths containing spaces work too.
+The archive contains secrets and has owner-only read/write permissions.
+On a replacement host, check out the saved source revision, copy the archive
+into `disaster-backup/`, and run `make disaster-restore`. The source revision
+must include these scripts. See [the README](../README.md#disaster-recovery)
+for prerequisites, scope, and the verification procedure.
 
 ## Validation completed
 
@@ -230,3 +252,12 @@ The every-minute schedule was only a test setting. The project defaults remain
 4 AM and seven days. Test containers and disposable volumes were removed; the
 existing application's database and backup volumes were not replaced. These
 tests do not claim that a production 4 AM run was observed.
+
+The configurable disaster folder was also checked in a temporary project with
+simulated Docker commands: default, relative, and absolute paths with spaces;
+archive contents and permissions; restore ordering and secret permissions;
+newest-archive selection; missing folders and archives; corrupt archives;
+failed exports and restores; password mismatches; and invocation from another
+directory; `.env` folder settings and command-line overrides; and recovery
+with missing `.env` and secrets. All 17 checks passed, along with Bash syntax, Compose configuration,
+and Git whitespace checks. These checks did not run a live SQL disaster restore.
