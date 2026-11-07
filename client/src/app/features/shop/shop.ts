@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, linkedSignal } from '@angular/core';
+import { Component, computed, inject, OnInit, linkedSignal } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
@@ -51,6 +51,15 @@ export class Shop implements OnInit {
   query = linkedSignal({
     source: this.shopService.shopParams,
     computation: (params) => params.search,
+  });
+
+  // The key of the count line: "194 products", or "8 results for “phone”"
+  countKey = computed(() => {
+    const one = this.shopService.productsCount() === 1;
+    if (this.shopService.shopParams().search) {
+      return one ? "shop.resultsOne" : "shop.results";
+    }
+    return one ? "shop.countOne" : "shop.count";
   });
 
   ngOnInit(): void {

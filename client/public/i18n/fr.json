@@ -77,7 +77,11 @@
     "search": "Rechercher",
     "noProducts": "Aucun produit trouvé.",
     "noProductsDesc": "Essayez une autre recherche ou supprimez les filtres.",
-    "resetFilters": "Effacer la recherche et les filtres"
+    "resetFilters": "Effacer la recherche et les filtres",
+    "count": "{{count}} produits",
+    "countOne": "1 produit",
+    "results": "{{count}} résultats pour « {{q}} »",
+    "resultsOne": "1 résultat pour « {{q}} »"
   },
   "paginator": {
     "itemsPerPage": "Par page",

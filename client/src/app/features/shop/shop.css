@@ -70,3 +70,28 @@ app-menu button {
 .page-size {
   @apply max-sm:hidden;
 }
+
+.shop-head {
+  @apply flex flex-col gap-1;
+}
+
+.shop-title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.shop-count {
+  @apply text-sm text-muted;
+}
+
+/* Full width on its own line, 448px at most in the row (md).
+   Under 288px the field and the button don't fit side by side:
+   the button goes under the field, full width */
+.shop-search {
+  @apply flex w-full gap-2 max-[288px]:flex-col md:max-w-md;
+
+  /* min-w-0: a flex child won't shrink under its content width without it.
+     flex-none in the column: flex-1 would squash the field's height */
+  .app-input {
+    @apply min-w-0 flex-1 max-[288px]:flex-none;
+  }
+}

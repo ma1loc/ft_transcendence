@@ -1,14 +1,26 @@
 <div class="shop-page">
+  <div class="shop-head">
+    <h1 class="shop-title">{{ 'nav.shop' | transloco }}</h1>
+    <p class="shop-count" aria-live="polite">
+      {{ countKey() | transloco: { count: shopService.productsCount(), q: shopService.shopParams().search } }}
+    </p>
+  </div>
+
   <div class="shop-toolbar">
-    <form class="shop-search" (ngSubmit)="onSearchChange()">
+    <form class="shop-search" role="search" (ngSubmit)="onSearchChange()">
       <input
         appInput
         type="search"
         name="search"
-        [placeholder]="'shop.search' | transloco"
-        [attr.aria-label]="'shop.search' | transloco"
+        dir="auto"
+        [placeholder]="'home.hero.searchLabel' | transloco"
+        [attr.aria-label]="'home.hero.searchLabel' | transloco"
         [(ngModel)]="query"
       />
+      <button appButton type="submit">
+        <app-icon name="search" />
+        {{ 'shop.search' | transloco }}
+      </button>
     </form>
 
     <div class="shop-tools">

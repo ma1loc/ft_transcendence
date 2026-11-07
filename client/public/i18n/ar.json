@@ -77,7 +77,11 @@
     "search": "بحث",
     "noProducts": "لا توجد منتجات متوفرة.",
     "noProductsDesc": "جرّب بحثاً آخر أو أزل التصفيات.",
-    "resetFilters": "مسح البحث والتصفيات"
+    "resetFilters": "مسح البحث والتصفيات",
+    "count": "{{count}} منتج",
+    "countOne": "منتج واحد",
+    "results": "{{count}} نتيجة لـ «{{q}}»",
+    "resultsOne": "نتيجة واحدة لـ «{{q}}»"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",
