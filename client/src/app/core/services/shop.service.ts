@@ -4,7 +4,7 @@ import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { ShopParams } from '../../shared/models/shopParams';
-import { switchMap, of } from "rxjs";
+import { Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
@@ -22,9 +22,19 @@ export class ShopService {
   productsCount = signal(0);
   shopParams = new ShopParams();
   homeProducts = signal<Product[]>([]);
+  // true while a page of products loads
+  loading = signal(false);
+  // true when the last page of products did not load
+  error = signal(false);
+  private productsRequest?: Subscription;
 
   getProducts(shopParams: ShopParams) {
     let params = new HttpParams();
+
+    // A new request stops the one before, so an old answer can't arrive last
+    this.productsRequest?.unsubscribe();
+    this.loading.set(true);
+    this.error.set(false);
 
     if (shopParams.types?.length) {
       params = params.append("types", shopParams.types.join(','));
@@ -46,30 +56,33 @@ export class ShopService {
     params = params.append('pageIndex', shopParams.pageIndex() + 1);
 
 
-    this.http.get<Pagination<Product>>(this.baseUrl + 'products', {params}).subscribe({
-       next: (response) => {
-        this.productList.set(response.data);
-        this.productsCount.set(response.count);
-       },
-       error: err => console.log(err.message)
-    });
+    this.productsRequest = this.http
+      .get<Pagination<Product>>(this.baseUrl + "products", { params })
+      .subscribe({
+        next: (response) => {
+          this.productList.set(response.data);
+          this.productsCount.set(response.count);
+          this.loading.set(false);
+        },
+        // The page shows the error, not the console (the subject forbids console errors)
+        error: () => {
+          this.loading.set(false);
+          this.error.set(true);
+        },
+      });
   }
 
   getBrands() {
     this.http.get<string[]>(this.baseUrl + "products/brands").subscribe({
-      next: response => {
-        this.brands.set(response)
-      },
-      error: err => console.log(err.message)
+      next: response => this.brands.set(response),
+      error: () => this.brands.set([]),
     })
   }
 
   getTypes() {
     this.http.get<string[]>(this.baseUrl + "products/types").subscribe({
-      next: (response) => {
-        this.types.set(response);
-      },
-      error: err => console.log(err.message)
+      next: response => this.types.set(response),
+      error: () => this.types.set([]),
     })
   }
 
@@ -92,7 +105,7 @@ export class ShopService {
       )
       .subscribe({
         next: (response) => this.homeProducts.set(shuffle(response.data)),
-        error: (err) => console.log(err.message),
+        error: () => this.homeProducts.set([]),
       });
   }
 }
