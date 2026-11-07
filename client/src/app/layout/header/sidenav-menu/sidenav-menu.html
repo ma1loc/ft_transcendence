@@ -1,0 +1,48 @@
+<nav class="sidenav">
+  <div class="sidenav-header">
+    <span class="sidenav-title">SouqCraft</span>
+    <button appIconButton [attr.aria-label]="'nav.close' | transloco" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <div class="sidenav-links">
+    <a routerLink="/" (click)="close()">{{ 'nav.home' | transloco }}</a>
+    <a routerLink="/shop" (click)="close()">{{ 'nav.shop' | transloco }}</a>
+    <a routerLink="/contact" (click)="close()">{{ 'nav.contact' | transloco }}</a>
+
+    <hr class="divider" />
+
+    <div class="sidenav-actions">
+      <!-- cart -->
+      <a appIconButton [badge]="cartProductNum" [attr.aria-label]="'nav.cart' | transloco"
+        routerLink="/checkout" (click)="close()">
+        <app-icon name="shopping_cart" />
+      </a>
+
+      <!-- language -->
+      <app-menu align="start">
+        <button appIconButton menuTrigger aria-haspopup="menu" aria-label="{{ 'nav.language' | transloco }}">
+          <app-icon name="language" />
+        </button>
+        <app-single-list [ngModel]="languageService.lang()" (ngModelChange)="languageService.changeLang($event)">
+          <app-single-option value="ar">العربية</app-single-option>
+          <app-single-option value="en">English</app-single-option>
+          <app-single-option value="fr">Français</app-single-option>
+        </app-single-list>
+      </app-menu>
+
+      <!-- theme -->
+      <button appIconButton [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.toggle()">
+        <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />
+      </button>
+    </div>
+
+    <hr class="divider" />
+
+    @if (!currentUser.currentUser()) {
+      <a routerLink="/account/login" (click)="close()">{{ 'nav.login' | transloco }}</a>
+      <a routerLink="/account/register" (click)="close()">{{ 'nav.register' | transloco }}</a>
+    }
+  </div>
+</nav>

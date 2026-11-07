@@ -3,12 +3,19 @@ import { FormsModule } from "@angular/forms";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { ShopService } from "../../../core/services/shop.service";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
-import { ItemList } from "../../../shared/components/item-list/item-list";
-import { ListOption } from "../../../shared/components/list-option/list-option";
 import { Button } from "../../../shared/components/button/button";
+import { MultiList } from "../../../shared/components/lists/multi-list/multi-list";
+import { MultiOption } from "../../../shared/components/lists/multi-list/multi-option";
+
 
 @Component({
-  imports: [FormsModule, TranslocoPipe, ItemList, ListOption, Button],
+  imports: [
+    FormsModule,
+    TranslocoPipe,
+    Button,
+    MultiList,
+    MultiOption
+  ],
   selector: "app-filter-dialog",
   styleUrl: "./filter-dialog.css",
   templateUrl: "./filter-dialog.html",

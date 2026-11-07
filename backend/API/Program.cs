@@ -44,6 +44,7 @@ app.UseForwardedHeaders();
 app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
+    .WithOrigins("http://127.0.0.1:4200", "https://127.0.0.1:4200")
     .WithExposedHeaders("Retry-After"));
 app.UseRateLimiter();
 app.UseAuthentication();

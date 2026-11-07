@@ -7,6 +7,9 @@ import { NgComponentOutlet } from "@angular/common";
   selector: "app-dialog-host",
   styleUrl: "./dialog-host.css",
   templateUrl: "./dialog-host.html",
+  host: {
+    "(document:keydown.escape)": "dialogService.close()",
+  },
 })
 export class DialogHost {
   dialogService = inject(DialogHostService);

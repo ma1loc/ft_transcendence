@@ -8,6 +8,8 @@ export class languageService {
   defaultLang = environment.defaultLang;
   userLang = localStorage.getItem("language");
   dir = signal<'ltr' | 'rtl'>('ltr');
+  lang = signal(this.userLang ?? this.defaultLang);
+
   constructor() {
     if (!this.userLang) {
       localStorage.setItem("language", this.defaultLang);
@@ -25,6 +27,7 @@ export class languageService {
 
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     this.dir.set((lang === "ar") ? "rtl" : "ltr");
+    this.lang.set(lang);
   }
 
 }

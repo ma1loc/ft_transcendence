@@ -9,45 +9,12 @@
 }
 
 .logo {
-  @apply w-36;
+  @apply shrink-0 rounded-md;
 }
 
 /* Menu */
 .menu-btn {
   @apply lg:hidden;
-}
-
-/* sidenav */
-.sidenav-container {
-  @apply pointer-events-none fixed inset-0 z-50 bg-transparent;
-
-  &.is-open {
-    @apply pointer-events-auto;
-  }
-}
-
-.sidenav {
-  @apply w-64 p-5 pointer-events-auto;
-}
-
-.sidenav-header {
-  @apply flex justify-between items-center mb-6 w-52;
-}
-
-.sidenav-title {
-  @apply font-bold text-lg;
-}
-
-.sidenav-links {
-  @apply flex flex-col gap-4 text-base uppercase;
-}
-
-.sidenav-actions {
-  @apply flex gap-5;
-}
-
-.divider {
-  @apply opacity-20 my-2;
 }
 
 /* nav */

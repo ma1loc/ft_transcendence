@@ -31,12 +31,12 @@
     "resetFilters": "Clear Filters"
   },
   "paginator": {
-    "itemsPerPage": "Items per page:",
-    "firstPage": "First page",
+    "itemsPerPage": "Per page",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "lastPage": "Last page",
-    "range": "{{start}} – {{end}} of {{length}}"
+    "range": "{{start}} – {{end}} of {{length}}",
+    "page": "Page {{n}} of {{total}}",
+    "pages": "Pages"
   },
   "footer": {
     "explore": "Explore",

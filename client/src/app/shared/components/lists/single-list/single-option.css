@@ -1,0 +1,43 @@
+@reference "#styles";
+
+/* One row: the check at the start, the words after it */
+.option {
+  @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3
+  text-base font-medium hover:bg-on-surface/8;
+
+  /* Hide the circle, keep the input for the keyboard and screen readers */
+  input {
+    @apply sr-only;
+  }
+
+  /* The chosen row has a check AND the tint, so it is not shown by
+     color alone (WCAG 1.4.1) */
+  &:has(input:checked) {
+    @apply bg-primary/10 text-primary;
+  }
+
+  /* The check keeps its place on every row, so the words line up */
+  &:not(:has(input:checked)) .option-check {
+    @apply invisible;
+  }
+
+  /* The input is hidden, so its focus ring is too: show it on the row
+     (keyboard only, Foundations 11) */
+  &:has(input:focus-visible) {
+    @apply outline-2 -outline-offset-2 outline-primary;
+  }
+
+  &:has(input:disabled) {
+    @apply cursor-not-allowed opacity-50 hover:bg-transparent;
+  }
+}
+
+/* Icon 20 (Foundations 18) */
+.option-check {
+  @apply [--icon-size:1.25rem];
+}
+
+/* Long words wrap instead of widening the menu */
+.option-label {
+  @apply min-w-0 flex-1 py-2;
+}
