@@ -7,7 +7,7 @@
         name="search"
         [placeholder]="'shop.search' | transloco"
         [attr.aria-label]="'shop.search' | transloco"
-        [(ngModel)]="shopService.shopParams.search"
+        [(ngModel)]="query"
       />
     </form>
 
@@ -23,7 +23,7 @@
           {{ 'shop.sort' | transloco }}
         </button>
 
-        <app-single-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams().sort" (ngModelChange)="onSortChange($event)">
           @for (sort of sortOptions; track sort.value) {
           <app-single-option [value]="sort.value">
             {{ sort.name | transloco }}
@@ -34,11 +34,11 @@
 
       <app-menu class="page-size">
         <button appButton menuTrigger aria-haspopup="menu">
-          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams.pageSize }}
+          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams().pageSize }}
           <app-icon name="arrow_drop_down" />
         </button>
       
-        <app-single-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams().pageSize" (ngModelChange)="onPageSizeChange($event)">
           @for (size of pageSizeOptions; track size) {
             <app-single-option [value]="size">
               {{ size }}
@@ -65,8 +65,8 @@
     <app-paginator
       class="shop-pages"
       [length]="shopService.productsCount()"
-      [pageIndex]="shopService.shopParams.pageIndex()"
-      [pageSize]="shopService.shopParams.pageSize"
+      [pageIndex]="shopService.shopParams().pageIndex"
+      [pageSize]="shopService.shopParams().pageSize"
       (pageIndexChange)="onPageChange($event)"
     />
 </div>

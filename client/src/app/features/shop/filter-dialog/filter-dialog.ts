@@ -26,17 +26,16 @@ export class FilterDialog {
 
   // Copies: nothing changes in the shop until you click Apply.
   // Bound with [(ngModel)] to the two item lists.
-  selectedBrands = [...this.shopService.shopParams.brands];
-  selectedTypes = [...this.shopService.shopParams.types];
+  selectedBrands = [...this.shopService.shopParams().brands];
+  selectedTypes = [...this.shopService.shopParams().types];
 
-  // Apply button: copies the selection into the shared shopParams,
-  // goes back to page 1, reloads the products, and closes the dialog.
+  // Apply button: the selection becomes the filters (back to page 1),
+  // then the dialog closes.
   applyFilter() {
-    const shopParams = this.shopService.shopParams;
-    shopParams.brands = this.selectedBrands;
-    shopParams.types = this.selectedTypes;
-    shopParams.pageIndex.set(0);
-    this.shopService.getProducts(shopParams);
+    this.shopService.changeParams({ 
+      brands: this.selectedBrands, 
+      types: this.selectedTypes 
+    });
     this.dialogHostService.close();
   }
 }

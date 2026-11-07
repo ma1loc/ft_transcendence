@@ -39,15 +39,15 @@ export class Home implements OnInit {
   search() {
     // New ShopParams: old filters, sort and page from a past visit are cleared
     const params = new ShopParams();
-    params.search.set(this.query().trim());
-    this.shopService.shopParams = params;
+    params.search = this.query().trim();
+    this.shopService.shopParams.set(params);
     this.router.navigate(["/shop"]);
   }
 
   filterByType(type: string) {
     const params = new ShopParams();
     params.types = [type];
-    this.shopService.shopParams = params;
+    this.shopService.shopParams.set(params);
   }
 
   // The first product of each type, 6 types. From product 11 on: those are not
@@ -71,6 +71,6 @@ export class Home implements OnInit {
   ];
 
   showAllProducts() {
-    this.shopService.shopParams = new ShopParams();
+    this.shopService.shopParams.set(new ShopParams());
   }
 }
