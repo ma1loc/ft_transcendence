@@ -1,41 +1,105 @@
-### Register a new user
-POST https://localhost:8443/api/register
+# Run the numbered requests in order with VS Code REST Client.
+# Change runId to create two fresh accounts for each run.
+# Start the Notif stack with make up and adjust baseUrl if needed.
+@baseUrl = https://localhost:8443
+@runId = 001
+@userAEmail = notif-a-{{runId}}@example.com
+@userBEmail = notif-b-{{runId}}@example.com
+@password = LocalNotifTest!42
+@userAToken = {{loginA.response.body.$.accessToken}}
+@userBToken = {{loginB.response.body.$.accessToken}}
+@userANotifId = {{listA.response.body.$[0].id}}
+@userBNotifId = {{listB.response.body.$[0].id}}
+
+### 01. Register user A. Expect 200 OK and a welcome notification.
+POST {{baseUrl}}/api/account/register
 Content-Type: application/json
 
 {
-    "firstName": "imane",
-    "lastName": "jb",
-    "email": "jb@gmail.com",
-    "password": "JBi@123"
+  "firstName": "Alice",
+  "lastName": "Test",
+  "email": "{{userAEmail}}",
+  "password": "{{password}}"
 }
 
-# lgin
-POST https://localhost:8443/api/login
+### 02. Register user B. Expect 200 OK and a welcome notification.
+POST {{baseUrl}}/api/account/register
 Content-Type: application/json
 
 {
-    "firstName": "imane",
-    "lastName": "jb",
-    "email": "jb@gmail.com",
-    "password": "JBi@123"
+  "firstName": "Bob",
+  "lastName": "Test",
+  "email": "{{userBEmail}}",
+  "password": "{{password}}"
 }
 
-# create api key
-
-POST https://localhost:8443/api/apikeys
+### 03. Log in as A. Expect 200 OK with accessToken.
+# @name loginA
+POST {{baseUrl}}/api/login?useCookies=false
 Content-Type: application/json
-Authorization: Bearer 
 
 {
-    "name" : "myapikey"
+  "email": "{{userAEmail}}",
+  "password": "{{password}}"
 }
 
-# get Api key
-GET https://localhost:8443/api/apikeys
-Authorization: Bearer 
-X-API-Key: J5rTOMSD1Pec_-QJeaU52M3gVYTdbFv-wlunlFv9H4M
+### 04. Log in as B. Expect 200 OK with accessToken.
+# @name loginB
+POST {{baseUrl}}/api/login?useCookies=false
+Content-Type: application/json
 
-J5rTOMSD1Pec_-QJeaU52M3gVYTdbFv-wlunlFv9H4M
+{
+  "email": "{{userBEmail}}",
+  "password": "{{password}}"
+}
 
-GET https://localhost:8443/api/Notifications/unread
-Authorization: Bearer CfDJ8EKP03AtATJDqFrz46sqIEoP1IEnOAeom5MjnWce-Xm0lJs0YPVxB6oCiRQqNz2OjPwEifpKYGuf3QJ1rFl7oxuUHbkW0W2ww4Vh_L2qy_rswWOJrj11wSAgr92BWeqGpe4ZAEbKprU-UaGsLp7q0Z1tPwmALn4f3xc9-HAZ_zOo_V-Am4N1BW4Nk9Q7Xe6RM1Ywbs4lqoLsisGR4wnaZV33CplLZPZw5N-j1zAcISbdFjk6prxF6YmUlWW5Dv6evnZRUnCTgACU53tgfRB5PhO5aoyXPZ0CbwxJvsE4F62Gh8dVTixkhYKKBPTKkO7BRz3USdZ-nTqYH2dhKZVf5SOVenBeHHLMjF4K1DXhBudC1Xc4pQXlhWSOn7m1NF_y3yBiSH4BtoBJi2rtvTJ56GjGMy_huzm0nq9rxgvIWNPQYlvA3gDMjbTaq6KulaEEZjvFw76R3OKSru4S7-tmXFNoiFkrR3J9HIDeZm6f0lt2SpF9wFuWo-qrxhfkf9CuQXqP0w3mLxl3-mHw_0FB4aA9sUhF9O4d3jYHdxfQf3b5KXgNxte7G0iRqp6uZXP1EPa12iy-YNxm-IIXKquRjyP0t55NZ8lFV5Iz9xLBChKCFzpUAo2HlydG7Ftwsd04N5XFo1v4K0lCgEOnMdz57DhdkBUJ6ktzYu5cRQOLF7x2sR1ScrBjWpM_hFWqp_GFzQ
+### 05. List A's notifications. Expect 200 OK and one unread welcome notification.
+# @name listA
+GET {{baseUrl}}/api/Notifications/
+Authorization: Bearer {{userAToken}}
+
+### 06. List B's notifications. Expect 200 OK and one unread welcome notification.
+# Check that this ID differs from A's ID. Both welcome messages have the same text.
+# @name listB
+GET {{baseUrl}}/api/Notifications/
+Authorization: Bearer {{userBToken}}
+
+### 07. B tries to mark A's notification as read. Expect 404 Not Found.
+PATCH {{baseUrl}}/api/Notifications/{{userANotifId}}/read
+Authorization: Bearer {{userBToken}}
+
+### 08. B tries to delete A's notification. Expect 404 Not Found.
+DELETE {{baseUrl}}/api/Notifications/{{userANotifId}}
+Authorization: Bearer {{userBToken}}
+
+### 09. A tries to mark B's notification as read. Expect 404 Not Found.
+PATCH {{baseUrl}}/api/Notifications/{{userBNotifId}}/read
+Authorization: Bearer {{userAToken}}
+
+### 10. A tries to delete B's notification. Expect 404 Not Found.
+DELETE {{baseUrl}}/api/Notifications/{{userBNotifId}}
+Authorization: Bearer {{userAToken}}
+
+### 11. A marks their own notification as read. Expect 204 No Content.
+PATCH {{baseUrl}}/api/Notifications/{{userANotifId}}/read
+Authorization: Bearer {{userAToken}}
+
+### 12. List all of A's notifications. Expect 200 OK and isRead true for A's ID.
+GET {{baseUrl}}/api/Notifications/
+Authorization: Bearer {{userAToken}}
+
+### 13. List A's unread notifications. Expect 200 OK with [].
+GET {{baseUrl}}/api/Notifications/?unreadOnly=true
+Authorization: Bearer {{userAToken}}
+
+### 14. A deletes their own notification. Expect 204 No Content.
+DELETE {{baseUrl}}/api/Notifications/{{userANotifId}}
+Authorization: Bearer {{userAToken}}
+
+### 15. List all of A's notifications after deletion. Expect 200 OK with [].
+GET {{baseUrl}}/api/Notifications/
+Authorization: Bearer {{userAToken}}
+
+### 16. List B's unread notifications. Expect 200 OK with B's original ID and isRead false.
+GET {{baseUrl}}/api/Notifications/unread
+Authorization: Bearer {{userBToken}}
