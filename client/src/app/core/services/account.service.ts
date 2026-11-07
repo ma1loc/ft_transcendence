@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
 import { HttpClient } from "@angular/common/http";
 import { User } from "../../shared/models/user";
+import { tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -11,17 +12,29 @@ export class AccountService {
   private http = inject(HttpClient);
   currentUser = signal<User | null>(null);
 
-  login(body: any) {
-    return this.http.post(this.BasedUrl + "login", body, {
+  login(value: any) {
+    return this.http.post(this.BasedUrl + "login", value, {
       params: { useCookies: true },
     });
   }
 
-  register(body: any) {
-    return this.http.post(this.BasedUrl + "account/register", body);
+  register(value: any) {
+    return this.http.post(this.BasedUrl + "account/register", value);
   }
 
-  // TODO: Waiting for the back-end to implement google OAuth.
+  logout() {
+    return this.http.post(this.BasedUrl + "account/logout", {});
+  }
+
+  getUserInfo() {
+    return this.http
+      .get<User>(this.BasedUrl + "account/user-info")
+      .pipe(tap((answer) => this.currentUser.set(answer)));
+  }
+
+  // ---------------------------------------------------
+
+  // TODO: (skipped for now) Waiting for the back-end to implement google OAuth.
   onGoogleSignIn() {
     this.http
       .post(this.BasedUrl + "account/oauth2", {
@@ -30,13 +43,11 @@ export class AccountService {
       .subscribe({ next: () => {}, error: (err) => {} });
   }
 
-  logout() {
-    return this.http.post(this.BasedUrl + "account/logout", {});
-  }
+  // TODO: Save cookie
+  // ---------------------------------------------------
 
-  // TODO:
-  getUserInfo() {}
+  // TODO: getAuthStatus
 
-  // TODO:
+  // TODO: on C (skipped for now)
   updateUserAddress() {}
 }

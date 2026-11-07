@@ -77,7 +77,8 @@ export class LoginComponent {
     );
   }
 
-  onBasicSignIn() {
+  // TODO:
+  onSubmit() {
     if (this.loginForm.invalid) return;
 
     this.account.login(this.loginForm.value).subscribe({
