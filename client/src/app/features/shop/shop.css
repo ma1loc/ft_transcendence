@@ -1,51 +1,72 @@
 @reference "#styles";
 
-.shop {
-    @apply gap-4 grid min-w-full min-h-full grid-rows-[auto_1fr_auto];
+/* The parts of the page, 24px apart */
+.shop-page {
+  @apply flex flex-col gap-6;
 }
 
-.product-grid {
-    --rows: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
-    @apply grid grid-cols-(--rows) content-start gap-6;
+/* Under md: the search, then the tools, each on its own line.
+   From md: one row, the search on the start side, the tools on the end side */
+.shop-toolbar {
+  @apply grid gap-4 md:grid-cols-[1fr_auto] md:items-center;
 }
 
-.filter {
-    @apply gap-4 grid sm:grid-cols-[1fr_auto] min-w-full;
+/* Full width on its own line, 448px at most in the row (md) */
+.shop-search {
+  @apply flex w-full gap-2 md:max-w-md;
 
-    div {
-        @apply sm:flex gap-4 grid grid-cols-2 min-w-full;
-    }
-
-    input {
-        @apply sm:max-w-[28rem];
-    }
+  /* min-w-0: a flex child won't shrink under its content width without it */
+  .app-input {
+    @apply min-w-0 flex-1;
+  }
 }
 
-.no-products {
-    @apply grid justify-center items-center;
-
-    div {
-        @apply flex flex-col items-center justify-center gap-4 w-full border border-outline-variant rounded-lg p-4 sm:p-10;
-    }
-
-    h3 {
-        @apply text-2xl font-semibold line-clamp-1;
-    }
-
-    p {
-        @apply text-muted line-clamp-1;
-    }
+/* Alone on their line, the tools share it: two halves on phones (no Per
+   page), three thirds from sm. From md: each one its own width */
+.shop-tools {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:items-center;
 }
 
+/* The menu's button fills its part of the line */
 app-menu button {
   @apply w-full;
 }
 
-/* The pages, under the products */
-.shop-pages {
-    @apply border-t border-outline-variant pt-6;
+.shop-body {
+  @apply grid items-start gap-8;
 }
 
+/* min-w-0: a grid child won't shrink under its content width without it */
+.shop-results {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+/* As many 200px columns as fit, then they share the rest.
+   auto-fill keeps the empty columns, so a card is never much wider than 310px
+   when two fit. min(…, 100%): a box under 200px gets one full-width column */
+.shop-grid {
+  --product-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  @apply grid grid-cols-(--product-columns) gap-6;
+}
+
+.no-products {
+  @apply flex flex-col items-center gap-4 rounded-lg border border-outline-variant p-4 text-center sm:p-10;
+
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+
+  p {
+    @apply text-muted;
+  }
+}
+
+/* The pages, under the products */
+.shop-pages {
+  @apply border-t border-outline-variant pt-6;
+}
+
+/* Phones: no Per page */
 .page-size {
-    @apply max-sm:hidden;
+  @apply max-sm:hidden;
 }

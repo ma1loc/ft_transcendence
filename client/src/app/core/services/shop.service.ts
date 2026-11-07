@@ -20,10 +20,14 @@ export class ShopService {
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
   productsCount = signal(0);
+
+  // What the shop shows. Change it only with changeParams()
   shopParams = signal(new ShopParams());
   homeProducts = signal<Product[]>([]);
+
   // true while a page of products loads
   loading = signal(false);
+  
   // true when the last page of products did not load
   error = signal(false);
   private productsRequest?: Subscription;

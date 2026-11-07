@@ -2,7 +2,6 @@ import { Component, inject, OnInit, linkedSignal } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
-import { ShopParams } from '../../shared/models/shopParams';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { languageService } from '../../core/services/language.service';
