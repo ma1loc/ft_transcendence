@@ -3,7 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
-import { ShopParams } from '../../shared/models/shopParms';
+import { ShopParams } from '../../shared/models/shopParams';
 import { switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 

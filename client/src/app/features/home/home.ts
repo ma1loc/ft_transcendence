@@ -6,7 +6,7 @@ import { Icon } from "../../shared/components/icon/icon";
 import { FormsModule } from "@angular/forms";
 import { Button } from "../../shared/components/button/button";
 import { InputField } from "../../shared/directives/input";
-import { ShopParams } from "../../shared/models/shopParms";
+import { ShopParams } from "../../shared/models/shopParams";
 import { shuffle } from "../../shared/utils/shuffle";
 import { Product } from "../../shared/models/product";
 import { ProductItem } from "../shop/product-item/product-item";
