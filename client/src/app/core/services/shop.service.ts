@@ -4,6 +4,11 @@ import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { ShopParams } from '../../shared/models/shopParms';
+import { switchMap, of } from "rxjs";
+import { shuffle } from "../../shared/utils/shuffle";
+
+// The API's max page size (MaxPageSize in ProductSpecParams.cs)
+const HOME_PAGE_SIZE = 50;
 
 @Injectable({
 	providedIn: 'root'
@@ -16,6 +21,7 @@ export class ShopService {
   brands = signal<string[]>([]);
   productsCount = signal(0);
   shopParams = new ShopParams();
+  homeProducts = signal<Product[]>([]);
 
   getProducts(shopParams: ShopParams) {
     let params = new HttpParams();
@@ -65,5 +71,28 @@ export class ShopService {
       },
       error: err => console.log(err.message)
     })
+  }
+
+  // One page of 50 products (the API's pageIndex starts at 1)
+  private getHomePage(pageIndex: number) {
+    const params = new HttpParams().set("pageSize", HOME_PAGE_SIZE).set("pageIndex", pageIndex);
+    return this.http.get<Pagination<Product>>(this.baseUrl + "products", { params });
+  }
+  
+  getRandomProducts() {
+    this.getHomePage(1)
+      .pipe(
+        switchMap((first) => {
+          // Only full pages: the last page can have 3 products, not enough for 11
+          const fullPages = Math.max(1, Math.floor(first.count / HOME_PAGE_SIZE));
+          const page = Math.floor(Math.random() * fullPages) + 1;
+          // Page 1 is already here: no second request
+          return page === 1 ? of(first) : this.getHomePage(page);
+        }),
+      )
+      .subscribe({
+        next: (response) => this.homeProducts.set(shuffle(response.data)),
+        error: (err) => console.log(err.message),
+      });
   }
 }

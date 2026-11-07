@@ -52,8 +52,20 @@
   @apply flex col-span-full justify-end w-full gap-2 pt-5;
 }
 
-.profile-avatar app-avatar {
-  @variant max-md {
-    @apply w-18 h-18 text-xl;
-  }
+.avatar-edit {
+  @apply relative;
+}
+
+.avatar-badge {
+  --icon-size: 1rem;
+  @apply absolute bottom-0 end-0 bg-surface-container size-9
+  border border-outline-variant shadow-md;
+}
+
+.field input[disabled] {
+  @apply bg-on-surface/5 cursor-not-allowed text-muted;
+}
+
+.avatar-edit app-avatar {
+  @apply size-20 text-2xl;
 }

@@ -4,7 +4,6 @@ import { Header } from "./layout/header/header";
 import { Footer } from "./layout/footer/footer";
 import { Toast } from "./shared/components/toast/toast";
 import { ToastService } from "./core/services/toast.service";
-import { BidiModule } from "@angular/cdk/bidi";
 import { languageService } from "./core/services/language.service";
 import { DialogHost } from "./shared/components/dialog-host/dialog-host";
 
@@ -14,7 +13,6 @@ import { DialogHost } from "./shared/components/dialog-host/dialog-host";
     Header,
     Footer,
     Toast,
-    BidiModule,
     DialogHost,
   ],
   selector: "app-root",

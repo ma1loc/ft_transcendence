@@ -1,24 +1,26 @@
-<main>
-    <h3>{{ 'shop.filters' | transloco }}</h3>
+<div class="filter-dialog">
+  <h3>{{ 'shop.filters' | transloco }}</h3>
+  <hr class="separator" />
+  <section>
+    <div class="brands">
+      <h4>{{ 'shop.brand' | transloco }}</h4>
+      <app-multi-list [(ngModel)]="selectedBrands">
+        @for (brand of shopService.brands(); track brand) {
+        <app-multi-option [value]="brand"><span dir="auto">{{ brand }}</span></app-multi-option>
+        }
+      </app-multi-list>
+    </div>
     <hr class="separator" />
-    <section>
-        <div class="brands">
-            <h4>{{ 'shop.brand' | transloco }}</h4>
-            <app-item-list multiple [(ngModel)]="selectedBrands">
-                @for (brand of shopService.brands(); track brand) {
-                    <app-list-option [value]="brand">{{ brand }}</app-list-option>
-                }
-            </app-item-list>
-        </div>
-        <hr class="separator" />
-        <div class="types">
-            <h4>{{ 'shop.types' | transloco }}</h4>
-            <app-item-list multiple [(ngModel)]="selectedTypes">
-                @for (type of shopService.types(); track type) {
-                    <app-list-option [value]="type">{{ type }}</app-list-option>
-                }
-            </app-item-list>
-        </div>
-    </section>
-    <button appButton="filled" (click)="applyFilter()">{{ 'shop.applyFilter' | transloco }}</button>
-</main>
+    <div class="types">
+      <h4>{{ 'shop.types' | transloco }}</h4>
+      <app-multi-list [(ngModel)]="selectedTypes">
+        @for (type of shopService.types(); track type) {
+        <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>
+        }
+      </app-multi-list>
+    </div>
+  </section>
+  <button appButton="filled" (click)="applyFilter()">
+    {{ 'shop.applyFilter' | transloco }}
+  </button>
+</div>

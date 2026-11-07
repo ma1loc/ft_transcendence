@@ -6,18 +6,64 @@
   <div class="security-details">
     <form class="password-change-form">
       <div class="field cu-password">
-        <label for="cu-password">{{"security.currentPassword" | transloco }}</label>
-        <input type="password" id="cu-password" appInput />
+        <label for="cu-password"
+          >{{"security.currentPassword" | transloco }}</label
+        >
+        <div class="password-input">
+          <input
+            [type]="showCurrent() ? 'text' : 'password'"
+            id="cu-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showCurrent() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showCurrent.set(!showCurrent())"
+          >
+            <app-icon [name]="showCurrent() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
       </div>
 
       <div class="field">
         <label for="n-password">{{"security.newPassword" | transloco }}</label>
-        <input type="password" id="n-password" appInput />
+        <div class="password-input">
+          <input
+            [type]="showNew() ? 'text' : 'password'"
+            id="n-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showNew() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showNew.set(!showNew())"
+          >
+            <app-icon [name]="showNew() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
       </div>
 
       <div class="field">
-        <label for="co-password">{{"security.confirmPassword" | transloco }}</label>
-        <input type="password" id="co-password" appInput />
+        <label for="co-password"
+          >{{"security.confirmPassword" | transloco }}</label
+        >
+        <div class="password-input">
+          <input
+            [type]="showConfirm() ? 'text' : 'password'"
+            id="co-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showConfirm() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showConfirm.set(!showConfirm())"
+          >
+            <app-icon [name]="showConfirm() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
       </div>
       <div class="form-buttons">
         <button appButton="filled" type="submit">

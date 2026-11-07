@@ -1,5 +1,0 @@
-@reference "#styles";
-
-:host {
-  @apply flex flex-col py-2;
-}

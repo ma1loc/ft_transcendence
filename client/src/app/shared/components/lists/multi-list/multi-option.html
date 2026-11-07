@@ -1,0 +1,11 @@
+<label class="option">
+  <input
+    type="checkbox"
+    appCheckbox
+    [checked]="selected()"
+    [disabled]="list.disabled()"
+    (change)="list.toggle(value())"
+  />
+
+  <span class="option-label"><ng-content /></span>
+</label>

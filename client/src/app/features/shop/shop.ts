@@ -3,33 +3,31 @@ import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
 import { ShopParams } from '../../shared/models/shopParms';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { MatInput, MatFormField, MatLabel } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { languageService } from '../../core/services/language.service';
 import { DialogHostService } from '../../core/services/dialog-host.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { Button } from '../../shared/components/button/button';
 import { Menu } from '../../shared/components/menu/menu';
-import { ListOption } from '../../shared/components/list-option/list-option';
-import { ItemList } from '../../shared/components/item-list/item-list';
+import { Paginator } from '../../shared/components/paginator/paginator';
+import { InputField } from '../../shared/directives/input';
+import { SingleList } from "../../shared/components/lists/single-list/single-list";
+import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 
 @Component({
   imports: [
     ProductItem,
-    MatPaginator,
     TranslocoPipe,
-    MatInput,
-    MatFormField,
-    MatLabel,
     FormsModule,
     ReactiveFormsModule,
     Icon,
     Button,
     Menu,
-    ListOption,
-    ItemList
+    Paginator,
+    InputField,
+    SingleList,
+    SingleOption,
 ],
   selector: "app-shop",
   styleUrl: "./shop.css",
@@ -42,6 +40,8 @@ export class Shop implements OnInit {
     { name: 'shop.sortOptions.priceAsc', value: 'priceAsc' },
     { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
+
+  pageSizeOptions = [5, 10, 15, 20, 25, 50];
 
   languageService = inject(languageService);
 
@@ -58,9 +58,8 @@ export class Shop implements OnInit {
     this.shopService.getProducts(this.shopService.shopParams);
   }
 
-  handlePageEvent(event: PageEvent) {
-    this.shopService.shopParams.pageSize = event.pageSize;
-    this.shopService.shopParams.pageIndex.set(event.pageIndex);
+  onPageChange(pageIndex: number) {
+    this.shopService.shopParams.pageIndex.set(pageIndex);
     this.shopService.getProducts(this.shopService.shopParams);
   }
 
@@ -73,8 +72,18 @@ export class Shop implements OnInit {
     this.dialogService.openDialog(FilterDialog);
   }
 
-onSortChange(sort: string) {
-  this.shopService.shopParams.sort = sort;
-  this.shopService.getProducts(this.shopService.shopParams);
-}
+  onSortChange(sort: string) {
+    this.shopService.shopParams.sort = sort;
+    this.shopService.getProducts(this.shopService.shopParams);
+  }
+
+  onPageSizeChange(value: number) {
+    const pageSize = value;
+    const shopParams = this.shopService.shopParams;
+    // Stay on the page that has the first product you were looking at
+    const firstProduct = shopParams.pageIndex() * shopParams.pageSize;
+    shopParams.pageSize = pageSize;
+    shopParams.pageIndex.set(Math.floor(firstProduct / pageSize));
+    this.shopService.getProducts(shopParams);
+  }
 }

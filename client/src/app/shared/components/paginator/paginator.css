@@ -1,0 +1,37 @@
+@reference "#styles";
+
+/* "13 – 24 of 128" at the start, the pages at the end. Phones: one under the other */
+:host {
+  @apply flex flex-col items-center gap-3 sm:flex-row sm:justify-between;
+}
+
+.range {
+  @apply text-sm text-muted tabular-nums;
+}
+
+.pages {
+  @apply flex items-center gap-1;
+}
+
+/* Phones: no numbers, "Page 2 of 11" between the arrows */
+.page {
+  @apply hidden size-10 cursor-pointer items-center justify-center rounded-full
+  text-sm font-medium tabular-nums hover:bg-on-surface/8 sm:inline-flex;
+
+  &[aria-current="page"] {
+    @apply bg-primary text-on-primary hover:bg-primary;
+  }
+}
+
+.gap {
+  @apply hidden w-6 justify-center text-muted sm:inline-flex;
+}
+
+.compact {
+  @apply px-3 text-sm tabular-nums sm:hidden;
+}
+
+/* In Arabic, "next" points left */
+app-icon {
+  @apply rtl:-scale-x-100;
+}

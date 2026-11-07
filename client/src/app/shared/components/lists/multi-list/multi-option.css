@@ -1,0 +1,11 @@
+@reference "#styles";
+
+.option {
+  @apply relative flex min-h-12 items-center gap-3 px-3
+  text-base font-medium cursor-pointer hover:bg-on-surface/8;
+}
+
+/* Long names wrap instead of widening the column */
+.option-label {
+  @apply min-w-0 flex-1 py-2 wrap-break-word;
+}
