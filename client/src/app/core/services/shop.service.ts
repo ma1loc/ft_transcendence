@@ -20,7 +20,7 @@ export class ShopService {
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
   productsCount = signal(0);
-  shopParams = new ShopParams();
+  shopParams = signal(new ShopParams());
   homeProducts = signal<Product[]>([]);
   // true while a page of products loads
   loading = signal(false);
@@ -48,12 +48,12 @@ export class ShopService {
       params = params.append('sort', shopParams.sort);
     }
 
-    if (shopParams.search()) {
-      params = params.append('search', shopParams.search());
+    if (shopParams.search) {
+      params = params.append('search', shopParams.search);
     }
 
     params = params.append('pageSize', shopParams.pageSize);
-    params = params.append('pageIndex', shopParams.pageIndex() + 1);
+    params = params.append('pageIndex', shopParams.pageIndex + 1);
 
 
     this.productsRequest = this.http
@@ -72,6 +72,19 @@ export class ShopService {
       });
   }
 
+  // The current params with some values changed. A new search, filter, sort or
+  // page size starts again at page 1: pageIndex is 0 unless the change has one
+  withChange(change: Partial<ShopParams>): ShopParams {
+    return { ...this.shopParams(), pageIndex: 0, ...change };
+  }
+
+  // The one way to change the search, filters, sort or page
+  changeParams(change: Partial<ShopParams>) {
+    const next = this.withChange(change);
+    this.shopParams.set(next);
+    this.getProducts(next);
+  }
+  
   getBrands() {
     this.http.get<string[]>(this.baseUrl + "products/brands").subscribe({
       next: response => this.brands.set(response),

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, linkedSignal } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
@@ -47,25 +47,29 @@ export class Shop implements OnInit {
 
   shopService = inject(ShopService);
 
+  // The text in the search field. It starts as the applied search and goes
+  // back to it after every change (a chip, "Clear search and filters")
+  query = linkedSignal({
+    source: this.shopService.shopParams,
+    computation: (params) => params.search,
+  });
+
   ngOnInit(): void {
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.getProducts(this.shopService.shopParams());
     this.shopService.getBrands();
     this.shopService.getTypes();
   }
 
   resetFilters() {
-    this.shopService.shopParams = new ShopParams();
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ search: "", types: [], brands: [] });
   }
 
   onPageChange(pageIndex: number) {
-    this.shopService.shopParams.pageIndex.set(pageIndex);
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ pageIndex });
   }
 
   onSearchChange() {
-    this.shopService.shopParams.pageIndex.set(0);
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ search: this.query().trim() });
   }
 
   openFiltersDialog() {
@@ -73,17 +77,13 @@ export class Shop implements OnInit {
   }
 
   onSortChange(sort: string) {
-    this.shopService.shopParams.sort = sort;
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ sort });
   }
 
-  onPageSizeChange(value: number) {
-    const pageSize = value;
-    const shopParams = this.shopService.shopParams;
+  onPageSizeChange(pageSize: number) {
+    const params = this.shopService.shopParams();
     // Stay on the page that has the first product you were looking at
-    const firstProduct = shopParams.pageIndex() * shopParams.pageSize;
-    shopParams.pageSize = pageSize;
-    shopParams.pageIndex.set(Math.floor(firstProduct / pageSize));
-    this.shopService.getProducts(shopParams);
+    const firstProduct = params.pageIndex * params.pageSize;
+    this.shopService.changeParams({ pageSize, pageIndex: Math.floor(firstProduct / pageSize) });
   }
 }
