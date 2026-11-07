@@ -67,17 +67,17 @@
     "filters": "Filters",
     "sort": "Sort",
     "brand": "Brand",
-    "types": "Types",
-    "applyFilter": "Apply Filter",
+    "category": "Category",
+    "applyFilter": "Apply filters",
     "sortOptions": {
-      "alphabetical": "Alphabetical",
-      "priceAsc": "Price: Low-High",
-      "priceDesc": "Price: High-Low"
+      "alphabetical": "Name: A to Z",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
     },
     "search": "Search",
     "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove fileters.",
-    "resetFilters": "Clear Filters"
+    "noProductsDesc": "Try another search or remove filters.",
+    "resetFilters": "Clear search and filters"
   },
   "paginator": {
     "itemsPerPage": "Per page",

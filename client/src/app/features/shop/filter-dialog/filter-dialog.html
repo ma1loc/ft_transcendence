@@ -12,7 +12,7 @@
     </div>
     <hr class="separator" />
     <div class="types">
-      <h4>{{ 'shop.types' | transloco }}</h4>
+      <h4>{{ 'shop.category' | transloco }}</h4>
       <app-multi-list [(ngModel)]="selectedTypes">
         @for (type of shopService.types(); track type) {
         <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>

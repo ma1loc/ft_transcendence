@@ -67,17 +67,17 @@
     "filters": "التصفية",
     "sort": "ترتيب",
     "brand": "العلامة التجارية",
-    "types": "الأنواع",
+    "category": "الفئة",
     "applyFilter": "تطبيق التصفية",
     "sortOptions": {
-      "alphabetical": "أبجديًا",
+      "alphabetical": "الاسم: من أ إلى ي",
       "priceAsc": "السعر: من الأقل إلى الأعلى",
       "priceDesc": "السعر: من الأعلى إلى الأقل"
     },
     "search": "بحث",
     "noProducts": "لا توجد منتجات متوفرة.",
     "noProductsDesc": "جرّب بحثاً آخر أو أزل التصفيات.",
-    "resetFilters": "إعادة تعيين التصفيات"
+    "resetFilters": "مسح البحث والتصفيات"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

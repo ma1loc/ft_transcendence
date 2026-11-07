@@ -67,17 +67,17 @@
     "filters": "Filtres",
     "sort": "Trier",
     "brand": "Marque",
-    "types": "Types",
+    "category": "Catégorie",
     "applyFilter": "Appliquer les filtres",
     "sortOptions": {
-      "alphabetical": "Ordre alphabétique",
+      "alphabetical": "Nom : A à Z",
       "priceAsc": "Prix : croissant",
       "priceDesc": "Prix : décroissant"
     },
     "search": "Rechercher",
     "noProducts": "Aucun produit trouvé.",
     "noProductsDesc": "Essayez une autre recherche ou supprimez les filtres.",
-    "resetFilters": "Réinitialiser les filtres"
+    "resetFilters": "Effacer la recherche et les filtres"
   },
   "paginator": {
     "itemsPerPage": "Par page",
