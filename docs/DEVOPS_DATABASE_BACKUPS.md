@@ -32,8 +32,8 @@ do not change its connection settings, recovery model, tables, or data.
 | `sqlServer/backup-entrypoint.sh` | Creates the cron configuration from environment variables, then starts cron. |
 | `sqlServer/backup.sh` | Reads the password secret, creates the SQL backup, and removes expired backups. |
 | `sqlServer/restore.sh` | Finds, verifies, and restores the newest full backup for the configured database. |
-| `scripts/disaster-backup.sh` | Packages an exported SQL backup, settings, secrets, and source revision into a portable archive. |
-| `scripts/disaster-restore.sh` | Extracts and validates a portable archive, then copies settings and secrets back into the project. |
+| `scripts/disaster-backup.sh` | Creates and exports a fresh SQL backup, then packages it with settings, secrets, and source revision. |
+| `scripts/disaster-restore.sh` | Validates and extracts an archive, restores settings, secrets, and the database, then starts the application. |
 | `Makefile` | Creates the backup volume during startup and provides backup, restore, and log commands. |
 | `README.md` | Gives a short setup and usage guide. |
 | `docs/DEVOPS_DATABASE_BACKUPS.md` | Explains the complete change. |
@@ -198,10 +198,11 @@ outside this database restore.
 
 ## Disaster recovery
 
-All Docker commands are in the Makefile. It exports the database backup before
-running the archive script. During recovery, it runs the extraction script
-first, then builds the images, starts SQL Server, imports the backup, and starts
-the application. Make also creates and cleans up each temporary work folder.
+The Makefile calls `scripts/disaster-backup.sh` and `scripts/disaster-restore.sh`.
+These scripts handle the Docker commands and temporary work folders. Backup
+creates and exports a fresh database backup before packaging the archive.
+Recovery extracts and validates the archive, builds the images, starts SQL
+Server, imports the backup, and starts the application with `make up`.
 
 Use `make disaster-backup` on the working stack, then copy the resulting
 `disaster-backup/disaster_<timestamp>.tar.gz` to another computer or drive.

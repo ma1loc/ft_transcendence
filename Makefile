@@ -13,37 +13,11 @@ backup:
 backup-logs:
 	docker compose logs -f backup
 
-disaster-backup: backup
-	@set -euo pipefail; \
-	work=$$(mktemp -d); \
-	trap 'rm -rf "$$work"' EXIT; \
-	docker compose run --rm -T --no-deps --entrypoint /bin/bash backup -c '\
-		set -e; \
-		backup=$$(find /var/opt/mssql/backup -maxdepth 1 -type f -name "$${DB_NAME}_*.bak" | sort | tail -n 1); \
-		test -n "$$backup"; \
-		tar -C /var/opt/mssql/backup -cf - "$$(basename "$$backup")"' \
-		| tar --no-same-owner -xf - -C "$$work"; \
-	bash scripts/disaster-backup.sh "$$work"
+disaster-backup:
+	bash scripts/disaster-backup.sh
 
 disaster-restore:
-	@set -euo pipefail; \
-	work=$$(mktemp -d); \
-	trap 'rm -rf "$$work"' EXIT; \
-	bash scripts/disaster-restore.sh "$$work"; \
-	docker volume create mssql-backups; \
-	docker compose build mssql backup; \
-	docker compose stop api backup; \
-	docker compose up -d --wait mssql; \
-	docker compose run --rm -T --no-deps --volume "$$work:/recovery:ro" --entrypoint /bin/bash backup -c '\
-		set -e; \
-		backup=$$(find /recovery -maxdepth 1 -type f -name "$${DB_NAME}_*.bak" | sort | tail -n 1); \
-		test -n "$$backup"; \
-		filename=$$(basename "$$backup"); \
-		cp "$$backup" "/var/opt/mssql/backup/$$filename"; \
-		chown mssql:root "/var/opt/mssql/backup/$$filename"; \
-		exec /usr/local/bin/restore.sh "$$filename"'; \
-	$(MAKE) up; \
-	echo "Disaster recovery completed. Run make ps to check service health."
+	bash scripts/disaster-restore.sh
 
 restore:
 	docker compose run --rm --no-deps --entrypoint /bin/sh backup -c \

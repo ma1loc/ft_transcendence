@@ -169,8 +169,8 @@ DISASTER_BACKUP_DIR="/path/to/backups"
 ```
 
 Both `make disaster-backup` and `make disaster-restore` read this setting.
-All Docker commands are in the `Makefile`. The shell scripts package archives
-and extract and check saved files; run them through the Make commands.
+The Make targets call the disaster scripts, which handle Docker commands,
+archives, and temporary-folder cleanup.
 You can override it for one command:
 
 ```sh

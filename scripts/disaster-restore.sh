@@ -3,7 +3,8 @@ set -euo pipefail
 umask 077
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-work=${1:?Run make disaster-restore to recover an archive.}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
 # An explicit command-line path takes priority over the .env setting.
 if [ -z "${DISASTER_BACKUP_DIR:-}" ] && [ -f .env ]; then
     source .env
@@ -39,3 +40,21 @@ fi
 cp "$work/.env" .env
 mkdir -p secrets
 cp -Rp "$work/secrets/." secrets/
+
+# Prepare SQL Server before importing the archived database backup.
+docker volume create mssql-backups
+docker compose build mssql backup
+docker compose stop api backup
+docker compose up -d --wait mssql
+docker compose run --rm -T --no-deps --volume "$work:/recovery:ro" --entrypoint /bin/bash backup -c '
+    set -euo pipefail
+    backup=$(find /recovery -maxdepth 1 -type f -name "${DB_NAME}_*.bak" | sort | tail -n 1)
+    test -n "$backup"
+    filename=$(basename "$backup")
+    cp "$backup" "/var/opt/mssql/backup/$filename"
+    chown mssql:root "/var/opt/mssql/backup/$filename"
+    exec /usr/local/bin/restore.sh "$filename"
+'
+
+make up
+echo "Disaster recovery completed. Run make ps to check service health."
