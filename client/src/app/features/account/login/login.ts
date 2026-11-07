@@ -77,28 +77,21 @@ export class LoginComponent {
     );
   }
 
-  // TODO:
   onSubmit() {
     if (this.loginForm.invalid) return;
 
     this.account.login(this.loginForm.value).subscribe({
       next: () => {
-        // TODO: using getUserInfo
-
-        // Hardcoded values.
-        // ------------------------------------
-        this.account.currentUser.set({
-          firstName: "youness",
-          lastName: "anflous",
-          email: "anayouness51@gmail.com",
-          address: null,
+        this.account.getUserInfo().subscribe({
+          next: () => {
+            this.route.navigateByUrl("shop");
+            this.toastService.exposeToastEvent(
+              this.translocoService.translate("auth.loginSuccess"),
+              toastTypes.Success,
+            );
+          },
+          error: () => this.authError.set("auth.serverError"),
         });
-        // ------------------------------------
-        this.route.navigateByUrl("shop");
-        this.toastService.exposeToastEvent(
-          this.translocoService.translate("auth.loginSuccess"),
-          toastTypes.Success,
-        );
       },
       error: (err) => {
         if (err.status === 401 || err.status === 400) {
