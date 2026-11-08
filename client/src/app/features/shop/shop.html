@@ -29,10 +29,11 @@
         {{ 'shop.filters' | transloco }}
       </button>
 
-      <app-menu>
-        <button appButton menuTrigger aria-haspopup="menu">
+      <app-menu #sortMenu>
+        <button appButton menuTrigger type="button" [attr.aria-expanded]="sortMenu.isOpen()">
           <app-icon name="swap_vert" />
-          {{ 'shop.sort' | transloco }}
+          <span>{{ 'shop.sort' | transloco }}<span class="sort-value">: {{ sortLabel() | transloco }}</span></span>
+          <app-icon name="arrow_drop_down" />
         </button>
 
         <app-single-list [ngModel]="shopService.shopParams().sort" (ngModelChange)="onSortChange($event)">
@@ -44,8 +45,8 @@
         </app-single-list>
       </app-menu>
 
-      <app-menu class="page-size">
-        <button appButton menuTrigger aria-haspopup="menu">
+      <app-menu #sizeMenu class="page-size">
+        <button appButton menuTrigger type="button" [attr.aria-expanded]="sizeMenu.isOpen()">
           {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams().pageSize }}
           <app-icon name="arrow_drop_down" />
         </button>

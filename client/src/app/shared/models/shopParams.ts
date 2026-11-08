@@ -5,6 +5,9 @@ export class ShopParams {
   types: string[] = [];
   sort = "name";
   pageIndex = 0;
-  pageSize = 10;
+  pageSize = 12;
   search = "";
 }
+
+// 12, 24 and 48 fill the rows of 2, 3 and 4 columns
+export const PAGE_SIZES = [12, 24, 48];

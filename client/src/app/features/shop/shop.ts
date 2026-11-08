@@ -13,6 +13,7 @@ import { Paginator } from '../../shared/components/paginator/paginator';
 import { InputField } from '../../shared/directives/input';
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
+import { PAGE_SIZES } from '../../shared/models/shopParams';
 
 @Component({
   imports: [
@@ -40,7 +41,7 @@ export class Shop implements OnInit {
     { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
 
-  pageSizeOptions = [5, 10, 15, 20, 25, 50];
+  pageSizeOptions = PAGE_SIZES;
 
   languageService = inject(languageService);
 
@@ -51,6 +52,12 @@ export class Shop implements OnInit {
   query = linkedSignal({
     source: this.shopService.shopParams,
     computation: (params) => params.search,
+  });
+
+  // The name of the current order, for the Sort button
+  sortLabel = computed(() => {
+    const sort = this.shopService.shopParams().sort;
+    return (this.sortOptions.find((option) => option.value === sort) ?? this.sortOptions[0]).name;
   });
 
   // The key of the count line: "194 products", or "8 results for “phone”"

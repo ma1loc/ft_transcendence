@@ -11,16 +11,6 @@
   @apply grid gap-4 md:grid-cols-[1fr_auto] md:items-center;
 }
 
-/* Full width on its own line, 448px at most in the row (md) */
-.shop-search {
-  @apply flex w-full gap-2 md:max-w-md;
-
-  /* min-w-0: a flex child won't shrink under its content width without it */
-  .app-input {
-    @apply min-w-0 flex-1;
-  }
-}
-
 /* Alone on their line, the tools share it: two halves on phones (no Per
    page), three thirds from sm. From md: each one its own width */
 .shop-tools {
@@ -94,4 +84,10 @@ app-menu button {
   .app-input {
     @apply min-w-0 flex-1 max-[288px]:flex-none;
   }
+}
+
+/* Under lg the search shares the line with the tools, so Sort shows only
+   its name. sr-only, not hidden: a screen reader still reads the order */
+.sort-value {
+  @apply max-lg:sr-only;
 }
