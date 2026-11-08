@@ -16,16 +16,25 @@ import { authGuard } from "./core/guards/auth-guard";
 export const routes: Routes = [
   { path: "", component: Home },
   { path: "shop", component: Shop },
-  { path: "account/login", component: LoginComponent, canActivate: [guestGuard]},
-  { path: "account/register", component: RegisterComponent, canActivate: [guestGuard]},
-  { path: "privacy-policy", component: Privacy},
+  {
+    path: "account/login",
+    component: LoginComponent,
+    canActivate: [guestGuard],
+  },
+  {
+    path: "account/register",
+    component: RegisterComponent,
+    canActivate: [guestGuard],
+  },
+  { path: "privacy-policy", component: Privacy },
   { path: "terms-of-service", component: Terms },
 
   {
     path: "account/settings",
-    component: Settings, canActivate: [authGuard],
+    component: Settings,
+    canActivate: [authGuard],
     children: [
-      { path: "", redirectTo: "profile", pathMatch: "full"},
+      { path: "", redirectTo: "profile", pathMatch: "full" },
       { path: "profile", component: Profile },
       { path: "preferences", component: Preferences },
       { path: "security", component: Security },
