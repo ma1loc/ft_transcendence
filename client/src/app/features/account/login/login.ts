@@ -1,7 +1,7 @@
 import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
-import { Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import {
@@ -20,13 +20,14 @@ import { InputField } from "../../../shared/directives/input";
   templateUrl: "./login.html",
 })
 export class LoginComponent {
-  themeToggel = inject(ThemeToggleService);
-  account = inject(AccountService);
-  route = inject(Router);
-  authError = signal<string | null>(null);
-  registered = signal<boolean>(false);
-  toastService = inject(ToastService);
-  translocoService = inject(TranslocoService);
+  private themeToggel = inject(ThemeToggleService);
+  private account = inject(AccountService);
+  private route = inject(Router);
+  private authError = signal<string | null>(null);
+  private registered = signal<boolean>(false);
+  private toastService = inject(ToastService);
+  private translocoService = inject(TranslocoService);
+  private activatedRoute = inject(ActivatedRoute);
 
   /*
 	FormGroup: grouping form key:value inputs as (Controller)
@@ -84,7 +85,10 @@ export class LoginComponent {
       next: () => {
         this.account.getUserInfo().subscribe({
           next: () => {
-            this.route.navigateByUrl("shop");
+            const returnUrl =
+              this.activatedRoute.snapshot.queryParams["returnUrl"] ??
+              "/shop";
+            this.route.navigateByUrl(returnUrl);
             this.toastService.exposeToastEvent(
               this.translocoService.translate("auth.loginSuccess"),
               toastTypes.Success,

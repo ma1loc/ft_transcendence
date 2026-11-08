@@ -19,6 +19,9 @@
         },
         "@schematics/angular:directive": {
           "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
         }
       },
       "root": "",
@@ -72,7 +75,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "proxyConfig": "proxy.conf.json",
-			"ssl": true
+            "ssl": true
           },
           "configurations": {
             "production": {
