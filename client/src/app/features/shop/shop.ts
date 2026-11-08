@@ -69,6 +69,11 @@ export class Shop implements OnInit {
     return one ? "shop.countOne" : "shop.count";
   });
 
+  // Nothing to show while the products load: grey cards instead
+  showSkeleton = computed(() => this.shopService.loading() && this.shopService.productList().length === 0);
+  skeletonCards = Array.from({ length: 12 }, (_, index) => index);
+
+
   ngOnInit(): void {
     this.shopService.getProducts(this.shopService.shopParams());
     this.shopService.getBrands();
@@ -85,6 +90,11 @@ export class Shop implements OnInit {
 
   onSearchChange() {
     this.shopService.changeParams({ search: this.query().trim() });
+  }
+
+  // "Try again" in the error box: the same page again
+  retry() {
+    this.shopService.getProducts(this.shopService.shopParams());
   }
 
   openFiltersDialog() {

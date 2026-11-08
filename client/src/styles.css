@@ -147,3 +147,8 @@
     @apply w-2xl;
   }
 }
+
+/* A grey block in place of something that is loading (the shop's cards) */
+.skeleton {
+  @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
+}

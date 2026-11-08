@@ -75,13 +75,18 @@
       "priceDesc": "السعر: من الأعلى إلى الأقل"
     },
     "search": "بحث",
-    "noProducts": "لا توجد منتجات متوفرة.",
-    "noProductsDesc": "جرّب بحثاً آخر أو أزل التصفيات.",
+    "noProducts": "لا توجد منتجات تطابق «{{q}}»",
+    "noProductsDesc": "تحقق من الإملاء، أو أزل إحدى التصفيات.",
+    "noProductsInFilters": "لا توجد منتجات بهذه التصفيات",
+    "loadError": "تعذر تحميل المنتجات",
+    "loadErrorDesc": "تحقق من اتصالك ثم أعد المحاولة.",
+    "tryAgain": "أعد المحاولة",
     "resetFilters": "مسح البحث والتصفيات",
     "count": "{{count}} منتج",
     "countOne": "منتج واحد",
     "results": "{{count}} نتيجة لـ «{{q}}»",
-    "resultsOne": "نتيجة واحدة لـ «{{q}}»"
+    "resultsOne": "نتيجة واحدة لـ «{{q}}»",
+    "loading": "جارٍ تحميل المنتجات"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

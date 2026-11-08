@@ -75,13 +75,18 @@
       "priceDesc": "Prix : décroissant"
     },
     "search": "Rechercher",
-    "noProducts": "Aucun produit trouvé.",
-    "noProductsDesc": "Essayez une autre recherche ou supprimez les filtres.",
+    "noProducts": "Aucun produit ne correspond à « {{q}} »",
+    "noProductsDesc": "Vérifiez l'orthographe ou retirez un filtre.",
+    "noProductsInFilters": "Aucun produit avec ces filtres",
+    "loadError": "Impossible de charger les produits",
+    "loadErrorDesc": "Vérifiez votre connexion, puis réessayez.",
+    "tryAgain": "Réessayer",
     "resetFilters": "Effacer la recherche et les filtres",
     "count": "{{count}} produits",
     "countOne": "1 produit",
     "results": "{{count}} résultats pour « {{q}} »",
-    "resultsOne": "1 résultat pour « {{q}} »"
+    "resultsOne": "1 résultat pour « {{q}} »",
+    "loading": "Chargement des produits"
   },
   "paginator": {
     "itemsPerPage": "Par page",

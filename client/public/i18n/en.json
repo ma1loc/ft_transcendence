@@ -75,13 +75,17 @@
       "priceDesc": "Price: high to low"
     },
     "search": "Search",
-    "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove filters.",
+    "noProducts": "No products match “{{q}}”",
+    "noProductsDesc": "Check the spelling, or remove a filter.",    "noProductsInFilters": "No products in these filters",
+    "loadError": "We couldn't load the products",
+    "loadErrorDesc": "Check your connection, then try again.",
+    "tryAgain": "Try again",
     "resetFilters": "Clear search and filters",
     "count": "{{count}} products",
     "countOne": "1 product",
     "results": "{{count}} results for “{{q}}”",
-    "resultsOne": "1 result for “{{q}}”"
+    "resultsOne": "1 result for “{{q}}”",
+    "loading": "Loading the products"
   },
   "paginator": {
     "itemsPerPage": "Per page",

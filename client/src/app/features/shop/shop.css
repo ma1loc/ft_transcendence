@@ -39,16 +39,50 @@ app-menu button {
   @apply grid grid-cols-(--product-columns) gap-6;
 }
 
-.no-products {
-  @apply flex flex-col items-center gap-4 rounded-lg border border-outline-variant p-4 text-center sm:p-10;
 
-  h3 {
-    @apply text-2xl font-semibold;
-  }
+/* A new page loads: the old cards stay, lighter, until it comes */
+.shop-grid[aria-busy="true"] app-product-item {
+  @apply opacity-60;
+}
 
-  p {
+/* The box of a product card, with grey blocks: nothing jumps when the products come */
+.skeleton-card {
+  @apply flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-3;
+}
+
+.skeleton-image {
+  @apply aspect-square w-full;
+}
+
+.skeleton-name {
+  @apply h-4 w-4/5;
+}
+
+.skeleton-price {
+  @apply h-3 w-1/2;
+}
+
+.skeleton-button {
+  @apply h-11 w-full;
+}
+
+/* No results, or an error: say why, and give a way out. The icon is 48px */
+.shop-message {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-4 rounded-lg border border-dashed border-outline-variant px-4 py-16
+  text-center;
+
+  > app-icon {
     @apply text-muted;
   }
+}
+
+.message-title {
+  @apply text-xl font-bold text-balance;
+}
+
+.message-lead {
+  @apply max-w-prose text-sm text-muted;
 }
 
 /* The pages, under the products */
@@ -69,8 +103,9 @@ app-menu button {
   @apply text-3xl font-bold tracking-tight;
 }
 
+/* min-h-5: one line high even while empty, so nothing moves when the count comes */
 .shop-count {
-  @apply text-sm text-muted;
+  @apply min-h-5 text-sm text-muted;
 }
 
 /* Full width on its own line, 448px at most in the row (md).
