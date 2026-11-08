@@ -20,7 +20,6 @@ import { InputField } from "../../../shared/directives/input";
   templateUrl: "./login.html",
 })
 export class LoginComponent {
-  private themeToggel = inject(ThemeToggleService);
   private account = inject(AccountService);
   private route = inject(Router);
   private authError = signal<string | null>(null);

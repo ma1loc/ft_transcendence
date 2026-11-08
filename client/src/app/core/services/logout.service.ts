@@ -35,8 +35,8 @@ export class LogoutService {
   private logout() {
     this.accountService.logout().subscribe({
       next: () => {
-		  this.accountService.currentUser.set(null);
-		  this.router.navigateByUrl("/");
+        this.accountService.currentUser.set(null);
+        this.router.navigateByUrl("/");
         if (this.avatarService.getAvatarStat) {
           this.avatarService.avatarToggle();
         }
@@ -45,7 +45,12 @@ export class LogoutService {
           toastTypes.Success,
         );
       },
-      error: () => {
+      error: (err) => {
+        if (err.status === 401) {
+          this.accountService.currentUser.set(null);
+          this.router.navigateByUrl("/");
+          return;
+        }
         this.toastService.exposeToastEvent(
           this.translocoService.translate("auth.logoutFailed"),
           toastTypes.Error,
