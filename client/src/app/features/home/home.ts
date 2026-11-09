@@ -41,7 +41,8 @@ export class Home implements OnInit {
     const params = new ShopParams();
     params.search = this.query().trim();
     this.shopService.shopParams.set(params);
-    this.router.navigate(["/shop"]);
+    // An empty search is just /shop: null leaves q out of the address
+    this.router.navigate(["/shop"], { queryParams: { q: params.search || null } });
   }
 
   filterByType(type: string) {
