@@ -64,59 +64,58 @@
     </div>
   </div>
 
-  <div class="shop-body">
-    <div class="shop-results">
-      @if (shopService.error()) {
-        <div class="shop-message" role="alert">
-          <app-icon name="wifi_off" />
-          <h2 class="message-title">{{ 'shop.loadError' | transloco }}</h2>
-          <p class="message-lead">{{ 'shop.loadErrorDesc' | transloco }}</p>
-          <button appButton type="button" (click)="retry()">
-            <app-icon name="refresh" />
-            {{ 'shop.tryAgain' | transloco }}
-          </button>
-        </div>
-      } @else if (showSkeleton()) {
-        <ul class="shop-grid" aria-busy="true" [attr.aria-label]="'shop.loading' | transloco">
-          @for (card of skeletonCards; track card) {
-            <li class="skeleton-card">
-              <div class="skeleton skeleton-image"></div>
-              <div class="skeleton skeleton-name"></div>
-              <div class="skeleton skeleton-price"></div>
-              <div class="skeleton skeleton-button"></div>
-            </li>
+  
+  <div class="shop-results">
+    @if (shopService.error()) {
+      <div class="shop-message" role="alert">
+        <app-icon name="wifi_off" />
+        <h2 class="message-title">{{ 'shop.loadError' | transloco }}</h2>
+        <p class="message-lead">{{ 'shop.loadErrorDesc' | transloco }}</p>
+        <button appButton type="button" (click)="retry()">
+          <app-icon name="refresh" />
+          {{ 'shop.tryAgain' | transloco }}
+        </button>
+      </div>
+    } @else if (showSkeleton()) {
+      <ul class="shop-grid" aria-busy="true" [attr.aria-label]="'shop.loading' | transloco">
+        @for (card of skeletonCards; track card) {
+          <li class="skeleton-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-name"></div>
+            <div class="skeleton skeleton-price"></div>
+            <div class="skeleton skeleton-button"></div>
+          </li>
+        }
+      </ul>
+    } @else if (shopService.productList().length === 0) {
+      <div class="shop-message">
+        <app-icon name="search_off" />
+        <h2 class="message-title">
+          @if (shopService.shopParams().search; as search) {
+            {{ 'shop.noProducts' | transloco: { q: search } }}
+          } @else {
+            {{ 'shop.noProductsInFilters' | transloco }}
           }
-        </ul>
-      } @else if (shopService.productList().length === 0) {
-        <div class="shop-message">
-          <app-icon name="search_off" />
-          <h2 class="message-title">
-            @if (shopService.shopParams().search; as search) {
-              {{ 'shop.noProducts' | transloco: { q: search } }}
-            } @else {
-              {{ 'shop.noProductsInFilters' | transloco }}
-            }
-          </h2>
-          <p class="message-lead">{{ 'shop.noProductsDesc' | transloco }}</p>
-          <button appButton="filled" type="button" (click)="resetFilters()">
-            {{ 'shop.resetFilters' | transloco }}
-          </button>
-        </div>
-      } @else {
-        <ul class="shop-grid" [attr.aria-busy]="shopService.loading()">
-          @for (product of shopService.productList(); track product.id) {
-            <li><app-product-item [product]="product" /></li>
-          }
-        </ul>
+        </h2>
+        <p class="message-lead">{{ 'shop.noProductsDesc' | transloco }}</p>
+        <button appButton="filled" type="button" (click)="resetFilters()">
+          {{ 'shop.resetFilters' | transloco }}
+        </button>
+      </div>
+    } @else {
+      <ul class="shop-grid" [attr.aria-busy]="shopService.loading()">
+        @for (product of shopService.productList(); track product.id) {
+          <li><app-product-item [product]="product" /></li>
+        }
+      </ul>
 
-        <app-paginator
-          class="shop-pages"
-          [length]="shopService.productsCount()"
-          [pageIndex]="shopService.shopParams().pageIndex"
-          [pageSize]="shopService.shopParams().pageSize"
-          (pageIndexChange)="onPageChange($event)"
-        />
-      }
-    </div>
+      <app-paginator
+        class="shop-pages"
+        [length]="shopService.productsCount()"
+        [pageIndex]="shopService.shopParams().pageIndex"
+        [pageSize]="shopService.shopParams().pageSize"
+        (pageIndexChange)="onPageChange($event)"
+      />
+    }
   </div>
 </div>

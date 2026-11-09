@@ -22,20 +22,17 @@ app-menu button {
   @apply w-full;
 }
 
-.shop-body {
-  @apply grid items-start gap-8;
-}
-
-/* min-w-0: a grid child won't shrink under its content width without it */
+/* The products, then the pages, 24px apart */
 .shop-results {
   @apply flex min-w-0 flex-col gap-6;
 }
 
-/* As many 200px columns as fit, then they share the rest.
-   auto-fill keeps the empty columns, so a card is never much wider than 310px
-   when two fit. min(…, 100%): a box under 200px gets one full-width column */
+/* As many 200px columns as fit, 4 at most: 1 on phones, 2 at sm, 3 at md,
+   4 from lg. A column is never thinner than a quarter of the row minus the
+   3 gaps (4.5rem), so a 5th never fits. min(100%, …): a box under 200px
+   gets one full-width column */
 .shop-grid {
-  --product-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  --product-columns: repeat(auto-fill, minmax(min(100%, max(12.5rem, (100% - 4.5rem) / 4)), 1fr));
   @apply grid grid-cols-(--product-columns) gap-6;
 }
 
@@ -109,15 +106,15 @@ app-menu button {
 }
 
 /* Full width on its own line, 448px at most in the row (md).
-   Under 288px the field and the button don't fit side by side:
+   Under 18rem (288px) the field and the button don't fit side by side:
    the button goes under the field, full width */
 .shop-search {
-  @apply flex w-full gap-2 max-[288px]:flex-col md:max-w-md;
+  @apply flex w-full gap-2 max-2xs:flex-col md:max-w-md;
 
   /* min-w-0: a flex child won't shrink under its content width without it.
      flex-none in the column: flex-1 would squash the field's height */
   .app-input {
-    @apply min-w-0 flex-1 max-[288px]:flex-none;
+    @apply min-w-0 flex-1 max-2xs:flex-none;
   }
 }
 
