@@ -29,6 +29,9 @@
       <button appButton type="button" (click)="openFiltersDialog()">
         <app-icon name="filter_list" />
         {{ 'shop.filters' | transloco }}
+        @if (filterCount()) {
+          <span class="btn-count">{{ filterCount() }}</span>
+        }
       </button>
 
       <app-menu #sortMenu>
@@ -64,7 +67,32 @@
     </div>
   </div>
 
-  
+  @if (filterCount() || shopService.shopParams().search) {
+    <div class="active-filters">
+      @if (shopService.shopParams().search; as search) {
+        <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: search }" (click)="removeSearch()">
+          <span class="chip-name" dir="auto">“{{ search }}”</span>
+          <app-icon name="close" />
+        </button>
+      }
+      @for (type of shopService.shopParams().types; track type) {
+        <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: type }" (click)="removeType(type)">
+          <span class="chip-name" dir="auto">{{ type }}</span>
+          <app-icon name="close" />
+        </button>
+      }
+      @for (brand of shopService.shopParams().brands; track brand) {
+        <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: brand }" (click)="removeBrand(brand)">
+          <span class="chip-name" dir="auto">{{ brand }}</span>
+          <app-icon name="close" />
+        </button>
+      }
+      <button appButton="text" type="button" (click)="resetFilters()">
+        {{ 'shop.clearAll' | transloco }}
+      </button>
+    </div>
+  }
+
   <div class="shop-results">
     @if (shopService.error()) {
       <div class="shop-message" role="alert">

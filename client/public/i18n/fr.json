@@ -86,7 +86,9 @@
     "countOne": "1 produit",
     "results": "{{count}} résultats pour « {{q}} »",
     "resultsOne": "1 résultat pour « {{q}} »",
-    "loading": "Chargement des produits"
+    "loading": "Chargement des produits",
+    "removeFilter": "Retirer le filtre : {{name}}",
+    "clearAll": "Tout effacer"
   },
   "paginator": {
     "itemsPerPage": "Par page",

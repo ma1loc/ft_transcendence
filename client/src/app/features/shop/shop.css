@@ -82,6 +82,29 @@ app-menu button {
   @apply max-w-prose text-sm text-muted;
 }
 
+/* What is applied, above the products. Each chip removes one filter */
+.active-filters {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+/* Tinted, with an ×: not the home page's .chip, which is a link */
+.filter-chip {
+  --icon-size: 1rem;
+  @apply inline-flex h-8 max-w-full cursor-pointer items-center gap-1 rounded-full bg-primary/10 ps-3 pe-2
+  text-xs font-medium text-primary hover:bg-primary/20;
+}
+
+/* A long name ends with "…" instead of leaving the row */
+.chip-name {
+  @apply truncate ;
+}
+
+/* The number of applied filters, on the Filters button */
+.btn-count {
+  @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-on-primary;
+}
+
+
 /* The pages, under the products */
 .shop-pages {
   @apply border-t border-outline-variant pt-6;

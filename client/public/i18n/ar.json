@@ -86,7 +86,9 @@
     "countOne": "منتج واحد",
     "results": "{{count}} نتيجة لـ «{{q}}»",
     "resultsOne": "نتيجة واحدة لـ «{{q}}»",
-    "loading": "جارٍ تحميل المنتجات"
+    "loading": "جارٍ تحميل المنتجات",
+    "removeFilter": "إزالة التصفية: {{name}}",
+    "clearAll": "مسح الكل"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

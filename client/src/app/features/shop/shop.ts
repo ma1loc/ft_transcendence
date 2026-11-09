@@ -69,6 +69,12 @@ export class Shop implements OnInit {
     return one ? "shop.countOne" : "shop.count";
   });
 
+  // The number on the Filters button: the applied categories + brands
+  filterCount = computed(() => {
+    const params = this.shopService.shopParams();
+    return params.types.length + params.brands.length;
+  });
+
   // Nothing to show while the products load: grey cards instead
   showSkeleton = computed(() => this.shopService.loading() && this.shopService.productList().length === 0);
   skeletonCards = Array.from({ length: 12 }, (_, index) => index);
@@ -78,6 +84,21 @@ export class Shop implements OnInit {
     this.shopService.getProducts(this.shopService.shopParams());
     this.shopService.getBrands();
     this.shopService.getTypes();
+  }
+
+  // The × of a chip removes that one filter, at once
+  removeSearch() {
+    this.shopService.changeParams({ search: "" });
+  }
+
+  removeType(type: string) {
+    const types = this.shopService.shopParams().types.filter((item) => item !== type);
+    this.shopService.changeParams({ types });
+  }
+
+  removeBrand(brand: string) {
+    const brands = this.shopService.shopParams().brands.filter((item) => item !== brand);
+    this.shopService.changeParams({ brands });
   }
 
   resetFilters() {

@@ -86,7 +86,9 @@
     "countOne": "1 product",
     "results": "{{count}} results for “{{q}}”",
     "resultsOne": "1 result for “{{q}}”",
-    "loading": "Loading the products"
+    "loading": "Loading the products",
+    "removeFilter": "Remove filter: {{name}}",
+    "clearAll": "Clear all"
   },
   "paginator": {
     "itemsPerPage": "Per page",
