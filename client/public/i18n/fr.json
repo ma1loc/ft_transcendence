@@ -49,7 +49,6 @@
     "shop": "Boutique",
     "contact": "Contact",
     "login": "Connexion",
-    "BackTologin": "Retour à la connexion",
     "register": "S'inscrire",
     "cart": "Panier",
     "menu": "Menu",
@@ -105,7 +104,6 @@
     "loginWith": "Se connecter avec",
     "registerWith": "S'inscrire avec",
     "signIn": "Se connecter",
-    "registerNow": "S'inscrire maintenant",
     "createAccount": "Créer un nouveau compte",
     "firstNameInvalid": "Le prénom est invalide",
     "lastNameInvalid": "Le nom est invalide",
@@ -123,7 +121,10 @@
     "loginLead": "Bon retour sur SouqCraft.",
     "newHere": "Nouveau sur SouqCraft ?",
     "emailLabel": "E-mail",
-    "or": "ou"
+    "or": "ou",
+    "registerTitle": "Créez votre compte",
+    "registerLead": "Un seul compte pour tout acheter et tout vendre.",
+    "haveAccount": "Vous avez déjà un compte ?"
   },
   "userMenu": {
     "profile": "Mon profil",

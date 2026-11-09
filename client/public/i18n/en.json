@@ -49,7 +49,6 @@
     "shop": "Shop",
     "contact": "Contact",
     "login": "Log in",
-    "BackTologin": "Back to login",
     "register": "Register",
     "cart": "Shopping cart",
     "menu": "Menu",
@@ -105,7 +104,6 @@
     "loginWith": "Sign in with",
     "registerWith": "Sign up with",
     "signIn": "Sign in",
-    "registerNow": "Register now",
     "createAccount": "Create new account",
     "firstNameInvalid": "First name is invalid",
     "lastNameInvalid": "Last name is invalid",
@@ -123,7 +121,10 @@
     "loginLead": "Welcome back to SouqCraft.",
     "newHere": "New to SouqCraft?",
     "emailLabel": "Email",
-    "or": "or"
+    "or": "or",
+    "registerTitle": "Create your account",
+    "registerLead": "One account to buy and sell anything.",
+    "haveAccount": "Already have an account?"
   },
   "userMenu": {
     "profile": "My profile",

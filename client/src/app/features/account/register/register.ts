@@ -14,6 +14,8 @@ import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
 import { Alert } from "../../../shared/components/alert/alert";
 import { Separator } from "../../../shared/directives/separator";
+import { Icon } from "../../../shared/components/icon/icon";
+import { IconButton } from "../../../shared/components/icon-button/icon-button";
 
 @Component({
   imports: [
@@ -24,17 +26,20 @@ import { Separator } from "../../../shared/directives/separator";
     ReactiveFormsModule,
     InputField,
     Alert,
-    Separator
-],
+    Separator,
+    Icon,
+    IconButton,
+  ],
   selector: "app-register",
-  styleUrl: "./register.css",
+  styleUrls: ["../auth.css", "./register.css"],
   templateUrl: "./register.html",
 })
 export class RegisterComponent {
   account = inject(AccountService);
-  themeToggle = inject(ThemeToggleService);
   route = inject(Router);
   authError = signal<string | null>(null);
+
+  passwordVisibility = signal<boolean>(false);
 
   constructor() {
     this.registerForm.valueChanges.subscribe(() => {

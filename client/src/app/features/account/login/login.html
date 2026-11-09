@@ -1,17 +1,18 @@
-<div class="sign-in-card">
+<div class="auth-card">
   <header>
-    <h1 id="login">{{ "nav.login" | transloco }}</h1>
+    <h1 class="auth-title">{{ "nav.login" | transloco }}</h1>
     <p class="auth-lead">{{ "auth.loginLead" | transloco }}</p>
   </header>
 
-  <div class="loginWithOAuth">
-    <p class="OAuth">
-      <button appButton type="button" (click)="this.account.onGoogleSignIn()">
-        <img aria-hidden="true" alt="" src="icons/google_Logo.ico" />
-        {{ "auth.loginWith" | transloco }} Google
-      </button>
-    </p>
-  </div>
+  <button
+    class="o-auth"
+    appButton
+    type="button"
+    (click)="this.account.onGoogleSignIn()"
+  >
+    <img src="icons/google_favicon.svg" alt="" aria-hidden="true" />
+    {{ "auth.loginWith" | transloco }} Google
+  </button>
 
   <div class="auth-divider">
     <hr appSeparator />
@@ -25,7 +26,7 @@
   >
   }
 
-  <form [formGroup]="loginForm" class="login-form" (ngSubmit)="onSubmit()">
+  <form [formGroup]="loginForm" class="auth-form" (ngSubmit)="onSubmit()">
     <div class="form-field">
       <label for="email">{{ "auth.emailLabel" | transloco }}</label>
       <input
@@ -47,9 +48,9 @@
       <label for="password">{{ "auth.password" | transloco }}</label>
       <div class="password-input">
         <input
-          [type]="passwordVisibility() ? 'text' : 'password'"
-          id="password"
           appInput
+          id="password"
+          [type]="passwordVisibility() ? 'text' : 'password'"
           formControlName="password"
           attr.aria-label="{{ 'auth.password' | transloco }}"
           placeholder="{{ 'auth.password' | transloco }}"
@@ -65,12 +66,12 @@
             [name]="passwordVisibility() ? 'visibility_off': 'visibility'"
           ></app-icon>
         </button>
-	  </div>
-        @if (isPasswordInvalid) {
-        <span role="alert" class="error-hint"
-          >{{ "auth.passwordInvalid" | transloco }}</span
-        >
-        }
+      </div>
+      @if (isPasswordInvalid) {
+      <span role="alert" class="error-hint"
+        >{{ "auth.passwordInvalid" | transloco }}</span
+      >
+      }
     </div>
 
     <button appButton="filled" type="submit">

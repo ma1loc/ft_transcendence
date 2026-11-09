@@ -17,9 +17,19 @@ import { Icon } from "../../../shared/components/icon/icon";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
 
 @Component({
-  imports: [TranslocoPipe, ReactiveFormsModule, Button, InputField, Alert, Separator, Icon, IconButton, RouterLink],
+  imports: [
+    TranslocoPipe,
+    ReactiveFormsModule,
+    Button,
+    InputField,
+    Alert,
+    Separator,
+    Icon,
+    IconButton,
+    RouterLink,
+  ],
   selector: "app-login",
-  styleUrl: "./login.css",
+  styleUrl: "../auth.css",
   templateUrl: "./login.html",
 })
 export class LoginComponent {
@@ -87,8 +97,7 @@ export class LoginComponent {
         this.account.getUserInfo().subscribe({
           next: () => {
             const returnUrl =
-              this.activatedRoute.snapshot.queryParams["returnUrl"] ??
-              "/shop";
+              this.activatedRoute.snapshot.queryParams["returnUrl"] ?? "/shop";
             this.route.navigateByUrl(returnUrl);
             this.toastService.exposeToastEvent(
               this.translocoService.translate("auth.loginSuccess"),

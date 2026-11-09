@@ -1,0 +1,67 @@
+@reference "#styles";
+
+/* User Authentication Style */
+.auth-card {
+  @apply my-10 max-w-md h-auto flex flex-col mx-auto
+  shadow-lg p-8 gap-6;
+
+  @variant sm {
+    @apply border rounded-lg border-outline-variant bg-surface-container;
+  }
+}
+
+.auth-divider {
+  @apply flex items-center gap-3 text-sm text-muted;
+}
+
+.auth-switch {
+  @apply mx-auto;
+}
+
+.auth-switch span {
+  @apply text-muted;
+}
+
+.auth-switch a {
+  @apply text-primary font-medium;
+}
+
+header {
+  @apply text-center;
+}
+
+.o-auth {
+  @apply w-full;
+}
+
+.o-auth img {
+  @apply h-5 w-5 rounded-full inline mx-2;
+}
+
+.password-input {
+  @apply flex items-center relative;
+}
+
+.password-input button {
+  @apply absolute end-2;
+}
+
+.password-input input {
+  @apply pe-12;
+}
+
+.auth-lead {
+  @apply text-muted;
+}
+
+.form-field {
+  @apply flex flex-col gap-1.5;
+}
+
+.auth-title {
+  @apply text-2xl font-bold;
+}
+
+.auth-form {
+  @apply flex flex-col gap-4;
+}
