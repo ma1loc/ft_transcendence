@@ -1,0 +1,25 @@
+@reference "#styles";
+
+:host {
+  --icon-size: 1.125rem;
+  @apply flex items-center gap-3 px-4 py-3 text-sm  rounded-md border-s-4;
+}
+
+:host(.error) {
+  @apply bg-error/10 border-error;
+}
+
+:host(.success) {
+  @apply bg-success/10 border-success;
+}
+
+:host(.error) app-icon {
+  @apply text-error;
+}
+:host(.success) app-icon {
+  @apply text-success;
+}
+
+.alert-text {
+  @apply min-w-0 wrap-break-word;
+}

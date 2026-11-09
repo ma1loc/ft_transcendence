@@ -32,7 +32,3 @@ hr {
 .separator {
   @apply my-[0.125rem] w-[50%] border-current opacity-40;
 }
-
-.registerErrorBanner {
-  @apply bg-error/40 p-4 rounded-r-md border-l-4 border-error wrap-break-word;
-}

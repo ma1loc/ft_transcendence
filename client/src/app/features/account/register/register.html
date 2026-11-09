@@ -70,10 +70,9 @@
     <span role="alert" class="error-hint"
       >{{ "auth.passwordInvalid" | transloco }}</span
     >
+
     } @if (authError()) {
-    <div role="alert" class="registerErrorBanner">
-      {{ authError() | transloco }}
-    </div>
+    <app-alert type="error">{{ authError() | transloco }}</app-alert>
     }
 
     <button appButton type="submit">

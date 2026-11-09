@@ -12,6 +12,7 @@ import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
+import { Alert } from "../../../shared/components/alert/alert";
 
 @Component({
   imports: [
@@ -21,7 +22,8 @@ import { InputField } from "../../../shared/directives/input";
     FormsModule,
     ReactiveFormsModule,
     InputField,
-  ],
+    Alert
+],
   selector: "app-register",
   styleUrl: "./register.css",
   templateUrl: "./register.html",

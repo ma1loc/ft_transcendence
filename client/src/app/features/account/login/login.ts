@@ -12,9 +12,10 @@ import {
 } from "@angular/forms";
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
+import { Alert } from "../../../shared/components/alert/alert";
 
 @Component({
-  imports: [TranslocoPipe, RouterLink, ReactiveFormsModule, Button, InputField],
+  imports: [TranslocoPipe, RouterLink, ReactiveFormsModule, Button, InputField, Alert],
   selector: "app-login",
   styleUrl: "./login.css",
   templateUrl: "./login.html",
