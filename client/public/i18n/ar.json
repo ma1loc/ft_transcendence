@@ -88,7 +88,8 @@
     "resultsOne": "نتيجة واحدة لـ «{{q}}»",
     "loading": "جارٍ تحميل المنتجات",
     "removeFilter": "إزالة التصفية: {{name}}",
-    "clearAll": "مسح الكل"
+    "clearAll": "مسح الكل",
+    "showProducts": "عرض المنتجات"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

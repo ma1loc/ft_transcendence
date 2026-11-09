@@ -1,26 +1,48 @@
-<div class="filter-dialog">
-  <h3>{{ 'shop.filters' | transloco }}</h3>
-  <hr class="separator" />
-  <section>
-    <div class="brands">
-      <h4>{{ 'shop.brand' | transloco }}</h4>
-      <app-multi-list [(ngModel)]="selectedBrands">
-        @for (brand of shopService.brands(); track brand) {
-        <app-multi-option [value]="brand"><span dir="auto">{{ brand }}</span></app-multi-option>
+<div class="dialog-card filter-dialog" role="dialog" aria-modal="true" aria-labelledby="filter-dialog-title">
+  <div class="filter-dialog-head">
+    <div class="filter-dialog-heading">
+      <h2 class="dialog-title filter-dialog-title" id="filter-dialog-title">{{ "shop.filters" | transloco }}</h2>
+      <p class="filter-dialog-count" aria-live="polite">
+        @if (count() === null) {
+          —
+        } @else {
+          {{ (count() === 1 ? "shop.countOne" : "shop.count") | transloco: { count: count() } }}
         }
-      </app-multi-list>
+      </p>
     </div>
-    <hr class="separator" />
-    <div class="types">
-      <h4>{{ 'shop.category' | transloco }}</h4>
-      <app-multi-list [(ngModel)]="selectedTypes">
-        @for (type of shopService.types(); track type) {
-        <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>
-        }
-      </app-multi-list>
+    <button appIconButton type="button" [attr.aria-label]="'nav.close' | transloco" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <div class="filter-dialog-body">
+    <div class="filter-groups">
+      <fieldset class="filter-group">
+        <legend class="group-title">{{ "shop.category" | transloco }}</legend>
+        <app-multi-list [(ngModel)]="selectedTypes">
+          @for (type of shopService.types(); track type) {
+            <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>
+          }
+        </app-multi-list>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="group-title">{{ "shop.brand" | transloco }}</legend>
+        <app-multi-list [(ngModel)]="selectedBrands">
+          @for (brand of brands(); track brand) {
+            <app-multi-option [value]="brand"><span dir="auto">{{ brand }}</span></app-multi-option>
+          }
+        </app-multi-list>
+      </fieldset>
     </div>
-  </section>
-  <button appButton="filled" (click)="applyFilter()">
-    {{ 'shop.applyFilter' | transloco }}
-  </button>
+  </div>
+
+  <div class="filter-dialog-actions">
+    <button appButton type="button" class="clear-all" (click)="clearAll()">
+      <span class="action-label">{{ "shop.clearAll" | transloco }}</span>
+    </button>
+    <button appButton="filled" type="button" class="show-products" (click)="apply()">
+      <span class="action-label">{{ "shop.showProducts" | transloco }}</span>
+    </button>
+  </div>
 </div>

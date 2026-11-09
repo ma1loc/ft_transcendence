@@ -88,7 +88,8 @@
     "resultsOne": "1 result for “{{q}}”",
     "loading": "Loading the products",
     "removeFilter": "Remove filter: {{name}}",
-    "clearAll": "Clear all"
+    "clearAll": "Clear all",
+    "showProducts": "Show products"
   },
   "paginator": {
     "itemsPerPage": "Per page",
