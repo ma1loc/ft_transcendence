@@ -26,6 +26,11 @@
   @apply text-sm text-muted tabular-nums line-clamp-2;
 }
 
+/* The search for the lists, under the head. It stays when the body scrolls */
+.filter-dialog-search {
+  @apply border-b border-outline-variant px-4 py-3;
+}
+
 /* The one scroll of the dialog.
    min-h-0: a flex child won't shrink under its content height without it */
 .filter-dialog-body {
@@ -44,6 +49,11 @@
 
 .group-title {
   @apply mb-2 text-sm font-bold;
+}
+
+/* The search found nothing: say it where the rows were */
+.filter-no-match {
+  @apply px-3 py-6 text-center text-sm text-muted wrap-anywhere;
 }
 
 /* Clear all on the start side, "Show products" fills the rest.

@@ -15,26 +15,45 @@
     </button>
   </div>
 
+  <div class="filter-dialog-search">
+    <input
+      appInput
+      type="search"
+      dir="auto"
+      [placeholder]="'shop.findFilter' | transloco"
+      [attr.aria-label]="'shop.findFilter' | transloco"
+      [(ngModel)]="filterQuery"
+    />
+  </div>
+
   <div class="filter-dialog-body">
     <div class="filter-groups">
-      <fieldset class="filter-group">
-        <legend class="group-title">{{ "shop.category" | transloco }}</legend>
-        <app-multi-list [(ngModel)]="selectedTypes">
-          @for (type of shopService.types(); track type) {
-            <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>
-          }
-        </app-multi-list>
-      </fieldset>
+      @if (visibleTypes().length) {
+        <fieldset class="filter-group">
+          <legend class="group-title">{{ "shop.category" | transloco }}</legend>
+          <app-multi-list [(ngModel)]="selectedTypes">
+            @for (type of visibleTypes(); track type) {
+              <app-multi-option [value]="type"><span dir="auto">{{ type }}</span></app-multi-option>
+            }
+          </app-multi-list>
+        </fieldset>
+      }
 
-      <fieldset class="filter-group">
-        <legend class="group-title">{{ "shop.brand" | transloco }}</legend>
-        <app-multi-list [(ngModel)]="selectedBrands">
-          @for (brand of brands(); track brand) {
-            <app-multi-option [value]="brand"><span dir="auto">{{ brand }}</span></app-multi-option>
-          }
-        </app-multi-list>
-      </fieldset>
+      @if (visibleBrands().length) {
+        <fieldset class="filter-group">
+          <legend class="group-title">{{ "shop.brand" | transloco }}</legend>
+          <app-multi-list [(ngModel)]="selectedBrands">
+            @for (brand of visibleBrands(); track brand) {
+              <app-multi-option [value]="brand"><span dir="auto">{{ brand }}</span></app-multi-option>
+            }
+          </app-multi-list>
+        </fieldset>
+      }
     </div>
+
+    @if (noMatch()) {
+      <p class="filter-no-match">{{ "shop.noFilterMatch" | transloco: { q: filterQuery().trim() } }}</p>
+    }
   </div>
 
   <div class="filter-dialog-actions">

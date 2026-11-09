@@ -10,9 +10,10 @@ import { IconButton } from "../../../shared/components/icon-button/icon-button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { MultiList } from "../../../shared/components/lists/multi-list/multi-list";
 import { MultiOption } from "../../../shared/components/lists/multi-list/multi-option";
+import { InputField } from "../../../shared/directives/input";
 
 @Component({
-  imports: [FormsModule, TranslocoPipe, Button, IconButton, Icon, MultiList, MultiOption],
+  imports: [FormsModule, TranslocoPipe, Button, IconButton, Icon, MultiList, MultiOption, InputField],
   selector: "app-filter-dialog",
   styleUrl: "./filter-dialog.css",
   templateUrl: "./filter-dialog.html",
@@ -28,6 +29,18 @@ export class FilterDialog {
 
   // Every brand, A to Z: the API sends them in no order
   brands = computed(() => [...this.shopService.brands()].sort((a, b) => a.localeCompare(b)));
+
+  // The search for the lists. Empty each time the dialog opens
+  filterQuery = signal("");
+
+  // The rows that match the search, in each group. All rows when it is empty
+  visibleTypes = computed(() => this.matching(this.shopService.types()));
+  visibleBrands = computed(() => this.matching(this.brands()));
+
+  // A search that finds no row in either group: the dialog says so
+  noMatch = computed(
+    () => this.filterQuery().trim() !== "" && !this.visibleTypes().length && !this.visibleBrands().length,
+  );
 
   // How many products the ticks find. At the start the ticks are the shop's
   // filters, so it is the shop's count. null = unknown: the shop is still
@@ -54,6 +67,12 @@ export class FilterDialog {
         takeUntilDestroyed(),
       )
       .subscribe((count) => this.count.set(count));
+  }
+
+  // The names that contain the search, big or small letters alike
+  private matching(names: string[]) {
+    const query = this.filterQuery().trim().toLocaleLowerCase();
+    return names.filter((name) => name.toLocaleLowerCase().includes(query));
   }
 
   // Unticks everything in the dialog. The shop changes only with "Show products"

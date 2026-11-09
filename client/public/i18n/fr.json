@@ -68,7 +68,6 @@
     "sort": "Trier",
     "brand": "Marque",
     "category": "Catégorie",
-    "applyFilter": "Appliquer les filtres",
     "sortOptions": {
       "alphabetical": "Nom : A à Z",
       "priceAsc": "Prix : croissant",
@@ -89,7 +88,9 @@
     "loading": "Chargement des produits",
     "removeFilter": "Retirer le filtre : {{name}}",
     "clearAll": "Tout effacer",
-    "showProducts": "Afficher les produits"
+    "showProducts": "Afficher les produits",
+    "findFilter": "Trouver une catégorie ou une marque",
+    "noFilterMatch": "Aucune catégorie ni marque ne correspond à « {{q}} »"
   },
   "paginator": {
     "itemsPerPage": "Par page",

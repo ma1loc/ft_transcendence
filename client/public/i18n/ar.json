@@ -68,7 +68,6 @@
     "sort": "ترتيب",
     "brand": "العلامة التجارية",
     "category": "الفئة",
-    "applyFilter": "تطبيق التصفية",
     "sortOptions": {
       "alphabetical": "الاسم: من أ إلى ي",
       "priceAsc": "السعر: من الأقل إلى الأعلى",
@@ -89,7 +88,9 @@
     "loading": "جارٍ تحميل المنتجات",
     "removeFilter": "إزالة التصفية: {{name}}",
     "clearAll": "مسح الكل",
-    "showProducts": "عرض المنتجات"
+    "showProducts": "عرض المنتجات",
+    "findFilter": "ابحث عن فئة أو علامة تجارية",
+    "noFilterMatch": "لا توجد فئة أو علامة تجارية تطابق «{{q}}»"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

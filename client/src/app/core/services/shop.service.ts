@@ -69,7 +69,6 @@ export class ShopService {
       .get<Pagination<Product>>(this.baseUrl + "products", { params })
       .subscribe({
         next: (response) => {
-          console.log(response.data, "hello");
           this.productList.set(response.data);
           this.productsCount.set(response.count);
           this.loading.set(false);

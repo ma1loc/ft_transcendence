@@ -68,7 +68,6 @@
     "sort": "Sort",
     "brand": "Brand",
     "category": "Category",
-    "applyFilter": "Apply filters",
     "sortOptions": {
       "alphabetical": "Name: A to Z",
       "priceAsc": "Price: low to high",
@@ -89,7 +88,9 @@
     "loading": "Loading the products",
     "removeFilter": "Remove filter: {{name}}",
     "clearAll": "Clear all",
-    "showProducts": "Show products"
+    "showProducts": "Show products",
+    "findFilter": "Find a category or brand",
+    "noFilterMatch": "No category or brand matches “{{q}}”"
   },
   "paginator": {
     "itemsPerPage": "Per page",
