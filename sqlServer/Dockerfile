@@ -16,7 +16,7 @@ RUN apt-get update \
     && ln -snf /usr/share/zoneinfo/Africa/Casablanca /etc/localtime \
     && echo Africa/Casablanca > /etc/timezone
 
-COPY backup.sh backup-entrypoint.sh restore.sh /usr/local/bin/
+COPY scripts/backup.sh scripts/backup-entrypoint.sh scripts/restore.sh /usr/local/bin/
 
 RUN chmod 755 /usr/local/bin/backup.sh /usr/local/bin/backup-entrypoint.sh /usr/local/bin/restore.sh
 
@@ -24,7 +24,7 @@ ENTRYPOINT ["/usr/local/bin/backup-entrypoint.sh"]
 
 FROM base AS server
 
-COPY init.sh /usr/local/bin/init.sh
+COPY sqlServer/init.sh /usr/local/bin/init.sh
 RUN chmod 755 /usr/local/bin/init.sh
 
 USER mssql

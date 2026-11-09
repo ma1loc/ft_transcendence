@@ -2,8 +2,8 @@ services:
 
   mssql:
     build:
-      context: ./sqlServer
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: sqlServer/Dockerfile
       target: server
 
     container_name: mssql
@@ -43,8 +43,8 @@ services:
 
   backup:
     build:
-      context: ./sqlServer
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: sqlServer/Dockerfile
       target: backup
 
     env_file:

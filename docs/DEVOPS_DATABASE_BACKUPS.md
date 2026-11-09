@@ -9,7 +9,8 @@ time**, with backups kept for **7 days**.
 1. The `mssql` service runs SQL Server and keeps application data in the
    existing `mssql-data` volume.
 2. The `backup` service runs cron, a program that starts commands on a schedule.
-3. At the configured time, cron runs `sqlServer/backup.sh` inside that container.
+3. At the configured time, cron runs `scripts/backup.sh`, installed at
+   `/usr/local/bin/backup.sh` inside that container.
 4. The script connects to SQL Server and sends a native `BACKUP DATABASE`
    command. SQL Server writes a new timestamped `.bak` file.
 5. After success, the script deletes expired backups for that database.
@@ -29,9 +30,9 @@ do not change its connection settings, recovery model, tables, or data.
 | `.env.example` | Provides the default schedule and retention settings alongside the existing database settings. |
 | `docker-compose.yml` | Adds the `backup` service, shares the backup volume, and passes `.env` and the password secret to the container. |
 | `sqlServer/Dockerfile` | Defines the shared `base`, scheduled `backup`, and SQL Server `server` build targets. |
-| `sqlServer/backup-entrypoint.sh` | Creates the cron configuration from environment variables, then starts cron. |
-| `sqlServer/backup.sh` | Reads the password secret, creates the SQL backup, and removes expired backups. |
-| `sqlServer/restore.sh` | Finds, verifies, and restores the newest full backup for the configured database. |
+| `scripts/backup-entrypoint.sh` | Creates the cron configuration from environment variables, then starts cron. |
+| `scripts/backup.sh` | Reads the password secret, creates the SQL backup, and removes expired backups. |
+| `scripts/restore.sh` | Finds, verifies, and restores the newest full backup for the configured database. |
 | `scripts/disaster-backup.sh` | Creates and exports a fresh SQL backup, then packages it with settings, secrets, and source revision. |
 | `scripts/disaster-restore.sh` | Validates and extracts an archive, restores settings, secrets, and the database, then starts the application. |
 | `Makefile` | Creates the backup volume during startup and provides backup, restore, and log commands. |
@@ -84,9 +85,12 @@ The Dockerfile has three targets:
 
 - `base` prepares the backup directory with owner `mssql`, group `root`, and
   permissions `770`, allowing SQL Server to write there.
-- `backup` installs cron and timezone data, and includes the two backup scripts.
+- `backup` installs cron and timezone data, and includes the backup, scheduler,
+  and restore scripts from `scripts/`.
 - `server` starts SQL Server through the existing `init.sh` as the `mssql` user.
 
+Both services build from the project root using `sqlServer/Dockerfile`, so
+the image can copy scripts from `scripts/` and `sqlServer/init.sh`.
 Compose selects `server` for `mssql` and `backup` for the scheduler. The
 scheduler starts after SQL Server is healthy and uses `restart: unless-stopped`.
 
