@@ -11,3 +11,6 @@ export class ShopParams {
 
 // 12, 24 and 48 fill the rows of 2, 3 and 4 columns
 export const PAGE_SIZES = [12, 24, 48];
+
+// The orders the API knows (ProductSpecification.cs)
+export const SORTS = ["name", "priceAsc", "priceDesc"];

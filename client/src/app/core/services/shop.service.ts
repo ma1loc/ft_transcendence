@@ -3,7 +3,9 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
-import { ShopParams } from '../../shared/models/shopParams';
+import { Router } from "@angular/router";
+import { ShopParams } from "../../shared/models/shop-params";
+import { toQueryParams } from "../../shared/utils/shop-query-params";
 import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 
@@ -16,12 +18,14 @@ const HOME_PAGE_SIZE = 50;
 export class ShopService {
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = environment.ApiUrl;
+  private router = inject(Router);
   productList = signal<Product[]>([]);
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
   productsCount = signal(0);
 
-  // What the shop shows. Change it only with changeParams()
+  // What the shop shows, read from the address by the shop page.
+  // Change it only with changeParams()
   shopParams = signal(new ShopParams());
   homeProducts = signal<Product[]>([]);
 
@@ -69,6 +73,19 @@ export class ShopService {
       .get<Pagination<Product>>(this.baseUrl + "products", { params })
       .subscribe({
         next: (response) => {
+          // A page past the end (an old link, fewer products now): the last page.
+          // replaceUrl: Back does not come back to the wrong page
+          const lastPage = Math.max(0, Math.ceil(response.count / shopParams.pageSize) - 1);
+          if (shopParams.pageIndex > lastPage) {
+            // Only if the user is still on the shop: a late answer must not
+            // pull them back from another page
+            if (this.router.url.split("?")[0] === "/shop") {
+              const queryParams = toQueryParams({ ...shopParams, pageIndex: lastPage });
+              this.router.navigate(["/shop"], { queryParams, replaceUrl: true });
+            }
+            return;
+          }
+
           this.productList.set(response.data);
           this.productsCount.set(response.count);
           this.loading.set(false);
@@ -96,11 +113,11 @@ export class ShopService {
     return { ...this.shopParams(), pageIndex: 0, ...change };
   }
 
-  // The one way to change the search, filters, sort or page
+  // The one way to change the search, filters, sort or page. It writes the
+  // address; the shop page reads it back and loads (Back and reload work too)
   changeParams(change: Partial<ShopParams>) {
-    const next = this.withChange(change);
-    this.shopParams.set(next);
-    this.getProducts(next);
+    const queryParams = toQueryParams(this.withChange(change));
+    this.router.navigate(["/shop"], { queryParams });
   }
   
   getBrands() {

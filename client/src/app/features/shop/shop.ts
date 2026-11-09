@@ -13,7 +13,10 @@ import { Paginator } from '../../shared/components/paginator/paginator';
 import { InputField } from '../../shared/directives/input';
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
-import { PAGE_SIZES } from '../../shared/models/shopParams';
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PAGE_SIZES } from '../../shared/models/shop-params';
+import { fromQueryParams } from '../../shared/utils/shop-query-params';
 
 @Component({
   imports: [
@@ -35,6 +38,7 @@ import { PAGE_SIZES } from '../../shared/models/shopParams';
 })
 export class Shop implements OnInit {
   private dialogService = inject(DialogHostService);
+  private route = inject(ActivatedRoute);
   sortOptions = [
     { name: 'shop.sortOptions.alphabetical', value: 'name' },
     { name: 'shop.sortOptions.priceAsc', value: 'priceAsc' },
@@ -79,9 +83,17 @@ export class Shop implements OnInit {
   showSkeleton = computed(() => this.shopService.loading() && this.shopService.productList().length === 0);
   skeletonCards = Array.from({ length: 12 }, (_, index) => index);
 
+  constructor() {
+    // The address is the state. Each new address (a filter, a page, Back,
+    // a shared link) gives new params, and the page loads them
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((query) => {
+      const params = fromQueryParams(query);
+      this.shopService.shopParams.set(params);
+      this.shopService.getProducts(params);
+    });
+  }
 
   ngOnInit(): void {
-    this.shopService.getProducts(this.shopService.shopParams());
     this.shopService.getBrands();
     this.shopService.getTypes();
   }
