@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+test "$BACKUP_RETENTION_DAYS" -gt 0
+SQLCMDPASSWORD=$(cat "$DB_SA_PASSWORD_FILE")
+export SQLCMDPASSWORD
+backup="/var/opt/mssql/backup/${DB_NAME}_$(date +%Y%m%d_%H%M%S_%N).bak"
+
+/opt/mssql-tools18/bin/sqlcmd -S "$DB_SERVER" -U "$DB_USER" -C -b -Q \
+    "BACKUP DATABASE [$DB_NAME] TO DISK = N'$backup' WITH COPY_ONLY, CHECKSUM;"
+
+echo "Backup saved: $backup"
+find /var/opt/mssql/backup -maxdepth 1 -type f -name "${DB_NAME}_*.bak" ! -newermt "$BACKUP_RETENTION_DAYS days ago" -print -delete
