@@ -31,8 +31,8 @@
   --color-info: #1d4ed8;
   --color-warning: #a15c01;
 
-    /* Two breakpoints under sm (40rem), for the smallest phones:
-     max-2xs: under 18rem, max-xs: under 20rem */
+  /* Two breakpoints under sm (40rem), for the smallest phones:
+   max-2xs: under 18rem, max-xs: under 20rem */
   --breakpoint-2xs: 18rem;
   --breakpoint-xs: 20rem;
 }

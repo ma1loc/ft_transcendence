@@ -4,7 +4,7 @@ import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { ShopParams } from '../../shared/models/shopParams';
-import { Subscription, switchMap, of } from "rxjs";
+import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
@@ -32,33 +32,38 @@ export class ShopService {
   error = signal(false);
   private productsRequest?: Subscription;
 
-  getProducts(shopParams: ShopParams) {
+  // The query params the API reads. Its pageIndex starts at 1
+  private toHttpParams(shopParams: ShopParams) {
     let params = new HttpParams();
+
+    if (shopParams.types.length) {
+      params = params.append("types", shopParams.types.join(","));
+    }
+
+    if (shopParams.brands.length) {
+      params = params.append("brands", shopParams.brands.join(","));
+    }
+
+    if (shopParams.sort) {
+      params = params.append("sort", shopParams.sort);
+    }
+
+    if (shopParams.search) {
+      params = params.append("search", shopParams.search);
+    }
+
+    params = params.append("pageSize", shopParams.pageSize);
+    params = params.append("pageIndex", shopParams.pageIndex + 1);
+    return params;
+  }
+
+  getProducts(shopParams: ShopParams) {
+    const params = this.toHttpParams(shopParams);
 
     // A new request stops the one before, so an old answer can't arrive last
     this.productsRequest?.unsubscribe();
     this.loading.set(true);
     this.error.set(false);
-
-    if (shopParams.types?.length) {
-      params = params.append("types", shopParams.types.join(','));
-    }
-
-    if (shopParams.brands?.length) {
-      params = params.append('brands', shopParams.brands.join(','))
-    }
-
-    if(shopParams.sort) {
-      params = params.append('sort', shopParams.sort);
-    }
-
-    if (shopParams.search) {
-      params = params.append('search', shopParams.search);
-    }
-
-    params = params.append('pageSize', shopParams.pageSize);
-    params = params.append('pageIndex', shopParams.pageIndex + 1);
-
 
     this.productsRequest = this.http
       .get<Pagination<Product>>(this.baseUrl + "products", { params })
@@ -74,6 +79,15 @@ export class ShopService {
           this.error.set(true);
         },
       });
+  }
+
+  // How many products these params find, without loading them: one page of
+  // 1 product, and only the count is read
+  countProducts(shopParams: ShopParams) {
+    const params = this.toHttpParams({ ...shopParams, pageIndex: 0, pageSize: 1 });
+    return this.http
+      .get<Pagination<Product>>(this.baseUrl + "products", { params })
+      .pipe(map((response) => response.count));
   }
 
   // The current params with some values changed. A new search, filter, sort or

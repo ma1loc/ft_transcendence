@@ -36,7 +36,6 @@ app-menu button {
   @apply grid grid-cols-(--product-columns) gap-6;
 }
 
-
 /* A new page loads: the old cards stay, lighter, until it comes */
 .shop-grid[aria-busy="true"] app-product-item {
   @apply opacity-60;
@@ -74,8 +73,9 @@ app-menu button {
   }
 }
 
+/* wrap-anywhere: a long search with no spaces breaks, even in this centered box */
 .message-title {
-  @apply text-xl font-bold text-balance;
+  @apply text-xl font-bold text-balance wrap-anywhere;
 }
 
 .message-lead {
@@ -96,14 +96,13 @@ app-menu button {
 
 /* A long name ends with "…" instead of leaving the row */
 .chip-name {
-  @apply truncate ;
+  @apply truncate;
 }
 
 /* The number of applied filters, on the Filters button */
 .btn-count {
   @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-on-primary;
 }
-
 
 /* The pages, under the products */
 .shop-pages {
@@ -123,9 +122,10 @@ app-menu button {
   @apply text-3xl font-bold tracking-tight;
 }
 
-/* min-h-5: one line high even while empty, so nothing moves when the count comes */
+/* min-h-5: one line high even while empty, so nothing moves when the count comes.
+   wrap-break-word: a long search with no spaces breaks instead of making the page wider */
 .shop-count {
-  @apply min-h-5 text-sm text-muted;
+  @apply min-h-5 text-sm text-muted wrap-break-word;
 }
 
 /* Full width on its own line, 448px at most in the row (md).
