@@ -119,7 +119,11 @@
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
-    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer."
+    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer.",
+    "loginLead": "Bon retour sur SouqCraft.",
+    "newHere": "Nouveau sur SouqCraft ?",
+    "emailLabel": "E-mail",
+    "or": "ou"
   },
   "userMenu": {
     "profile": "Mon profil",

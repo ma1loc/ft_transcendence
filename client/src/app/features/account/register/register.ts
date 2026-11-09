@@ -13,6 +13,7 @@ import { ThemeToggleService } from "../../../core/services/theme-toggle.service"
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
 import { Alert } from "../../../shared/components/alert/alert";
+import { Separator } from "../../../shared/directives/separator";
 
 @Component({
   imports: [
@@ -22,7 +23,8 @@ import { Alert } from "../../../shared/components/alert/alert";
     FormsModule,
     ReactiveFormsModule,
     InputField,
-    Alert
+    Alert,
+    Separator
 ],
   selector: "app-register",
   styleUrl: "./register.css",

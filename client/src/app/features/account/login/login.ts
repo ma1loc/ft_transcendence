@@ -1,6 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
@@ -13,9 +12,12 @@ import {
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
 import { Alert } from "../../../shared/components/alert/alert";
+import { Separator } from "../../../shared/directives/separator";
+import { Icon } from "../../../shared/components/icon/icon";
+import { IconButton } from "../../../shared/components/icon-button/icon-button";
 
 @Component({
-  imports: [TranslocoPipe, RouterLink, ReactiveFormsModule, Button, InputField, Alert],
+  imports: [TranslocoPipe, ReactiveFormsModule, Button, InputField, Alert, Separator, Icon, IconButton, RouterLink],
   selector: "app-login",
   styleUrl: "./login.css",
   templateUrl: "./login.html",
@@ -29,9 +31,8 @@ export class LoginComponent {
   private translocoService = inject(TranslocoService);
   private activatedRoute = inject(ActivatedRoute);
 
-  /*
-	FormGroup: grouping form key:value inputs as (Controller)
-  */
+  passwordVisibility = signal<boolean>(false);
+
   constructor() {
     if (history.state.registered) this.registered.set(true);
 

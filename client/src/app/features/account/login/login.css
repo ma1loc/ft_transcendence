@@ -1,16 +1,25 @@
 @reference "#styles";
 
-.signInContainer {
-  @apply my-10 max-w-96 h-auto flex flex-col gap-8 mx-auto
-  shadow-lg rounded-lg p-4 border border-outline-variant;
+.sign-in-card {
+  @apply my-10 max-w-md h-auto flex flex-col mx-auto
+  shadow-lg p-8 gap-6;
+
+  @variant sm {
+    @apply border rounded-lg border-outline-variant bg-surface-container;
+  }
 }
+
+header {
+  @apply text-center;
+}
+
 
 #login {
   @apply flex text-2xl font-bold w-fit mx-auto;
 }
 
 .loginWithOAuth {
-  @apply flex flex-col w-full gap-2;
+  @apply flex flex-col w-full;
 }
 
 .OAuth button {
@@ -21,14 +30,42 @@
   @apply h-5 w-5 rounded-full inline mx-2;
 }
 
-.loginForm {
-  @apply flex w-full flex-col gap-3;
+.login-form {
+  @apply flex w-full flex-col gap-4;
 }
 
-hr {
+.password-input {
+  @apply flex items-center relative;
+}
+
+.password-input button {
+  @apply absolute end-2;
+}
+
+.password-input input {
+  @apply pe-12;
+}
+
+.auth-switch {
   @apply mx-auto;
 }
 
-.separator {
-  @apply my-[0.125rem] w-[50%] border-current opacity-40;
+.auth-lead {
+  @apply text-muted;
+}
+
+.auth-switch span {
+  @apply text-muted;
+}
+
+.auth-switch a {
+  @apply text-primary font-medium;
+}
+
+.auth-divider {
+  @apply flex items-center gap-3 text-sm text-muted;
+}
+
+.form-field {
+  @apply flex flex-col gap-1.5;
 }

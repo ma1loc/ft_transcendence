@@ -13,10 +13,6 @@ section {
   }
 }
 
-.separator {
-    @apply border-outline-variant;
-}
-
 button {
     @apply self-end;
 }

@@ -28,7 +28,3 @@
 hr {
   @apply mx-auto;
 }
-
-.separator {
-  @apply my-[0.125rem] w-[50%] border-current opacity-40;
-}
