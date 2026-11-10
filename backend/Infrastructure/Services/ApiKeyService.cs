@@ -50,28 +50,23 @@ public class ApiKeyService : IApiKeyService
     public async Task<bool> UpdateLastUsedAsync(int id)
     {
         var nowTicks = DateTime.UtcNow.Ticks;
-        var shouldWrite = false;
 
-        var recordedTicks = LastUsedCache.AddOrUpdate(
-            id,
-            _ =>
+        while (true)
+        {
+            if (!LastUsedCache.TryGetValue(id, out var previousTicks))
             {
-                shouldWrite = true;
-                return nowTicks;
-            },
-            (_, previousTicks) =>
-            {
-                if (nowTicks - previousTicks >= ThrottleWindow.Ticks)
-                {
-                    shouldWrite = true;
-                    return nowTicks;
-                }
+                if (LastUsedCache.TryAdd(id, nowTicks))
+                    break;
 
-                return previousTicks;
-            });
+                continue;
+            }
 
-        if (!shouldWrite || recordedTicks != nowTicks)
-            return false;
+            if (nowTicks - previousTicks < ThrottleWindow.Ticks)
+                return false;
+
+            if (LastUsedCache.TryUpdate(id, nowTicks, previousTicks))
+                break;
+        }
 
         if (Interlocked.Increment(ref _callsSinceCleanup) % 1024 == 0)
         {
