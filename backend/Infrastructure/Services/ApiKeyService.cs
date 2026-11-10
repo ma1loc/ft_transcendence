@@ -78,7 +78,7 @@ public class ApiKeyService : IApiKeyService
             foreach (var entry in LastUsedCache)
             {
                 if (entry.Value < cutoff)
-                    LastUsedCache.TryRemove(new KeyValuePair<int, long>(entry.Key, entry.Value));
+                    ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(entry.Key, entry.Value));
             }
         }
 
@@ -91,7 +91,7 @@ public class ApiKeyService : IApiKeyService
                     setters.SetProperty(key => key.LastUsedAt, timestamp));
 
             if (rows == 0)
-                LastUsedCache.TryRemove(new KeyValuePair<int, long>(id, nowTicks));
+                ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(id, nowTicks));
 
             return rows > 0;
         }
