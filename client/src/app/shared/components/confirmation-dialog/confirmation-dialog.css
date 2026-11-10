@@ -15,6 +15,10 @@
 .confirmation-dialog-icon {
   @apply text-primary size-10 bg-primary/10 rounded-lg
   flex justify-center items-center shrink-0;
+
+  &.danger {
+    @apply text-error bg-error/10;
+  }
 }
 
 .confirmation-dialog-text {
