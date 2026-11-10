@@ -2,11 +2,9 @@ using Core.Specifications;
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers;
 
-[Authorize(AuthenticationSchemes = "ApiKey")]
 public class ProductsController(
     IGenericRepository<Product> repo) : BaseApiController
 {

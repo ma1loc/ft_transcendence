@@ -75,8 +75,6 @@ services:
 
     secrets:
       - db_sa_password
-    # volumes:
-    #   - ./backend:/src
 
     entrypoint: ["/bin/sh", "-ec"]
     command:

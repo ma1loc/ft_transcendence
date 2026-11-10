@@ -7,7 +7,7 @@ using API.DTOs;
 using Core.Specifications;
 namespace API.Controllers;
 
-[Authorize(AuthenticationSchemes = "Identity.Bearer")]
+[Authorize]
 public class ApiKeysController(IApiKeyService apikeyservice,
                                 UserManager<AppUser> userManager, 
                                 IGenericRepository<ApiKey> repository) : BaseApiController
@@ -42,7 +42,31 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             ApiKey = Key,
             CreatedAt = ApikeyEntity.CreatedAt
         };
-        return Created("", returnedObj);
+        return CreatedAtAction(nameof(GetApiKey), new { id = ApikeyEntity.Id }, returnedObj);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult> GetApiKey(int id)
+    {
+        var appUser = await userManager.GetUserAsync(User);
+        if (appUser == null)
+            return Unauthorized();
+
+        var apiKey = await repository.GetByIdAsync(id);
+
+        if (apiKey == null || apiKey.UserId != appUser.Id)
+            return NotFound();
+
+        return Ok(new
+        {
+            apiKey.Id,
+            apiKey.Name,
+            apiKey.KeyPrefix,
+            apiKey.KeySuffix,
+            apiKey.IsActive,
+            apiKey.CreatedAt,
+            apiKey.LastUsedAt
+        });
     }
 
     [HttpDelete("{id:int}")]
@@ -57,10 +81,7 @@ public class ApiKeysController(IApiKeyService apikeyservice,
         if (apiKey == null || apiKey.UserId != appUser.Id)
             return NotFound();
 
-        if (!apiKey.IsActive)
-            return NoContent();
-
-        apiKey.IsActive = false;
+        repository.Remove(apiKey);
 
         var result = await repository.SaveAllAsync();
 
@@ -69,15 +90,16 @@ public class ApiKeysController(IApiKeyService apikeyservice,
 
         return NoContent();
     }
+
     [HttpGet]
     public async Task<ActionResult> GetApiKeys()
     {
         var appUser = await userManager.GetUserAsync(User);
         if(appUser == null)
             return Unauthorized();
-        var apikeys = await repository.ListAllAsync();
+        var spec = new ApiKeysByUserSpecification(appUser.Id);
+        var apikeys = await repository.ListAsync(spec);
         var result = apikeys
-            .Where(k => k.UserId == appUser.Id)
             .Select(k => new
             {
                 k.Id,
@@ -91,4 +113,4 @@ public class ApiKeysController(IApiKeyService apikeyservice,
 
         return Ok(result);
     }
-}   
+}
