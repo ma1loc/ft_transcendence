@@ -48,7 +48,10 @@ public class AccountController(
     [HttpGet("user-info")]
     public async Task<ActionResult> GetUserInfo()
     {
-        var user = await userManager.GetUserByEmailWithAddress(User);
+        var user = await userManager.GetUserWithAddressAsync(User);
+
+        if (user is null)
+            return Unauthorized();
 
         return Ok(new
         {
@@ -71,10 +74,14 @@ public class AccountController(
 
     [Authorize]
     [HttpPost("address")]
+    [HttpPut("address")]
     public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(
         AddressDto addressDto)
     {
-        var user = await userManager.GetUserByEmailWithAddress(User);
+        var user = await userManager.GetUserWithAddressAsync(User);
+
+        if (user is null)
+            return Unauthorized();
 
         if (user.Address == null)
             user.Address = addressDto.ToEntity();
@@ -92,5 +99,30 @@ public class AccountController(
         }
 
         return Ok(user.Address.ToDto());
+    }
+
+    [Authorize]
+    [HttpPut("profile")]
+    public async Task<ActionResult> UpdateProfile(UpdateProfileDto dto)
+    {
+        var user = await userManager.GetUserAsync(User);
+
+        if (user is null)
+            return Unauthorized();
+
+        user.FirstName = dto.FirstName;
+        user.LastName = dto.LastName;
+
+        var result = await userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        return NoContent();
     }
 }
