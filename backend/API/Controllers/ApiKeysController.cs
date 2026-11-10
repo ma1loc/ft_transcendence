@@ -17,6 +17,9 @@ public class ApiKeysController(
     [HttpPost]
     public async Task<ActionResult> CreateApiKey(CreateApiKeyDto request)
     {
+        if (string.IsNullOrWhiteSpace(request.Name))
+            return BadRequest("API key name is required.");
+
         var appUser = await userManager.GetUserAsync(User);
         if (appUser is null)
             return Unauthorized();

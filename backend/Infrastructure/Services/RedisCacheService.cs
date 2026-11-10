@@ -14,7 +14,7 @@ public sealed class RedisCacheService(IConnectionMultiplexer redis) : ICacheServ
         if (value.IsNullOrEmpty)
             return default;
 
-        return JsonSerializer.Deserialize<T>((string)value!, JsonOptions);
+        return JsonSerializer.Deserialize<T>(value.ToString(), JsonOptions);
     }
 
     public async Task SetAsync<T>(string key, T value, TimeSpan expiration)
