@@ -3,7 +3,6 @@ import { Button } from "../../../../shared/components/button/button";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { IconButton } from "../../../../shared/components/icon-button/icon-button";
 import { InputField } from "../../../../shared/directives/input";
-import { ClipboardModule } from "@angular/cdk/clipboard";
 import { DialogHostService } from "../../../../core/services/dialog-host.service";
 import {
   ToastService,
@@ -14,14 +13,7 @@ import { ApiKeys } from "../api-keys";
 import { ApiKeysService } from "../../../../core/services/api-keys.service";
 
 @Component({
-  imports: [
-    Button,
-    Icon,
-    IconButton,
-    InputField,
-    ClipboardModule,
-    TranslocoPipe,
-  ],
+  imports: [Button, Icon, IconButton, InputField, TranslocoPipe],
   selector: "app-api-key-created-dialog",
   styleUrl: "./api-key-created-dialog.css",
   templateUrl: "./api-key-created-dialog.html",
@@ -32,11 +24,19 @@ export class ApiKeyCreatedDialog {
   translocoService = inject(TranslocoService);
   apiKeysService = inject(ApiKeysService);
 
-  onCopySuccess() {
-    this.toastService.exposeToastEvent(
-      this.translocoService.translate("apiKeys.createdDialog.copied"),
-      toastTypes.Success,
-    );
+  async onCopy() {
+    try {
+      await navigator.clipboard.writeText(this.apiKeysService.newKey() ?? "");
+      this.toastService.exposeToastEvent(
+        this.translocoService.translate("apiKeys.createdDialog.copied"),
+        toastTypes.Success,
+      );
+    } catch {
+      this.toastService.exposeToastEvent(
+        this.translocoService.translate("apiKeys.createdDialog.copyFailed"),
+        toastTypes.Error,
+      );
+    }
   }
 
   onDone() {

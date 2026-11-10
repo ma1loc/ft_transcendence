@@ -211,6 +211,7 @@
       "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
       "copy": "Copy key",
       "copied": "API key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
       "done": "Done"
     }
   },

@@ -211,6 +211,7 @@
       "hint": "Vous ne verrez plus cette clé. Copiez-la maintenant et gardez-la en lieu sûr.",
       "copy": "Copier la clé",
       "copied": "Clé API copiée",
+      "copyFailed": "Impossible de copier la clé. Veuillez réessayer.",
       "done": "Terminé"
     }
   },

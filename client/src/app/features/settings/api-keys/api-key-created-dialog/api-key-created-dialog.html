@@ -7,8 +7,7 @@
       type="button"
       [attr.aria-label]="'apiKeys.createdDialog.copy' | transloco"
       appIconButton
-      [cdkCopyToClipboard]="apiKeysService.newKey() ?? ''"
-      (cdkCopyToClipboardCopied)="onCopySuccess()"
+      (click)="onCopy()"
     >
       <app-icon name="content_copy" />
     </button>
