@@ -36,6 +36,21 @@
   @apply flex flex-wrap justify-center gap-3;
 }
 
+/* Shop › Type › Name. The arrows point the other way in Arabic (flip-rtl).
+   min-w-0 and wrap-anywhere: a long type or name breaks instead of leaving the page */
+.breadcrumb {
+  --icon-size: 1rem;
+  @apply flex flex-wrap items-center gap-1 text-sm text-muted;
+
+  a {
+    @apply min-w-0 rounded-sm wrap-anywhere hover:text-on-surface hover:underline;
+  }
+
+  [aria-current="page"] {
+    @apply line-clamp-1 min-w-0 text-on-surface wrap-anywhere;
+  }
+}
+
 /* Phones: one column, the photo first. From lg: the photo and the buy box side by side */
 .product-layout {
   @apply mt-4 grid gap-8 lg:grid-cols-2 lg:gap-12;

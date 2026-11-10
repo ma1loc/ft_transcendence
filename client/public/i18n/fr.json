@@ -98,7 +98,8 @@
       "lead": "Le vendeur l'a peut-être vendu ou retiré."
     },
     "goToShop": "Aller à la boutique",
-    "loadError": "Nous n'avons pas pu charger le produit"
+    "loadError": "Nous n'avons pas pu charger le produit",
+    "breadcrumb": "Fil d'Ariane"
   },
   "paginator": {
     "itemsPerPage": "Par page",

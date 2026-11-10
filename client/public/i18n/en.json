@@ -98,7 +98,8 @@
       "lead": "The seller may have sold it or removed it."
     },
     "goToShop": "Go to the shop",
-    "loadError": "We couldn't load the product"
+    "loadError": "We couldn't load the product",
+    "breadcrumb": "Breadcrumb"
   },
   "paginator": {
     "itemsPerPage": "Per page",

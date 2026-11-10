@@ -32,6 +32,13 @@
     </div>
   </div>
 } @else if (product(); as product) {
+  <nav class="breadcrumb" [attr.aria-label]="'product.breadcrumb' | transloco">
+    <a routerLink="/shop">{{ "nav.shop" | transloco }}</a>
+    <app-icon class="flip-rtl" name="chevron_right" />
+    <a dir="auto" routerLink="/shop" [queryParams]="{ types: product.type }">{{ product.type }}</a>
+    <app-icon class="flip-rtl" name="chevron_right" />
+    <span aria-current="page" dir="auto">{{ product.name }}</span>
+  </nav>
   <div class="product-layout">
     <div class="gallery">
       <div class="gallery-main">
