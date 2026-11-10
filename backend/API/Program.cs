@@ -6,6 +6,7 @@ using StackExchange.Redis;
 using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
+using API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +34,7 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi("SouqCraft");
 
 var app = builder.Build();
@@ -63,6 +65,8 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+app.MapHub<RealtimeHub>("/hubs/realtime")
+   .RequireAuthorization();
 
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
