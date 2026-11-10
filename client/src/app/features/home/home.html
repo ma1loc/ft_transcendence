@@ -28,7 +28,7 @@
       <div class="popular">
         <span class="popular-label">{{ "home.hero.popular" | transloco }}</span>
         @for (type of popularTypes(); track type) {
-        <a class="chip" routerLink="/shop" (click)="filterByType(type)">
+        <a class="chip" dir="auto" routerLink="/shop" (click)="filterByType(type)">
           {{ type }}
         </a>
         }
@@ -55,14 +55,14 @@
         {{ "home.categories.all" | transloco }}
         <app-icon class="flip-rtl" name="arrow_forward" />
       </a>
-    </div>  
+    </div>
 
     <ul class="category-grid">
       @for (product of categoryTiles(); track product.type) {
         <li>
           <a class="category-tile" routerLink="/shop" (click)="filterByType(product.type)">
             <span class="category-image"><img [src]="product.pictureUrl" alt="" /></span>
-            <span class="category-name">{{ product.type }}</span>
+            <span class="category-name" dir="auto">{{ product.type }}</span>
           </a>
         </li>
       } @empty {

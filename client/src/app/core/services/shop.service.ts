@@ -4,7 +4,7 @@ import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { ShopParams } from '../../shared/models/shopParms';
-import { forkJoin, switchMap, of } from "rxjs";
+import { switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
@@ -14,7 +14,6 @@ const HOME_PAGE_SIZE = 50;
 	providedIn: 'root'
 })
 export class ShopService {
-  
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = environment.ApiUrl;
   productList = signal<Product[]>([]);
