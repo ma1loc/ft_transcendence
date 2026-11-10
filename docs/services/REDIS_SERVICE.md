@@ -35,3 +35,10 @@ requirements.
 The API uses `REDIS_CONNECTION=redis:6379` and a singleton
 `IConnectionMultiplexer`. Redis remains internal to the Docker network and
 must not be exposed directly to clients.
+
+
+## API key-protected product API
+
+External integrations use the read-only `/api/external/products` routes with
+the `X-Api-Key` header. These routes share the same Redis cache keys as the
+public product routes. API keys cannot create, update, or delete products.

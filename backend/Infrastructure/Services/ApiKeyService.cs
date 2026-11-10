@@ -98,7 +98,7 @@ public class ApiKeyService : IApiKeyService
         catch (Exception exception)
         {
             // Permit a later request to retry if the database write failed.
-            LastUsedCache.TryRemove(new KeyValuePair<int, long>(id, nowTicks));
+            ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(id, nowTicks));
             _logger.LogWarning(exception,
                 "Failed to update LastUsedAt for API key {ApiKeyId}", id);
             return false;
