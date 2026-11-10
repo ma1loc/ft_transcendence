@@ -5,6 +5,7 @@ import { AvatarService } from "./avatar.service";
 import { ToastService, toastTypes } from "./toast.service";
 import { ConfirmationDialogService } from "./confirmation-dialog.service";
 import { DialogRequest } from "../../shared/models/confirmation-dialog.model";
+import { Router } from "@angular/router";
 
 @Injectable({ providedIn: "root" })
 export class LogoutService {
@@ -13,6 +14,7 @@ export class LogoutService {
   private toastService = inject(ToastService);
   private translocoService = inject(TranslocoService);
   private confirmationDialogService = inject(ConfirmationDialogService);
+  private router = inject(Router);
 
   // Asks "Log out?", then logs out if the user says yes
   confirm() {
@@ -34,6 +36,7 @@ export class LogoutService {
     this.accountService.logout().subscribe({
       next: () => {
         this.accountService.currentUser.set(null);
+        this.router.navigateByUrl("/");
         if (this.avatarService.getAvatarStat) {
           this.avatarService.avatarToggle();
         }
@@ -43,6 +46,11 @@ export class LogoutService {
         );
       },
       error: (err) => {
+        if (err.status === 401) {
+          this.accountService.currentUser.set(null);
+          this.router.navigateByUrl("/");
+          return;
+        }
         this.toastService.exposeToastEvent(
           this.translocoService.translate("auth.logoutFailed"),
           toastTypes.Error,

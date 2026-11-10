@@ -6,6 +6,7 @@ import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { Button } from "../../../shared/components/button/button";
 import { MultiList } from "../../../shared/components/lists/multi-list/multi-list";
 import { MultiOption } from "../../../shared/components/lists/multi-list/multi-option";
+import { Separator } from "../../../shared/directives/separator";
 
 
 @Component({
@@ -14,8 +15,9 @@ import { MultiOption } from "../../../shared/components/lists/multi-list/multi-o
     TranslocoPipe,
     Button,
     MultiList,
-    MultiOption
-  ],
+    MultiOption,
+    Separator
+],
   selector: "app-filter-dialog",
   styleUrl: "./filter-dialog.css",
   templateUrl: "./filter-dialog.html",
