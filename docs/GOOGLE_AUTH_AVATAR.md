@@ -9,14 +9,15 @@
 
 ## Google Cloud configuration
 1. Set up a Google Cloud OAuth consent screen and **Web application** OAuth client.
-2. Add `http://localhost:5215/signin-google` to the authorized redirect URIs **for local testing through port 5215**. In production add the public HTTPS origin's `/signin-google` URI. It is not `/api/account/google/callback`.
+2. Add `https://localhost:8443/signin-google` as an authorized redirect URI when using the standard Docker Compose stack behind Nginx (`HTTPS_PORT=8443`). For the standalone API example below, also authorize `http://localhost:5215/signin-google`. In production use the actual public HTTPS origin and `/signin-google` path. This is **not** `/api/account/google/callback`.
 3. In your local, untracked `.env`, set:
 ```dotenv
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
-FRONTEND_AUTH_CALLBACK_URL=http://localhost:4200/auth/callback
+FRONTEND_AUTH_CALLBACK_URL=https://localhost:8443/auth/callback
 ```
-4. Rebuild/run the API. The Compose file passes these as `Authentication__Google__ClientId`, `Authentication__Google__ClientSecret` and `Frontend__AuthCallbackUrl`. Without credentials the login route returns 503 and existing email/password login still works.
+4. Rebuild/run the API. The Compose file passes these as `Authentication__Google__ClientId`, `Authentication__Google__ClientSecret` and `Frontend__AuthCallbackUrl`. The standard stack serves Angular on `https://localhost:8443`; if using the separate Angular dev server, override `FRONTEND_AUTH_CALLBACK_URL=http://localhost:4200/auth/callback` in your untracked `.env`. Without Google credentials, the login route returns 503 and existing email/password login still works.
+5. In the standard stack, begin sign-in at `https://localhost:8443/api/account/google/login`. Nginx proxies `/api/` and `/signin-google` to ASP.NET Core, preserving the external host and port. Angular still needs an `/auth/callback` route to handle the success/error query string.
 
 Keep hostnames consistent: `localhost` across the browser, callback, and Angular. Configure HTTPS, persistent ASP.NET Core Data Protection keys, and secure secrets handling for production. Do not commit Google credentials.
 
