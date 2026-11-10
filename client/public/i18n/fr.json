@@ -190,7 +190,10 @@
     "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
     "setUp": "Configurer",
     "showPassword": "Afficher le mot de passe",
-    "hidePassword": "Masquer le mot de passe"
+    "hidePassword": "Masquer le mot de passe",
+    "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+    "newPasswordInvalid": "Utilisez 8 caractères ou plus, avec majuscules et minuscules, un chiffre et un symbole.",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas."
   },
   "apiKeys": {
     "title": "Clés API",
@@ -215,6 +218,14 @@
       "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
       "cancel": "Annuler",
       "create": "Créer"
+    },
+    "createdDialog": {
+      "title": "Copiez votre nouvelle clé",
+      "hint": "Vous ne verrez plus cette clé. Copiez-la maintenant et gardez-la en lieu sûr.",
+      "copy": "Copier la clé",
+      "copied": "Clé API copiée",
+      "copyFailed": "Impossible de copier la clé. Veuillez réessayer.",
+      "done": "Terminé"
     }
   },
   "preferences": {

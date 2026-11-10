@@ -117,7 +117,8 @@
     @apply ring-on-surface outline-hidden border-on-surface ring-1;
   }
 
-  &.ng-touched.ng-invalid.ng-dirty {
+  &.ng-touched.ng-invalid.ng-dirty,
+  &.input-error {
     @apply border-error bg-error/20 focus:ring-error;
   }
 }

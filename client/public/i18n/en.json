@@ -190,7 +190,10 @@
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
     "setUp": "Set up",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
+    "passwordsMismatch": "Passwords don't match."
   },
   "apiKeys": {
     "title": "API keys",
@@ -215,6 +218,14 @@
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
       "create": "Create"
+    },
+    "createdDialog": {
+      "title": "Copy your new key",
+      "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
+      "copy": "Copy key",
+      "copied": "API key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
+      "done": "Done"
     }
   },
   "preferences": {
