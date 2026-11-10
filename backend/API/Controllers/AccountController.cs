@@ -74,6 +74,7 @@ public class AccountController(
 
     [Authorize]
     [HttpPost("address")]
+    [HttpPut("address")]
     public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(
         AddressDto addressDto)
     {
