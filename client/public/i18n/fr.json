@@ -104,7 +104,11 @@
       "in": "En stock · {{count}} restants",
       "low": "Plus que {{count}}",
       "out": "Rupture de stock"
-    }
+    },
+    "description": "Description",
+    "type": "Type",
+    "inStock": "En stock",
+    "number": "Numéro du produit"
   },
   "paginator": {
     "itemsPerPage": "Par page",

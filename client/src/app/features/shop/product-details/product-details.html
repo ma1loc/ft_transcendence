@@ -63,4 +63,20 @@
       </div>
     </div>
   </div>
+
+  <section class="product-section" aria-labelledby="product-description">
+    <h2 class="product-section-title" id="product-description">{{ "product.description" | transloco }}</h2>
+    <p class="product-description" dir="auto">{{ product.description }}</p>
+
+    <dl class="details-list">
+      <dt>{{ "shop.brand" | transloco }}</dt>
+      <dd dir="auto">{{ product.brand }}</dd>
+      <dt>{{ "product.type" | transloco }}</dt>
+      <dd dir="auto">{{ product.type }}</dd>
+      <dt>{{ "product.inStock" | transloco }}</dt>
+      <dd>{{ product.quantityInStock }}</dd>
+      <dt>{{ "product.number" | transloco }}</dt>
+      <dd>{{ product.id }}</dd>
+    </dl>
+  </section>
 }
