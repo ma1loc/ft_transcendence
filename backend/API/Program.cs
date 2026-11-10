@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
