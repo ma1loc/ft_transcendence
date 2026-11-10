@@ -9,77 +9,36 @@
 
 ## Role
 
-Redis is a fast in-memory infrastructure service. It is intended for data that
-must be accessed quickly or shared temporarily between application instances.
+Redis is a shared in-memory data store used by the API for product read caching.
+SQL Server remains the source of truth for products and API keys.
 
-Appropriate uses include:
+## Product cache policy
 
-- Caching.
-- Rate-limiting counters.
-- Temporary state.
-- Distributed coordination when explicitly designed.
+The API caches:
+- Product list pages, with the complete normalized query parameters in the key.
+- Individual product records.
+- Product brand and type lists.
 
-Redis is not a replacement for SQL Server and must not be used as a shortcut for
-one service to edit another service's private data.
+Entries expire after five minutes. Cache keys include a shared product-cache
+version. After a product is created, updated, or deleted, the API increments
+that version. New requests therefore use a fresh namespace instead of serving
+old entries. Old entries expire naturally; the application does not use Redis
+`KEYS` or scan the keyspace during normal requests.
 
-## What It Does
+Redis is an optimization, not the source of truth. A Redis outage currently
+causes cache operations to fail; production deployments should decide whether
+to fail open to SQL Server or fail health checks based on their availability
+requirements.
 
-Compose starts Redis with append-only persistence:
+## Connection
 
-```text
-redis-server --appendonly yes
-```
+The API uses `REDIS_CONNECTION=redis:6379` and a singleton
+`IConnectionMultiplexer`. Redis remains internal to the Docker network and
+must not be exposed directly to clients.
 
-Its data is stored in the `redis-data` volume. The container healthcheck runs
-`redis-cli ping` and reports healthy when Redis responds.
 
-The API creates a Redis connection using:
+## API key-protected product API
 
-```text
-REDIS_CONNECTION=redis:6379
-```
-
-The API's `RedisHealthCheck` sends a ping through that connection.
-
-## How It Communicates
-
-The API resolves Redis through Docker's internal DNS name:
-
-```text
-redis:6379
-```
-
-No host port is required for the current setup. Keeping Redis internal avoids
-exposing an infrastructure service directly to users.
-
-## Why We Need It
-
-Redis is currently required by the API because:
-
-- The API registers a Redis connection.
-- The API health endpoint checks Redis.
-- Compose waits for Redis to become healthy before starting the API.
-
-For the future application, Redis becomes especially useful for caching,
-rate-limiting, session-related temporary state, or distributed coordination.
-If the team later removes every Redis feature and health dependency, it could be
-removed from the initial deployment, but it should not be used for permanent
-business records.
-
-## Current Status
-
-Implemented:
-
-- Redis Compose service.
-- Append-only persistence.
-- Persistent volume.
-- Internal network connection.
-- Docker readiness check.
-- API connection and health check.
-
-Still needed:
-
-- A documented cache policy.
-- Cache invalidation rules.
-- Rate-limiting implementation if selected.
-- Memory limits and eviction policy for production.
+External integrations use the read-only `/api/external/products` routes with
+the `X-Api-Key` header. These routes share the same Redis cache keys as the
+public product routes. API keys cannot create, update, or delete products.

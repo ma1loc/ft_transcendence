@@ -28,17 +28,17 @@ public static class ClaimsPrincipalExtensions
             "User not found.");
     }
 
-    public static async Task<AppUser> GetUserByEmailWithAddress(
+    public static async Task<AppUser?> GetUserWithAddressAsync(
         this UserManager<AppUser> userManager,
-        ClaimsPrincipal user)
+        ClaimsPrincipal principal)
     {
-        var email = user.GetUserEmail();
+        var userId = userManager.GetUserId(principal);
 
-        var appUser = await userManager.Users
+        if (string.IsNullOrEmpty(userId))
+            return null;
+
+        return await userManager.Users
             .Include(u => u.Address)
-            .FirstOrDefaultAsync(u => u.Email == email);
-
-        return appUser ?? throw new AuthenticationException(
-            "User not found.");
+            .FirstOrDefaultAsync(u => u.Id == userId);
     }
 }
