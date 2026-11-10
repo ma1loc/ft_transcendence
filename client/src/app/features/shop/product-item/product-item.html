@@ -1,5 +1,7 @@
 <article class="product-card">
-  <img class="product-image" [src]="product().pictureUrl" alt="" />
+  <div class="image-container">
+    <img class="product-image" [src]="product().pictureUrl" alt="" />
+  </div>
 
   <div class="product-info">
     <h3 class="product-name" dir="auto">{{ product().name }}</h3>

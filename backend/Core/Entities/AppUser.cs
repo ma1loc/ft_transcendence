@@ -9,4 +9,6 @@ public class AppUser : IdentityUser
     public string? LastName { get; set; }
 
     public Address? Address { get; set; }
+    public ICollection<ApiKey> ApiKeys { get; set; }
+        = new List<ApiKey>();
 }
