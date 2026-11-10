@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
 using Core.Entities;
@@ -6,21 +5,26 @@ using Core.Interfaces;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using StackExchange.Redis;
 
 namespace Infrastructure.Services;
 
 public class ApiKeyService : IApiKeyService
 {
-    private static readonly ConcurrentDictionary<int, long> LastUsedCache = new();
     private static readonly TimeSpan ThrottleWindow = TimeSpan.FromMinutes(5);
-    private static long _callsSinceCleanup;
+    private const string LastUsedThrottleKeyPrefix = "api-key:last-used:";
 
     private readonly StoreContext _context;
+    private readonly IDatabase _redis;
     private readonly ILogger<ApiKeyService> _logger;
 
-    public ApiKeyService(StoreContext context, ILogger<ApiKeyService> logger)
+    public ApiKeyService(
+        StoreContext context,
+        IConnectionMultiplexer redis,
+        ILogger<ApiKeyService> logger)
     {
         _context = context;
+        _redis = redis.GetDatabase();
         _logger = logger;
     }
 
@@ -49,55 +53,73 @@ public class ApiKeyService : IApiKeyService
 
     public async Task<bool> UpdateLastUsedAsync(int id)
     {
-        var nowTicks = DateTime.UtcNow.Ticks;
+        var throttleKey = $"{LastUsedThrottleKeyPrefix}{id}";
+        var claimToken = Guid.NewGuid().ToString("N");
 
-        while (true)
+        try
         {
-            if (!LastUsedCache.TryGetValue(id, out var previousTicks))
-            {
-                if (LastUsedCache.TryAdd(id, nowTicks))
-                    break;
+            // SET NX is atomic: only one API instance can claim this key
+            // during the five-minute throttling window.
+            var acquired = await _redis.StringSetAsync(
+                throttleKey,
+                claimToken,
+                ThrottleWindow,
+                When.NotExists);
 
-                continue;
-            }
-
-            if (nowTicks - previousTicks < ThrottleWindow.Ticks)
+            if (!acquired)
                 return false;
-
-            if (LastUsedCache.TryUpdate(id, nowTicks, previousTicks))
-                break;
         }
-
-        if (Interlocked.Increment(ref _callsSinceCleanup) % 1024 == 0)
+        catch (Exception exception)
         {
-            var cutoff = nowTicks - (ThrottleWindow.Ticks * 2);
-            foreach (var entry in LastUsedCache)
-            {
-                if (entry.Value < cutoff)
-                    ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(entry.Key, entry.Value));
-            }
+            // Do not block authentication if Redis telemetry coordination fails.
+            _logger.LogWarning(exception,
+                "Could not acquire LastUsedAt throttle for API key {ApiKeyId}", id);
+            return false;
         }
 
         try
         {
-            var timestamp = new DateTime(nowTicks, DateTimeKind.Utc);
+            var timestamp = DateTime.UtcNow;
             var rows = await _context.Apikeys
                 .Where(key => key.Id == id && key.IsActive)
                 .ExecuteUpdateAsync(setters =>
                     setters.SetProperty(key => key.LastUsedAt, timestamp));
 
             if (rows == 0)
-                ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(id, nowTicks));
+                await ReleaseThrottleAsync(throttleKey, claimToken);
 
             return rows > 0;
         }
         catch (Exception exception)
         {
-            // Permit a later request to retry if the database write failed.
-            ((ICollection<KeyValuePair<int, long>>)LastUsedCache).Remove(new(id, nowTicks));
+            // Release only our own claim so another request can retry.
+            await ReleaseThrottleAsync(throttleKey, claimToken);
             _logger.LogWarning(exception,
                 "Failed to update LastUsedAt for API key {ApiKeyId}", id);
             return false;
+        }
+    }
+
+    private async Task ReleaseThrottleAsync(string key, string claimToken)
+    {
+        const string releaseScript = """
+            if redis.call('GET', KEYS[1]) == ARGV[1] then
+                return redis.call('DEL', KEYS[1])
+            end
+            return 0
+            """;
+
+        try
+        {
+            await _redis.ScriptEvaluateAsync(
+                releaseScript,
+                new RedisKey[] { key },
+                new RedisValue[] { claimToken });
+        }
+        catch (Exception exception)
+        {
+            _logger.LogWarning(exception,
+                "Could not release LastUsedAt throttle key {ThrottleKey}", key);
         }
     }
 }
