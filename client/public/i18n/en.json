@@ -91,6 +91,15 @@
     "findFilter": "Find a category or brand",
     "noFilterMatch": "No category or brand matches “{{q}}”"
   },
+  "product": {
+    "notFound": {
+      "code": "Error 404",
+      "title": "This product isn't available",
+      "lead": "The seller may have sold it or removed it."
+    },
+    "goToShop": "Go to the shop",
+    "loadError": "We couldn't load the product"
+  },
   "paginator": {
     "itemsPerPage": "Per page",
     "previousPage": "Previous page",
