@@ -101,7 +101,7 @@
     "email": "البريد الإلكتروني",
     "password": "كلمة المرور",
     "confirmPassword": "تأكيد كلمة المرور",
-    "loginWith": "تسجيل الدخول باستخدام",
+    "loginWith": "المتابعة باستخدام",
     "registerWith": "التسجيل باستخدام",
     "signIn": "تسجيل الدخول",
     "createAccount": "إنشاء حساب جديد",
@@ -124,7 +124,9 @@
     "or": "أو",
     "registerTitle": "أنشئ حسابك",
     "registerLead": "حساب واحد لشراء وبيع أي شيء.",
-    "haveAccount": "لديك حساب بالفعل؟"
+    "haveAccount": "لديك حساب بالفعل؟",
+    "termsPrefix": "بالتسجيل، أنت توافق على",
+    "termsAnd": "و"
   },
   "userMenu": {
     "profile": "ملفي الشخصي",

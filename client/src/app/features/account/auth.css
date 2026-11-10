@@ -2,8 +2,7 @@
 
 /* User Authentication Style */
 .auth-card {
-  @apply my-10 max-w-md h-auto flex flex-col mx-auto
-  shadow-lg p-8 gap-6;
+  @apply my-10 max-w-lg h-auto flex flex-col mx-auto p-8 gap-6;
 
   @variant sm {
     @apply border rounded-lg border-outline-variant bg-surface-container;

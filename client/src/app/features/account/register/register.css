@@ -1,1 +1,13 @@
 @reference "#styles";
+
+.name-row {
+    @apply grid sm:grid-cols-2 gap-4;
+}
+
+.auth-terms {
+  @apply text-xs text-muted text-center;
+}
+
+.auth-terms a {
+	@apply text-primary
+}

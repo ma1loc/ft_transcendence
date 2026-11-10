@@ -101,7 +101,7 @@
     "email": "Adresse e-mail",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
-    "loginWith": "Se connecter avec",
+    "loginWith": "Continuer avec",
     "registerWith": "S'inscrire avec",
     "signIn": "Se connecter",
     "createAccount": "Créer un nouveau compte",
@@ -124,7 +124,9 @@
     "or": "ou",
     "registerTitle": "Créez votre compte",
     "registerLead": "Un seul compte pour tout acheter et tout vendre.",
-    "haveAccount": "Vous avez déjà un compte ?"
+    "haveAccount": "Vous avez déjà un compte ?",
+    "termsPrefix": "En vous inscrivant, vous acceptez les",
+    "termsAnd": "et la"
   },
   "userMenu": {
     "profile": "Mon profil",

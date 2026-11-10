@@ -5,15 +5,15 @@
   </header>
 
   <!-- > Login using OAuth -->
-    <button
-      class="o-auth"
-      appButton
-      type="button"
-      (click)="this.account.onGoogleSignIn()"
-    >
-      <img src="icons/google_favicon.svg" alt="" aria-hidden="true" />
-      {{ "auth.loginWith" | transloco }} Google
-    </button>
+  <button
+    class="o-auth"
+    appButton
+    type="button"
+    (click)="this.account.onGoogleSignIn()"
+  >
+    <img src="icons/google_favicon.svg" alt="" aria-hidden="true" />
+    {{ "auth.loginWith" | transloco }} Google
+  </button>
 
   <div class="auth-divider">
     <hr appSeparator />
@@ -32,40 +32,39 @@
     (ngSubmit)="onBasicRegistration()"
   >
     <!-- form-field form-wide -->
-    <div class="form-field">
-      <label for="firstName">{{ "auth.firstName" | transloco }}</label>
-      <input
-        id="firstName"
-        appInput
-        formControlName="firstName"
-        id="firstName"
-        type="text"
-        attr.aria-label="{{ 'auth.firstName' | transloco }}"
-        placeholder="{{ 'auth.firstName' | transloco }}"
-      />
-    </div>
-    <!-- @if (isFirstNameInvalid) {
-    <span role="alert" class="error-hint"
-      >{{ "auth.firstNameInvalid" | transloco }}</span
-    >
-    } -->
+    <div class="name-row">
+      <div class="form-field">
+        <label for="firstName">{{ "auth.firstName" | transloco }}</label>
+        <input
+          id="firstName"
+          appInput
+          formControlName="firstName"
+          type="text"
+          attr.aria-label="{{ 'auth.firstName' | transloco }}"
+        />
+        @if (isFirstNameInvalid) {
+        <span role="alert" class="error-hint"
+          >{{ "auth.firstNameInvalid" | transloco }}</span
+        >
+        }
+      </div>
 
-    <div class="form-field">
-      <label for="lastName">{{ "auth.lastName" | transloco }}</label>
-      <input
-        id="lastName"
-        appInput
-        formControlName="lastName"
-        type="text"
-        attr.aria-label="{{ 'auth.lastName' | transloco }}"
-        placeholder="{{ 'auth.lastName' | transloco }}"
-      />
+      <div class="form-field">
+        <label for="lastName">{{ "auth.lastName" | transloco }}</label>
+        <input
+          id="lastName"
+          appInput
+          formControlName="lastName"
+          type="text"
+          attr.aria-label="{{ 'auth.lastName' | transloco }}"
+        />
+        @if (isLastNameInvalid) {
+        <span role="alert" class="error-hint"
+          >{{ "auth.lastNameInvalid" | transloco }}</span
+        >
+        }
+      </div>
     </div>
-    <!-- @if (isLastNameInvalid) {
-    <span role="alert" class="error-hint"
-      >{{ "auth.lastNameInvalid" | transloco }}</span
-    >
-    } -->
 
     <div class="form-field">
       <label for="email">{{ "auth.emailLabel" | transloco }}</label>
@@ -75,14 +74,13 @@
         formControlName="email"
         type="email"
         attr.aria-label="{{ 'auth.email' | transloco }}"
-        placeholder="{{ 'auth.email' | transloco }}"
       />
+      @if (isEmailInvalid) {
+      <span role="alert" class="error-hint"
+        >{{ "auth.emailInvalid" | transloco }}</span
+      >
+      }
     </div>
-    <!-- @if (isEmailInvalid) {
-    <span role="alert" class="error-hint"
-      >{{ "auth.emailInvalid" | transloco }}</span
-    >
-    } -->
     <div class="form-field">
       <label for="password">{{ "auth.password" | transloco }}</label>
       <div class="password-input">
@@ -92,7 +90,6 @@
           formControlName="password"
           [type]="passwordVisibility() ? 'text' : 'password'"
           attr.aria-label="{{ 'auth.password' | transloco }}"
-          placeholder="{{ 'auth.password' | transloco }}"
         />
         <button
           appIconButton
@@ -105,20 +102,20 @@
             [name]="passwordVisibility() ? 'visibility_off': 'visibility'"
           />
         </button>
+		<!-- TODO: HERE!!! -->
       </div>
     </div>
-
-    <!-- ---------------------------------------------------------------- -->
-    <!-- @if (isPasswordInvalid) {
-		<span role="alert" class="error-hint"
-		>{{ "auth.passwordInvalid" | transloco }}</span
-		>
-    } -->
-    <!-- ---------------------------------------------------------------- -->
 
     <button appButton="filled" type="submit">
       {{ "nav.register" | transloco }}
     </button>
+
+    <p class="auth-terms">
+      {{ "auth.termsPrefix" | transloco }}
+      <a routerLink="/terms-of-service">{{ "footer.terms" | transloco }}</a>
+      {{"auth.termsAnd" | transloco}}
+      <a routerLink="/privacy-policy">{{ "footer.privacy" | transloco }}</a>.
+    </p>
 
     <p class="auth-switch">
       <span>{{ "auth.haveAccount" | transloco }}</span>

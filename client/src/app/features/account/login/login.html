@@ -24,6 +24,8 @@
   <app-alert type="success"
     >{{ "auth.registrationSuccess" | transloco }}</app-alert
   >
+  } @if (this.authError()) {
+  <app-alert type="error"> {{ authError() | transloco }} </app-alert>
   }
 
   <form [formGroup]="loginForm" class="auth-form" (ngSubmit)="onSubmit()">
@@ -34,7 +36,6 @@
         appInput
         formControlName="email"
         attr.aria-label="{{ 'auth.email' | transloco }}"
-        placeholder="{{ 'auth.email' | transloco }}"
         type="email"
       />
       @if (isEmailInvalid) {
@@ -53,7 +54,6 @@
           [type]="passwordVisibility() ? 'text' : 'password'"
           formControlName="password"
           attr.aria-label="{{ 'auth.password' | transloco }}"
-          placeholder="{{ 'auth.password' | transloco }}"
         />
         <button
           appIconButton
@@ -77,10 +77,6 @@
     <button appButton="filled" type="submit">
       {{ "nav.login" | transloco }}
     </button>
-
-    @if (this.authError()) {
-    <app-alert type="error"> {{ authError() | transloco }} </app-alert>
-    }
   </form>
   <p class="auth-switch">
     <span>{{ "auth.newHere" | transloco }}</span>
