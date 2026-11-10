@@ -85,7 +85,7 @@
 }
 
 .product-title {
-  @apply text-2xl font-bold tracking-tight text-balance wrap-break-word sm:text-3xl;
+  @apply w-fit max-w-full text-2xl font-bold tracking-tight text-balance wrap-break-word sm:text-3xl;
 }
 
 .price-stock {
@@ -125,7 +125,7 @@
 
 /* whitespace-pre-line keeps the seller's line breaks */
 .product-description {
-  @apply max-w-prose text-base leading-relaxed whitespace-pre-line wrap-break-word;
+  @apply w-fit max-w-prose text-base leading-relaxed whitespace-pre-line wrap-break-word;
 }
 
 /* The product's facts, label then value */
@@ -137,7 +137,7 @@
   }
 
   dd {
-    @apply min-w-0 wrap-break-word;
+    @apply min-w-0 wrap-break-word w-fit;
   }
 }
 
