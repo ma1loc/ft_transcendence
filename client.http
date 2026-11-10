@@ -1,0 +1,110 @@
+@baseUrl = https://localhost:8443
+@email = apikey.test@example.com
+@password = Test123!
+@firstName = API
+@lastName = Tester
+@login.response.body.accessToken = CfDJ8Er0yV3uQG5Cjwy0f3OZ_kW6nlLDZCIG7ETMRoOad_I-XnAdKoSVPm7DQOUtUzxTb5yDiQyEQ8Z6Bv1NfC0BgY4f6D7yP-MUoweVfdaS3kgsd8_LUY6E8CJfhtAMvuy2Otz6MhOHbFKCHKv6NKfJsjfV8jRh4yAWkhZxyXM8JQEWocVx2vjKbBUS81WM1c2l36gdVFUJ_Fqf3Ao4w4XDirnpNLNW8LZM0Tadgwfknn7jFjXxilemk0QxTbi5Rh7D57xeZ6qMrxldpnkgZbB_TITHSPSIngOIHhNNXibDCsIKtXy-9s_tqKglX6XyYVEOQIu7mHvd73x9qKZM327On_1301ODslNZwk3NJyk32wicM3UVrd1qyQOJ2AL9RjLjWEG6Nw5DiztoWK_C-X7xhRyM0H3dhNjHGvQbHgqy0ywlA_CH5MVCYcjbFRq_-yvBDHdJPiYXlyn7nDxK1zEQperXMFfM7maTCxkYnYUyFPimU6_YiqYQWcvxBf6RgE41dviCpautKIrQohkQP-wirvBkFXHphZ0TMvHVZqN_q3_2Zk5hp5_MtescmYTam2kbb2tvSF4bFSc-2LJENaNI_llCmjGw4iurGh0qKfa3rzL9ndY-d24x_SerYVNdWtKTuH1rJW9LN8jJmlIb6yxB444qc2ugZYgRjSKSxqFhggzGAonoB5gCiLqsfNdFS3JMboUbX4usAEtbZ6IFkqYcP7A
+### 1. Register a new user
+# Expected: 200 OK
+POST {{baseUrl}}/api/account/register
+Content-Type: application/json
+
+{
+    "firstName": "{{firstName}}",
+    "lastName": "{{lastName}}",
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+
+### 2. Login and obtain a bearer token
+# Expected: 200 OK
+# The response should contain accessToken.
+# @name login
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+
+### 3. Create an API key
+# Expected: 201 Created
+# The API key is returned only once. Keep it secret.
+# @name createApiKey
+POST {{baseUrl}}/api/ApiKeys
+Authorization: Bearer CfDJ8Er0yV3uQG5Cjwy0f3OZ_kWNoDP9hlV_JKM4HO0Pmr9_dV2TBT7aB0VrY48iJ_Q88KvSAzH5mCHl2kOz0mB9AtiWfDj-BHHauOqbHv36A_LFZJ2GyRY3GuCzlF-QNYgbv4tGRZ9jTcuVUcByvkwpATvriLxoPnbr2a2ihLROpzXNY4nG0cBFYIJaZVvjsFI6lElDtZjiq8CD5rcMIPn0HbLi_IsXaDddtF_Bv_ncA5c8UNxNoizbsk8af5Gr6OxwGaX01uvGYdaug422FCojFKYF7rD_tQ7M4S6jL5n95kaEadoqxism20J7dGzCrweOtscEGjacY8ZwB2S0PWMeRDZiYkfrFczRC-B22ztmhVIYDNHd1G3KBsldAJN8-IbrDZ3h0UYbTe87o0BceLqe-bImzvemL8K3p_NTDnampwi8j9bl5WoUrlwmHZHu2WPM1JVQvgMNJ-1TDefBzTpLR6RF1hAwYZSqaHtx5tnw0N8B7d8RBOQvzxCf1Lx6Hjga2VnW91Z8LQYEf-qBURDTYuhcNJNDALhL3As9f-YXjVA_b_68Nn6_r2GW8X8DRzoBJ_YKazqi5moy9DmETX-nJONvPvtJyOV3wm3YIbIIdeKfeiNWv1Icxvc_43UwwLadenVuEB3rTGjLatk3ym4DprYN0uiz5rRnXvRi3yJfSDqeQeplHyuK0MWj5Fcu2ZERn5_rjP4yftnvTMtmXJJZ1pM
+Content-Type: application/json
+
+{
+    "name": "REST Client Integration Test"
+}
+
+
+### 4. List your API keys
+# Expected: 200 OK
+# The response should show the key's prefix and suffix, not its full value.
+GET {{baseUrl}}/api/ApiKeys
+Authorization: Bearer CfDJ8Er0yV3uQG5Cjwy0f3OZ_kWNoDP9hlV_JKM4HO0Pmr9_dV2TBT7aB0VrY48iJ_Q88KvSAzH5mCHl2kOz0mB9AtiWfDj-BHHauOqbHv36A_LFZJ2GyRY3GuCzlF-QNYgbv4tGRZ9jTcuVUcByvkwpATvriLxoPnbr2a2ihLROpzXNY4nG0cBFYIJaZVvjsFI6lElDtZjiq8CD5rcMIPn0HbLi_IsXaDddtF_Bv_ncA5c8UNxNoizbsk8af5Gr6OxwGaX01uvGYdaug422FCojFKYF7rD_tQ7M4S6jL5n95kaEadoqxism20J7dGzCrweOtscEGjacY8ZwB2S0PWMeRDZiYkfrFczRC-B22ztmhVIYDNHd1G3KBsldAJN8-IbrDZ3h0UYbTe87o0BceLqe-bImzvemL8K3p_NTDnampwi8j9bl5WoUrlwmHZHu2WPM1JVQvgMNJ-1TDefBzTpLR6RF1hAwYZSqaHtx5tnw0N8B7d8RBOQvzxCf1Lx6Hjga2VnW91Z8LQYEf-qBURDTYuhcNJNDALhL3As9f-YXjVA_b_68Nn6_r2GW8X8DRzoBJ_YKazqi5moy9DmETX-nJONvPvtJyOV3wm3YIbIIdeKfeiNWv1Icxvc_43UwwLadenVuEB3rTGjLatk3ym4DprYN0uiz5rRnXvRi3yJfSDqeQeplHyuK0MWj5Fcu2ZERn5_rjP4yftnvTMtmXJJZ1pM
+
+
+### 5. Get one API key by ID
+# Expected: 200 OK
+GET {{baseUrl}}/api/ApiKeys/1
+Authorization: Bearer CfDJ8Er0yV3uQG5Cjwy0f3OZ_kWNoDP9hlV_JKM4HO0Pmr9_dV2TBT7aB0VrY48iJ_Q88KvSAzH5mCHl2kOz0mB9AtiWfDj-BHHauOqbHv36A_LFZJ2GyRY3GuCzlF-QNYgbv4tGRZ9jTcuVUcByvkwpATvriLxoPnbr2a2ihLROpzXNY4nG0cBFYIJaZVvjsFI6lElDtZjiq8CD5rcMIPn0HbLi_IsXaDddtF_Bv_ncA5c8UNxNoizbsk8af5Gr6OxwGaX01uvGYdaug422FCojFKYF7rD_tQ7M4S6jL5n95kaEadoqxism20J7dGzCrweOtscEGjacY8ZwB2S0PWMeRDZiYkfrFczRC-B22ztmhVIYDNHd1G3KBsldAJN8-IbrDZ3h0UYbTe87o0BceLqe-bImzvemL8K3p_NTDnampwi8j9bl5WoUrlwmHZHu2WPM1JVQvgMNJ-1TDefBzTpLR6RF1hAwYZSqaHtx5tnw0N8B7d8RBOQvzxCf1Lx6Hjga2VnW91Z8LQYEf-qBURDTYuhcNJNDALhL3As9f-YXjVA_b_68Nn6_r2GW8X8DRzoBJ_YKazqi5moy9DmETX-nJONvPvtJyOV3wm3YIbIIdeKfeiNWv1Icxvc_43UwwLadenVuEB3rTGjLatk3ym4DprYN0uiz5rRnXvRi3yJfSDqeQeplHyuK0MWj5Fcu2ZERn5_rjP4yftnvTMtmXJJZ1pM
+
+
+### 6. Call integration products WITHOUT an API key
+# Expected: 401 Unauthorized
+GET {{baseUrl}}/api/integrations/products
+
+
+### 7. Call integration products WITH an invalid API key
+# Expected: 401 Unauthorized
+GET {{baseUrl}}/api/integrations/products
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 8. Get products using your API key
+# Expected: 200 OK
+GET {{baseUrl}}/api/integrations/products
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 9. Get one product using your API key
+# Replace 1 with an existing product ID in your database.
+# Expected: 200 OK, or 404 if that product does not exist.
+GET {{baseUrl}}/api/integrations/products/1
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 10. Get product brands
+# Expected: 200 OK
+GET {{baseUrl}}/api/integrations/products/brands
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 11. Get product types
+# Expected: 200 OK
+GET {{baseUrl}}/api/integrations/products/types
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 12. Revoke the API key
+# Expected: 204 No Content
+DELETE {{baseUrl}}/api/ApiKeys/2
+Authorization: Bearer CfDJ8Er0yV3uQG5Cjwy0f3OZ_kWNoDP9hlV_JKM4HO0Pmr9_dV2TBT7aB0VrY48iJ_Q88KvSAzH5mCHl2kOz0mB9AtiWfDj-BHHauOqbHv36A_LFZJ2GyRY3GuCzlF-QNYgbv4tGRZ9jTcuVUcByvkwpATvriLxoPnbr2a2ihLROpzXNY4nG0cBFYIJaZVvjsFI6lElDtZjiq8CD5rcMIPn0HbLi_IsXaDddtF_Bv_ncA5c8UNxNoizbsk8af5Gr6OxwGaX01uvGYdaug422FCojFKYF7rD_tQ7M4S6jL5n95kaEadoqxism20J7dGzCrweOtscEGjacY8ZwB2S0PWMeRDZiYkfrFczRC-B22ztmhVIYDNHd1G3KBsldAJN8-IbrDZ3h0UYbTe87o0BceLqe-bImzvemL8K3p_NTDnampwi8j9bl5WoUrlwmHZHu2WPM1JVQvgMNJ-1TDefBzTpLR6RF1hAwYZSqaHtx5tnw0N8B7d8RBOQvzxCf1Lx6Hjga2VnW91Z8LQYEf-qBURDTYuhcNJNDALhL3As9f-YXjVA_b_68Nn6_r2GW8X8DRzoBJ_YKazqi5moy9DmETX-nJONvPvtJyOV3wm3YIbIIdeKfeiNWv1Icxvc_43UwwLadenVuEB3rTGjLatk3ym4DprYN0uiz5rRnXvRi3yJfSDqeQeplHyuK0MWj5Fcu2ZERn5_rjP4yftnvTMtmXJJZ1pM
+
+
+### 13. Try using the revoked API key
+# Expected: 401 Unauthorized
+GET {{baseUrl}}/api/integrations/products
+X-Api-Key: 1N-Ai7dvDPvpS-YuT4Zo2YF5Tr5mTQrzpGfJb3_RsdA
+
+
+### 14. Verify the key is revoked
+# Expected: 200 OK, IsActive should be false.
+GET {{baseUrl}}/api/ApiKeys/1
+Authorization: Bearer CfDJ8Er0yV3uQG5Cjwy0f3OZ_kWNoDP9hlV_JKM4HO0Pmr9_dV2TBT7aB0VrY48iJ_Q88KvSAzH5mCHl2kOz0mB9AtiWfDj-BHHauOqbHv36A_LFZJ2GyRY3GuCzlF-QNYgbv4tGRZ9jTcuVUcByvkwpATvriLxoPnbr2a2ihLROpzXNY4nG0cBFYIJaZVvjsFI6lElDtZjiq8CD5rcMIPn0HbLi_IsXaDddtF_Bv_ncA5c8UNxNoizbsk8af5Gr6OxwGaX01uvGYdaug422FCojFKYF7rD_tQ7M4S6jL5n95kaEadoqxism20J7dGzCrweOtscEGjacY8ZwB2S0PWMeRDZiYkfrFczRC-B22ztmhVIYDNHd1G3KBsldAJN8-IbrDZ3h0UYbTe87o0BceLqe-bImzvemL8K3p_NTDnampwi8j9bl5WoUrlwmHZHu2WPM1JVQvgMNJ-1TDefBzTpLR6RF1hAwYZSqaHtx5tnw0N8B7d8RBOQvzxCf1Lx6Hjga2VnW91Z8LQYEf-qBURDTYuhcNJNDALhL3As9f-YXjVA_b_68Nn6_r2GW8X8DRzoBJ_YKazqi5moy9DmETX-nJONvPvtJyOV3wm3YIbIIdeKfeiNWv1Icxvc_43UwwLadenVuEB3rTGjLatk3ym4DprYN0uiz5rRnXvRi3yJfSDqeQeplHyuK0MWj5Fcu2ZERn5_rjP4yftnvTMtmXJJZ1pM

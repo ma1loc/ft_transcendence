@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
-[Authorize(AuthenticationSchemes = "Identity.Bearer")]
+[Authorize]
 public class ApiKeysController(
     IApiKeyService apiKeyService,
     UserManager<AppUser> userManager,
