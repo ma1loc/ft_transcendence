@@ -74,10 +74,8 @@ public class ApiKeysController(
         if (apiKey is null || apiKey.UserId != userId)
             return NotFound();
 
-        if (!apiKey.IsActive)
-            return NoContent();
+        repository.Remove(apiKey);
 
-        apiKey.IsActive = false;
         if (!await repository.SaveAllAsync())
             return BadRequest("Could not revoke API key.");
 
