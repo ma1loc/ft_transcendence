@@ -1,0 +1,27 @@
+<div class="dialog-card">
+  <h1 class="dialog-title">{{ "apiKeys.createdDialog.title" | transloco }}</h1>
+
+  <div class="copy-box">
+    <input appInput [value]="apiKeysService.newKey()" disabled />
+    <button
+      type="button"
+      [attr.aria-label]="'apiKeys.createdDialog.copy' | transloco"
+      appIconButton
+      [cdkCopyToClipboard]="apiKeysService.newKey() ?? ''"
+      (cdkCopyToClipboardCopied)="onCopySuccess()"
+    >
+      <app-icon name="content_copy" />
+    </button>
+  </div>
+
+  <p class="hint">
+    <app-icon name="error" />
+    <span>{{ "apiKeys.createdDialog.hint" | transloco }}</span>
+  </p>
+
+  <div class="dialog-actions">
+    <button type="button" appButton="filled" (click)="onDone()">
+      {{ "apiKeys.createdDialog.done" | transloco }}
+    </button>
+  </div>
+</div>

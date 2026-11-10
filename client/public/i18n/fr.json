@@ -205,6 +205,13 @@
       "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
       "cancel": "Annuler",
       "create": "Créer"
+    },
+    "createdDialog": {
+      "title": "Copiez votre nouvelle clé",
+      "hint": "Vous ne verrez plus cette clé. Copiez-la maintenant et gardez-la en lieu sûr.",
+      "copy": "Copier la clé",
+      "copied": "Clé API copiée",
+      "done": "Terminé"
     }
   },
   "preferences": {

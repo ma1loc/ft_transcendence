@@ -205,6 +205,13 @@
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
       "create": "Create"
+    },
+    "createdDialog": {
+      "title": "Copy your new key",
+      "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
+      "copy": "Copy key",
+      "copied": "API key copied",
+      "done": "Done"
     }
   },
   "preferences": {
