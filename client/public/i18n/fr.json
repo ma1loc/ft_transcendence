@@ -177,7 +177,10 @@
     "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
     "setUp": "Configurer",
     "showPassword": "Afficher le mot de passe",
-    "hidePassword": "Masquer le mot de passe"
+    "hidePassword": "Masquer le mot de passe",
+    "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+    "newPasswordInvalid": "Utilisez 8 caractères ou plus, avec majuscules et minuscules, un chiffre et un symbole.",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas."
   },
   "apiKeys": {
     "title": "Clés API",

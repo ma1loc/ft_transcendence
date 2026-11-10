@@ -177,7 +177,10 @@
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
     "setUp": "Set up",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
+    "passwordsMismatch": "Passwords don't match."
   },
   "apiKeys": {
     "title": "API keys",

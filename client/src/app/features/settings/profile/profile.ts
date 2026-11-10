@@ -57,7 +57,7 @@ export class Profile {
     }),
     email: new FormControl({
       value: this.accountService.currentUser()?.email ?? "",
-      disabled: true
+      disabled: true,
     }),
   });
 }

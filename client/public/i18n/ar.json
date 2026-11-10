@@ -177,7 +177,10 @@
     "twoFactorDesc": "معطّلة. اطلب رمزًا من تطبيق المصادقة عند تسجيل الدخول.",
     "setUp": "إعداد",
     "showPassword": "إظهار كلمة المرور",
-    "hidePassword": "إخفاء كلمة المرور"
+    "hidePassword": "إخفاء كلمة المرور",
+    "currentPasswordRequired": "أدخل كلمة المرور الحالية.",
+    "newPasswordInvalid": "استخدم 8 أحرف أو أكثر، مع أحرف كبيرة وصغيرة ورقم ورمز.",
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين."
   },
   "apiKeys": {
     "title": "مفاتيح API",
