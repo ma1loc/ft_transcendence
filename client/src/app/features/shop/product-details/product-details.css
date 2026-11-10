@@ -35,3 +35,48 @@
 .error-actions {
   @apply flex flex-wrap justify-center gap-3;
 }
+
+/* Phones: one column, the photo first. From lg: the photo and the buy box side by side */
+.product-layout {
+  @apply mt-4 grid gap-8 lg:grid-cols-2 lg:gap-12;
+}
+
+/* From lg the photo stays in view while the buy box scrolls */
+.gallery {
+  @apply flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start;
+}
+
+/* Square, so the page never jumps when the photo comes */
+.gallery-main {
+  @apply flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-on-surface/5;
+}
+
+.gallery-image {
+  @apply size-full object-cover;
+}
+
+/* min-w-0: a grid item is never thinner than its longest word without it */
+.buy-box {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+.buy-head {
+  @apply flex flex-col gap-2;
+}
+
+/* The brand is a link: the shop, filtered by this brand */
+.product-brand {
+  @apply w-fit max-w-full rounded-sm text-sm font-medium text-primary wrap-break-word hover:underline;
+}
+
+.product-title {
+  @apply text-2xl font-bold tracking-tight text-balance wrap-break-word sm:text-3xl;
+}
+
+.price-stock {
+  @apply flex flex-col gap-2;
+}
+
+.product-price-lg {
+  @apply text-3xl font-bold tabular-nums;
+}

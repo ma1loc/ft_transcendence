@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { CurrencyPipe } from "@angular/common";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { ShopService } from "../../../core/services/shop.service";
@@ -11,7 +12,7 @@ import { Button } from "../../../shared/components/button/button";
 
 @Component({
   selector: "app-product-details",
-  imports: [RouterLink, TranslocoPipe, Icon, Button],
+  imports: [RouterLink, CurrencyPipe, TranslocoPipe, Icon, Button],
   templateUrl: "./product-details.html",
   styleUrl: "./product-details.css",
 })
