@@ -93,4 +93,29 @@ public class AccountController(
 
         return Ok(user.Address.ToDto());
     }
+
+    [Authorize]
+    [HttpPut("profile")]
+    public async Task<ActionResult> UpdateProfile(UpdateProfileDto dto)
+    {
+        var user = await userManager.GetUserAsync(User);
+
+        if (user is null)
+            return Unauthorized();
+
+        user.FirstName = dto.FirstName;
+        user.LastName = dto.LastName;
+
+        var result = await userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        return NoContent();
+    }
 }
