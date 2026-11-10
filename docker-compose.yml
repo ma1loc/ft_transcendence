@@ -114,7 +114,7 @@ services:
       REDIS_CONNECTION: redis:6379
       Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
       Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
-      Frontend__AuthCallbackUrl: ${FRONTEND_AUTH_CALLBACK_URL:-http://localhost:4200/auth/callback}
+      Frontend__AuthCallbackUrl: ${FRONTEND_AUTH_CALLBACK_URL:-https://localhost:8443/auth/callback}
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
 
     secrets:
