@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
@@ -34,6 +36,21 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
 
+// Keep the API working until Google credentials are configured.
+var googleId = builder.Configuration["Authentication:Google:ClientId"];
+var googleSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleId) &&
+    !string.IsNullOrWhiteSpace(googleSecret))
+{
+    builder.Services.AddAuthentication().AddGoogle(options =>
+    {
+        options.ClientId = googleId;
+        options.ClientSecret = googleSecret;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.ClaimActions.MapJsonKey("google:verified_email", "verified_email");
+    });
+}
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
@@ -46,6 +63,8 @@ builder.Services.AddHealthChecks()
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
+builder.Services.AddScoped<ICartService, CartService>();
+
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionMiddleware>();
@@ -54,7 +73,7 @@ app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
     .WithOrigins("http://127.0.0.1:4200", "https://127.0.0.1:4200")
-    .WithExposedHeaders("Retry-After"));
+    .WithExposedHeaders("Retry-After").AllowCredentials());
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -75,6 +94,7 @@ app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 identityGroup.MapIdentityApi<AppUser>();
+
 
 try
 {

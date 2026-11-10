@@ -52,11 +52,158 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
 | `make env` | Copy `.env.example` to `.env` only when missing. |
 | `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make backup` | Back up the configured database and remove expired backups. |
+| `make backup-logs` | Show output from the backup container. |
+| `make restore` | Restore the newest backup for the configured database. |
+| `make disaster-backup` | Create a portable archive with a fresh database backup, configuration, and secrets. |
+| `make disaster-restore` | Rebuild and restore from the newest portable archive. |
+| `make ps` | Show all Compose containers, including stopped services. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
 | `make re` | Fully reset local data/secrets and start again. |
 
 `make fclean` and `make re` delete local database and Redis data.
+They preserve the external `mssql-backups` volume.
+
+## Daily database backup
+
+See the [DevOps database backup guide](docs/DEVOPS_DATABASE_BACKUPS.md) for the
+file-by-file explanation, configuration, cleanup behavior, and test results.
+
+Start the application and its backup container:
+
+```sh
+make up
+```
+
+Configure these settings in `.env` (defaults are in `.env.example`):
+
+```dotenv
+DB_SERVER=mssql,1433
+DB_NAME=Ecommerce
+DB_USER=sa
+DB_SA_PASSWORD_FILE=/run/secrets/db_sa_password
+BACKUP_SCHEDULE="0 4 * * *"
+BACKUP_RETENTION_DAYS=7
+```
+
+`0 4 * * *` means **4 AM every day, Africa/Casablanca time**. Retention is
+the number of days to keep backups. The password is read from the secret file
+configured by `DB_SA_PASSWORD_FILE`. Run `make up` after changing these values.
+
+The `backup` service uses the `backup` target in `sqlServer/Dockerfile`.
+Its entrypoint passes the settings to cron, then keeps cron running with
+`cron -f`. No host cron job is needed.
+The container uses its own timezone data; a host with older timezone data may
+show a different time.
+
+Run a backup now or view the logs:
+
+```sh
+make backup
+make backup-logs
+```
+
+The shell script uses the configured connection, password secret, and database
+name to run `BACKUP DATABASE`. SQL Server writes the backup
+into the volume shared by both containers. The script contains no Docker
+commands; those are in the Makefile.
+
+`COPY_ONLY` keeps the normal backup base unchanged. `CHECKSUM` adds integrity
+checks. `sqlcmd -b` and `set -e` stop the script on failure.
+
+After a successful backup, the script deletes that database's backup files
+older than `BACKUP_RETENTION_DAYS`. If the backup fails, it keeps the old
+backups. The computer, SQL Server, and backup container must be running at 4 AM.
+
+Backups are stored in the external Docker volume `mssql-backups`, mounted at
+`/var/opt/mssql/backup`. Container replacement and project cleanup preserve it,
+including `docker compose down -v`. To deliberately delete backups, remove
+containers using the volume, then run `docker volume rm mssql-backups`.
+`docker volume prune -a` can also delete it when unused. Both volumes share the
+same host, so host/disk failure can still lose both.
+
+## Restore a database backup
+
+Run `make up` first so SQL Server is running and the backup image includes the
+restore script. Then run:
+
+```sh
+make restore
+```
+
+**This replaces the database configured by `DB_NAME`, losing changes made after
+that backup.** The script automatically selects the newest `${DB_NAME}_*.bak`
+by the timestamp in its filename. No restore filename is needed in `.env`.
+Database and backup names accept only letters, numbers, `_`, `-`, and `.`.
+The command checks that a backup exists before stopping the API and backup
+scheduler, then checks the backup with
+`RESTORE VERIFYONLY`, restores it, and restarts both services after success.
+If it fails, they stay stopped so you can inspect the error and retry.
+If no backup exists, services are left as they are. Run `make backup` before
+trying again. Manual backups use a temporary container, so the scheduler can
+be stopped; SQL Server must be running.
+
+This restores SQL data from this stack's full backups using their original file
+paths. Redis data and secrets are not restored.
+
+## Disaster recovery
+
+Normal backups live on the Docker host. To prepare for losing that host or its
+disk, run:
+
+```sh
+make disaster-backup
+```
+
+This creates `disaster-backup/disaster_<timestamp>.tar.gz`, containing a fresh
+SQL backup, `.env`, `secrets/`, and `source-commit.txt`. **Copy the archive to
+another computer or external drive.** Keeping it on this disk does not protect
+against losing the disk. The archive contains passwords and private keys;
+keep it private. The folder is ignored by Git and Docker builds.
+
+To use another folder, set it in `.env`:
+
+```dotenv
+DISASTER_BACKUP_DIR="/path/to/backups"
+```
+
+Both `make disaster-backup` and `make disaster-restore` read this setting.
+The Make targets call the disaster scripts, which handle Docker commands,
+archives, and temporary-folder cleanup.
+You can override it for one command:
+
+```sh
+make disaster-backup DISASTER_BACKUP_DIR="/path/to/backups"
+make disaster-restore DISASTER_BACKUP_DIR="/path/to/backups"
+```
+
+Paths can be absolute or relative to the project root and can contain spaces.
+The backup command creates the folder if needed. Without a setting, it uses
+`disaster-backup/`. The destination must be
+writable and available on this computer, such as a mounted external drive.
+Restore uses the newest disaster archive in that folder.
+If `.env` was lost, pass `DISASTER_BACKUP_DIR` on the command line so recovery
+can find the archive before restoring `.env`.
+
+On a replacement computer with Git, Docker Compose, Bash, and Make installed:
+
+1. Clone this repository and check out the commit recorded in the archive's
+   `source-commit.txt`. Commit your recovery scripts before relying on this
+   procedure, so that checkout includes them.
+2. Put the saved archive in `disaster-backup/` or your chosen backup folder.
+3. Run `make disaster-restore` (with `DISASTER_BACKUP_DIR` if changed), then `make ps`.
+
+The command restores configuration and secrets, starts SQL Server, imports the
+archived database backup, then builds and starts the complete stack. Internet
+access is needed for images and dependencies that are not cached. The archive
+does not include application source, Docker images, or Redis data; Redis starts
+empty on a new host. There is no automatic transfer to another machine.
+
+**Disaster restore replaces the configured database and local configuration.**
+Test it on a disposable machine or isolated stack, keeping your original host
+and backups intact. In Swagger, confirm a known product from the saved backup
+exists after recovery. Data created after that backup will be absent.
 
 ## Repository layout
 
@@ -278,7 +425,7 @@ notifications using the repository's `DISCORD_WEBHOOK_URL` secret.
 ## Remaining work and team documents
 
 Product/listing CRUD, users/authentication, orders/payments, file management,
-2FA, notifications, status UI, and backup/restore procedures remain planned.
+2FA, notifications, and status UI remain planned.
 The build-validation workflow is present; deployment automation is not included.
 
 - [Modules and responsibilities](docs/Modules.md)

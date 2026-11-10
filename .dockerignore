@@ -5,6 +5,8 @@
 # Never include runtime secrets or developer-specific configuration in an image.
 .env
 secrets/
+disaster-backup/
+**/disaster_*.tar.gz
 
 # Files not required to publish the API.
 .git/
