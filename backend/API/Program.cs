@@ -16,10 +16,7 @@ builder.Services
     .AddAuthentication()
     .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
         ApiKeyAuthenticationHandler.SchemeName,
-        options =>
-        {
-            options.HeaderName = "X-Api-Key";
-        });
+        options => options.HeaderName = "X-Api-Key");
 builder.Services.AddApiRateLimiting(builder.Configuration);
 builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
@@ -39,12 +36,15 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
-builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
+    ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
+
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionMiddleware>();
@@ -58,16 +58,13 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
         options.RoutePrefix = "swagger";
-        options.SwaggerEndpoint(
-            "/openapi/SouqCraft.json",
-            "SouqCraft API");
+        options.SwaggerEndpoint("/openapi/SouqCraft.json", "SouqCraft API");
     });
 }
 
@@ -84,9 +81,10 @@ try
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
 }
-catch (Exception ex)
+catch (Exception exception)
 {
-    app.Logger.LogCritical(ex, "Product database initialization failed");
+    app.Logger.LogCritical(exception, "Product database initialization failed");
     throw;
 }
+
 app.Run();
