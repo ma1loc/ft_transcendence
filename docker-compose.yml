@@ -112,9 +112,6 @@ services:
       DB_USER: ${DB_USER}
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       REDIS_CONNECTION: redis:6379
-      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
-      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
-      Frontend__AuthCallbackUrl: ${FRONTEND_AUTH_CALLBACK_URL:-https://localhost:8443/auth/callback}
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
 
     secrets:
@@ -122,9 +119,6 @@ services:
 
     expose:
       - "8080"
-
-    volumes:
-      - avatar-data:/app/data/avatars
 
     networks:
       backend:
@@ -224,4 +218,3 @@ volumes:
   mssql-data:
   redis-data:
   angular-assets:
-  avatar-data:
