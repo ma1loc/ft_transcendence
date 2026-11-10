@@ -1,10 +1,12 @@
-<article class="product-card">
+<article class="product-card" (click)="openProduct($event)">
   <div class="image-container">
     <img class="product-image" [src]="product().pictureUrl" alt="" />
   </div>
 
   <div class="product-info">
-    <h3 class="product-name" dir="auto">{{ product().name }}</h3>
+    <h3 class="product-name" dir="auto">
+      <a [routerLink]="['/shop', product().id]">{{ product().name }}</a>
+    </h3>
     <p class="product-price">{{ product().price | currency }}</p>
   </div>
 
