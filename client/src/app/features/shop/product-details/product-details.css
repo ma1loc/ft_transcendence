@@ -1,0 +1,37 @@
+@reference "#styles";
+
+/* The error states (Error pages 01 and 04 in the design): centered, with room above and below */
+.error-page {
+  @apply flex justify-center py-8 sm:py-16;
+}
+
+.error-block {
+  @apply flex w-full max-w-lg flex-col items-center gap-6 text-center;
+}
+
+/* The arch of the logo around a 48px icon */
+.error-art {
+  --icon-size: 3rem;
+  @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-primary/10 text-primary;
+}
+
+.error-text {
+  @apply flex flex-col items-center gap-2;
+}
+
+/* "Error 404": small, so the title says what happened, not the number */
+.error-code {
+  @apply text-xs font-bold tracking-widest text-primary uppercase;
+}
+
+.error-title {
+  @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+}
+
+.error-lead {
+  @apply max-w-prose text-base text-pretty text-muted;
+}
+
+.error-actions {
+  @apply flex flex-wrap justify-center gap-3;
+}

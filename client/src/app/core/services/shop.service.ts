@@ -134,6 +134,11 @@ export class ShopService {
     })
   }
 
+  // One product. The API answers 404 when there is no product with this id
+  getProduct(id: number) {
+    return this.http.get<Product>(this.baseUrl + "products/" + id);
+  }
+
   // One page of 50 products (the API's pageIndex starts at 1)
   private getHomePage(pageIndex: number) {
     const params = new HttpParams().set("pageSize", HOME_PAGE_SIZE).set("pageIndex", pageIndex);
