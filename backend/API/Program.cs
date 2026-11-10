@@ -37,7 +37,8 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
-    ConnectionMultiplexer.Connect(redisConnection));
+    ConnectionMultiplexer.Connect(redisConnection,  
+    options => options.AbortOnConnectFail = false));
 builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
