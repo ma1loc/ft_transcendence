@@ -99,7 +99,12 @@
     },
     "goToShop": "Go to the shop",
     "loadError": "We couldn't load the product",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "stock": {
+      "in": "In stock · {{count}} left",
+      "low": "Only {{count}} left",
+      "out": "Out of stock"
+    }
   },
   "paginator": {
     "itemsPerPage": "Per page",

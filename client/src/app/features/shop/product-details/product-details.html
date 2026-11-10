@@ -56,6 +56,10 @@
 
       <div class="price-stock">
         <p class="product-price-lg">{{ product.price | currency }}</p>
+        <p class="stock" [class]="stock()">
+          <app-icon [name]="stockIcons[stock()]" />
+          {{ "product.stock." + stock() | transloco: { count: product.quantityInStock } }}
+        </p>
       </div>
     </div>
   </div>

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -9,6 +9,11 @@ import { ShopService } from "../../../core/services/shop.service";
 import { Product } from "../../../shared/models/product";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
+
+// 5 or fewer: "Only 3 left"
+const LOW_STOCK = 5;
+
+type StockLevel = "in" | "low" | "out";
 
 @Component({
   selector: "app-product-details",
@@ -23,6 +28,15 @@ export class ProductDetails {
   // null while it loads, and when it failed
   product = signal<Product | null>(null);
   state = signal<"loading" | "ready" | "notFound" | "error">("loading");
+
+  // "in", "low" or "out": the class, the icon and the words of the stock line
+  stock = computed<StockLevel>(() => {
+    const quantity = this.product()?.quantityInStock ?? 0;
+    if (quantity === 0) return "out";
+    return quantity <= LOW_STOCK ? "low" : "in";
+  });
+
+  stockIcons: Record<StockLevel, string> = { in: "check_circle", low: "warning", out: "cancel" };
 
   private id = 0;
   private request?: Subscription;

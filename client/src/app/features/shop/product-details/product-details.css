@@ -95,3 +95,21 @@
 .product-price-lg {
   @apply text-3xl font-bold tabular-nums;
 }
+
+/* An icon and words, never the color alone */
+.stock {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-1.5 text-sm font-medium;
+
+  &.in {
+    @apply text-success;
+  }
+
+  &.low {
+    @apply text-warning;
+  }
+
+  &.out {
+    @apply text-muted;
+  }
+}

@@ -99,7 +99,12 @@
     },
     "goToShop": "Aller à la boutique",
     "loadError": "Nous n'avons pas pu charger le produit",
-    "breadcrumb": "Fil d'Ariane"
+    "breadcrumb": "Fil d'Ariane",
+    "stock": {
+      "in": "En stock · {{count}} restants",
+      "low": "Plus que {{count}}",
+      "out": "Rupture de stock"
+    }
   },
   "paginator": {
     "itemsPerPage": "Par page",
