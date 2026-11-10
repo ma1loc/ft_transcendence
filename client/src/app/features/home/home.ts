@@ -6,7 +6,6 @@ import { Icon } from "../../shared/components/icon/icon";
 import { FormsModule } from "@angular/forms";
 import { Button } from "../../shared/components/button/button";
 import { InputField } from "../../shared/directives/input";
-import { ShopParams } from "../../shared/models/shopParms";
 import { shuffle } from "../../shared/utils/shuffle";
 import { Product } from "../../shared/models/product";
 import { ProductItem } from "../shop/product-item/product-item";
@@ -37,17 +36,9 @@ export class Home implements OnInit {
   }
 
   search() {
-    // New ShopParams: old filters, sort and page from a past visit are cleared
-    const params = new ShopParams();
-    params.search.set(this.query().trim());
-    this.shopService.shopParams = params;
-    this.router.navigate(["/shop"]);
-  }
-
-  filterByType(type: string) {
-    const params = new ShopParams();
-    params.types = [type];
-    this.shopService.shopParams = params;
+    // Only q in the address: old filters, sort and page from a past visit are
+    // gone. An empty search is just /shop (null leaves q out)
+    this.router.navigate(["/shop"], { queryParams: { q: this.query().trim() || null } });
   }
 
   // The first product of each type, 6 types. From product 11 on: those are not
@@ -69,8 +60,4 @@ export class Home implements OnInit {
     { icon: "lock", key: "payment" },
     { icon: "language", key: "language" },
   ];
-
-  showAllProducts() {
-    this.shopService.shopParams = new ShopParams();
-  }
 }

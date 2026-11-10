@@ -24,7 +24,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 
 **Also builds**
 - [x] .NET solution structure — API, Core, Infrastructure projects
-- [x] All entity models and EF entity configurations
+- [ ] All entity models and EF entity configurations *(so far: Product, Address, DeliveryMethod, ApiKey, cart; no Order, Notification, Coupon yet)*
 - [x] DbContext
 - [x] SQL Server setup — EF Core SQL Server provider, secret-based connection string, migrations
 - [x] Every migration in the project
@@ -34,11 +34,11 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] Pagination, sorting, filtering and search specs
 - [x] Base API controller
 - [x] Product and listing CRUD endpoints
-- [ ] ⚑ Seller ownership on products
-- [ ] Redis connection and cache service
-- [ ] Response caching attribute and cache invalidation
-- [x] Order aggregate and Unit of Work
-- [ ] ⚑ API key authentication handler
+- [x] ⚑ Seller ownership on products *(web cookie login gets 401 on product writes until `AI-md-files/api-key/backend/01` is applied)*
+- [x] Redis connection and cache service
+- [ ] Response caching attribute and cache invalidation *(invalidation done, no attribute)*
+- [ ] Order aggregate and Unit of Work *(not started: no Order entity, no Unit of Work)*
+- [x] ⚑ API key authentication handler
 - [x] ⚑ Rate limiting configuration
 - [x] ⚑ Swagger / OpenAPI documentation
 - [ ] ⚑ Export and import endpoints with validation
@@ -62,7 +62,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] Register, login and logout endpoints
 - [x] Password hashing and salting configuration
 - [x] Token / cookie authentication
-- [ ] User profile endpoints — get and update
+- [x] User profile endpoints — get and update
 - [ ] ⚑ Avatar endpoint
 - [ ] Roles — admin, seller, buyer
 - [ ] Role management endpoints
@@ -99,10 +99,10 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [ ] Auth HTTP interceptor
 - [ ] Error HTTP interceptor
 - [ ] Loading HTTP interceptor and progress bar
-- [ ] Toast / snackbar service
+- [x] Toast / snackbar service
 - [ ] 404 and server error pages
 - [ ] API base service
-- [ ] Signals-based state stores — cart, user, notifications
+- [ ] Signals-based state stores — cart, user, notifications *(only the user signal in `account.service.ts`)*
 - [x] Product list page
 - [ ] Product detail page
 - [x] Filter dialog, sort control, pagination, search box
@@ -114,7 +114,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ RTL layout mirroring and direction switching
 - [x] ⚑ Responsive layouts and mobile breakpoints
 - [x] ⚑ Custom Tailwind theme — colour palette and typography
-- [ ] Shared components — button, input, card, empty state
+- [ ] Shared components — button, input, card, empty state *(button and input done; card and empty state missing)*
 - [ ] ⚑ Console error and warning cleanup
 
 ---
@@ -131,16 +131,16 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 
 **Also builds**
 - [x] Login and register forms with validation
-- [ ] Reusable form input components
-- [x] Auth guard, role guard, empty-cart guard
-- [ ] ⚑ Profile page and edit-profile form
+- [x] Reusable form input components
+- [ ] Auth guard, role guard, empty-cart guard *(auth and guest guards done; no role or empty-cart guard)*
+- [ ] ⚑ Profile page and edit-profile form *(page exists, does not save yet)*
 - [ ] ⚑ Avatar upload UI
-- [ ] ⚑ OAuth login buttons and callback handling
+- [ ] ⚑ OAuth login buttons and callback handling *(buttons exist; no callback page; backend routes on main)*
 - [x] ⚑ Transloco setup and EN / FR / AR translation files
 - [x] ⚑ Language switcher
 - [ ] Admin orders table with row actions
 - [ ] ⚑ Admin users table
-- [ ] Confirmation dialogs
+- [x] Confirmation dialogs
 - [ ] Role-based display directive
 - [ ] ⚑ Seller listing form — create and edit a product
 - [ ] Checkout stepper UI *(with B)*
@@ -174,10 +174,10 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [ ] ⚑ Upload UI component with progress indicator
 - [ ] ⚑ File preview and delete
 - [ ] ⚑ TOTP 2FA — setup, QR code, verification, recovery codes
-- [ ] ⚑ Health check endpoints
+- [x] ⚑ Health check endpoints *(`/health`: SQL Server + Redis)*
 - [ ] ⚑ Status page
-- [ ] ⚑ Database backup script scheduled in compose
-- [ ] ⚑ Documented restore and disaster recovery procedure
+- [x] ⚑ Database backup script scheduled in compose
+- [x] ⚑ Documented restore and disaster recovery procedure
 - [x] ⚑ README
 - [x] ⚑ Work tracking with GitHub Issues
 

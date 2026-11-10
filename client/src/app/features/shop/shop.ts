@@ -1,8 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, linkedSignal } from '@angular/core';
 import { ShopService } from '../../core/services/shop.service';
 import { ProductItem } from './product-item/product-item';
 import { FilterDialog } from './filter-dialog/filter-dialog';
-import { ShopParams } from '../../shared/models/shopParms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { languageService } from '../../core/services/language.service';
@@ -14,6 +13,10 @@ import { Paginator } from '../../shared/components/paginator/paginator';
 import { InputField } from '../../shared/directives/input';
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PAGE_SIZES } from '../../shared/models/shop-params';
+import { fromQueryParams } from '../../shared/utils/shop-query-params';
 
 @Component({
   imports: [
@@ -35,37 +38,96 @@ import { SingleOption } from "../../shared/components/lists/single-list/single-o
 })
 export class Shop implements OnInit {
   private dialogService = inject(DialogHostService);
+  private route = inject(ActivatedRoute);
   sortOptions = [
     { name: 'shop.sortOptions.alphabetical', value: 'name' },
     { name: 'shop.sortOptions.priceAsc', value: 'priceAsc' },
     { name: 'shop.sortOptions.priceDesc', value: 'priceDesc' },
   ];
 
-  pageSizeOptions = [5, 10, 15, 20, 25, 50];
+  pageSizeOptions = PAGE_SIZES;
 
   languageService = inject(languageService);
 
   shopService = inject(ShopService);
 
+  // The text in the search field. It starts as the applied search and goes
+  // back to it after every change (a chip, "Clear search and filters")
+  query = linkedSignal({
+    source: this.shopService.shopParams,
+    computation: (params) => params.search,
+  });
+
+  // The name of the current order, for the Sort button
+  sortLabel = computed(() => {
+    const sort = this.shopService.shopParams().sort;
+    return (this.sortOptions.find((option) => option.value === sort) ?? this.sortOptions[0]).name;
+  });
+
+  // The key of the count line: "194 products", or "8 results for “phone”"
+  countKey = computed(() => {
+    const one = this.shopService.productsCount() === 1;
+    if (this.shopService.shopParams().search) {
+      return one ? "shop.resultsOne" : "shop.results";
+    }
+    return one ? "shop.countOne" : "shop.count";
+  });
+
+  // The number on the Filters button: the applied categories + brands
+  filterCount = computed(() => {
+    const params = this.shopService.shopParams();
+    return params.types.length + params.brands.length;
+  });
+
+  // Nothing to show while the products load: grey cards instead
+  showSkeleton = computed(() => this.shopService.loading() && this.shopService.productList().length === 0);
+  skeletonCards = Array.from({ length: 12 }, (_, index) => index);
+
+  constructor() {
+    // The address is the state. Each new address (a filter, a page, Back,
+    // a shared link) gives new params, and the page loads them
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((query) => {
+      const params = fromQueryParams(query);
+      this.shopService.shopParams.set(params);
+      this.shopService.getProducts(params);
+    });
+  }
+
   ngOnInit(): void {
-    this.shopService.getProducts(this.shopService.shopParams);
     this.shopService.getBrands();
     this.shopService.getTypes();
   }
 
+  // The × of a chip removes that one filter, at once
+  removeSearch() {
+    this.shopService.changeParams({ search: "" });
+  }
+
+  removeType(type: string) {
+    const types = this.shopService.shopParams().types.filter((item) => item !== type);
+    this.shopService.changeParams({ types });
+  }
+
+  removeBrand(brand: string) {
+    const brands = this.shopService.shopParams().brands.filter((item) => item !== brand);
+    this.shopService.changeParams({ brands });
+  }
+
   resetFilters() {
-    this.shopService.shopParams = new ShopParams();
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ search: "", types: [], brands: [] });
   }
 
   onPageChange(pageIndex: number) {
-    this.shopService.shopParams.pageIndex.set(pageIndex);
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ pageIndex });
   }
 
   onSearchChange() {
-    this.shopService.shopParams.pageIndex.set(0);
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ search: this.query().trim() });
+  }
+
+  // "Try again" in the error box: the same page again
+  retry() {
+    this.shopService.getProducts(this.shopService.shopParams());
   }
 
   openFiltersDialog() {
@@ -73,17 +135,13 @@ export class Shop implements OnInit {
   }
 
   onSortChange(sort: string) {
-    this.shopService.shopParams.sort = sort;
-    this.shopService.getProducts(this.shopService.shopParams);
+    this.shopService.changeParams({ sort });
   }
 
-  onPageSizeChange(value: number) {
-    const pageSize = value;
-    const shopParams = this.shopService.shopParams;
+  onPageSizeChange(pageSize: number) {
+    const params = this.shopService.shopParams();
     // Stay on the page that has the first product you were looking at
-    const firstProduct = shopParams.pageIndex() * shopParams.pageSize;
-    shopParams.pageSize = pageSize;
-    shopParams.pageIndex.set(Math.floor(firstProduct / pageSize));
-    this.shopService.getProducts(shopParams);
+    const firstProduct = params.pageIndex * params.pageSize;
+    this.shopService.changeParams({ pageSize, pageIndex: Math.floor(firstProduct / pageSize) });
   }
 }

@@ -66,17 +66,30 @@
     "filters": "Filters",
     "sort": "Sort",
     "brand": "Brand",
-    "types": "Types",
-    "applyFilter": "Apply Filter",
+    "category": "Category",
     "sortOptions": {
-      "alphabetical": "Alphabetical",
-      "priceAsc": "Price: Low-High",
-      "priceDesc": "Price: High-Low"
+      "alphabetical": "Name: A to Z",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
     },
     "search": "Search",
-    "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove fileters.",
-    "resetFilters": "Clear Filters"
+    "noProducts": "No products match “{{q}}”",
+    "noProductsDesc": "Check the spelling, or remove a filter.",
+    "noProductsInFilters": "No products in these filters",
+    "loadError": "We couldn't load the products",
+    "loadErrorDesc": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "resetFilters": "Clear search and filters",
+    "count": "{{count}} products",
+    "countOne": "1 product",
+    "results": "{{count}} results for “{{q}}”",
+    "resultsOne": "1 result for “{{q}}”",
+    "loading": "Loading the products",
+    "removeFilter": "Remove filter: {{name}}",
+    "clearAll": "Clear all",
+    "showProducts": "Show products",
+    "findFilter": "Find a category or brand",
+    "noFilterMatch": "No category or brand matches “{{q}}”"
   },
   "paginator": {
     "itemsPerPage": "Per page",
