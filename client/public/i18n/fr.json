@@ -1,12 +1,55 @@
 {
+  "home": {
+    "hero": {
+      "title": "Achetez et vendez, auprès de personnes à qui vous pouvez parler",
+      "lead": "Des produits neufs et d'occasion, vendus par des vendeurs indépendants. Posez vos questions au vendeur, puis payez en ligne en toute sécurité.",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Rechercher des téléphones, chaussures, livres…",
+      "popular": "Populaire :"
+    },
+    "categories": {
+      "title": "Acheter par catégorie",
+      "all": "Tous les produits"
+    },
+    "products": {
+      "title": "À découvrir",
+      "seeAll": "Tout voir"
+    },
+    "why": {
+      "title": "Pourquoi acheter sur SouqCraft",
+      "seller": {
+        "title": "Connaître le vendeur",
+        "text": "Chaque page produit montre qui le vend, et d'où."
+      },
+      "chat": {
+        "title": "Demander avant d'acheter",
+        "text": "Écrivez au vendeur pour la taille, l'état ou la livraison."
+      },
+      "payment": {
+        "title": "Paiement sécurisé",
+        "text": "Stripe gère votre carte. Nous ne voyons jamais son numéro et ne le gardons pas."
+      },
+      "language": {
+        "title": "Dans votre langue",
+        "text": "English, Français et العربية, avec l'écriture de droite à gauche."
+      }
+    },
+    "sell": {
+      "title": "Vous avez quelque chose à vendre ?",
+      "lead": "Ouvrez une boutique en quelques minutes. Ajoutez vos produits, parlez avec les acheteurs et soyez payé avec Stripe.",
+      "step1": "Créez un compte",
+      "step2": "Ajoutez vos produits",
+      "step3": "Soyez payé",
+      "button": "Commencer à vendre"
+    }
+  },
   "hello": "Bonjour monde!",
   "nav": {
     "home": "Accueil",
     "shop": "Boutique",
     "contact": "Contact",
     "login": "Connexion",
-    "BackTologin": "Retour à la connexion",
-    "register": "Inscription",
+    "register": "S'inscrire",
     "cart": "Panier",
     "menu": "Menu",
     "close": "Fermer",
@@ -44,13 +87,13 @@
     "pages": "Pages"
   },
   "footer": {
+    "tagline": "Une place de marché où chacun peut acheter et vendre, réalisée pour le projet ft_transcendence de 42.",
     "explore": "Explorer",
-    "support": "Support",
     "account": "Compte",
-    "rights": "Tous droits réservés.",
+    "sell": "Vendre sur SouqCraft",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
-    "license": "Il est accordé gratuitement à toute personne obtenant une copie de ce logiciel et des fichiers de documentation associés (le \"Logiciel\"), de traiter le Logiciel sans restriction, y compris, sans limitation, les droits d'utiliser, de copier, de modifier, de fusionner, de publier, de distribuer, de concéder des sous-licences et/ou de vendre des copies du Logiciel, sous réserve des conditions suivantes : L'avis de droit d'auteur ci-dessus et cet avis d'autorisation doivent être inclus dans toutes les copies ou parties substantielles du Logiciel."
+    "license": "Licence MIT"
   },
   "auth": {
     "firstName": "Prénom",
@@ -58,10 +101,9 @@
     "email": "Adresse e-mail",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
-    "loginWith": "Se connecter avec",
+    "loginWith": "Continuer avec",
     "registerWith": "S'inscrire avec",
     "signIn": "Se connecter",
-    "registerNow": "S'inscrire maintenant",
     "createAccount": "Créer un nouveau compte",
     "firstNameInvalid": "Le prénom est invalide",
     "lastNameInvalid": "Le nom est invalide",
@@ -75,7 +117,20 @@
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
-    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer."
+    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer.",
+    "loginLead": "Bon retour sur SouqCraft.",
+    "newHere": "Nouveau sur SouqCraft ?",
+    "emailLabel": "E-mail",
+    "or": "ou",
+    "registerTitle": "Créez votre compte",
+    "registerLead": "Un seul compte pour tout acheter et tout vendre.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "termsPrefix": "En vous inscrivant, vous acceptez les",
+    "termsAnd": "et la",
+    "ruleLength": "8 caractères ou plus",
+    "ruleCase": "Majuscules et minuscules",
+    "ruleNumber": "Un chiffre",
+    "ruleSymbol": "Un symbole (! ? # …)"
   },
   "userMenu": {
     "profile": "Mon profil",

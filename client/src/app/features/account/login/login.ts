@@ -1,7 +1,6 @@
 import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
-import { Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { AccountService } from "../../../core/services/account.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import {
@@ -12,25 +11,38 @@ import {
 } from "@angular/forms";
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
+import { Alert } from "../../../shared/components/alert/alert";
+import { Separator } from "../../../shared/directives/separator";
+import { Icon } from "../../../shared/components/icon/icon";
+import { IconButton } from "../../../shared/components/icon-button/icon-button";
 
 @Component({
-  imports: [TranslocoPipe, RouterLink, ReactiveFormsModule, Button, InputField],
+  imports: [
+    TranslocoPipe,
+    ReactiveFormsModule,
+    Button,
+    InputField,
+    Alert,
+    Separator,
+    Icon,
+    IconButton,
+    RouterLink,
+  ],
   selector: "app-login",
-  styleUrl: "./login.css",
+  styleUrl: "../auth.css",
   templateUrl: "./login.html",
 })
 export class LoginComponent {
-  themeToggel = inject(ThemeToggleService);
-  account = inject(AccountService);
-  route = inject(Router);
-  authError = signal<string | null>(null);
-  registered = signal<boolean>(false);
-  toastService = inject(ToastService);
-  translocoService = inject(TranslocoService);
+  private account = inject(AccountService);
+  private route = inject(Router);
+  private authError = signal<string | null>(null);
+  private registered = signal<boolean>(false);
+  private toastService = inject(ToastService);
+  private translocoService = inject(TranslocoService);
+  private activatedRoute = inject(ActivatedRoute);
 
-  /*
-	FormGroup: grouping form key:value inputs as (Controller)
-  */
+  passwordVisibility = signal<boolean>(false);
+
   constructor() {
     if (history.state.registered) this.registered.set(true);
 
@@ -77,27 +89,23 @@ export class LoginComponent {
     );
   }
 
-  onBasicSignIn() {
+  onSubmit() {
     if (this.loginForm.invalid) return;
 
     this.account.login(this.loginForm.value).subscribe({
       next: () => {
-        // TODO: using getUserInfo
-
-        // Hardcoded values.
-        // ------------------------------------
-        this.account.currentUser.set({
-          firstName: "youness",
-          lastName: "anflous",
-          email: "anayouness51@gmail.com",
-          address: null,
+        this.account.getUserInfo().subscribe({
+          next: () => {
+            const returnUrl =
+              this.activatedRoute.snapshot.queryParams["returnUrl"] ?? "/shop";
+            this.route.navigateByUrl(returnUrl);
+            this.toastService.exposeToastEvent(
+              this.translocoService.translate("auth.loginSuccess"),
+              toastTypes.Success,
+            );
+          },
+          error: () => this.authError.set("auth.serverError"),
         });
-        // ------------------------------------
-        this.route.navigateByUrl("shop");
-        this.toastService.exposeToastEvent(
-          this.translocoService.translate("auth.loginSuccess"),
-          toastTypes.Success,
-        );
       },
       error: (err) => {
         if (err.status === 401 || err.status === 400) {

@@ -1,21 +1,27 @@
-<main>
+<div class="filter-dialog">
   <h3>{{ 'shop.filters' | transloco }}</h3>
-  <hr class="separator" />
+
+  <hr appSeparator />
+
   <section>
     <div class="brands">
       <h4>{{ 'shop.brand' | transloco }}</h4>
       <app-multi-list [(ngModel)]="selectedBrands">
         @for (brand of shopService.brands(); track brand) {
-        <app-multi-option [value]="brand">{{ brand }}</app-multi-option>
+        <app-multi-option [value]="brand"
+          ><span dir="auto">{{ brand }}</span></app-multi-option
+        >
         }
       </app-multi-list>
     </div>
-    <hr class="separator" />
+
     <div class="types">
       <h4>{{ 'shop.types' | transloco }}</h4>
       <app-multi-list [(ngModel)]="selectedTypes">
         @for (type of shopService.types(); track type) {
-        <app-multi-option [value]="type">{{ type }}</app-multi-option>
+        <app-multi-option [value]="type"
+          ><span dir="auto">{{ type }}</span></app-multi-option
+        >
         }
       </app-multi-list>
     </div>
@@ -23,4 +29,4 @@
   <button appButton="filled" (click)="applyFilter()">
     {{ 'shop.applyFilter' | transloco }}
   </button>
-</main>
+</div>

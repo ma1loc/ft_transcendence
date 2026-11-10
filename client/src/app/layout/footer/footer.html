@@ -1,38 +1,38 @@
-<div class="footer">
-  <hr class="divider" />
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" routerLink="/" aria-label="SouqCraft">
+          <app-logo />
+        </a>
+        <p class="footer-tagline">{{ "footer.tagline" | transloco }}</p>
+      </div>
 
-  <div class="footer-top">
-    <div>
-      <h1 class="brand">SOUQCRAFT</h1>
-    </div>
-    <div class="link-group">
-      <h2>{{ "footer.explore" | transloco }}</h2>
-      <a routerLink="/">{{ "nav.home" | transloco }}</a>
-      <a routerLink="/shop">{{ "nav.shop" | transloco }}</a>
-      <a routerLink="/contact">{{ "nav.contact" | transloco }}</a>
-    </div>
-    <div class="link-group">
-      <h2>{{ "footer.support" | transloco }}</h2>
-      <a routerLink="/contact">{{ "nav.contact" | transloco }}</a>
-    </div>
-    <div class="link-group">
-      <h2>{{ "footer.account" | transloco }}</h2>
-      <a routerLink="/checkout">{{ "nav.cart" | transloco }}</a>
-    </div>
-  </div>
+      <nav class="link-group" aria-labelledby="footer-explore">
+        <h2 class="link-group-title" id="footer-explore">{{ "footer.explore" | transloco }}</h2>
+        <a class="footer-link" routerLink="/">{{ "nav.home" | transloco }}</a>
+        <a class="footer-link" routerLink="/shop">{{ "nav.shop" | transloco }}</a>
+      </nav>
 
-  <hr class="divider" />
+      <nav class="link-group" aria-labelledby="footer-account">
+        <h2 class="link-group-title" id="footer-account">{{ "footer.account" | transloco }}</h2>
+        @if (!accountService.currentUser()) {
+          <a class="footer-link" routerLink="/account/login">{{ "nav.login" | transloco }}</a>
+          <a class="footer-link" routerLink="/account/register">{{ "nav.register" | transloco }}</a>
+          <a class="footer-link" routerLink="/account/register">{{ "footer.sell" | transloco }}</a>
+        } @else {
+          <a class="footer-link" routerLink="/account/settings/profile">{{ "userMenu.profile" | transloco }}</a>
+        }
+      </nav>
+    </div>
 
-  <div class="footer-bottom">
-    <div class="footer-legal">
-      <p class="copyright">
-        © 2026 SouqCraft. {{ "footer.rights" | transloco }}
-      </p>
+    <div class="footer-bottom">
+      <p>© 2026 SouqCraft</p>
       <div class="legal-links">
-        <a class="link" routerLink="/privacy-policy">{{ "footer.privacy" | transloco }}</a>
-        <a class="link" routerLink="/terms-of-service">{{ "footer.terms" | transloco }}</a>
+        <a class="footer-link" href="https://opensource.org/license/mit">{{ "footer.license" | transloco }}</a>
+        <a class="footer-link" routerLink="/privacy-policy">{{ "footer.privacy" | transloco }}</a>
+        <a class="footer-link" routerLink="/terms-of-service">{{ "footer.terms" | transloco }}</a>
       </div>
     </div>
-    <p class="license">{{ "footer.license" | transloco }}</p>
   </div>
-</div>
+</footer>

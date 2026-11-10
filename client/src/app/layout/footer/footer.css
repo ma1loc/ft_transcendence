@@ -1,55 +1,48 @@
 @reference "#styles";
 
+/* A band under the page */
 .footer {
-  @apply max-w-screen-xl mx-auto py-10 px-4;
+  @apply border-t border-outline-variant bg-surface-container;
 }
 
-.divider {
-  @apply w-full border-outline-variant my-10;
+.footer-content {
+  @apply mx-auto flex max-w-screen-xl flex-col gap-10 px-4 py-12;
 }
 
-/* top part of the footer */
+/* Phone: one column. sm: two. lg: brand, Explore, Account */
 .footer-top {
-  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6;
+  @apply grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr];
 }
 
-.brand {
-  @apply text-lg font-bold text-primary;
+.footer-brand {
+  @apply flex max-w-xs flex-col gap-3;
+}
+
+.logo {
+  @apply w-fit rounded-md;
+}
+
+.footer-tagline {
+  @apply text-muted;
 }
 
 .link-group {
-  @apply flex flex-col gap-y-2;
-
-  h2 {
-    @apply text-lg;
-  }
-
-  a {
-    @apply w-fit;
-  }
+  @apply flex flex-col items-start gap-3;
 }
 
-/* bottom part of the footer */
+.link-group-title {
+  @apply text-sm font-semibold;
+}
+
+.footer-link {
+  @apply rounded-sm text-muted underline-offset-4 hover:text-on-surface hover:underline;
+}
+
 .footer-bottom {
-  @apply my-4 flex flex-col gap-2;
-}
-
-.footer-legal {
-  @apply flex justify-between;
+  @apply flex flex-col gap-3 border-t border-outline-variant pt-6 text-xs text-muted
+  sm:flex-row sm:items-center sm:justify-between;
 }
 
 .legal-links {
-  @apply flex gap-5 text-primary;
-}
-
-.link {
-	@apply border-b-[0.1rem] border-primary
-}
-
-.copyright {
-  @apply font-medium;
-}
-
-.license {
-  @apply text-xs leading-relaxed;
+  @apply flex flex-wrap gap-x-6 gap-y-2;
 }

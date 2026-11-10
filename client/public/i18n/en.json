@@ -1,12 +1,55 @@
 {
+  "home": {
+    "hero": {
+      "title": "Buy and sell, from people you can talk to",
+      "lead": "New and used products from independent sellers. Ask the seller your questions, then pay safely online.",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search phones, shoes, books…",
+      "popular": "Popular:"
+    },
+    "categories": {
+      "title": "Shop by category",
+      "all": "All products"
+    },
+    "products": {
+      "title": "Discover",
+      "seeAll": "See all"
+    },
+    "why": {
+      "title": "Why buy on SouqCraft",
+      "seller": {
+        "title": "Know the seller",
+        "text": "Each product page shows who sells it and where."
+      },
+      "chat": {
+        "title": "Ask before you buy",
+        "text": "Message the seller about size, condition or delivery."
+      },
+      "payment": {
+        "title": "Safe payment",
+        "text": "Stripe handles your card. We never see or store its number."
+      },
+      "language": {
+        "title": "In your language",
+        "text": "English, Français and العربية, right to left included."
+      }
+    },
+    "sell": {
+      "title": "Have something to sell?",
+      "lead": "Open a shop in a few minutes. Add your products, talk with buyers, and get paid through Stripe.",
+      "step1": "Create an account",
+      "step2": "Add your products",
+      "step3": "Get paid",
+      "button": "Start selling"
+    }
+  },
   "hello": "Hello world",
   "nav": {
     "home": "Home",
     "shop": "Shop",
     "contact": "Contact",
-    "login": "Login",
-    "BackTologin": "Back to login",
-    "register": "Registration",
+    "login": "Log in",
+    "register": "Register",
     "cart": "Shopping cart",
     "menu": "Menu",
     "close": "Close",
@@ -44,13 +87,13 @@
     "pages": "Pages"
   },
   "footer": {
+    "tagline": "A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.",
     "explore": "Explore",
-    "support": "Support",
     "account": "Account",
-    "rights": "All rights reserved.",
+    "sell": "Sell on SouqCraft",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "license": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+    "license": "MIT License"
   },
   "auth": {
     "firstName": "First name",
@@ -58,10 +101,9 @@
     "email": "Email Address",
     "password": "Password",
     "confirmPassword": "Confirm password",
-    "loginWith": "Sign in with",
+    "loginWith": "Continue with",
     "registerWith": "Sign up with",
     "signIn": "Sign in",
-    "registerNow": "Register now",
     "createAccount": "Create new account",
     "firstNameInvalid": "First name is invalid",
     "lastNameInvalid": "Last name is invalid",
@@ -75,7 +117,20 @@
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
-    "registrationFailed": "Registration failed. Please check your details and try again."
+    "registrationFailed": "Registration failed. Please check your details and try again.",
+    "loginLead": "Welcome back to SouqCraft.",
+    "newHere": "New to SouqCraft?",
+    "emailLabel": "Email",
+    "or": "or",
+    "registerTitle": "Create your account",
+    "registerLead": "One account to buy and sell anything.",
+    "haveAccount": "Already have an account?",
+    "termsPrefix": "By registering, you agree to the",
+    "termsAnd": "and the",
+    "ruleLength": "8 characters or more",
+    "ruleCase": "Upper and lower case",
+    "ruleNumber": "A number",
+    "ruleSymbol": "A symbol (! ? # …)"
   },
   "userMenu": {
     "profile": "My profile",

@@ -59,6 +59,7 @@
 
 
   html {
+    --header-height: 4.0625rem;
     @apply min-h-dvh scheme-light dark:scheme-dark;
   }
 
@@ -70,6 +71,10 @@
   /* One focus ring for every link and button (Foundations 11) */
   :where(a, button, [tabindex]):focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  * {
+    @apply scrollbar-thin scrollbar-thumb-outline;
   }
 }
 

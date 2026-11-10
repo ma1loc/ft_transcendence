@@ -5,6 +5,6 @@ export class ShopParams {
     types: string[] = [];
     sort = 'name';
     pageIndex = signal(0);
-    pageSize = 5;
+    pageSize = 10;
     search = signal('');
 }

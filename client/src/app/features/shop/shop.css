@@ -1,6 +1,6 @@
 @reference "#styles";
 
-main {
+.shop {
     @apply gap-4 grid min-w-full min-h-full grid-rows-[auto_1fr_auto];
 }
 
