@@ -126,7 +126,11 @@
     "registerLead": "One account to buy and sell anything.",
     "haveAccount": "Already have an account?",
     "termsPrefix": "By registering, you agree to the",
-    "termsAnd": "and the"
+    "termsAnd": "and the",
+    "ruleLength": "8 characters or more",
+    "ruleCase": "Upper and lower case",
+    "ruleNumber": "A number",
+    "ruleSymbol": "A symbol (! ? # …)"
   },
   "userMenu": {
     "profile": "My profile",

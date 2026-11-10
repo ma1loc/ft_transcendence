@@ -126,7 +126,11 @@
     "registerLead": "حساب واحد لشراء وبيع أي شيء.",
     "haveAccount": "لديك حساب بالفعل؟",
     "termsPrefix": "بالتسجيل، أنت توافق على",
-    "termsAnd": "و"
+    "termsAnd": "و",
+    "ruleLength": "8 أحرف أو أكثر",
+    "ruleCase": "أحرف كبيرة وصغيرة",
+    "ruleNumber": "رقم واحد",
+    "ruleSymbol": "رمز واحد (! ? # …)"
   },
   "userMenu": {
     "profile": "ملفي الشخصي",

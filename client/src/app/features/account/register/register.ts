@@ -112,6 +112,32 @@ export class RegisterComponent {
     );
   }
 
+  get passwordRules() {
+    const password = this.registerForm.controls.password.value ?? "";
+    return [
+      {
+        // > Length >= 8
+        key: "auth.ruleLength",
+        ok: password.length >= 8,
+      },
+      {
+        // > A-Za-z
+        key: "auth.ruleCase",
+        ok: /[A-Z]/.test(password) && /[a-z]/.test(password),
+      },
+      {
+        // > 0-9
+        key: "auth.ruleNumber",
+        ok: /\d/.test(password),
+      },
+      {
+        // > !(A-Za-z0-9)
+        key: "auth.ruleSymbol",
+        ok: /[^a-zA-Z0-9]/.test(password),
+      },
+    ];
+  }
+
   onBasicRegistration() {
     if (this.registerForm.invalid) return;
 

@@ -126,7 +126,11 @@
     "registerLead": "Un seul compte pour tout acheter et tout vendre.",
     "haveAccount": "Vous avez déjà un compte ?",
     "termsPrefix": "En vous inscrivant, vous acceptez les",
-    "termsAnd": "et la"
+    "termsAnd": "et la",
+    "ruleLength": "8 caractères ou plus",
+    "ruleCase": "Majuscules et minuscules",
+    "ruleNumber": "Un chiffre",
+    "ruleSymbol": "Un symbole (! ? # …)"
   },
   "userMenu": {
     "profile": "Mon profil",

@@ -102,7 +102,16 @@
             [name]="passwordVisibility() ? 'visibility_off': 'visibility'"
           />
         </button>
-		<!-- TODO: HERE!!! -->
+      </div>
+      <div class="password-rules">
+        <ul class="rules">
+          @for(rule of passwordRules; track rule.key) {
+          <li [class.rule-done]="rule.ok">
+            <app-icon [name]="rule.ok ? 'check_circle' :'circle'"></app-icon>
+            {{rule.key | transloco}}
+          </li>
+          }
+        </ul>
       </div>
     </div>
 
