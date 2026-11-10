@@ -108,7 +108,8 @@
     "description": "الوصف",
     "type": "النوع",
     "inStock": "المخزون",
-    "number": "رقم المنتج"
+    "number": "رقم المنتج",
+    "loading": "جارٍ تحميل المنتج"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

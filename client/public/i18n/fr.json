@@ -108,7 +108,8 @@
     "description": "Description",
     "type": "Type",
     "inStock": "En stock",
-    "number": "Numéro du produit"
+    "number": "Numéro du produit",
+    "loading": "Chargement du produit"
   },
   "paginator": {
     "itemsPerPage": "Par page",

@@ -31,6 +31,17 @@
       </div>
     </div>
   </div>
+} @else if (state() === "loading") {
+  <div class="product-layout" aria-busy="true" [attr.aria-label]="'product.loading' | transloco">
+    <div class="gallery">
+      <div class="skeleton skeleton-photo"></div>
+    </div>
+    <div class="buy-box">
+      <div class="skeleton skeleton-brand"></div>
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-price"></div>
+    </div>
+  </div>
 } @else if (product(); as product) {
   <nav class="breadcrumb" [attr.aria-label]="'product.breadcrumb' | transloco">
     <a routerLink="/shop">{{ "nav.shop" | transloco }}</a>

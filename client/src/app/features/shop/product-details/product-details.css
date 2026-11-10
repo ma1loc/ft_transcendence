@@ -140,3 +140,21 @@
     @apply min-w-0 wrap-break-word;
   }
 }
+
+/* While the product loads: grey blocks in the place of the photo, the brand,
+   the name and the price, so nothing jumps when it comes (.skeleton is in styles.css) */
+.skeleton-photo {
+  @apply aspect-square rounded-xl;
+}
+
+.skeleton-brand {
+  @apply h-4 w-20;
+}
+
+.skeleton-title {
+  @apply h-8 w-4/5;
+}
+
+.skeleton-price {
+  @apply h-9 w-32;
+}
