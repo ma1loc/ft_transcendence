@@ -51,6 +51,8 @@ COPY --from=publish /app/publish ./
 
 EXPOSE 8080
 
+RUN mkdir -p /app/data/avatars && chown -R $APP_UID:$APP_UID /app/data/avatars
+
 USER $APP_UID
 
 ENTRYPOINT ["dotnet", "API.dll"]
