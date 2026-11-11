@@ -109,7 +109,9 @@
     "type": "Type",
     "inStock": "In stock",
     "number": "Product number",
-    "loading": "Loading the product"
+    "loading": "Loading the product",
+    "photos": "Photos",
+    "photoOf": "Photo {{n}} of {{total}}"
   },
   "paginator": {
     "itemsPerPage": "Per page",

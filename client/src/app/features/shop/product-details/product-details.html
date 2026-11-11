@@ -53,8 +53,23 @@
   <div class="product-layout">
     <div class="gallery">
       <div class="gallery-main">
-        <img class="gallery-image" [src]="product.pictureUrl" [alt]="product.name" />
+        <img class="gallery-image" [src]="photos()[shown()]" [alt]="product.name" />
       </div>
+      @if (photos().length > 1) {
+        <div class="gallery-thumbs" role="group" [attr.aria-label]="'product.photos' | transloco">
+          @for (photo of photos(); track $index) {
+            <button
+              class="gallery-thumb"
+              type="button"
+              [attr.aria-current]="$index === shown()"
+              [attr.aria-label]="'product.photoOf' | transloco: { n: $index + 1, total: photos().length }"
+              (click)="shown.set($index)"
+            >
+              <img [src]="photo" alt="" />
+            </button>
+          }
+        </div>
+      }
     </div>
 
     <div class="buy-box">

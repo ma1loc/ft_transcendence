@@ -109,7 +109,9 @@
     "type": "Type",
     "inStock": "En stock",
     "number": "Numéro du produit",
-    "loading": "Chargement du produit"
+    "loading": "Chargement du produit",
+    "photos": "Photos",
+    "photoOf": "Photo {{n}} sur {{total}}"
   },
   "paginator": {
     "itemsPerPage": "Par page",
