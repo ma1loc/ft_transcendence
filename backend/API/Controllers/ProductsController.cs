@@ -56,7 +56,7 @@ public class ProductsController(
         return Ok(product);
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<Product>> CreateProduct(CreateProductDto request)
     {
@@ -84,7 +84,7 @@ public class ProductsController(
         return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateProduct(int id, CreateProductDto request)
     {
@@ -114,7 +114,7 @@ public class ProductsController(
         return NoContent();
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteProduct(int id)
     {
