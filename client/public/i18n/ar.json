@@ -194,7 +194,10 @@
     "hidePassword": "إخفاء كلمة المرور",
     "currentPasswordRequired": "أدخل كلمة المرور الحالية.",
     "newPasswordInvalid": "استخدم 8 أحرف أو أكثر، مع أحرف كبيرة وصغيرة ورقم ورمز.",
-    "passwordsMismatch": "كلمتا المرور غير متطابقتين."
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين.",
+    "passwordUpdated": "تم تحديث كلمة المرور.",
+    "wrongCurrentPassword": "كلمة المرور الحالية غير صحيحة.",
+    "updateFailed": "تعذّر تحديث كلمة المرور. يرجى المحاولة مرة أخرى."
   },
   "apiKeys": {
     "title": "مفاتيح API",

@@ -194,7 +194,10 @@
     "hidePassword": "Hide password",
     "currentPasswordRequired": "Enter your current password.",
     "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
-    "passwordsMismatch": "Passwords don't match."
+    "passwordsMismatch": "Passwords don't match.",
+    "passwordUpdated": "Your password has been updated.",
+    "wrongCurrentPassword": "Your current password is incorrect.",
+    "updateFailed": "Couldn't update your password. Please try again."
   },
   "apiKeys": {
     "title": "API keys",
