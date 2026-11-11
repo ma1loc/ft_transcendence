@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { inject, Injectable, linkedSignal } from "@angular/core";
+import { computed, effect, inject, Injectable, linkedSignal } from "@angular/core";
 import { map, of, switchMap, tap } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { Cart } from "../../shared/models/cart";
@@ -12,6 +12,22 @@ export class CartService {
   private accountService = inject(AccountService);
   private baseUrl = environment.ApiUrl;
 
+  // The lines of the cart ([] if none, or not loaded yet)
+  items = computed(() => this.cart()?.items ?? []);
+
+  // All the items: 2 of one product + 1 of another = 3
+  count = computed(() => this.items().reduce((sum, item) => sum + item.quantity, 0));
+
+  constructor() {
+    // Loads the cart each time a user logs in (or is found at app start).
+    // A new user, or a log out, stops a request that is still running
+    effect((onCleanup) => {
+      if (!this.accountService.currentUser()) return;
+      const request = this.loadCart();
+      onCleanup(() => request.unsubscribe());
+    });
+  }
+
   // The cart of the logged-in user. null: not loaded yet.
   // A new user (log in, log out) starts again at null
   cart = linkedSignal<User | null, Cart | null>({
@@ -21,7 +37,7 @@ export class CartService {
 
   // Login required: call it only when there is a current user
   loadCart() {
-    this.http.get<Cart>(this.baseUrl + "cart").subscribe({
+    return this.http.get<Cart>(this.baseUrl + "cart").subscribe({
       next: (cart) => this.cart.set(cart),
       // The page works without it: it just doesn't say what is in the cart
       error: () => this.cart.set(null),
@@ -30,7 +46,7 @@ export class CartService {
 
   // How many of this product are in the cart (0 if none)
   quantityOf(productId: number) {
-    return this.cart()?.items.find((item) => item.productId === productId)?.quantity ?? 0;
+    return this.items().find((item) => item.productId === productId)?.quantity ?? 0;
   }
 
   // Puts this quantity of the product in the cart (0 takes it out).
