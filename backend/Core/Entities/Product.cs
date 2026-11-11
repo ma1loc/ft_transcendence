@@ -12,5 +12,6 @@ public class Product : BaseEntity
 
     // Null only for legacy/seeded products created before ownership was introduced.
     public string? OwnerId { get; set; }
+    [JsonIgnore]
     public AppUser? Owner { get; set; }
 }
