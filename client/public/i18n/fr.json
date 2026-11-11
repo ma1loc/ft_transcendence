@@ -218,7 +218,9 @@
       "hint": "L'application qui utilise la clé. 40 caractères maximum. {{count}} / 40",
       "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
       "cancel": "Annuler",
-      "create": "Créer"
+      "create": "Créer",
+      "success": "Clé API créée",
+      "failed": "Impossible de créer la clé API. Veuillez réessayer."
     },
     "createdDialog": {
       "title": "Copiez votre nouvelle clé",

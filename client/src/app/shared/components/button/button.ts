@@ -12,7 +12,7 @@ type ButtonVariant = "outlined" | "filled" | "soft" | "text" | "danger";
     "[class.soft]": "variant() === 'soft'",
     "[class.text]": "variant() === 'text'",
     "[class.danger]": "variant() === 'danger'",
-    "[attr.disabled]": "loading() || null",
+    "[attr.disabled]": "loading() || disabled() || null",
     "[attr.aria-busy]": "loading()",
   },
   imports: [Icon],
@@ -28,4 +28,5 @@ export class Button {
     transform: (value) => value || "outlined",
   });
   loading = input(false);
+  disabled = input(false);
 }

@@ -218,7 +218,9 @@
       "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
-      "create": "Create"
+      "create": "Create",
+      "success": "API key created",
+      "failed": "Couldn't create the API key. Please try again."
     },
     "createdDialog": {
       "title": "Copy your new key",

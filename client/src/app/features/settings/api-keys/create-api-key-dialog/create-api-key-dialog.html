@@ -31,7 +31,8 @@
       <button
         appButton="filled"
         type="submit"
-        [disabled]="!apiKeyForm.value.apiKeyName?.length"
+        [disabled]="this.apiKeyForm.invalid"
+        [loading]="loading()"
       >
         {{"apiKeys.createDialog.create" | transloco }}
       </button>

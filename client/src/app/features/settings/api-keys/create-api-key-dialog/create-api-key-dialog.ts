@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { InputField } from "../../../../shared/directives/input";
 import { Button } from "../../../../shared/components/button/button";
 import { DialogHostService } from "../../../../core/services/dialog-host.service";
@@ -8,7 +8,13 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { ApiKeysService } from "../../../../core/services/api-keys.service";
+import {
+  ToastService,
+  toastTypes,
+} from "../../../../core/services/toast.service";
+import { ApiKeyCreatedDialog } from "../api-key-created-dialog/api-key-created-dialog";
 
 @Component({
   imports: [InputField, Button, ReactiveFormsModule, TranslocoPipe],
@@ -18,9 +24,14 @@ import { TranslocoPipe } from "@jsverse/transloco";
 })
 export class CreateApiKeyDialog {
   dialogHostServ = inject(DialogHostService);
+  apiKeysServ = inject(ApiKeysService);
+  toastServ = inject(ToastService);
+  translocoServ = inject(TranslocoService);
+  loading = signal(false);
 
   apiKeyForm = new FormGroup({
     apiKeyName: new FormControl("", {
+      nonNullable: true,
       validators: [
         Validators.required,
         Validators.minLength(2),
@@ -39,10 +50,33 @@ export class CreateApiKeyDialog {
   }
 
   onCreate() {
-    if (this.apiKeyForm.invalid) return;
+    if (this.apiKeyForm.invalid) {
+      return;
+    }
 
-    // TODO: back-end api called here
+    this.loading.set(true);
+    this.apiKeysServ
+      .createApiKey(this.apiKeyForm.controls.apiKeyName.value)
+      .subscribe({
+        next: (response) => {
+          this.apiKeysServ.newKey.set(response.apiKey);
+		  this.apiKeysServ.loadApiKeys();
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("apiKeys.createDialog.success"),
+            toastTypes.Success,
+          );
 
-    this.dialogHostServ.close();
+          this.dialogHostServ.openDialog(ApiKeyCreatedDialog);
+          this.loading.set(false);
+        },
+        error: (err) => {
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("apiKeys.createDialog.failed"),
+            toastTypes.Error,
+          );
+          this.loading.set(false);
+          this.dialogHostServ.close();
+        },
+      });
   }
 }
