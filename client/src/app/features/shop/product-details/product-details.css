@@ -155,7 +155,7 @@
 
 /* whitespace-pre-line keeps the seller's line breaks */
 .product-description {
-  @apply w-fit max-w-prose text-base leading-relaxed whitespace-pre-line wrap-break-word;
+  @apply w-fit max-w-prose text-base leading-relaxed whitespace-pre-line wrap-anywhere;
 }
 
 /* The product's facts, label then value */
