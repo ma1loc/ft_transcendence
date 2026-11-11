@@ -109,7 +109,9 @@
     "type": "النوع",
     "inStock": "المخزون",
     "number": "رقم المنتج",
-    "loading": "جارٍ تحميل المنتج"
+    "loading": "جارٍ تحميل المنتج",
+    "photos": "الصور",
+    "photoOf": "الصورة {{n}} من {{total}}"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

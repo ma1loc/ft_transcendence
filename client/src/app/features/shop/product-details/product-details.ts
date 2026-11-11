@@ -36,6 +36,15 @@ export class ProductDetails {
     return quantity <= LOW_STOCK ? "low" : "in";
   });
 
+  // The product's photos. The API gives one photo today (pictureUrl): a list of one
+  photos = computed(() => {
+    const product = this.product();
+    return product ? [product.pictureUrl] : [];
+  });
+
+  // The place in photos() of the photo in the big frame
+  shown = signal(0);
+
   stockIcons: Record<StockLevel, string> = { in: "check_circle", low: "warning", out: "cancel" };
 
   private id = 0;
@@ -56,6 +65,7 @@ export class ProductDetails {
   load() {
     this.request?.unsubscribe();
     this.product.set(null);
+    this.shown.set(0);
 
     // /shop/abc, /shop/0, /shop/1.5: no such product, no request
     if (!Number.isInteger(this.id) || this.id < 1) {
