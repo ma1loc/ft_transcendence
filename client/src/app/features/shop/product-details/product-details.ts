@@ -1,29 +1,41 @@
-import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Component, computed, DestroyRef, inject, linkedSignal, signal } from "@angular/core";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CurrencyPipe } from "@angular/common";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { ShopService } from "../../../core/services/shop.service";
 import { Product } from "../../../shared/models/product";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
+import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
+import { AccountService } from "../../../core/services/account.service";
+import { CartService } from "../../../core/services/cart.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 
 // 5 or fewer: "Only 3 left"
 const LOW_STOCK = 5;
+
+// The API takes 1 to 99 of one product
+const MAX_QUANTITY = 99;
 
 type StockLevel = "in" | "low" | "out";
 
 @Component({
   selector: "app-product-details",
-  imports: [RouterLink, CurrencyPipe, TranslocoPipe, Icon, Button],
+  imports: [RouterLink, CurrencyPipe, TranslocoPipe, Icon, Button, QtyStepper],
   templateUrl: "./product-details.html",
   styleUrl: "./product-details.css",
 })
 export class ProductDetails {
   private shopService = inject(ShopService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private accountService = inject(AccountService);
+  private cartService = inject(CartService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
 
   // null while it loads, and when it failed
   product = signal<Product | null>(null);
@@ -46,6 +58,16 @@ export class ProductDetails {
   shown = signal(0);
 
   stockIcons: Record<StockLevel, string> = { in: "check_circle", low: "warning", out: "cancel" };
+
+  // Never more than the stock, and 99 at most
+  maxQuantity = computed(() => Math.min(this.product()?.quantityInStock ?? 0, MAX_QUANTITY));
+
+  // The number in the stepper. Back to 1 for each new product
+  quantity = linkedSignal({ source: this.product, computation: () => 1 });
+
+  // true while the cart is saved: the button waits
+  saving = signal(false);
+
 
   private id = 0;
   private request?: Subscription;
@@ -84,5 +106,30 @@ export class ProductDetails {
         this.state.set(error.status === 404 ? "notFound" : "error");
       },
     });
+  }
+
+
+  addToCart(product: Product) {
+    // A visitor logs in first, then comes back here
+    if (!this.accountService.currentUser()) {
+      this.router.navigate(["/account/login"], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
+
+    this.saving.set(true);
+    this.cartService.setQuantity(product.id, this.quantity()).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.toast("product.added", toastTypes.Success);
+      },
+      error: () => {
+        this.saving.set(false);
+        this.toast("product.cartError", toastTypes.Error);
+      },
+    });
+  }
+
+  private toast(key: string, type: toastTypes) {
+    this.toastService.exposeToastEvent(this.transloco.translate(key), type);
   }
 }

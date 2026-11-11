@@ -35,6 +35,7 @@
   <div class="product-layout" aria-busy="true" [attr.aria-label]="'product.loading' | transloco">
     <div class="gallery">
       <div class="skeleton skeleton-photo"></div>
+      <div class="skeleton skeleton-buy"></div>
     </div>
     <div class="buy-box">
       <div class="skeleton skeleton-brand"></div>
@@ -86,6 +87,22 @@
           <app-icon [name]="stockIcons[stock()]" />
           {{ "product.stock." + stock() | transloco: { count: product.quantityInStock } }}
         </p>
+      </div>
+
+      <div class="buy-actions">
+        <div class="buy-row">
+          @if (product.quantityInStock > 0) {
+            <app-qty-stepper [(value)]="quantity" [max]="maxQuantity()" />
+            <button appButton="filled" class="buy-btn" type="button" [disabled]="saving()" (click)="addToCart(product)">
+              <app-icon name="add_shopping_cart" />
+              {{ "shop.addToCart" | transloco }}
+            </button>
+          } @else {
+            <button appButton="filled" class="buy-btn" type="button" disabled>
+              {{ "product.stock.out" | transloco }}
+            </button>
+          }
+        </div>
       </div>
     </div>
   </div>

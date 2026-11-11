@@ -1,0 +1,31 @@
+<button
+  appIconButton
+  type="button"
+  [attr.aria-label]="'qtyStepper.less' | transloco"
+  [disabled]="value() <= min()"
+  (click)="step(-1)"
+>
+  <app-icon name="remove" />
+</button>
+
+<input
+  #field
+  class="qty-input"
+  type="number"
+  inputmode="numeric"
+  [value]="value()"
+  [attr.min]="min()"
+  [attr.max]="max()"
+  [attr.aria-label]="'qtyStepper.quantity' | transloco"
+  (change)="onChange(field)"
+/>
+
+<button
+  appIconButton
+  type="button"
+  [attr.aria-label]="'qtyStepper.more' | transloco"
+  [disabled]="value() >= max()"
+  (click)="step(1)"
+>
+  <app-icon name="add" />
+</button>

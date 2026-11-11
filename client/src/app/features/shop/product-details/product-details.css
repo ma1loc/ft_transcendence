@@ -188,3 +188,21 @@
 .skeleton-price {
   @apply h-9 w-32;
 }
+
+.skeleton-buy {
+  @apply h-11 w-full;
+}
+
+/* The buy row, and under it the "in your cart" line (step 11) */
+.buy-actions {
+  @apply flex flex-col gap-2;
+}
+
+/* The stepper and the button on one line; the button goes under it when there is no room */
+.buy-row {
+  @apply flex flex-wrap gap-3;
+}
+
+.buy-btn {
+  @apply min-w-48 flex-1;
+}

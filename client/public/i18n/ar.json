@@ -111,7 +111,14 @@
     "number": "رقم المنتج",
     "loading": "جارٍ تحميل المنتج",
     "photos": "الصور",
-    "photoOf": "الصورة {{n}} من {{total}}"
+    "photoOf": "الصورة {{n}} من {{total}}",
+    "added": "أُضيف إلى سلتك",
+    "cartError": "تعذّر حفظ سلتك. حاول مرة أخرى."
+  },
+  "qtyStepper": {
+    "quantity": "الكمية",
+    "less": "واحد أقل",
+    "more": "واحد أكثر"
   },
   "paginator": {
     "itemsPerPage": "لكل صفحة",

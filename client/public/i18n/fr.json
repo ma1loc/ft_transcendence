@@ -111,7 +111,14 @@
     "number": "Numéro du produit",
     "loading": "Chargement du produit",
     "photos": "Photos",
-    "photoOf": "Photo {{n}} sur {{total}}"
+    "photoOf": "Photo {{n}} sur {{total}}",
+    "added": "Ajouté à votre panier",
+    "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez."
+  },
+  "qtyStepper": {
+    "quantity": "Quantité",
+    "less": "Un de moins",
+    "more": "Un de plus"
   },
   "paginator": {
     "itemsPerPage": "Par page",

@@ -111,7 +111,14 @@
     "number": "Product number",
     "loading": "Loading the product",
     "photos": "Photos",
-    "photoOf": "Photo {{n}} of {{total}}"
+    "photoOf": "Photo {{n}} of {{total}}",
+    "added": "Added to your cart",
+    "cartError": "We couldn't save your cart. Try again."
+  },
+  "qtyStepper": {
+    "quantity": "Quantity",
+    "less": "One less",
+    "more": "One more"
   },
   "paginator": {
     "itemsPerPage": "Per page",
