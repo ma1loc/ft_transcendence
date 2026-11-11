@@ -62,4 +62,20 @@ public sealed class RedisCacheService(
             return 0;
         }
     }
+
+    public async Task<bool> DeleteAsync(string key)
+    {
+        if (!redis.IsConnected)
+            return false;
+
+        try
+        {
+            return await redis.GetDatabase().KeyDeleteAsync(key);
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache delete failed for {CacheKey}", key);
+            return false;
+        }
+    }
 }
