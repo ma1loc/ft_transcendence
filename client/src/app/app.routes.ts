@@ -14,6 +14,11 @@ import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
 
 export const routes: Routes = [
+  {
+    path: "shop/:id",
+    loadComponent: () =>
+      import("./features/shop/product-details/product-details").then((m) => m.ProductDetails),
+  },
   { path: "", component: Home },
   { path: "shop", component: Shop },
   {

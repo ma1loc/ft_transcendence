@@ -1,0 +1,93 @@
+@if (state() === "notFound") {
+  <div class="error-page">
+    <div class="error-block">
+      <div class="error-art"><app-icon name="search_off" /></div>
+      <div class="error-text">
+        <p class="error-code">{{ "product.notFound.code" | transloco }}</p>
+        <h1 class="error-title">{{ "product.notFound.title" | transloco }}</h1>
+        <p class="error-lead">{{ "product.notFound.lead" | transloco }}</p>
+      </div>
+      <div class="error-actions">
+        <a appButton="filled" routerLink="/shop">
+          <app-icon name="storefront" />
+          {{ "product.goToShop" | transloco }}
+        </a>
+      </div>
+    </div>
+  </div>
+} @else if (state() === "error") {
+  <div class="error-page" role="alert">
+    <div class="error-block">
+      <div class="error-art"><app-icon name="wifi_off" /></div>
+      <div class="error-text">
+        <h1 class="error-title">{{ "product.loadError" | transloco }}</h1>
+        <p class="error-lead">{{ "shop.loadErrorDesc" | transloco }}</p>
+      </div>
+      <div class="error-actions">
+        <button appButton="filled" type="button" (click)="load()">
+          <app-icon name="refresh" />
+          {{ "shop.tryAgain" | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+} @else if (state() === "loading") {
+  <div class="product-layout" aria-busy="true" [attr.aria-label]="'product.loading' | transloco">
+    <div class="gallery">
+      <div class="skeleton skeleton-photo"></div>
+    </div>
+    <div class="buy-box">
+      <div class="skeleton skeleton-brand"></div>
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-price"></div>
+    </div>
+  </div>
+} @else if (product(); as product) {
+  <nav class="breadcrumb" [attr.aria-label]="'product.breadcrumb' | transloco">
+    <a routerLink="/shop">{{ "nav.shop" | transloco }}</a>
+    <app-icon class="flip-rtl" name="chevron_right" />
+    <a dir="auto" routerLink="/shop" [queryParams]="{ types: product.type }">{{ product.type }}</a>
+    <app-icon class="flip-rtl" name="chevron_right" />
+    <span aria-current="page" dir="auto">{{ product.name }}</span>
+  </nav>
+  <div class="product-layout">
+    <div class="gallery">
+      <div class="gallery-main">
+        <img class="gallery-image" [src]="product.pictureUrl" [alt]="product.name" />
+      </div>
+    </div>
+
+    <div class="buy-box">
+      <div class="buy-head">
+        <a class="product-brand" dir="auto" routerLink="/shop" [queryParams]="{ brands: product.brand }">
+          {{ product.brand }}
+        </a>
+        <h1 class="product-title" dir="auto">{{ product.name }}</h1>
+      </div>
+
+      <div class="price-stock">
+        <p class="product-price-lg">{{ product.price | currency }}</p>
+        <p class="stock" [class]="stock()">
+          <app-icon [name]="stockIcons[stock()]" />
+          {{ "product.stock." + stock() | transloco: { count: product.quantityInStock } }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <section class="product-section" aria-labelledby="product-description">
+    <h2 class="product-section-title" id="product-description">{{ "product.description" | transloco }}</h2>
+    <p class="product-description" dir="auto">{{ product.description }}</p>
+
+    <dl class="details-list">
+      <dt>{{ "shop.brand" | transloco }}</dt>
+      <dd dir="auto">{{ product.brand }}</dd>
+      <dt>{{ "product.type" | transloco }}</dt>
+      <dd dir="auto">{{ product.type }}</dd>
+      <dt>{{ "product.inStock" | transloco }}</dt>
+      <dd>{{ product.quantityInStock }}</dd>
+      <dt>{{ "product.number" | transloco }}</dt>
+      <dd>{{ product.id }}</dd>
+    </dl>
+  </section>
+}
