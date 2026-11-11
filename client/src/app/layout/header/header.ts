@@ -55,7 +55,7 @@ export class Header {
   cartBadge = computed(() => {
     const count = this.cartCount();
     if (count === 0) return null;
-    return count > 99 ? "9+" : count;
+    return count > 9 ? "9+" : count;
   });
 
   openSidenav() {
