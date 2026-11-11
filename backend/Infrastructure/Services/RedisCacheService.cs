@@ -25,4 +25,7 @@ public sealed class RedisCacheService(IConnectionMultiplexer redis) : ICacheServ
 
     public Task<long> IncrementAsync(string key)
         => redis.GetDatabase().StringIncrementAsync(key);
+    
+    public Task<bool> DeleteAsync(string key)
+        => redis.GetDatabase().KeyDeleteAsync(key);
 }
