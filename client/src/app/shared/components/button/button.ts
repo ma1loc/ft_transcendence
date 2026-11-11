@@ -1,4 +1,5 @@
 import { Component, input } from "@angular/core";
+import { Icon } from "../icon/icon";
 
 type ButtonVariant = "outlined" | "filled" | "soft" | "text" | "danger";
 
@@ -11,15 +12,20 @@ type ButtonVariant = "outlined" | "filled" | "soft" | "text" | "danger";
     "[class.soft]": "variant() === 'soft'",
     "[class.text]": "variant() === 'text'",
     "[class.danger]": "variant() === 'danger'",
+    "[attr.disabled]": "loading() || null",
+    "[attr.aria-busy]": "loading()",
   },
+  imports: [Icon],
 })
 export class Button {
   // <button appButton>          -> "outlined"
   // <button appButton="filled"> -> "filled"
   // <button appButton="soft">   -> "soft"
   // <button appButton="text">   -> "text"
+  // ...
   variant = input<ButtonVariant, ButtonVariant | "">("outlined", {
     alias: "appButton",
     transform: (value) => value || "outlined",
   });
+  loading = input(false);
 }

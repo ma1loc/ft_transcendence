@@ -130,6 +130,7 @@
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
+    "invalidRegistration": "Informations d'inscription invalides",
     "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer.",
     "loginLead": "Bon retour sur SouqCraft.",
     "newHere": "Nouveau sur SouqCraft ?",
