@@ -56,14 +56,20 @@
   @apply mt-4 grid gap-8 lg:grid-cols-2 lg:gap-12;
 }
 
-/* From lg the photo stays in view while the buy box scrolls */
+/* Phones: the photo at most 32rem (full width on a phone).
+   sm to lg (one column): a grid, the photo at most 32rem in the second column. The first
+   column (auto) is for the small photos; with no small photos it is 0 wide.
+   From lg (two columns): the photo at most 28rem, and it stays in view while the buy box scrolls */
 .gallery {
-  @apply flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start;
+  @apply flex w-full max-w-lg min-w-0 flex-col gap-3
+    sm:grid sm:max-w-none sm:grid-cols-[auto_minmax(0,32rem)] sm:justify-start sm:gap-0
+    lg:sticky lg:top-24 lg:flex lg:max-w-md lg:gap-3 lg:self-start;
 }
 
 /* Square, so the page never jumps when the photo comes */
 .gallery-main {
-  @apply flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-on-surface/5;
+  @apply flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-on-surface/5
+    sm:col-start-2 sm:row-start-1;
 }
 
 .gallery-image {
@@ -144,7 +150,7 @@
 /* While the product loads: grey blocks in the place of the photo, the brand,
    the name and the price, so nothing jumps when it comes (.skeleton is in styles.css) */
 .skeleton-photo {
-  @apply aspect-square rounded-xl;
+  @apply aspect-square rounded-xl sm:col-start-2 sm:row-start-1;
 }
 
 .skeleton-brand {
