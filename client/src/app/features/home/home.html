@@ -28,7 +28,7 @@
       <div class="popular">
         <span class="popular-label">{{ "home.hero.popular" | transloco }}</span>
         @for (type of popularTypes(); track type) {
-        <a class="chip" dir="auto" routerLink="/shop" (click)="filterByType(type)">
+        <a class="chip" dir="auto" routerLink="/shop" [queryParams]="{ types: type }">
           {{ type }}
         </a>
         }
@@ -51,7 +51,7 @@
   <section class="section" aria-labelledby="home-categories">
     <div class="section-head">
       <h2 class="section-title" id="home-categories">{{ "home.categories.title" | transloco }}</h2>
-      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
+      <a class="see-all" routerLink="/shop">
         {{ "home.categories.all" | transloco }}
         <app-icon class="flip-rtl" name="arrow_forward" />
       </a>
@@ -60,7 +60,7 @@
     <ul class="category-grid">
       @for (product of categoryTiles(); track product.type) {
         <li>
-          <a class="category-tile" routerLink="/shop" (click)="filterByType(product.type)">
+          <a class="category-tile" routerLink="/shop" [queryParams]="{ types: product.type }">
             <span class="category-image"><img [src]="product.pictureUrl" alt="" /></span>
             <span class="category-name" dir="auto">{{ product.type }}</span>
           </a>
@@ -78,7 +78,7 @@
   <section class="section" aria-labelledby="home-products">
     <div class="section-head">
       <h2 class="section-title" id="home-products">{{ "home.products.title" | transloco }}</h2>
-      <a class="see-all" routerLink="/shop" (click)="showAllProducts()">
+      <a class="see-all" routerLink="/shop">
         {{ "home.products.seeAll" | transloco }}
         <app-icon class="flip-rtl" name="arrow_forward" />
       </a>

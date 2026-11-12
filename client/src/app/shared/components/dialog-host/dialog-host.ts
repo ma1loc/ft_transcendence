@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from "@angular/core";
+import { Component, computed, inject, HostListener } from "@angular/core";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { NgComponentOutlet } from "@angular/common";
 
@@ -13,6 +13,11 @@ import { NgComponentOutlet } from "@angular/common";
 })
 export class DialogHost {
   dialogService = inject(DialogHostService);
+
+  @HostListener('window:popstate')
+  onPopState() {
+    this.dialogService.close();
+  }
 
   isDark = computed(() => {
     if (this.dialogService.darkBackground()) {

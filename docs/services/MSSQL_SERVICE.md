@@ -3,7 +3,7 @@
 ## Identity
 
 - Compose service: `mssql`
-- Docker build directory: `sqlServer`
+- Docker build context: project root
 - Image definition: `sqlServer/Dockerfile`
 - Startup script: `sqlServer/init.sh`
 - Internal address: `mssql:1433`

@@ -48,8 +48,7 @@
     "home": "Home",
     "shop": "Shop",
     "contact": "Contact",
-    "login": "Login",
-    "BackTologin": "Back to login",
+    "login": "Log in",
     "register": "Register",
     "cart": "Shopping cart",
     "menu": "Menu",
@@ -67,17 +66,52 @@
     "filters": "Filters",
     "sort": "Sort",
     "brand": "Brand",
-    "types": "Types",
-    "applyFilter": "Apply Filter",
+    "category": "Category",
     "sortOptions": {
-      "alphabetical": "Alphabetical",
-      "priceAsc": "Price: Low-High",
-      "priceDesc": "Price: High-Low"
+      "alphabetical": "Name: A to Z",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
     },
     "search": "Search",
-    "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove fileters.",
-    "resetFilters": "Clear Filters"
+    "noProducts": "No products match “{{q}}”",
+    "noProductsDesc": "Check the spelling, or remove a filter.",
+    "noProductsInFilters": "No products in these filters",
+    "loadError": "We couldn't load the products",
+    "loadErrorDesc": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "resetFilters": "Clear search and filters",
+    "count": "{{count}} products",
+    "countOne": "1 product",
+    "results": "{{count}} results for “{{q}}”",
+    "resultsOne": "1 result for “{{q}}”",
+    "loading": "Loading the products",
+    "removeFilter": "Remove filter: {{name}}",
+    "clearAll": "Clear all",
+    "showProducts": "Show products",
+    "findFilter": "Find a category or brand",
+    "noFilterMatch": "No category or brand matches “{{q}}”"
+  },
+  "product": {
+    "notFound": {
+      "code": "Error 404",
+      "title": "This product isn't available",
+      "lead": "The seller may have sold it or removed it."
+    },
+    "goToShop": "Go to the shop",
+    "loadError": "We couldn't load the product",
+    "breadcrumb": "Breadcrumb",
+    "stock": {
+      "in": "In stock · {{count}} left",
+      "low": "Only {{count}} left",
+      "out": "Out of stock"
+    },
+    "description": "Description",
+    "type": "Type",
+    "inStock": "In stock",
+    "number": "Product number",
+    "loading": "Loading the product",
+    "photos": "Photos",
+    "photoOf": "Photo {{n}} of {{total}}"
   },
   "paginator": {
     "itemsPerPage": "Per page",
@@ -102,10 +136,9 @@
     "email": "Email Address",
     "password": "Password",
     "confirmPassword": "Confirm password",
-    "loginWith": "Sign in with",
+    "loginWith": "Continue with",
     "registerWith": "Sign up with",
     "signIn": "Sign in",
-    "registerNow": "Register now",
     "createAccount": "Create new account",
     "firstNameInvalid": "First name is invalid",
     "lastNameInvalid": "Last name is invalid",
@@ -119,7 +152,20 @@
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
-    "registrationFailed": "Registration failed. Please check your details and try again."
+    "registrationFailed": "Registration failed. Please check your details and try again.",
+    "loginLead": "Welcome back to SouqCraft.",
+    "newHere": "New to SouqCraft?",
+    "emailLabel": "Email",
+    "or": "or",
+    "registerTitle": "Create your account",
+    "registerLead": "One account to buy and sell anything.",
+    "haveAccount": "Already have an account?",
+    "termsPrefix": "By registering, you agree to the",
+    "termsAnd": "and the",
+    "ruleLength": "8 characters or more",
+    "ruleCase": "Upper and lower case",
+    "ruleNumber": "A number",
+    "ruleSymbol": "A symbol (! ? # …)"
   },
   "userMenu": {
     "profile": "My profile",
@@ -166,7 +212,10 @@
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
     "setUp": "Set up",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
+    "passwordsMismatch": "Passwords don't match."
   },
   "apiKeys": {
     "title": "API keys",
@@ -191,6 +240,14 @@
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
       "create": "Create"
+    },
+    "createdDialog": {
+      "title": "Copy your new key",
+      "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
+      "copy": "Copy key",
+      "copied": "API key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
+      "done": "Done"
     }
   },
   "preferences": {

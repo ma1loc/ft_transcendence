@@ -16,4 +16,27 @@ import { AccountService } from "../../../core/services/account.service";
 export class UserMenu {
   logoutService = inject(LogoutService);
   accountService = inject(AccountService);
+
+  readonly userMenu = [
+    {
+      path: "/account/settings/profile",
+      icon: "person",
+      label: "profileMenu.profile",
+    },
+    {
+      path: "/account/settings/preferences",
+      icon: "settings",
+      label: "profileMenu.preferences",
+    },
+    {
+      path: "/account/settings/security",
+      icon: "lock",
+      label: "profileMenu.security",
+    },
+    {
+      path: "/account/settings/api-keys",
+      icon: "key",
+      label: "profileMenu.apiKeys",
+    },
+  ];
 }

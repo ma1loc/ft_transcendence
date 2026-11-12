@@ -56,6 +56,8 @@ Desktop.ini
 *.ldf
 *.ndf
 *.bak
+/disaster-backup/
+disaster_*.tar.gz
 
 # Docker and generated certificates
 **/.docker/
@@ -70,6 +72,9 @@ drow.tldr
 .devcontainer
 en.subject.pdf
 AI-md-files
+
+#http
+request.http
 .vscode
 # personal per-component TODO trackers
 TODO.md

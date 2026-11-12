@@ -49,7 +49,6 @@
     "shop": "Boutique",
     "contact": "Contact",
     "login": "Connexion",
-    "BackTologin": "Retour à la connexion",
     "register": "S'inscrire",
     "cart": "Panier",
     "menu": "Menu",
@@ -67,17 +66,52 @@
     "filters": "Filtres",
     "sort": "Trier",
     "brand": "Marque",
-    "types": "Types",
-    "applyFilter": "Appliquer les filtres",
+    "category": "Catégorie",
     "sortOptions": {
-      "alphabetical": "Ordre alphabétique",
+      "alphabetical": "Nom : A à Z",
       "priceAsc": "Prix : croissant",
       "priceDesc": "Prix : décroissant"
     },
     "search": "Rechercher",
-    "noProducts": "Aucun produit trouvé.",
-    "noProductsDesc": "Essayez une autre recherche ou supprimez les filtres.",
-    "resetFilters": "Réinitialiser les filtres"
+    "noProducts": "Aucun produit ne correspond à « {{q}} »",
+    "noProductsDesc": "Vérifiez l'orthographe ou retirez un filtre.",
+    "noProductsInFilters": "Aucun produit avec ces filtres",
+    "loadError": "Impossible de charger les produits",
+    "loadErrorDesc": "Vérifiez votre connexion, puis réessayez.",
+    "tryAgain": "Réessayer",
+    "resetFilters": "Effacer la recherche et les filtres",
+    "count": "{{count}} produits",
+    "countOne": "1 produit",
+    "results": "{{count}} résultats pour « {{q}} »",
+    "resultsOne": "1 résultat pour « {{q}} »",
+    "loading": "Chargement des produits",
+    "removeFilter": "Retirer le filtre : {{name}}",
+    "clearAll": "Tout effacer",
+    "showProducts": "Afficher les produits",
+    "findFilter": "Trouver une catégorie ou une marque",
+    "noFilterMatch": "Aucune catégorie ni marque ne correspond à « {{q}} »"
+  },
+  "product": {
+    "notFound": {
+      "code": "Erreur 404",
+      "title": "Ce produit n'est pas disponible",
+      "lead": "Le vendeur l'a peut-être vendu ou retiré."
+    },
+    "goToShop": "Aller à la boutique",
+    "loadError": "Nous n'avons pas pu charger le produit",
+    "breadcrumb": "Fil d'Ariane",
+    "stock": {
+      "in": "En stock · {{count}} restants",
+      "low": "Plus que {{count}}",
+      "out": "Rupture de stock"
+    },
+    "description": "Description",
+    "type": "Type",
+    "inStock": "En stock",
+    "number": "Numéro du produit",
+    "loading": "Chargement du produit",
+    "photos": "Photos",
+    "photoOf": "Photo {{n}} sur {{total}}"
   },
   "paginator": {
     "itemsPerPage": "Par page",
@@ -102,10 +136,9 @@
     "email": "Adresse e-mail",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
-    "loginWith": "Se connecter avec",
+    "loginWith": "Continuer avec",
     "registerWith": "S'inscrire avec",
     "signIn": "Se connecter",
-    "registerNow": "S'inscrire maintenant",
     "createAccount": "Créer un nouveau compte",
     "firstNameInvalid": "Le prénom est invalide",
     "lastNameInvalid": "Le nom est invalide",
@@ -119,7 +152,20 @@
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
-    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer."
+    "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer.",
+    "loginLead": "Bon retour sur SouqCraft.",
+    "newHere": "Nouveau sur SouqCraft ?",
+    "emailLabel": "E-mail",
+    "or": "ou",
+    "registerTitle": "Créez votre compte",
+    "registerLead": "Un seul compte pour tout acheter et tout vendre.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "termsPrefix": "En vous inscrivant, vous acceptez les",
+    "termsAnd": "et la",
+    "ruleLength": "8 caractères ou plus",
+    "ruleCase": "Majuscules et minuscules",
+    "ruleNumber": "Un chiffre",
+    "ruleSymbol": "Un symbole (! ? # …)"
   },
   "userMenu": {
     "profile": "Mon profil",
@@ -166,7 +212,10 @@
     "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
     "setUp": "Configurer",
     "showPassword": "Afficher le mot de passe",
-    "hidePassword": "Masquer le mot de passe"
+    "hidePassword": "Masquer le mot de passe",
+    "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+    "newPasswordInvalid": "Utilisez 8 caractères ou plus, avec majuscules et minuscules, un chiffre et un symbole.",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas."
   },
   "apiKeys": {
     "title": "Clés API",
@@ -191,6 +240,14 @@
       "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
       "cancel": "Annuler",
       "create": "Créer"
+    },
+    "createdDialog": {
+      "title": "Copiez votre nouvelle clé",
+      "hint": "Vous ne verrez plus cette clé. Copiez-la maintenant et gardez-la en lieu sûr.",
+      "copy": "Copier la clé",
+      "copied": "Clé API copiée",
+      "copyFailed": "Impossible de copier la clé. Veuillez réessayer.",
+      "done": "Terminé"
     }
   },
   "preferences": {
