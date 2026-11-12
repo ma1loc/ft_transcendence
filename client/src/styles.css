@@ -30,6 +30,11 @@
   --color-on-error-container: #410002;
   --color-info: #1d4ed8;
   --color-warning: #a15c01;
+
+  /* Two breakpoints under sm (40rem), for the smallest phones:
+   max-2xs: under 18rem, max-xs: under 20rem */
+  --breakpoint-2xs: 18rem;
+  --breakpoint-xs: 20rem;
 }
 
 @layer base {
@@ -59,6 +64,7 @@
 
 
   html {
+    --header-height: 4.0625rem;
     @apply min-h-dvh scheme-light dark:scheme-dark;
   }
 
@@ -71,9 +77,13 @@
   :where(a, button, [tabindex]):focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+
+  * {
+    @apply scrollbar-thin scrollbar-thumb-outline;
+  }
 }
 
-.ErrorMsg {
+.error-hint {
   @apply text-xs text-error;
 }
 
@@ -107,7 +117,8 @@
     @apply ring-on-surface outline-hidden border-on-surface ring-1;
   }
 
-  &.ng-touched.ng-invalid.ng-dirty {
+  &.ng-touched.ng-invalid.ng-dirty,
+  &.input-error {
     @apply border-error bg-error/20 focus:ring-error;
   }
 }
@@ -119,4 +130,31 @@
   &.short {
     @apply w-1/2 mx-auto;
   }
+}
+
+/* General style */
+.dialog-title {
+  @apply text-lg font-bold;
+}
+
+.dialog-actions {
+  @apply flex gap-2 justify-end;
+}
+
+.dialog-card {
+  @apply flex flex-col p-6 border border-outline-variant rounded-xl
+  bg-surface-container gap-4 w-xs;
+
+  @variant sm {
+    @apply w-lg;
+  }
+
+  @variant md {
+    @apply w-2xl;
+  }
+}
+
+/* A grey block in place of something that is loading (the shop's cards) */
+.skeleton {
+  @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
 }

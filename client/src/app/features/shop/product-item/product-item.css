@@ -1,28 +1,44 @@
 @reference "#styles";
 
+/* h-full: the card fills its grid cell, so a row of cards has one height */
 :host {
-  @apply block;
+  @apply block h-full;
 }
 
 .product-card {
-  @apply flex h-full flex-col overflow-hidden rounded-lg
-  border border-outline-variant bg-surface-container;
+  @apply flex h-full cursor-pointer flex-col gap-3 duration-300 rounded-lg border border-outline-variant
+  bg-surface-container p-3;
+
+  @variant hover {
+    @apply motion-safe:-translate-y-1 shadow-md shadow-on-surface/5;
+
+    .product-image {
+      @apply motion-safe:scale-110;
+    }
+  }
+
+  .image-container {
+    @apply overflow-hidden rounded-md;
+  }
 }
 
+/* bg-on-surface/5: a grey square while the photo loads */
 .product-image {
-  @apply w-full object-cover aspect-square;
+  @apply duration-300 aspect-square w-full bg-on-surface/5 object-cover;
 }
 
+/* flex-1: the info takes the free height, so the buttons line up at the bottom */
 .product-info {
-  @apply mt-2 px-4;
+  @apply flex flex-1 flex-col gap-1;
 }
 
 .product-name {
-  @apply font-semibold line-clamp-1;
+  @apply line-clamp-1 font-semibold;
 }
 
-.product-actions {
-  @apply mt-auto p-2;
+/* tabular-nums: every digit has the same width, so prices line up */
+.product-price {
+  @apply mt-1 text-base font-medium tabular-nums;
 }
 
 .add-to-cart-btn {

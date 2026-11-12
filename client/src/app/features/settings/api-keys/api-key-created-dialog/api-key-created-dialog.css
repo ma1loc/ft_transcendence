@@ -1,0 +1,22 @@
+@reference "#styles";
+
+.copy-box {
+  @apply relative flex items-center;
+}
+
+.copy-box input {
+  @apply pe-12 truncate;
+}
+
+.copy-box button {
+  @apply absolute end-2;
+}
+
+.hint app-icon {
+  --icon-size: 1.5rem;
+  @apply text-error;
+}
+
+.hint {
+  @apply flex items-center gap-2 text-sm;
+}

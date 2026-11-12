@@ -1,19 +1,5 @@
 @reference "#styles";
 
-.confirmation-dialog-card {
-@apply rounded-e-lg p-4 border border-outline-variant border-s-8
-  border-s-primary bg-surface-container;
-
-  @variant sm {
-    @apply w-[30rem];
-  }
-  @variant md {
-    @apply w-[40rem];
-  }
-
-  @apply w-[20rem] h-fit;
-}
-
 .title {
   @apply text-xl font-bold;
 }
@@ -22,7 +8,19 @@
   @apply opacity-70;
 }
 
-.buttons {
-  @apply flex justify-end my-2 gap-8;
+.confirmation-dialog-body {
+  @apply flex gap-4;
 }
 
+.confirmation-dialog-icon {
+  @apply text-primary size-10 bg-primary/10 rounded-lg
+  flex justify-center items-center shrink-0;
+
+  &.danger {
+    @apply text-error bg-error/10;
+  }
+}
+
+.confirmation-dialog-text {
+  @apply pt-2;
+}

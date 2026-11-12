@@ -1,45 +1,70 @@
 @reference "#styles";
 
+/* Sticky goes on the host, not on <header> (see below) */
+:host {
+  @apply sticky top-0 z-20 block;
+}
+
 .header {
-  @apply text-lg shadow-md w-full p-3;
+  @apply block h-(--header-height) border-b border-outline-variant bg-surface;
 }
 
 .header-content {
-  @apply flex justify-between items-center max-w-screen-xl mx-auto;
+  @apply mx-auto flex h-full max-w-screen-xl items-center gap-2 px-4;
 }
 
 .logo {
   @apply shrink-0 rounded-md;
 }
 
-/* Menu */
-.menu-btn {
-  @apply lg:hidden;
-}
-
-/* nav */
-.nav-links {
-  @apply hidden lg:flex gap-5 uppercase;
-}
-
 .nav-actions {
-  @apply hidden lg:flex gap-5 items-center;
+  @apply ms-auto flex items-center gap-1;
+}
+
+.nav-tools {
+  @apply hidden items-center gap-1 lg:flex;
+}
+
+/* Phones only, at the end of the bar */
+.menu-btn {
+  @apply -me-2 lg:hidden;
+}
+
+.nav-links {
+  @apply ms-6 hidden items-center gap-1 lg:flex;
+}
+
+/* Icon 20 + word (Foundations 18) */
+.nav-link {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-on-surface/8;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+.auth-links {
+  @apply hidden items-center gap-2 lg:flex;
 }
 
 .separator {
-  @apply w-px h-8 bg-current opacity-20;
+  @apply mx-2 h-6 w-px bg-outline-variant;
 }
 
-.avatar {
-  @apply flex items-center cursor-pointer;
+.avatar-btn {
+  @apply flex cursor-pointer items-center rounded-full;
+
+  app-avatar {
+    @apply size-9;
+  }
 }
 
-.user-menu-position
-{
-	@apply absolute inset-e-0 top-14 z-50
+.user-menu-position {
+  @apply absolute inset-e-0 top-full z-50 mt-4;
 }
 
 /* TODO: use dialog host */
 .avatar-menu-glass {
-	@apply fixed inset-0 z-40
+  @apply fixed inset-0 z-40;
 }

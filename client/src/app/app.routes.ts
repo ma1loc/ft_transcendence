@@ -9,19 +9,37 @@ import { Profile } from "./features/settings/profile/profile";
 import { Preferences } from "./features/settings/preferences/preferences";
 import { Security } from "./features/settings/security/security";
 import { ApiKeys } from "./features/settings/api-keys/api-keys";
+import { Home } from "./features/home/home";
+import { guestGuard } from "./core/guards/guest-guard";
+import { authGuard } from "./core/guards/auth-guard";
 
 export const routes: Routes = [
+  {
+    path: "shop/:id",
+    loadComponent: () =>
+      import("./features/shop/product-details/product-details").then((m) => m.ProductDetails),
+  },
+  { path: "", component: Home },
   { path: "shop", component: Shop },
-  { path: "account/login", component: LoginComponent },
-  { path: "account/register", component: RegisterComponent },
+  {
+    path: "account/login",
+    component: LoginComponent,
+    canActivate: [guestGuard],
+  },
+  {
+    path: "account/register",
+    component: RegisterComponent,
+    canActivate: [guestGuard],
+  },
   { path: "privacy-policy", component: Privacy },
   { path: "terms-of-service", component: Terms },
 
   {
     path: "account/settings",
     component: Settings,
+    canActivate: [authGuard],
     children: [
-      { path: "", redirectTo: "profile", pathMatch: "full"},
+      { path: "", redirectTo: "profile", pathMatch: "full" },
       { path: "profile", component: Profile },
       { path: "preferences", component: Preferences },
       { path: "security", component: Security },

@@ -1,6 +1,4 @@
 <label class="option">
-  <span class="option-label"><ng-content /></span>
-
   <input
     type="checkbox"
     appCheckbox
@@ -8,4 +6,6 @@
     [disabled]="list.disabled()"
     (change)="list.toggle(value())"
   />
+
+  <span class="option-label"><ng-content /></span>
 </label>

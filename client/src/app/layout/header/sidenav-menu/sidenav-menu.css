@@ -1,33 +1,44 @@
 @reference "#styles";
 
 .sidenav {
-  @apply fixed inset-y-0 inset-s-0 w-64 overflow-y-auto p-5
+  @apply fixed inset-y-0 inset-s-0 flex w-72 flex-col gap-1 overflow-y-auto p-3
   bg-surface-container shadow-xl
-  transition-transform duration-300
-  starting:-translate-x-full rtl:starting:translate-x-full;
+  transition-[translate] duration-300
+  starting:[translate:-100%] rtl:starting:[translate:100%];
 }
 
-/* Closing: the dialog host adds .dialog-leave to its backdrop (Step 1b) */
+/* Closing: the dialog host adds .dialog-leave to its backdrop */
 :host-context(.dialog-leave) .sidenav {
-  @apply -translate-x-full rtl:translate-x-full;
+  @apply [translate:-100%] rtl:[translate:100%];
 }
 
 .sidenav-header {
-  @apply flex justify-between items-center mb-6;
+  @apply flex items-center justify-between ps-3 pb-2;
 }
 
 .sidenav-title {
-  @apply font-bold text-lg;
+  @apply font-bold;
 }
 
 .sidenav-links {
-  @apply flex flex-col gap-4 text-base uppercase;
+  @apply flex flex-col gap-1;
 }
 
-.sidenav-actions {
-  @apply flex gap-5;
+/* Icon 24 + word, 48px tall for a thumb */
+.sidenav-link {
+  @apply flex h-12 w-full cursor-pointer items-center gap-4 rounded-md px-3 text-start text-base font-medium
+  hover:bg-on-surface/8;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* app-menu is inline-block: make the Language row full width */
+.lang-menu {
+  @apply block;
 }
 
 .divider {
-  @apply opacity-20 my-2;
+  @apply my-2 border-outline-variant;
 }

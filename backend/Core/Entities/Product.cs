@@ -1,6 +1,5 @@
 namespace Core.Entities;
 
-
 public class Product : BaseEntity
 {
     public required string Name { get; set; }
@@ -10,6 +9,8 @@ public class Product : BaseEntity
     public required string Type { get; set; }
     public required string Brand { get; set; }
     public int QuantityInStock { get; set; }
-    
 
+    // Null only for legacy/seeded products created before ownership was introduced.
+    public string? OwnerId { get; set; }
+    public AppUser? Owner { get; set; }
 }

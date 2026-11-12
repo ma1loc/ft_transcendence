@@ -1,14 +1,23 @@
-<div class="confirmation-dialog-card">
-  <div class="title">{{CurrentDialog.CurrentDialog()?.title}}</div>
-  <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>
-
-  <div class="buttons">
+<div class="dialog-card">
+  <div class="confirmation-dialog-body">
+    @if (CurrentDialog.CurrentDialog()?.iconName; as icon) {
+    <div class="confirmation-dialog-icon" [class.danger]="isDanger">
+      <app-icon [name]="icon"></app-icon>
+    </div>
+    }
+    <div class="confirmation-dialog-text">
+      <div class="title">{{CurrentDialog.CurrentDialog()?.title}}</div>
+      <div class="message">{{CurrentDialog.CurrentDialog()?.message}}</div>
+    </div>
+  </div>
+  <div class="dialog-actions">
     <button appButton (click)="this.CurrentDialog.close(false)">
-      <app-icon name="cancel"/>
       {{CurrentDialog.CurrentDialog()?.cancelButtonLabel}}
     </button>
-    <button appButton (click)="this.CurrentDialog.close(true)">
-      <app-icon name="check_circle"/>
+    <button
+      [appButton]="isDanger ? 'danger' : 'filled'"
+      (click)="this.CurrentDialog.close(true)"
+    >
       {{CurrentDialog.CurrentDialog()?.confirmButtonLabel}}
     </button>
   </div>

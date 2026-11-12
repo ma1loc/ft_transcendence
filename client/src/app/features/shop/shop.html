@@ -1,44 +1,62 @@
-<main>
-  <div class="filter">
-    <form (ngSubmit)="onSearchChange()">
+<div class="shop-page">
+  <div class="shop-head">
+    <h1 class="shop-title">{{ 'nav.shop' | transloco }}</h1>
+    <p class="shop-count" aria-live="polite">
+      @if (!showSkeleton() && !shopService.error()) {
+        {{ countKey() | transloco: { count: shopService.productsCount(), q: shopService.shopParams().search } }}
+      }
+    </p>
+  </div>
+
+  <div class="shop-toolbar">
+    <form class="shop-search" role="search" (ngSubmit)="onSearchChange()">
       <input
         appInput
         type="search"
         name="search"
-        [placeholder]="'shop.search' | transloco"
-        [attr.aria-label]="'shop.search' | transloco"
-        [(ngModel)]="shopService.shopParams.search"
+        dir="auto"
+        [placeholder]="'home.hero.searchLabel' | transloco"
+        [attr.aria-label]="'home.hero.searchLabel' | transloco"
+        [(ngModel)]="query"
       />
+      <button appButton type="submit">
+        <app-icon name="search" />
+        {{ 'shop.search' | transloco }}
+      </button>
     </form>
 
-    <div>
-      <button appButton (click)="openFiltersDialog()">
+    <div class="shop-tools">
+      <button appButton type="button" (click)="openFiltersDialog()">
         <app-icon name="filter_list" />
         {{ 'shop.filters' | transloco }}
+        @if (filterCount()) {
+          <span class="btn-count">{{ filterCount() }}</span>
+        }
       </button>
 
-      <app-menu>
-        <button appButton menuTrigger aria-haspopup="menu">
+      <app-menu #sortMenu>
+        <button appButton menuTrigger type="button" [attr.aria-expanded]="sortMenu.isOpen()">
           <app-icon name="swap_vert" />
-          {{ 'shop.sort' | transloco }}
+          <span>{{ 'shop.sort' | transloco }}<span class="sort-value">: {{ sortLabel() | transloco }}</span></span>
+          <app-icon name="arrow_drop_down" />
         </button>
 
-        <app-single-list [ngModel]="shopService.shopParams.sort" (ngModelChange)="onSortChange($event)">
+        <app-single-list [ngModel]="shopService.shopParams().sort" (ngModelChange)="onSortChange($event)">
           @for (sort of sortOptions; track sort.value) {
-          <app-single-option [value]="sort.value">
-            {{ sort.name | transloco }}
-          </app-single-option>
+            <app-single-option [value]="sort.value">
+              {{ sort.name | transloco }}
+            </app-single-option>
           }
         </app-single-list>
       </app-menu>
 
-      <app-menu class="page-size">
-        <button appButton menuTrigger aria-haspopup="menu">
-          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams.pageSize }}
+      <app-menu #sizeMenu class="page-size">
+        <button appButton menuTrigger type="button" [attr.aria-expanded]="sizeMenu.isOpen()">
+          {{ 'paginator.itemsPerPage' | transloco }}: {{ shopService.shopParams().pageSize }}
           <app-icon name="arrow_drop_down" />
         </button>
-      
-        <app-single-list [ngModel]="shopService.shopParams.pageSize" (ngModelChange)="onPageSizeChange($event)">
+
+        <app-single-list [ngModel]="shopService.shopParams().pageSize" (ngModelChange)="onPageSizeChange($event)">
           @for (size of pageSizeOptions; track size) {
             <app-single-option [value]="size">
               {{ size }}
@@ -47,26 +65,85 @@
         </app-single-list>
       </app-menu>
     </div>
-    
   </div>
-  <div class="{{shopService.productList().length === 0 ? 'no-products' : 'product-grid'}}">
-    @if (shopService.productList().length === 0) {
-    <div>
-      <h3>{{ 'shop.noProducts' | transloco }}</h3>
-      <p>{{ 'shop.noProductsDesc' | transloco }}</p>
-      <button appButton (click)="resetFilters()">
-        {{ 'shop.resetFilters' | transloco }}
-      </button>
-    </div>
-    } @for (product of shopService.productList(); track product.id) {
-    <app-product-item [product]="product" />
+
+  <div class="shop-results">
+    @if (filterCount() || shopService.shopParams().search) {
+      <div class="active-filters">
+        @if (shopService.shopParams().search; as search) {
+          <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: search }" (click)="removeSearch()">
+            <span class="chip-name" dir="auto">“{{ search }}”</span>
+            <app-icon name="close" />
+          </button>
+        }
+        @for (type of shopService.shopParams().types; track type) {
+          <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: type }" (click)="removeType(type)">
+            <span class="chip-name" dir="auto">{{ type }}</span>
+            <app-icon name="close" />
+          </button>
+        }
+        @for (brand of shopService.shopParams().brands; track brand) {
+          <button type="button" class="filter-chip" [attr.aria-label]="'shop.removeFilter' | transloco: { name: brand }" (click)="removeBrand(brand)">
+            <span class="chip-name" dir="auto">{{ brand }}</span>
+            <app-icon name="close" />
+          </button>
+        }
+        <button appButton="text" type="button" (click)="resetFilters()">
+          {{ 'shop.clearAll' | transloco }}
+        </button>
+      </div>
+    }
+
+    @if (shopService.error()) {
+      <div class="shop-message" role="alert">
+        <app-icon name="wifi_off" />
+        <h2 class="message-title">{{ 'shop.loadError' | transloco }}</h2>
+        <p class="message-lead">{{ 'shop.loadErrorDesc' | transloco }}</p>
+        <button appButton type="button" (click)="retry()">
+          <app-icon name="refresh" />
+          {{ 'shop.tryAgain' | transloco }}
+        </button>
+      </div>
+    } @else if (showSkeleton()) {
+      <ul class="shop-grid" aria-busy="true" [attr.aria-label]="'shop.loading' | transloco">
+        @for (card of skeletonCards; track card) {
+          <li class="skeleton-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-name"></div>
+            <div class="skeleton skeleton-price"></div>
+            <div class="skeleton skeleton-button"></div>
+          </li>
+        }
+      </ul>
+    } @else if (shopService.productList().length === 0) {
+      <div class="shop-message">
+        <app-icon name="search_off" />
+        <h2 class="message-title">
+          @if (shopService.shopParams().search; as search) {
+            {{ 'shop.noProducts' | transloco: { q: search } }}
+          } @else {
+            {{ 'shop.noProductsInFilters' | transloco }}
+          }
+        </h2>
+        <p class="message-lead">{{ 'shop.noProductsDesc' | transloco }}</p>
+        <button appButton="filled" type="button" (click)="resetFilters()">
+          {{ 'shop.resetFilters' | transloco }}
+        </button>
+      </div>
+    } @else {
+      <ul class="shop-grid" [attr.aria-busy]="shopService.loading()">
+        @for (product of shopService.productList(); track product.id) {
+          <li><app-product-item [product]="product" /></li>
+        }
+      </ul>
+
+      <app-paginator
+        class="shop-pages"
+        [length]="shopService.productsCount()"
+        [pageIndex]="shopService.shopParams().pageIndex"
+        [pageSize]="shopService.shopParams().pageSize"
+        (pageIndexChange)="onPageChange($event)"
+      />
     }
   </div>
-    <app-paginator
-      class="shop-pages"
-      [length]="shopService.productsCount()"
-      [pageIndex]="shopService.shopParams.pageIndex()"
-      [pageSize]="shopService.shopParams.pageSize"
-      (pageIndexChange)="onPageChange($event)"
-    />
-</main>
+</div>

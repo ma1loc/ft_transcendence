@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
@@ -7,10 +9,16 @@ using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
 using Infrastructure.Services;
+using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services
+    .AddAuthentication()
+    .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
+        ApiKeyAuthenticationHandler.SchemeName,
+        options => options.HeaderName = "X-Api-Key");
 builder.Services.AddApiRateLimiting(builder.Configuration);
 builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
@@ -28,14 +36,35 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
 
+// Keep the API working until Google credentials are configured.
+var googleId = builder.Configuration["Authentication:Google:ClientId"];
+var googleSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleId) &&
+    !string.IsNullOrWhiteSpace(googleSecret))
+{
+    builder.Services.AddAuthentication().AddGoogle(options =>
+    {
+        options.ClientId = googleId;
+        options.ClientSecret = googleSecret;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.ClaimActions.MapJsonKey("google:verified_email", "verified_email");
+    });
+}
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
-builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
+    ConnectionMultiplexer.Connect(redisConnection,  
+    options => options.AbortOnConnectFail = false));
+builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi("SouqCraft");
+builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
+
+builder.Services.AddScoped<ICartService, CartService>();
 
 var app = builder.Build();
 
@@ -45,21 +74,18 @@ app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
     .WithOrigins("http://127.0.0.1:4200", "https://127.0.0.1:4200")
-    .WithExposedHeaders("Retry-After"));
+    .WithExposedHeaders("Retry-After").AllowCredentials());
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
         options.RoutePrefix = "swagger";
-        options.SwaggerEndpoint(
-            "/openapi/SouqCraft.json",
-            "SouqCraft API");
+        options.SwaggerEndpoint("/openapi/SouqCraft.json", "SouqCraft API");
     });
 }
 
@@ -70,15 +96,17 @@ var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 identityGroup.MapIdentityApi<AppUser>();
 
+
 try
 {
     using var scope = app.Services.CreateScope();
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
 }
-catch (Exception ex)
+catch (Exception exception)
 {
-    app.Logger.LogCritical(ex, "Product database initialization failed");
+    app.Logger.LogCritical(exception, "Product database initialization failed");
     throw;
 }
+
 app.Run();

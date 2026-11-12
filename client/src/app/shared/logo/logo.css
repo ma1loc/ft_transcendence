@@ -1,9 +1,5 @@
 @reference "#styles";
 
-:host {
-  @apply inline-block;
-}
-
 svg {
   @apply block h-10 w-auto;
 }

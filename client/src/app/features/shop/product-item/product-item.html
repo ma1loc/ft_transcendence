@@ -1,17 +1,17 @@
-<article class="product-card">
-  <img
-    [src]="product().pictureUrl"
-    [alt]="product().name"
-    class="product-image"
-  />
+<article class="product-card" (click)="openProduct($event)">
+  <div class="image-container">
+    <img class="product-image" [src]="product().pictureUrl" alt="" />
+  </div>
+
   <div class="product-info">
-    <h3 class="product-name">{{ product().name }}</h3>
-    <p>{{ product().price | currency }}</p>
+    <h3 class="product-name" dir="auto">
+      <a [routerLink]="['/shop', product().id]">{{ product().name }}</a>
+    </h3>
+    <p class="product-price">{{ product().price | currency }}</p>
   </div>
-  <div class="product-actions">
-    <button appButton class="add-to-cart-btn">
-      <app-icon name="add_shopping_cart" />
-      {{ "shop.addToCart" | transloco }}
-    </button>
-  </div>
+
+  <button appButton class="add-to-cart-btn" type="button">
+    <app-icon name="add_shopping_cart" />
+    {{ "shop.addToCart" | transloco }}
+  </button>
 </article>

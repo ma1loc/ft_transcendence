@@ -12,6 +12,10 @@ import { AccountService } from "../../../core/services/account.service";
 import { ThemeToggleService } from "../../../core/services/theme-toggle.service";
 import { Button } from "../../../shared/components/button/button";
 import { InputField } from "../../../shared/directives/input";
+import { Alert } from "../../../shared/components/alert/alert";
+import { Separator } from "../../../shared/directives/separator";
+import { Icon } from "../../../shared/components/icon/icon";
+import { IconButton } from "../../../shared/components/icon-button/icon-button";
 
 @Component({
   imports: [
@@ -21,16 +25,21 @@ import { InputField } from "../../../shared/directives/input";
     FormsModule,
     ReactiveFormsModule,
     InputField,
+    Alert,
+    Separator,
+    Icon,
+    IconButton,
   ],
   selector: "app-register",
-  styleUrl: "./register.css",
+  styleUrls: ["../auth.css", "./register.css"],
   templateUrl: "./register.html",
 })
 export class RegisterComponent {
   account = inject(AccountService);
-  themeToggle = inject(ThemeToggleService);
   route = inject(Router);
   authError = signal<string | null>(null);
+
+  passwordVisibility = signal<boolean>(false);
 
   constructor() {
     this.registerForm.valueChanges.subscribe(() => {
@@ -101,6 +110,32 @@ export class RegisterComponent {
       this.registerForm.controls.password.invalid &&
       this.registerForm.controls.password.dirty
     );
+  }
+
+  get passwordRules() {
+    const password = this.registerForm.controls.password.value ?? "";
+    return [
+      {
+        // > Length >= 8
+        key: "auth.ruleLength",
+        ok: password.length >= 8,
+      },
+      {
+        // > A-Za-z
+        key: "auth.ruleCase",
+        ok: /[A-Z]/.test(password) && /[a-z]/.test(password),
+      },
+      {
+        // > 0-9
+        key: "auth.ruleNumber",
+        ok: /\d/.test(password),
+      },
+      {
+        // > !(A-Za-z0-9)
+        key: "auth.ruleSymbol",
+        ok: /[^a-zA-Z0-9]/.test(password),
+      },
+    ];
   }
 
   onBasicRegistration() {

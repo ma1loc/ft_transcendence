@@ -1,164 +1,1748 @@
 [
   {
-    "Name": "Angular Speedster Board 2000",
-    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
-    "Price": 200,
-    "PictureUrl": "/images/products/sb-ang1.png",
-    "Type": "Boards",
-    "Brand": "Angular",
-    "QuantityInStock": 82
+    "Name": "Essence Mascara Lash Princess",
+    "Description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/beauty-essence-mascara-lash-princess.webp",
+    "Type": "Beauty",
+    "Brand": "Essence",
+    "QuantityInStock": 99
   },
   {
-    "Name": "Green Angular Board 3000",
-    "Description": "Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.",
-    "Price": 150,
-    "PictureUrl": "/images/products/sb-ang2.png",
-    "Type": "Boards",
-    "Brand": "Angular",
-    "QuantityInStock": 75
+    "Name": "Eyeshadow Palette with Mirror",
+    "Description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/beauty-eyeshadow-palette-with-mirror.webp",
+    "Type": "Beauty",
+    "Brand": "Glamour Beauty",
+    "QuantityInStock": 34
   },
   {
-    "Name": "Core Board Speed Rush 3",
-    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
-    "Price": 180,
-    "PictureUrl": "/images/products/sb-core1.png",
-    "Type": "Boards",
-    "Brand": "NetCore",
-    "QuantityInStock": 3
+    "Name": "Powder Canister",
+    "Description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/beauty-powder-canister.webp",
+    "Type": "Beauty",
+    "Brand": "Velvet Touch",
+    "QuantityInStock": 89
   },
   {
-    "Name": "Net Core Super Board",
-    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
-    "Price": 300,
-    "PictureUrl": "/images/products/sb-core2.png",
-    "Type": "Boards",
-    "Brand": "NetCore",
-    "QuantityInStock": 52
+    "Name": "Red Lipstick",
+    "Description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/beauty-red-lipstick.webp",
+    "Type": "Beauty",
+    "Brand": "Chic Cosmetics",
+    "QuantityInStock": 91
   },
   {
-    "Name": "React Board Super Whizzy Fast",
-    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
-    "Price": 250,
-    "PictureUrl": "/images/products/sb-react1.png",
-    "Type": "Boards",
-    "Brand": "React",
+    "Name": "Red Nail Polish",
+    "Description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/beauty-red-nail-polish.webp",
+    "Type": "Beauty",
+    "Brand": "Nail Couture",
+    "QuantityInStock": 79
+  },
+  {
+    "Name": "Calvin Klein CK One",
+    "Description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/fragrances-calvin-klein-ck-one.webp",
+    "Type": "Fragrances",
+    "Brand": "Calvin Klein",
+    "QuantityInStock": 29
+  },
+  {
+    "Name": "Chanel Coco Noir Eau De",
+    "Description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+    "Price": 129.99,
+    "PictureUrl": "/images/products/fragrances-chanel-coco-noir-eau-de.webp",
+    "Type": "Fragrances",
+    "Brand": "Chanel",
+    "QuantityInStock": 58
+  },
+  {
+    "Name": "Dior J'adore",
+    "Description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+    "Price": 89.99,
+    "PictureUrl": "/images/products/fragrances-dior-j-adore.webp",
+    "Type": "Fragrances",
+    "Brand": "Dior",
+    "QuantityInStock": 98
+  },
+  {
+    "Name": "Dolce Shine Eau de",
+    "Description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+    "Price": 69.99,
+    "PictureUrl": "/images/products/fragrances-dolce-shine-eau-de.webp",
+    "Type": "Fragrances",
+    "Brand": "Dolce & Gabbana",
+    "QuantityInStock": 4
+  },
+  {
+    "Name": "Gucci Bloom Eau de",
+    "Description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+    "Price": 79.99,
+    "PictureUrl": "/images/products/fragrances-gucci-bloom-eau-de.webp",
+    "Type": "Fragrances",
+    "Brand": "Gucci",
+    "QuantityInStock": 91
+  },
+  {
+    "Name": "Annibale Colombo Bed",
+    "Description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+    "Price": 1899.99,
+    "PictureUrl": "/images/products/furniture-annibale-colombo-bed.webp",
+    "Type": "Furniture",
+    "Brand": "Annibale Colombo",
+    "QuantityInStock": 88
+  },
+  {
+    "Name": "Annibale Colombo Sofa",
+    "Description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+    "Price": 2499.99,
+    "PictureUrl": "/images/products/furniture-annibale-colombo-sofa.webp",
+    "Type": "Furniture",
+    "Brand": "Annibale Colombo",
+    "QuantityInStock": 60
+  },
+  {
+    "Name": "Bedside Table African Cherry",
+    "Description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/furniture-bedside-table-african-cherry.webp",
+    "Type": "Furniture",
+    "Brand": "Furniture Co.",
+    "QuantityInStock": 64
+  },
+  {
+    "Name": "Knoll Saarinen Executive Conference Chair",
+    "Description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+    "Price": 499.99,
+    "PictureUrl": "/images/products/furniture-knoll-saarinen-executive-conference-chair.webp",
+    "Type": "Furniture",
+    "Brand": "Knoll",
+    "QuantityInStock": 26
+  },
+  {
+    "Name": "Wooden Bathroom Sink With Mirror",
+    "Description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror.",
+    "Price": 799.99,
+    "PictureUrl": "/images/products/furniture-wooden-bathroom-sink-with-mirror.webp",
+    "Type": "Furniture",
+    "Brand": "Bath Trends",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "Apple",
+    "Description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes.",
+    "Price": 1.99,
+    "PictureUrl": "/images/products/groceries-apple.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 8
+  },
+  {
+    "Name": "Beef Steak",
+    "Description": "High-quality beef steak, great for grilling or cooking to your preferred level of doneness.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/groceries-beef-steak.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 86
+  },
+  {
+    "Name": "Cat Food",
+    "Description": "Nutritious cat food formulated to meet the dietary needs of your feline friend.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/groceries-cat-food.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 46
+  },
+  {
+    "Name": "Chicken Meat",
+    "Description": "Fresh and tender chicken meat, suitable for various culinary preparations.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/groceries-chicken-meat.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
     "QuantityInStock": 97
   },
   {
-    "Name": "Typescript Entry Board",
-    "Description": "Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.",
-    "Price": 120,
-    "PictureUrl": "/images/products/sb-ts1.png",
-    "Type": "Boards",
-    "Brand": "Typescript",
-    "QuantityInStock": 37
+    "Name": "Cooking Oil",
+    "Description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications.",
+    "Price": 4.99,
+    "PictureUrl": "/images/products/groceries-cooking-oil.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 10
   },
   {
-    "Name": "Core Blue Hat",
-    "Description": "Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
-    "Price": 10,
-    "PictureUrl": "/images/products/hat-core1.png",
-    "Type": "Hats",
-    "Brand": "NetCore",
-    "QuantityInStock": 32
+    "Name": "Cucumber",
+    "Description": "Crisp and hydrating cucumbers, ideal for salads, snacks, or as a refreshing side.",
+    "Price": 1.49,
+    "PictureUrl": "/images/products/groceries-cucumber.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 84
   },
   {
-    "Name": "Green React Woolen Hat",
-    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
-    "Price": 8,
-    "PictureUrl": "/images/products/hat-react1.png",
-    "Type": "Hats",
-    "Brand": "React",
-    "QuantityInStock": 6
+    "Name": "Dog Food",
+    "Description": "Specially formulated dog food designed to provide essential nutrients for your canine companion.",
+    "Price": 10.99,
+    "PictureUrl": "/images/products/groceries-dog-food.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 71
   },
   {
-    "Name": "Purple React Woolen Hat",
-    "Description": "Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
-    "Price": 15,
-    "PictureUrl": "/images/products/hat-react2.png",
-    "Type": "Hats",
-    "Brand": "React",
-    "QuantityInStock": 17
+    "Name": "Eggs",
+    "Description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast.",
+    "Price": 2.99,
+    "PictureUrl": "/images/products/groceries-eggs.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 9
   },
   {
-    "Name": "Blue Code Gloves",
-    "Description": "Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.",
-    "Price": 18,
-    "PictureUrl": "/images/products/glove-code1.png",
-    "Type": "Gloves",
-    "Brand": "VS Code",
+    "Name": "Fish Steak",
+    "Description": "Quality fish steak, suitable for grilling, baking, or pan-searing.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/groceries-fish-steak.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
     "QuantityInStock": 74
   },
   {
-    "Name": "Green Code Gloves",
-    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
-    "Price": 15,
-    "PictureUrl": "/images/products/glove-code2.png",
-    "Type": "Gloves",
-    "Brand": "VS Code",
-    "QuantityInStock": 19
+    "Name": "Green Bell Pepper",
+    "Description": "Fresh and vibrant green bell pepper, perfect for adding color and flavor to your dishes.",
+    "Price": 1.29,
+    "PictureUrl": "/images/products/groceries-green-bell-pepper.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 33
   },
   {
-    "Name": "Purple React Gloves",
-    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.",
-    "Price": 16,
-    "PictureUrl": "/images/products/glove-react1.png",
-    "Type": "Gloves",
-    "Brand": "React",
+    "Name": "Green Chili Pepper",
+    "Description": "Spicy green chili pepper, ideal for adding heat to your favorite recipes.",
+    "Price": 0.99,
+    "PictureUrl": "/images/products/groceries-green-chili-pepper.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 3
+  },
+  {
+    "Name": "Honey Jar",
+    "Description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+    "Price": 6.99,
+    "PictureUrl": "/images/products/groceries-honey-jar.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 34
+  },
+  {
+    "Name": "Ice Cream",
+    "Description": "Creamy and delicious ice cream, available in various flavors for a delightful treat.",
+    "Price": 5.49,
+    "PictureUrl": "/images/products/groceries-ice-cream.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 27
+  },
+  {
+    "Name": "Juice",
+    "Description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+    "Price": 3.99,
+    "PictureUrl": "/images/products/groceries-juice.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 50
+  },
+  {
+    "Name": "Kiwi",
+    "Description": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes.",
+    "Price": 2.49,
+    "PictureUrl": "/images/products/groceries-kiwi.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 99
+  },
+  {
+    "Name": "Lemon",
+    "Description": "Zesty and tangy lemons, versatile for cooking, baking, or making refreshing beverages.",
+    "Price": 0.79,
+    "PictureUrl": "/images/products/groceries-lemon.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 31
+  },
+  {
+    "Name": "Milk",
+    "Description": "Fresh and nutritious milk, a staple for various recipes and daily consumption.",
+    "Price": 3.49,
+    "PictureUrl": "/images/products/groceries-milk.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 27
+  },
+  {
+    "Name": "Mulberry",
+    "Description": "Sweet and juicy mulberries, perfect for snacking or adding to desserts and cereals.",
+    "Price": 4.99,
+    "PictureUrl": "/images/products/groceries-mulberry.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 99
+  },
+  {
+    "Name": "Nescafe Coffee",
+    "Description": "Quality coffee from Nescafe, available in various blends for a rich and satisfying cup.",
+    "Price": 7.99,
+    "PictureUrl": "/images/products/groceries-nescafe-coffee.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 57
+  },
+  {
+    "Name": "Potatoes",
+    "Description": "Versatile and starchy potatoes, great for roasting, mashing, or as a side dish.",
+    "Price": 2.29,
+    "PictureUrl": "/images/products/groceries-potatoes.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 13
+  },
+  {
+    "Name": "Protein Powder",
+    "Description": "Nutrient-packed protein powder, ideal for supplementing your diet with essential proteins.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/groceries-protein-powder.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 80
+  },
+  {
+    "Name": "Red Onions",
+    "Description": "Flavorful and aromatic red onions, perfect for adding depth to your savory dishes.",
+    "Price": 1.99,
+    "PictureUrl": "/images/products/groceries-red-onions.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 82
+  },
+  {
+    "Name": "Rice",
+    "Description": "High-quality rice, a staple for various cuisines and a versatile base for many dishes.",
+    "Price": 5.99,
+    "PictureUrl": "/images/products/groceries-rice.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 59
+  },
+  {
+    "Name": "Soft Drinks",
+    "Description": "Assorted soft drinks in various flavors, perfect for refreshing beverages.",
+    "Price": 1.99,
+    "PictureUrl": "/images/products/groceries-soft-drinks.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 53
+  },
+  {
+    "Name": "Strawberry",
+    "Description": "Sweet and succulent strawberries, great for snacking, desserts, or blending into smoothies.",
+    "Price": 3.99,
+    "PictureUrl": "/images/products/groceries-strawberry.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 46
+  },
+  {
+    "Name": "Tissue Paper Box",
+    "Description": "Convenient tissue paper box for everyday use, providing soft and absorbent tissues.",
+    "Price": 2.49,
+    "PictureUrl": "/images/products/groceries-tissue-paper-box.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 86
+  },
+  {
+    "Name": "Water",
+    "Description": "Pure and refreshing bottled water, essential for staying hydrated throughout the day.",
+    "Price": 0.99,
+    "PictureUrl": "/images/products/groceries-water.webp",
+    "Type": "Groceries",
+    "Brand": "Generic",
+    "QuantityInStock": 53
+  },
+  {
+    "Name": "Decoration Swing",
+    "Description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+    "Price": 59.99,
+    "PictureUrl": "/images/products/home-decoration-decoration-swing.webp",
+    "Type": "Home Decoration",
+    "Brand": "Generic",
+    "QuantityInStock": 47
+  },
+  {
+    "Name": "Family Tree Photo Frame",
+    "Description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/home-decoration-family-tree-photo-frame.webp",
+    "Type": "Home Decoration",
+    "Brand": "Generic",
     "QuantityInStock": 77
   },
   {
-    "Name": "Green React Gloves",
-    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
-    "Price": 14,
-    "PictureUrl": "/images/products/glove-react2.png",
-    "Type": "Gloves",
-    "Brand": "React",
-    "QuantityInStock": 45
-  },
-  {
-    "Name": "Redis Red Boots",
-    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
-    "Price": 250,
-    "PictureUrl": "/images/products/boot-redis1.png",
-    "Type": "Boots",
-    "Brand": "Redis",
-    "QuantityInStock": 49
-  },
-  {
-    "Name": "Core Red Boots",
-    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
-    "Price": 189.99,
-    "PictureUrl": "/images/products/boot-core2.png",
-    "Type": "Boots",
-    "Brand": "NetCore",
+    "Name": "House Showpiece Plant",
+    "Description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/home-decoration-house-showpiece-plant.webp",
+    "Type": "Home Decoration",
+    "Brand": "Generic",
     "QuantityInStock": 28
   },
   {
-    "Name": "Core Purple Boots",
-    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
-    "Price": 199.99,
-    "PictureUrl": "/images/products/boot-core1.png",
-    "Type": "Boots",
-    "Brand": "NetCore",
-    "QuantityInStock": 69
+    "Name": "Plant Pot",
+    "Description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/home-decoration-plant-pot.webp",
+    "Type": "Home Decoration",
+    "Brand": "Generic",
+    "QuantityInStock": 59
   },
   {
-    "Name": "Angular Purple Boots",
-    "Description": "Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.",
-    "Price": 150,
-    "PictureUrl": "/images/products/boot-ang2.png",
-    "Type": "Boots",
-    "Brand": "Angular",
+    "Name": "Table Lamp",
+    "Description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/home-decoration-table-lamp.webp",
+    "Type": "Home Decoration",
+    "Brand": "Generic",
+    "QuantityInStock": 9
+  },
+  {
+    "Name": "Bamboo Spatula",
+    "Description": "The Bamboo Spatula is a versatile kitchen tool made from eco-friendly bamboo. Ideal for flipping, stirring, and serving various dishes.",
+    "Price": 7.99,
+    "PictureUrl": "/images/products/kitchen-accessories-bamboo-spatula.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 37
+  },
+  {
+    "Name": "Black Aluminium Cup",
+    "Description": "The Black Aluminium Cup is a stylish and durable cup suitable for both hot and cold beverages. Its sleek black design adds a modern touch to your drinkware collection.",
+    "Price": 5.99,
+    "PictureUrl": "/images/products/kitchen-accessories-black-aluminium-cup.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 75
+  },
+  {
+    "Name": "Black Whisk",
+    "Description": "The Black Whisk is a kitchen essential for whisking and beating ingredients. Its ergonomic handle and sleek design make it a practical and stylish tool.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/kitchen-accessories-black-whisk.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 73
+  },
+  {
+    "Name": "Boxed Blender",
+    "Description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/kitchen-accessories-boxed-blender.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 9
+  },
+  {
+    "Name": "Carbon Steel Wok",
+    "Description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/kitchen-accessories-carbon-steel-wok.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 40
+  },
+  {
+    "Name": "Chopping Board",
+    "Description": "The Chopping Board is an essential kitchen accessory for food preparation. Made from durable material, it provides a safe and hygienic surface for cutting and chopping.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/kitchen-accessories-chopping-board.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 14
+  },
+  {
+    "Name": "Citrus Squeezer Yellow",
+    "Description": "The Citrus Squeezer in Yellow is a handy tool for extracting juice from citrus fruits. Its vibrant color adds a cheerful touch to your kitchen gadgets.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/kitchen-accessories-citrus-squeezer-yellow.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 22
+  },
+  {
+    "Name": "Egg Slicer",
+    "Description": "The Egg Slicer is a convenient tool for slicing boiled eggs evenly. It's perfect for salads, sandwiches, and other dishes where sliced eggs are desired.",
+    "Price": 6.99,
+    "PictureUrl": "/images/products/kitchen-accessories-egg-slicer.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 40
+  },
+  {
+    "Name": "Electric Stove",
+    "Description": "The Electric Stove provides a portable and efficient cooking solution. Ideal for small kitchens or as an additional cooking surface for various culinary needs.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/kitchen-accessories-electric-stove.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 21
+  },
+  {
+    "Name": "Fine Mesh Strainer",
+    "Description": "The Fine Mesh Strainer is a versatile tool for straining liquids and sifting dry ingredients. Its fine mesh ensures efficient filtering for smooth cooking and baking.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/kitchen-accessories-fine-mesh-strainer.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 85
+  },
+  {
+    "Name": "Fork",
+    "Description": "The Fork is a classic utensil for various dining and serving purposes. Its durable and ergonomic design makes it a reliable choice for everyday use.",
+    "Price": 3.99,
+    "PictureUrl": "/images/products/kitchen-accessories-fork.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "Glass",
+    "Description": "The Glass is a versatile and elegant drinking vessel suitable for a variety of beverages. Its clear design allows you to enjoy the colors and textures of your drinks.",
+    "Price": 4.99,
+    "PictureUrl": "/images/products/kitchen-accessories-glass.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 46
+  },
+  {
+    "Name": "Grater Black",
+    "Description": "The Grater in Black is a handy kitchen tool for grating cheese, vegetables, and more. Its sleek design and sharp blades make food preparation efficient and easy.",
+    "Price": 10.99,
+    "PictureUrl": "/images/products/kitchen-accessories-grater-black.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 84
+  },
+  {
+    "Name": "Hand Blender",
+    "Description": "The Hand Blender is a versatile kitchen appliance for blending, pureeing, and mixing. Its compact design and powerful motor make it a convenient tool for various recipes.",
+    "Price": 34.99,
+    "PictureUrl": "/images/products/kitchen-accessories-hand-blender.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 84
+  },
+  {
+    "Name": "Ice Cube Tray",
+    "Description": "The Ice Cube Tray is a practical accessory for making ice cubes in various shapes. Perfect for keeping your drinks cool and adding a fun element to your beverages.",
+    "Price": 5.99,
+    "PictureUrl": "/images/products/kitchen-accessories-ice-cube-tray.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 13
+  },
+  {
+    "Name": "Kitchen Sieve",
+    "Description": "The Kitchen Sieve is a versatile tool for sifting and straining dry and wet ingredients. Its fine mesh design ensures smooth results in your cooking and baking.",
+    "Price": 7.99,
+    "PictureUrl": "/images/products/kitchen-accessories-kitchen-sieve.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 68
+  },
+  {
+    "Name": "Knife",
+    "Description": "The Knife is an essential kitchen tool for chopping, slicing, and dicing. Its sharp blade and ergonomic handle make it a reliable choice for food preparation.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/kitchen-accessories-knife.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "Lunch Box",
+    "Description": "The Lunch Box is a convenient and portable container for packing and carrying your meals. With compartments for different foods, it's perfect for on-the-go dining.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/kitchen-accessories-lunch-box.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 94
+  },
+  {
+    "Name": "Microwave Oven",
+    "Description": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups.",
+    "Price": 89.99,
+    "PictureUrl": "/images/products/kitchen-accessories-microwave-oven.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 59
+  },
+  {
+    "Name": "Mug Tree Stand",
+    "Description": "The Mug Tree Stand is a stylish and space-saving solution for organizing your mugs. Keep your favorite mugs easily accessible and neatly displayed in your kitchen.",
+    "Price": 15.99,
+    "PictureUrl": "/images/products/kitchen-accessories-mug-tree-stand.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 88
+  },
+  {
+    "Name": "Pan",
+    "Description": "The Pan is a versatile and essential cookware item for frying, sautéing, and cooking various dishes. Its non-stick coating ensures easy food release and cleanup.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/kitchen-accessories-pan.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 90
+  },
+  {
+    "Name": "Plate",
+    "Description": "The Plate is a classic and essential dishware item for serving meals. Its durable and stylish design makes it suitable for everyday use or special occasions.",
+    "Price": 3.99,
+    "PictureUrl": "/images/products/kitchen-accessories-plate.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 66
+  },
+  {
+    "Name": "Red Tongs",
+    "Description": "The Red Tongs are versatile kitchen tongs suitable for various cooking and serving tasks. Their vibrant color adds a pop of excitement to your kitchen utensils.",
+    "Price": 6.99,
+    "PictureUrl": "/images/products/kitchen-accessories-red-tongs.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 82
+  },
+  {
+    "Name": "Silver Pot With Glass Cap",
+    "Description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/kitchen-accessories-silver-pot-with-glass-cap.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 40
+  },
+  {
+    "Name": "Slotted Turner",
+    "Description": "The Slotted Turner is a kitchen utensil designed for flipping and turning food items. Its slotted design allows excess liquid to drain, making it ideal for frying and sautéing.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/kitchen-accessories-slotted-turner.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 88
+  },
+  {
+    "Name": "Spice Rack",
+    "Description": "The Spice Rack is a convenient organizer for your spices and seasonings. Keep your kitchen essentials within reach and neatly arranged with this stylish spice rack.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/kitchen-accessories-spice-rack.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 79
+  },
+  {
+    "Name": "Spoon",
+    "Description": "The Spoon is a versatile kitchen utensil for stirring, serving, and tasting. Its ergonomic design and durable construction make it an essential tool for every kitchen.",
+    "Price": 4.99,
+    "PictureUrl": "/images/products/kitchen-accessories-spoon.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 59
+  },
+  {
+    "Name": "Tray",
+    "Description": "The Tray is a functional and decorative item for serving snacks, appetizers, or drinks. Its stylish design makes it a versatile accessory for entertaining guests.",
+    "Price": 16.99,
+    "PictureUrl": "/images/products/kitchen-accessories-tray.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 71
+  },
+  {
+    "Name": "Wooden Rolling Pin",
+    "Description": "The Wooden Rolling Pin is a classic kitchen tool for rolling out dough for baking. Its smooth surface and sturdy handles make it easy to achieve uniform thickness.",
+    "Price": 11.99,
+    "PictureUrl": "/images/products/kitchen-accessories-wooden-rolling-pin.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 80
+  },
+  {
+    "Name": "Yellow Peeler",
+    "Description": "The Yellow Peeler is a handy tool for peeling fruits and vegetables with ease. Its bright yellow color adds a cheerful touch to your kitchen gadgets.",
+    "Price": 5.99,
+    "PictureUrl": "/images/products/kitchen-accessories-yellow-peeler.webp",
+    "Type": "Kitchen Accessories",
+    "Brand": "Generic",
     "QuantityInStock": 35
   },
   {
-    "Name": "Angular Blue Boots",
-    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
-    "Price": 180,
-    "PictureUrl": "/images/products/boot-ang1.png",
-    "Type": "Boots",
-    "Brand": "Angular",
+    "Name": "Apple MacBook Pro 14 Inch Space Grey",
+    "Description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+    "Price": 1999.99,
+    "PictureUrl": "/images/products/laptops-apple-macbook-pro-14-inch-space-grey.webp",
+    "Type": "Laptops",
+    "Brand": "Apple",
+    "QuantityInStock": 24
+  },
+  {
+    "Name": "Asus Zenbook Pro Dual Screen Laptop",
+    "Description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+    "Price": 1799.99,
+    "PictureUrl": "/images/products/laptops-asus-zenbook-pro-dual-screen-laptop.webp",
+    "Type": "Laptops",
+    "Brand": "Asus",
+    "QuantityInStock": 45
+  },
+  {
+    "Name": "Huawei Matebook X Pro",
+    "Description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+    "Price": 1399.99,
+    "PictureUrl": "/images/products/laptops-huawei-matebook-x-pro.webp",
+    "Type": "Laptops",
+    "Brand": "Huawei",
+    "QuantityInStock": 75
+  },
+  {
+    "Name": "Lenovo Yoga 920",
+    "Description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+    "Price": 1099.99,
+    "PictureUrl": "/images/products/laptops-lenovo-yoga-920.webp",
+    "Type": "Laptops",
+    "Brand": "Lenovo",
+    "QuantityInStock": 40
+  },
+  {
+    "Name": "New DELL XPS 13 9300 Laptop",
+    "Description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+    "Price": 1499.99,
+    "PictureUrl": "/images/products/laptops-new-dell-xps-13-9300-laptop.webp",
+    "Type": "Laptops",
+    "Brand": "Dell",
+    "QuantityInStock": 74
+  },
+  {
+    "Name": "Blue & Black Check Shirt",
+    "Description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/mens-shirts-blue-black-check-shirt.webp",
+    "Type": "Men's Shirts",
+    "Brand": "Fashion Trends",
+    "QuantityInStock": 38
+  },
+  {
+    "Name": "Gigabyte Aorus Men Tshirt",
+    "Description": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/mens-shirts-gigabyte-aorus-men-tshirt.webp",
+    "Type": "Men's Shirts",
+    "Brand": "Gigabyte",
+    "QuantityInStock": 90
+  },
+  {
+    "Name": "Man Plaid Shirt",
+    "Description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+    "Price": 34.99,
+    "PictureUrl": "/images/products/mens-shirts-man-plaid-shirt.webp",
+    "Type": "Men's Shirts",
+    "Brand": "Classic Wear",
+    "QuantityInStock": 82
+  },
+  {
+    "Name": "Man Short Sleeve Shirt",
+    "Description": "The Man Short Sleeve Shirt is a breezy and stylish option for warm days. With a comfortable fit and short sleeves, it's perfect for a laid-back yet polished look.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/mens-shirts-man-short-sleeve-shirt.webp",
+    "Type": "Men's Shirts",
+    "Brand": "Casual Comfort",
+    "QuantityInStock": 2
+  },
+  {
+    "Name": "Men Check Shirt",
+    "Description": "The Men Check Shirt is a classic and versatile shirt featuring a stylish check pattern. Suitable for various occasions, it adds a smart and polished touch to your wardrobe.",
+    "Price": 27.99,
+    "PictureUrl": "/images/products/mens-shirts-men-check-shirt.webp",
+    "Type": "Men's Shirts",
+    "Brand": "Urban Chic",
+    "QuantityInStock": 95
+  },
+  {
+    "Name": "Nike Air Jordan 1 Red And Black",
+    "Description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+    "Price": 149.99,
+    "PictureUrl": "/images/products/mens-shoes-nike-air-jordan-1-red-and-black.webp",
+    "Type": "Men's Shoes",
+    "Brand": "Nike",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "Nike Baseball Cleats",
+    "Description": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.",
+    "Price": 79.99,
+    "PictureUrl": "/images/products/mens-shoes-nike-baseball-cleats.webp",
+    "Type": "Men's Shoes",
+    "Brand": "Nike",
+    "QuantityInStock": 12
+  },
+  {
+    "Name": "Puma Future Rider Trainers",
+    "Description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+    "Price": 89.99,
+    "PictureUrl": "/images/products/mens-shoes-puma-future-rider-trainers.webp",
+    "Type": "Men's Shoes",
+    "Brand": "Puma",
+    "QuantityInStock": 90
+  },
+  {
+    "Name": "Sports Sneakers Off White & Red",
+    "Description": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.",
+    "Price": 119.99,
+    "PictureUrl": "/images/products/mens-shoes-sports-sneakers-off-white-red.webp",
+    "Type": "Men's Shoes",
+    "Brand": "Off White",
+    "QuantityInStock": 17
+  },
+  {
+    "Name": "Sports Sneakers Off White Red",
+    "Description": "Another variant of the Sports Sneakers in Off White Red, featuring a unique design. These sneakers offer style and comfort for casual occasions.",
+    "Price": 109.99,
+    "PictureUrl": "/images/products/mens-shoes-sports-sneakers-off-white-red.webp",
+    "Type": "Men's Shoes",
+    "Brand": "Off White",
+    "QuantityInStock": 62
+  },
+  {
+    "Name": "Brown Leather Belt Watch",
+    "Description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+    "Price": 89.99,
+    "PictureUrl": "/images/products/mens-watches-brown-leather-belt-watch.webp",
+    "Type": "Men's Watches",
+    "Brand": "Fashion Timepieces",
+    "QuantityInStock": 32
+  },
+  {
+    "Name": "Longines Master Collection",
+    "Description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+    "Price": 1499.99,
+    "PictureUrl": "/images/products/mens-watches-longines-master-collection.webp",
+    "Type": "Men's Watches",
+    "Brand": "Longines",
+    "QuantityInStock": 100
+  },
+  {
+    "Name": "Rolex Cellini Date Black Dial",
+    "Description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+    "Price": 8999.99,
+    "PictureUrl": "/images/products/mens-watches-rolex-cellini-date-black-dial.webp",
+    "Type": "Men's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 40
+  },
+  {
+    "Name": "Rolex Cellini Moonphase",
+    "Description": "The Rolex Cellini Moonphase is a masterpiece of horology, featuring a moon phase complication and exquisite design. It reflects Rolex's commitment to precision and elegance.",
+    "Price": 12999.99,
+    "PictureUrl": "/images/products/mens-watches-rolex-cellini-moonphase.webp",
+    "Type": "Men's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 36
+  },
+  {
+    "Name": "Rolex Datejust",
+    "Description": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence.",
+    "Price": 10999.99,
+    "PictureUrl": "/images/products/mens-watches-rolex-datejust.webp",
+    "Type": "Men's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 86
+  },
+  {
+    "Name": "Rolex Submariner Watch",
+    "Description": "The Rolex Submariner is a legendary dive watch with a rich history. Known for its durability and water resistance, it's a symbol of adventure and exploration.",
+    "Price": 13999.99,
+    "PictureUrl": "/images/products/mens-watches-rolex-submariner-watch.webp",
+    "Type": "Men's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 55
+  },
+  {
+    "Name": "Amazon Echo Plus",
+    "Description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+    "Price": 99.99,
+    "PictureUrl": "/images/products/mobile-accessories-amazon-echo-plus.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Amazon",
+    "QuantityInStock": 61
+  },
+  {
+    "Name": "Apple Airpods",
+    "Description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+    "Price": 129.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-airpods.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 67
+  },
+  {
+    "Name": "Apple AirPods Max Silver",
+    "Description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+    "Price": 549.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-airpods-max-silver.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 59
+  },
+  {
+    "Name": "Apple Airpower Wireless Charger",
+    "Description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+    "Price": 79.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-airpower-wireless-charger.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 1
+  },
+  {
+    "Name": "Apple HomePod Mini Cosmic Grey",
+    "Description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+    "Price": 99.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-homepod-mini-cosmic-grey.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
     "QuantityInStock": 27
+  },
+  {
+    "Name": "Apple iPhone Charger",
+    "Description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-iphone-charger.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 31
+  },
+  {
+    "Name": "Apple MagSafe Battery Pack",
+    "Description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+    "Price": 99.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-magsafe-battery-pack.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 1
+  },
+  {
+    "Name": "Apple Watch Series 4 Gold",
+    "Description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+    "Price": 349.99,
+    "PictureUrl": "/images/products/mobile-accessories-apple-watch-series-4-gold.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 33
+  },
+  {
+    "Name": "Beats Flex Wireless Earphones",
+    "Description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/mobile-accessories-beats-flex-wireless-earphones.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Beats",
+    "QuantityInStock": 50
+  },
+  {
+    "Name": "iPhone 12 Silicone Case with MagSafe Plum",
+    "Description": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/mobile-accessories-iphone-12-silicone-case-with-magsafe-plum.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "Apple",
+    "QuantityInStock": 69
+  },
+  {
+    "Name": "Monopod",
+    "Description": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/mobile-accessories-monopod.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "TechGear",
+    "QuantityInStock": 48
+  },
+  {
+    "Name": "Selfie Lamp with iPhone",
+    "Description": "The Selfie Lamp with iPhone is a portable and adjustable LED light designed to enhance your selfies and video calls. Attach it to your iPhone for well-lit photos.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/mobile-accessories-selfie-lamp-with-iphone.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "GadgetMaster",
+    "QuantityInStock": 58
+  },
+  {
+    "Name": "Selfie Stick Monopod",
+    "Description": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/mobile-accessories-selfie-stick-monopod.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "SnapTech",
+    "QuantityInStock": 11
+  },
+  {
+    "Name": "TV Studio Camera Pedestal",
+    "Description": "The TV Studio Camera Pedestal is a professional-grade camera support system for smooth and precise camera movements in a studio setting. Ideal for broadcast and production.",
+    "Price": 499.99,
+    "PictureUrl": "/images/products/mobile-accessories-tv-studio-camera-pedestal.webp",
+    "Type": "Mobile Accessories",
+    "Brand": "ProVision",
+    "QuantityInStock": 15
+  },
+  {
+    "Name": "Generic Motorcycle",
+    "Description": "The Generic Motorcycle is a versatile and reliable bike suitable for various riding preferences. With a balanced design, it provides a comfortable and efficient riding experience.",
+    "Price": 3999.99,
+    "PictureUrl": "/images/products/motorcycle-generic-motorcycle.webp",
+    "Type": "Motorcycle",
+    "Brand": "Generic Motors",
+    "QuantityInStock": 34
+  },
+  {
+    "Name": "Kawasaki Z800",
+    "Description": "The Kawasaki Z800 is a powerful and agile sportbike known for its striking design and performance. It's equipped with advanced features, making it a favorite among motorcycle enthusiasts.",
+    "Price": 8999.99,
+    "PictureUrl": "/images/products/motorcycle-kawasaki-z800.webp",
+    "Type": "Motorcycle",
+    "Brand": "Kawasaki",
+    "QuantityInStock": 52
+  },
+  {
+    "Name": "MotoGP CI.H1",
+    "Description": "The MotoGP CI.H1 is a high-performance motorcycle inspired by MotoGP racing technology. It offers cutting-edge features and precision engineering for an exhilarating riding experience.",
+    "Price": 14999.99,
+    "PictureUrl": "/images/products/motorcycle-motogp-ci-h1.webp",
+    "Type": "Motorcycle",
+    "Brand": "MotoGP",
+    "QuantityInStock": 10
+  },
+  {
+    "Name": "Scooter Motorcycle",
+    "Description": "The Scooter Motorcycle is a practical and fuel-efficient bike ideal for urban commuting. It features a step-through design and user-friendly controls for easy maneuverability.",
+    "Price": 2999.99,
+    "PictureUrl": "/images/products/motorcycle-scooter-motorcycle.webp",
+    "Type": "Motorcycle",
+    "Brand": "ScootMaster",
+    "QuantityInStock": 84
+  },
+  {
+    "Name": "Sportbike Motorcycle",
+    "Description": "The Sportbike Motorcycle is designed for speed and agility, with a sleek and aerodynamic profile. It's suitable for riders looking for a dynamic and thrilling riding experience.",
+    "Price": 7499.99,
+    "PictureUrl": "/images/products/motorcycle-sportbike-motorcycle.webp",
+    "Type": "Motorcycle",
+    "Brand": "SpeedMaster",
+    "QuantityInStock": 0
+  },
+  {
+    "Name": "Attitude Super Leaves Hand Soap",
+    "Description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/skin-care-attitude-super-leaves-hand-soap.webp",
+    "Type": "Skin Care",
+    "Brand": "Attitude",
+    "QuantityInStock": 94
+  },
+  {
+    "Name": "Olay Ultra Moisture Shea Butter Body Wash",
+    "Description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/skin-care-olay-ultra-moisture-shea-butter-body-wash.webp",
+    "Type": "Skin Care",
+    "Brand": "Olay",
+    "QuantityInStock": 34
+  },
+  {
+    "Name": "Vaseline Men Body and Face Lotion",
+    "Description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/skin-care-vaseline-men-body-and-face-lotion.webp",
+    "Type": "Skin Care",
+    "Brand": "Vaseline",
+    "QuantityInStock": 95
+  },
+  {
+    "Name": "iPhone 5s",
+    "Description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience.",
+    "Price": 199.99,
+    "PictureUrl": "/images/products/smartphones-iphone-5s.webp",
+    "Type": "Smartphones",
+    "Brand": "Apple",
+    "QuantityInStock": 25
+  },
+  {
+    "Name": "iPhone 6",
+    "Description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/smartphones-iphone-6.webp",
+    "Type": "Smartphones",
+    "Brand": "Apple",
+    "QuantityInStock": 60
+  },
+  {
+    "Name": "iPhone 13 Pro",
+    "Description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+    "Price": 1099.99,
+    "PictureUrl": "/images/products/smartphones-iphone-13-pro.webp",
+    "Type": "Smartphones",
+    "Brand": "Apple",
+    "QuantityInStock": 56
+  },
+  {
+    "Name": "iPhone X",
+    "Description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+    "Price": 899.99,
+    "PictureUrl": "/images/products/smartphones-iphone-x.webp",
+    "Type": "Smartphones",
+    "Brand": "Apple",
+    "QuantityInStock": 37
+  },
+  {
+    "Name": "Oppo A57",
+    "Description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice.",
+    "Price": 249.99,
+    "PictureUrl": "/images/products/smartphones-oppo-a57.webp",
+    "Type": "Smartphones",
+    "Brand": "Oppo",
+    "QuantityInStock": 19
+  },
+  {
+    "Name": "Oppo F19 Pro Plus",
+    "Description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+    "Price": 399.99,
+    "PictureUrl": "/images/products/smartphones-oppo-f19-pro-plus.webp",
+    "Type": "Smartphones",
+    "Brand": "Oppo",
+    "QuantityInStock": 78
+  },
+  {
+    "Name": "Oppo K1",
+    "Description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/smartphones-oppo-k1.webp",
+    "Type": "Smartphones",
+    "Brand": "Oppo",
+    "QuantityInStock": 55
+  },
+  {
+    "Name": "Realme C35",
+    "Description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience.",
+    "Price": 149.99,
+    "PictureUrl": "/images/products/smartphones-realme-c35.webp",
+    "Type": "Smartphones",
+    "Brand": "Realme",
+    "QuantityInStock": 48
+  },
+  {
+    "Name": "Realme X",
+    "Description": "The Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/smartphones-realme-x.webp",
+    "Type": "Smartphones",
+    "Brand": "Realme",
+    "QuantityInStock": 12
+  },
+  {
+    "Name": "Realme XT",
+    "Description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+    "Price": 349.99,
+    "PictureUrl": "/images/products/smartphones-realme-xt.webp",
+    "Type": "Smartphones",
+    "Brand": "Realme",
+    "QuantityInStock": 80
+  },
+  {
+    "Name": "Samsung Galaxy S7",
+    "Description": "The Samsung Galaxy S7 is a flagship smartphone known for its sleek design and advanced features. It features a high-resolution display, powerful camera, and robust performance.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/smartphones-samsung-galaxy-s7.webp",
+    "Type": "Smartphones",
+    "Brand": "Samsung",
+    "QuantityInStock": 67
+  },
+  {
+    "Name": "Samsung Galaxy S8",
+    "Description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology.",
+    "Price": 499.99,
+    "PictureUrl": "/images/products/smartphones-samsung-galaxy-s8.webp",
+    "Type": "Smartphones",
+    "Brand": "Samsung",
+    "QuantityInStock": 0
+  },
+  {
+    "Name": "Samsung Galaxy S10",
+    "Description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+    "Price": 699.99,
+    "PictureUrl": "/images/products/smartphones-samsung-galaxy-s10.webp",
+    "Type": "Smartphones",
+    "Brand": "Samsung",
+    "QuantityInStock": 19
+  },
+  {
+    "Name": "Vivo S1",
+    "Description": "The Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality.",
+    "Price": 249.99,
+    "PictureUrl": "/images/products/smartphones-vivo-s1.webp",
+    "Type": "Smartphones",
+    "Brand": "Vivo",
+    "QuantityInStock": 50
+  },
+  {
+    "Name": "Vivo V9",
+    "Description": "The Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design.",
+    "Price": 299.99,
+    "PictureUrl": "/images/products/smartphones-vivo-v9.webp",
+    "Type": "Smartphones",
+    "Brand": "Vivo",
+    "QuantityInStock": 82
+  },
+  {
+    "Name": "Vivo X21",
+    "Description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.",
+    "Price": 499.99,
+    "PictureUrl": "/images/products/smartphones-vivo-x21.webp",
+    "Type": "Smartphones",
+    "Brand": "Vivo",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "American Football",
+    "Description": "The American Football is a classic ball used in American football games. It is designed for throwing and catching, making it an essential piece of equipment for the sport.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/sports-accessories-american-football.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 53
+  },
+  {
+    "Name": "Baseball Ball",
+    "Description": "The Baseball Ball is a standard baseball used in baseball games. It features a durable leather cover and is designed for pitching, hitting, and fielding in the game of baseball.",
+    "Price": 8.99,
+    "PictureUrl": "/images/products/sports-accessories-baseball-ball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 100
+  },
+  {
+    "Name": "Baseball Glove",
+    "Description": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/sports-accessories-baseball-glove.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 22
+  },
+  {
+    "Name": "Basketball",
+    "Description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+    "Price": 14.99,
+    "PictureUrl": "/images/products/sports-accessories-basketball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 75
+  },
+  {
+    "Name": "Basketball Rim",
+    "Description": "The Basketball Rim is a sturdy hoop and net assembly mounted on a basketball backboard. It provides a target for shooting and scoring in the game of basketball.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/sports-accessories-basketball-rim.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 43
+  },
+  {
+    "Name": "Cricket Ball",
+    "Description": "The Cricket Ball is a hard leather ball used in the sport of cricket. It is bowled and batted in the game, and its hardness and seam contribute to the dynamics of cricket play.",
+    "Price": 12.99,
+    "PictureUrl": "/images/products/sports-accessories-cricket-ball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 30
+  },
+  {
+    "Name": "Cricket Bat",
+    "Description": "The Cricket Bat is an essential piece of cricket equipment used by batsmen to hit the cricket ball. It is made of wood and comes in various sizes and designs.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/sports-accessories-cricket-bat.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 98
+  },
+  {
+    "Name": "Cricket Helmet",
+    "Description": "The Cricket Helmet is a protective headgear worn by cricket players, especially batsmen and wicketkeepers. It provides protection against fast bowling and bouncers.",
+    "Price": 44.99,
+    "PictureUrl": "/images/products/sports-accessories-cricket-helmet.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 10
+  },
+  {
+    "Name": "Cricket Wicket",
+    "Description": "The Cricket Wicket is a set of three stumps and two bails, forming a wicket used in the sport of cricket. Batsmen aim to protect the wicket while scoring runs.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/sports-accessories-cricket-wicket.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 25
+  },
+  {
+    "Name": "Feather Shuttlecock",
+    "Description": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches.",
+    "Price": 5.99,
+    "PictureUrl": "/images/products/sports-accessories-feather-shuttlecock.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 95
+  },
+  {
+    "Name": "Football",
+    "Description": "The Football, also known as a soccer ball, is the standard ball used in the sport of football (soccer). It is designed for kicking and passing in the game.",
+    "Price": 17.99,
+    "PictureUrl": "/images/products/sports-accessories-football.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 96
+  },
+  {
+    "Name": "Golf Ball",
+    "Description": "The Golf Ball is a small ball used in the sport of golf. It features dimples on its surface, providing aerodynamic lift and distance when struck by a golf club.",
+    "Price": 9.99,
+    "PictureUrl": "/images/products/sports-accessories-golf-ball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 84
+  },
+  {
+    "Name": "Iron Golf",
+    "Description": "The Iron Golf is a type of golf club designed for various golf shots. It features a solid metal head and is used for approach shots, chipping, and other golfing techniques.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/sports-accessories-iron-golf.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 90
+  },
+  {
+    "Name": "Metal Baseball Bat",
+    "Description": "The Metal Baseball Bat is a durable and lightweight baseball bat made from metal alloys. It is commonly used in baseball games for hitting and batting practice.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/sports-accessories-metal-baseball-bat.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 16
+  },
+  {
+    "Name": "Tennis Ball",
+    "Description": "The Tennis Ball is a standard ball used in the sport of tennis. It is designed for bouncing and hitting with tennis rackets during matches or practice sessions.",
+    "Price": 6.99,
+    "PictureUrl": "/images/products/sports-accessories-tennis-ball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 28
+  },
+  {
+    "Name": "Tennis Racket",
+    "Description": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/sports-accessories-tennis-racket.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 6
+  },
+  {
+    "Name": "Volleyball",
+    "Description": "The Volleyball is a standard ball used in the sport of volleyball. It is designed for passing, setting, and spiking over the net during volleyball matches.",
+    "Price": 11.99,
+    "PictureUrl": "/images/products/sports-accessories-volleyball.webp",
+    "Type": "Sports Accessories",
+    "Brand": "Generic",
+    "QuantityInStock": 0
+  },
+  {
+    "Name": "Black Sun Glasses",
+    "Description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/sunglasses-black-sun-glasses.webp",
+    "Type": "Sunglasses",
+    "Brand": "Fashion Shades",
+    "QuantityInStock": 60
+  },
+  {
+    "Name": "Classic Sun Glasses",
+    "Description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/sunglasses-classic-sun-glasses.webp",
+    "Type": "Sunglasses",
+    "Brand": "Fashion Shades",
+    "QuantityInStock": 1
+  },
+  {
+    "Name": "Green and Black Glasses",
+    "Description": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching.",
+    "Price": 34.99,
+    "PictureUrl": "/images/products/sunglasses-green-and-black-glasses.webp",
+    "Type": "Sunglasses",
+    "Brand": "Fashion Shades",
+    "QuantityInStock": 24
+  },
+  {
+    "Name": "Party Glasses",
+    "Description": "The Party Glasses are designed to add flair to your party outfit. With unique shapes or colorful frames, they're perfect for adding a playful touch to your look during celebrations.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/sunglasses-party-glasses.webp",
+    "Type": "Sunglasses",
+    "Brand": "Fashion Fun",
+    "QuantityInStock": 86
+  },
+  {
+    "Name": "Sunglasses",
+    "Description": "The Sunglasses offer a classic and simple design with a focus on functionality. These sunglasses provide essential UV protection while maintaining a timeless look.",
+    "Price": 22.99,
+    "PictureUrl": "/images/products/sunglasses-sunglasses.webp",
+    "Type": "Sunglasses",
+    "Brand": "Fashion Shades",
+    "QuantityInStock": 27
+  },
+  {
+    "Name": "iPad Mini 2021 Starlight",
+    "Description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+    "Price": 499.99,
+    "PictureUrl": "/images/products/tablets-ipad-mini-2021-starlight.webp",
+    "Type": "Tablets",
+    "Brand": "Apple",
+    "QuantityInStock": 47
+  },
+  {
+    "Name": "Samsung Galaxy Tab S8 Plus Grey",
+    "Description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+    "Price": 599.99,
+    "PictureUrl": "/images/products/tablets-samsung-galaxy-tab-s8-plus-grey.webp",
+    "Type": "Tablets",
+    "Brand": "Samsung",
+    "QuantityInStock": 62
+  },
+  {
+    "Name": "Samsung Galaxy Tab White",
+    "Description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+    "Price": 349.99,
+    "PictureUrl": "/images/products/tablets-samsung-galaxy-tab-white.webp",
+    "Type": "Tablets",
+    "Brand": "Samsung",
+    "QuantityInStock": 92
+  },
+  {
+    "Name": "Blue Frock",
+    "Description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/tops-blue-frock.webp",
+    "Type": "Tops",
+    "Brand": "Generic",
+    "QuantityInStock": 52
+  },
+  {
+    "Name": "Girl Summer Dress",
+    "Description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/tops-girl-summer-dress.webp",
+    "Type": "Tops",
+    "Brand": "Generic",
+    "QuantityInStock": 43
+  },
+  {
+    "Name": "Gray Dress",
+    "Description": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual.",
+    "Price": 34.99,
+    "PictureUrl": "/images/products/tops-gray-dress.webp",
+    "Type": "Tops",
+    "Brand": "Generic",
+    "QuantityInStock": 55
+  },
+  {
+    "Name": "Short Frock",
+    "Description": "The Short Frock is a playful and trendy dress with a shorter length. Ideal for casual outings or special occasions, it combines style and comfort for a fashionable look.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/tops-short-frock.webp",
+    "Type": "Tops",
+    "Brand": "Generic",
+    "QuantityInStock": 22
+  },
+  {
+    "Name": "Tartan Dress",
+    "Description": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/tops-tartan-dress.webp",
+    "Type": "Tops",
+    "Brand": "Generic",
+    "QuantityInStock": 73
+  },
+  {
+    "Name": "300 Touring",
+    "Description": "The 300 Touring is a stylish and comfortable sedan, known for its luxurious features and smooth performance.",
+    "Price": 28999.99,
+    "PictureUrl": "/images/products/vehicle-300-touring.webp",
+    "Type": "Vehicle",
+    "Brand": "Chrysler",
+    "QuantityInStock": 54
+  },
+  {
+    "Name": "Charger SXT RWD",
+    "Description": "The Charger SXT RWD is a powerful and sporty rear-wheel-drive sedan, offering a blend of performance and practicality.",
+    "Price": 32999.99,
+    "PictureUrl": "/images/products/vehicle-charger-sxt-rwd.webp",
+    "Type": "Vehicle",
+    "Brand": "Dodge",
+    "QuantityInStock": 57
+  },
+  {
+    "Name": "Dodge Hornet GT Plus",
+    "Description": "The Dodge Hornet GT Plus is a compact and agile hatchback, perfect for urban driving with a touch of sportiness.",
+    "Price": 24999.99,
+    "PictureUrl": "/images/products/vehicle-dodge-hornet-gt-plus.webp",
+    "Type": "Vehicle",
+    "Brand": "Dodge",
+    "QuantityInStock": 82
+  },
+  {
+    "Name": "Durango SXT RWD",
+    "Description": "The Durango SXT RWD is a spacious and versatile SUV, known for its strong performance and family-friendly features.",
+    "Price": 36999.99,
+    "PictureUrl": "/images/products/vehicle-durango-sxt-rwd.webp",
+    "Type": "Vehicle",
+    "Brand": "Dodge",
+    "QuantityInStock": 95
+  },
+  {
+    "Name": "Pacifica Touring",
+    "Description": "The Pacifica Touring is a stylish and well-equipped minivan, offering comfort and convenience for family journeys.",
+    "Price": 31999.99,
+    "PictureUrl": "/images/products/vehicle-pacifica-touring.webp",
+    "Type": "Vehicle",
+    "Brand": "Chrysler",
+    "QuantityInStock": 53
+  },
+  {
+    "Name": "Blue Women's Handbag",
+    "Description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/womens-bags-blue-women-s-handbag.webp",
+    "Type": "Women's Bags",
+    "Brand": "Fashionista",
+    "QuantityInStock": 76
+  },
+  {
+    "Name": "Heshe Women's Leather Bag",
+    "Description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+    "Price": 129.99,
+    "PictureUrl": "/images/products/womens-bags-heshe-women-s-leather-bag.webp",
+    "Type": "Women's Bags",
+    "Brand": "Heshe",
+    "QuantityInStock": 99
+  },
+  {
+    "Name": "Prada Women Bag",
+    "Description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+    "Price": 599.99,
+    "PictureUrl": "/images/products/womens-bags-prada-women-bag.webp",
+    "Type": "Women's Bags",
+    "Brand": "Prada",
+    "QuantityInStock": 75
+  },
+  {
+    "Name": "White Faux Leather Backpack",
+    "Description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+    "Price": 39.99,
+    "PictureUrl": "/images/products/womens-bags-white-faux-leather-backpack.webp",
+    "Type": "Women's Bags",
+    "Brand": "Urban Chic",
+    "QuantityInStock": 39
+  },
+  {
+    "Name": "Women Handbag Black",
+    "Description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+    "Price": 59.99,
+    "PictureUrl": "/images/products/womens-bags-women-handbag-black.webp",
+    "Type": "Women's Bags",
+    "Brand": "Elegance Collection",
+    "QuantityInStock": 11
+  },
+  {
+    "Name": "Black Women's Gown",
+    "Description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+    "Price": 129.99,
+    "PictureUrl": "/images/products/womens-dresses-black-women-s-gown.webp",
+    "Type": "Women's Dresses",
+    "Brand": "Generic",
+    "QuantityInStock": 25
+  },
+  {
+    "Name": "Corset Leather With Skirt",
+    "Description": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event.",
+    "Price": 89.99,
+    "PictureUrl": "/images/products/womens-dresses-corset-leather-with-skirt.webp",
+    "Type": "Women's Dresses",
+    "Brand": "Generic",
+    "QuantityInStock": 30
+  },
+  {
+    "Name": "Corset With Black Skirt",
+    "Description": "The Corset With Black Skirt is a chic and versatile outfit that pairs a fashionable corset with a classic black skirt. It offers a trendy and coordinated look for various occasions.",
+    "Price": 79.99,
+    "PictureUrl": "/images/products/womens-dresses-corset-with-black-skirt.webp",
+    "Type": "Women's Dresses",
+    "Brand": "Generic",
+    "QuantityInStock": 33
+  },
+  {
+    "Name": "Dress Pea",
+    "Description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/womens-dresses-dress-pea.webp",
+    "Type": "Women's Dresses",
+    "Brand": "Generic",
+    "QuantityInStock": 6
+  },
+  {
+    "Name": "Marni Red & Black Suit",
+    "Description": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look.",
+    "Price": 179.99,
+    "PictureUrl": "/images/products/womens-dresses-marni-red-black-suit.webp",
+    "Type": "Women's Dresses",
+    "Brand": "Generic",
+    "QuantityInStock": 62
+  },
+  {
+    "Name": "Green Crystal Earring",
+    "Description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/womens-jewellery-green-crystal-earring.webp",
+    "Type": "Women's Jewellery",
+    "Brand": "Generic",
+    "QuantityInStock": 54
+  },
+  {
+    "Name": "Green Oval Earring",
+    "Description": "The Green Oval Earring is a stylish and versatile accessory with a unique oval shape. Whether for casual or dressy occasions, its green hue and contemporary design make it a standout piece.",
+    "Price": 24.99,
+    "PictureUrl": "/images/products/womens-jewellery-green-oval-earring.webp",
+    "Type": "Women's Jewellery",
+    "Brand": "Generic",
+    "QuantityInStock": 73
+  },
+  {
+    "Name": "Tropical Earring",
+    "Description": "The Tropical Earring is a fun and playful accessory inspired by tropical elements. Featuring vibrant colors and a lively design, it's perfect for adding a touch of summer to your look.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/womens-jewellery-tropical-earring.webp",
+    "Type": "Women's Jewellery",
+    "Brand": "Generic",
+    "QuantityInStock": 1
+  },
+  {
+    "Name": "Black & Brown Slipper",
+    "Description": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation.",
+    "Price": 19.99,
+    "PictureUrl": "/images/products/womens-shoes-black-brown-slipper.webp",
+    "Type": "Women's Shoes",
+    "Brand": "Comfort Trends",
+    "QuantityInStock": 3
+  },
+  {
+    "Name": "Calvin Klein Heel Shoes",
+    "Description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+    "Price": 79.99,
+    "PictureUrl": "/images/products/womens-shoes-calvin-klein-heel-shoes.webp",
+    "Type": "Women's Shoes",
+    "Brand": "Calvin Klein",
+    "QuantityInStock": 93
+  },
+  {
+    "Name": "Golden Shoes Woman",
+    "Description": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit.",
+    "Price": 49.99,
+    "PictureUrl": "/images/products/womens-shoes-golden-shoes-woman.webp",
+    "Type": "Women's Shoes",
+    "Brand": "Fashion Diva",
+    "QuantityInStock": 88
+  },
+  {
+    "Name": "Pampi Shoes",
+    "Description": "Pampi Shoes offer a blend of comfort and style for everyday use. With a versatile design, they are suitable for various casual occasions, providing a trendy and relaxed look.",
+    "Price": 29.99,
+    "PictureUrl": "/images/products/womens-shoes-pampi-shoes.webp",
+    "Type": "Women's Shoes",
+    "Brand": "Pampi",
+    "QuantityInStock": 49
+  },
+  {
+    "Name": "Red Shoes",
+    "Description": "The Red Shoes make a bold statement with their vibrant red color. Whether for a party or a casual outing, these shoes add a pop of color and style to your wardrobe.",
+    "Price": 34.99,
+    "PictureUrl": "/images/products/womens-shoes-red-shoes.webp",
+    "Type": "Women's Shoes",
+    "Brand": "Fashion Express",
+    "QuantityInStock": 7
+  },
+  {
+    "Name": "IWC Ingenieur Automatic Steel",
+    "Description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+    "Price": 4999.99,
+    "PictureUrl": "/images/products/womens-watches-iwc-ingenieur-automatic-steel.webp",
+    "Type": "Women's Watches",
+    "Brand": "IWC",
+    "QuantityInStock": 90
+  },
+  {
+    "Name": "Rolex Cellini Moonphase",
+    "Description": "The Rolex Cellini Moonphase watch is a masterpiece of horology. Featuring a moon phase complication, it showcases the craftsmanship and elegance that Rolex is renowned for.",
+    "Price": 15999.99,
+    "PictureUrl": "/images/products/womens-watches-rolex-cellini-moonphase.webp",
+    "Type": "Women's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 52
+  },
+  {
+    "Name": "Rolex Datejust Women",
+    "Description": "The Rolex Datejust Women's watch is an iconic timepiece designed for women. With a timeless design and a date complication, it offers both elegance and functionality.",
+    "Price": 10999.99,
+    "PictureUrl": "/images/products/womens-watches-rolex-datejust-women.webp",
+    "Type": "Women's Watches",
+    "Brand": "Rolex",
+    "QuantityInStock": 4
+  },
+  {
+    "Name": "Watch Gold for Women",
+    "Description": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.",
+    "Price": 799.99,
+    "PictureUrl": "/images/products/womens-watches-watch-gold-for-women.webp",
+    "Type": "Women's Watches",
+    "Brand": "Fashion Gold",
+    "QuantityInStock": 0
+  },
+  {
+    "Name": "Women's Wrist Watch",
+    "Description": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles.",
+    "Price": 129.99,
+    "PictureUrl": "/images/products/womens-watches-women-s-wrist-watch.webp",
+    "Type": "Women's Watches",
+    "Brand": "Fashion Co.",
+    "QuantityInStock": 12
   }
 ]

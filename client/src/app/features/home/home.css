@@ -1,0 +1,185 @@
+@reference "#styles";
+
+/* The gap between parts */
+.home {
+  @apply flex flex-col gap-12 lg:gap-16;
+}
+
+/* One part: title row, then content */
+.section {
+  @apply flex flex-col gap-6;
+}
+
+.section-head {
+  @apply flex items-end justify-between gap-4;
+}
+
+.section-title {
+  @apply text-2xl font-bold tracking-tight text-balance;
+}
+
+/* "All products" / "See all": a text link, the arrow is 20px */
+.see-all {
+  --icon-size: 1.25rem;
+  @apply inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium
+  text-primary underline-offset-4 hover:underline;
+}
+
+.hero {
+  @apply grid items-center gap-10 lg:grid-cols-2 lg:py-6;
+}
+
+.hero-text {
+  @apply flex flex-col gap-6;
+}
+
+.hero-title {
+  @apply text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl;
+}
+
+.hero-lead {
+  @apply max-w-prose text-base text-muted;
+}
+
+.hero-search {
+  @apply flex max-w-xl gap-2;
+}
+
+/* min-w-0: a flex child won't shrink under its content width without it */
+.search-input {
+  @apply min-w-0 flex-1;
+}
+
+.popular {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.popular-label {
+  @apply text-xs text-muted;
+}
+
+.chip {
+  @apply inline-flex h-8 items-center rounded-full border border-outline-variant px-3
+  text-xs font-medium hover:bg-on-surface/8;
+}
+
+/* Hidden under lg: on a phone the search comes first */
+.hero-art {
+  @apply hidden grid-cols-3 items-end gap-4 lg:grid;
+}
+
+/* The arch of the logo, as a frame for a photo */
+.arch {
+  @apply overflow-hidden rounded-t-full;
+
+  img {
+    @apply size-full object-contain p-6;
+  }
+}
+
+.arch-short {
+  @apply h-64 bg-primary/10;
+}
+
+.arch-tall {
+  @apply h-88 bg-on-surface/5;
+}
+
+.arch-mid {
+  @apply h-72 bg-primary/20;
+}
+
+/* 3 columns on phones, 6 from md */
+.category-grid {
+  @apply grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6;
+}
+
+.category-tile {
+  @apply flex flex-col items-center gap-2 rounded-lg text-center;
+
+  &:hover .category-image {
+    @apply bg-primary/20;
+  }
+}
+
+.category-image {
+  @apply flex aspect-square w-full items-center justify-center overflow-hidden
+  rounded-lg bg-primary/10 transition-colors;
+
+  img {
+    @apply size-full object-contain p-3;
+  }
+}
+
+.category-name {
+  @apply line-clamp-2 text-sm font-medium text-balance;
+}
+
+/* 2 columns on phones, 3 from md, 4 from lg */
+.product-grid {
+  @apply grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4;
+}
+
+/* A grey square while the products load */
+.product-placeholder {
+  @apply aspect-square rounded-lg bg-on-surface/5;
+}
+
+/* 1 column on phones, 2 from sm, 4 from lg */
+.why-grid {
+  @apply grid gap-8 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.why-item {
+  @apply flex flex-col gap-3;
+}
+
+/* The 24px icon in a 48px light circle */
+.why-icon {
+  @apply flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary;
+}
+
+.why-title {
+  @apply text-base font-semibold;
+}
+
+.why-text {
+  @apply text-muted;
+}
+
+/* A tint, not a full color: normal text stays easy to read on it */
+.sell {
+  @apply grid gap-8 rounded-2xl bg-primary/10 p-6 sm:p-10
+  lg:grid-cols-[1fr_auto] lg:items-center;
+}
+
+.sell-text {
+  @apply flex max-w-2xl flex-col gap-4;
+}
+
+.sell-title {
+  @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
+}
+
+.sell-lead {
+  @apply text-base;
+}
+
+.sell-steps {
+  @apply flex flex-col gap-3 sm:flex-row sm:gap-6;
+}
+
+.sell-step {
+  @apply flex items-center gap-2 font-medium;
+}
+
+/* Light circles: the button stays the only strong orange in the band */
+.step-number {
+  @apply flex size-7 shrink-0 items-center justify-center rounded-full
+  bg-surface-container text-xs font-bold text-primary;
+}
+
+/* Full width on phones */
+.sell-btn {
+  @apply w-full sm:w-auto;
+}

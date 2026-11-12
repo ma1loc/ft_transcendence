@@ -1,29 +1,82 @@
 @reference "#styles";
 
-main {
-    @apply p-6 flex flex-col bg-surface-container rounded-2xl shadow-lg gap-4;
+/* The app's dialog card with a fixed size: 448px wide at most, and 640px high
+   or the window minus 16px above and below. The head and the buttons stay;
+   only the body scrolls. Each part has its own padding */
+.filter-dialog {
+  @apply h-[min(40rem,calc(100dvh-2rem))] w-md max-w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0;
 }
 
-section {
-    @apply flex gap-4 sm:gap-4 flex-col sm:flex-row overflow-auto max-h-[calc(100dvh-15rem)] max-w-[calc(100dvw-4rem)] w-80;
-
-    > div {
-        @apply sm:w-1/2 flex flex-col gap-3;
-    }
+.filter-dialog-head {
+  @apply flex items-center justify-between gap-2 border-b border-outline-variant py-2 ps-6 pe-3;
 }
 
-.separator {
-    @apply border-outline-variant;
+/* The title, and the count under it */
+.filter-dialog-heading {
+  @apply flex min-w-0 flex-col wrap-break-word;
 }
 
-button {
-    @apply self-end;
+/* Two lines at most: a long translation never pushes the lists away */
+.filter-dialog-title {
+  @apply line-clamp-2;
 }
 
-h3 {
-    @apply text-2xl mb-2 inline-block text-center;
+/* Plain text, the shop's muted count. The old number stays while a new one loads */
+.filter-dialog-count {
+  @apply text-sm text-muted tabular-nums line-clamp-2;
 }
 
-h4 {
-    @apply text-xl text-center;
+/* The search for the lists, under the head. It stays when the body scrolls */
+.filter-dialog-search {
+  @apply border-b border-outline-variant px-4 py-3;
+}
+
+/* The one scroll of the dialog.
+   min-h-0: a flex child won't shrink under its content height without it */
+.filter-dialog-body {
+  @apply min-h-0 flex-1 overflow-y-auto overscroll-contain p-4;
+}
+
+/* Category, then Brand under it: never side by side, the names need the width */
+.filter-groups {
+  @apply flex flex-col gap-6;
+}
+
+/* min-w-0: a fieldset is as wide as its longest name without it */
+.filter-group {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.group-title {
+  @apply mb-2 text-sm font-bold;
+}
+
+/* The search found nothing: say it where the rows were */
+.filter-no-match {
+  @apply px-3 py-6 text-center text-sm text-muted wrap-anywhere;
+}
+
+/* Clear all on the start side, "Show products" fills the rest.
+   Under 20rem each button gets its own line, full width, Show on top
+   (flex-col-reverse: the HTML order stays Clear all, then Show) */
+.filter-dialog-actions {
+  @apply flex items-center gap-3 border-t border-outline-variant px-6 py-4
+  max-xs:flex-col-reverse max-xs:items-stretch max-xs:px-4;
+}
+
+/* Half the row at most: "Show products" keeps the other half */
+.clear-all {
+  @apply max-w-1/2 max-xs:max-w-full;
+}
+
+/* flex-1 has basis 0: in the column it would squash the button's height,
+   so flex-none there */
+.show-products {
+  @apply flex-1 max-xs:flex-none;
+}
+
+/* Two lines at most, and a long word breaks: a long translation never
+   pushes the buttons out of the dialog */
+.action-label {
+  @apply line-clamp-2 wrap-anywhere;
 }

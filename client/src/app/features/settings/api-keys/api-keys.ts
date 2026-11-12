@@ -1,12 +1,19 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Separator } from "../../../shared/directives/separator";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
 import { DatePipe } from "@angular/common";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { DialogHostService } from "../../../core/services/dialog-host.service";
+import { CreateApiKeyDialog } from "./create-api-key-dialog/create-api-key-dialog";
+import {
+  DialogRequest,
+  DialogType,
+} from "../../../shared/models/confirmation-dialog.model";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 
-type apiKeysDto = {
+type apiKeyDto = {
   id: number; // unique
   name: string;
   prefix: string; // -> "sq_live_"
@@ -22,10 +29,19 @@ type apiKeysDto = {
   templateUrl: "./api-keys.html",
 })
 export class ApiKeys {
+  dialogHostServ = inject(DialogHostService);
+  confirmationDialogSer = inject(ConfirmationDialogService);
+  translocoService = inject(TranslocoService);
+
+  openCreateApiKeyDialog() {
+    this.dialogHostServ.openDialog(CreateApiKeyDialog);
+  }
+
   // TODO: fetch api keys by an api request.
 
   // TESTING: for now i will just hard-coded a DTO:
-  readonly apiKeysList: apiKeysDto[] = [
+  // readonly apiKeysList: apiKeysDto[] = [];
+  readonly apiKeysList: apiKeyDto[] = [
     {
       id: 1,
       name: "key num 1key num 1key num 1key num 1",
@@ -52,7 +68,26 @@ export class ApiKeys {
     },
   ];
 
-  maskedKey(apiKey: apiKeysDto): string {
+  maskedKey(apiKey: apiKeyDto): string {
     return `${apiKey.prefix}${"•".repeat(12)}${apiKey.last4}`;
+  }
+
+  onDelete(key: apiKeyDto) {
+    const t = (path: string, params?: object) =>
+      this.translocoService.translate(path, params);
+    const dialogRequest: DialogRequest = {
+      title: t("apiKeys.deleteConfirmation.title"),
+      message: t("apiKeys.deleteConfirmation.message", { name: key.name }),
+      iconName: "delete",
+      cancelButtonLabel: t("apiKeys.deleteConfirmation.cancel"),
+      confirmButtonLabel: t("apiKeys.deleteConfirmation.confirm"),
+      type: DialogType.danger,
+    };
+
+    this.confirmationDialogSer.open(dialogRequest, (answer) => {
+      if (answer) {
+        // TODO: call the backend to delete key.id
+      }
+    });
   }
 }

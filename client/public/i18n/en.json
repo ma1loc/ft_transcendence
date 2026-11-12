@@ -1,34 +1,115 @@
 {
+  "home": {
+    "hero": {
+      "title": "Buy and sell, from people you can talk to",
+      "lead": "New and used products from independent sellers. Ask the seller your questions, then pay safely online.",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search phones, shoes, books…",
+      "popular": "Popular:"
+    },
+    "categories": {
+      "title": "Shop by category",
+      "all": "All products"
+    },
+    "products": {
+      "title": "Discover",
+      "seeAll": "See all"
+    },
+    "why": {
+      "title": "Why buy on SouqCraft",
+      "seller": {
+        "title": "Know the seller",
+        "text": "Each product page shows who sells it and where."
+      },
+      "chat": {
+        "title": "Ask before you buy",
+        "text": "Message the seller about size, condition or delivery."
+      },
+      "payment": {
+        "title": "Safe payment",
+        "text": "Stripe handles your card. We never see or store its number."
+      },
+      "language": {
+        "title": "In your language",
+        "text": "English, Français and العربية, right to left included."
+      }
+    },
+    "sell": {
+      "title": "Have something to sell?",
+      "lead": "Open a shop in a few minutes. Add your products, talk with buyers, and get paid through Stripe.",
+      "step1": "Create an account",
+      "step2": "Add your products",
+      "step3": "Get paid",
+      "button": "Start selling"
+    }
+  },
   "hello": "Hello world",
   "nav": {
     "home": "Home",
     "shop": "Shop",
     "contact": "Contact",
-    "login": "Login",
-    "BackTologin": "Back to login",
-    "register": "Registration",
+    "login": "Log in",
+    "register": "Register",
     "cart": "Shopping cart",
     "menu": "Menu",
     "close": "Close",
     "language": "Language selection",
-    "theme": "Theme toggle"
+    "theme": "Theme toggle",
+    "cartItems": "Shopping cart, {{count}} items",
+    "themeRow": "Theme",
+    "languageRow": "Language",
+    "account": "Account menu",
+    "main": "Main"
   },
   "shop": {
     "addToCart": "Add to cart",
     "filters": "Filters",
     "sort": "Sort",
     "brand": "Brand",
-    "types": "Types",
-    "applyFilter": "Apply Filter",
+    "category": "Category",
     "sortOptions": {
-      "alphabetical": "Alphabetical",
-      "priceAsc": "Price: Low-High",
-      "priceDesc": "Price: High-Low"
+      "alphabetical": "Name: A to Z",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
     },
     "search": "Search",
-    "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove fileters.",
-    "resetFilters": "Clear Filters"
+    "noProducts": "No products match “{{q}}”",
+    "noProductsDesc": "Check the spelling, or remove a filter.",
+    "noProductsInFilters": "No products in these filters",
+    "loadError": "We couldn't load the products",
+    "loadErrorDesc": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "resetFilters": "Clear search and filters",
+    "count": "{{count}} products",
+    "countOne": "1 product",
+    "results": "{{count}} results for “{{q}}”",
+    "resultsOne": "1 result for “{{q}}”",
+    "loading": "Loading the products",
+    "removeFilter": "Remove filter: {{name}}",
+    "clearAll": "Clear all",
+    "showProducts": "Show products",
+    "findFilter": "Find a category or brand",
+    "noFilterMatch": "No category or brand matches “{{q}}”"
+  },
+  "product": {
+    "notFound": {
+      "code": "Error 404",
+      "title": "This product isn't available",
+      "lead": "The seller may have sold it or removed it."
+    },
+    "goToShop": "Go to the shop",
+    "loadError": "We couldn't load the product",
+    "breadcrumb": "Breadcrumb",
+    "stock": {
+      "in": "In stock · {{count}} left",
+      "low": "Only {{count}} left",
+      "out": "Out of stock"
+    },
+    "description": "Description",
+    "type": "Type",
+    "inStock": "In stock",
+    "number": "Product number",
+    "loading": "Loading the product"
   },
   "paginator": {
     "itemsPerPage": "Per page",
@@ -39,13 +120,13 @@
     "pages": "Pages"
   },
   "footer": {
+    "tagline": "A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.",
     "explore": "Explore",
-    "support": "Support",
     "account": "Account",
-    "rights": "All rights reserved.",
+    "sell": "Sell on SouqCraft",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "license": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+    "license": "MIT License"
   },
   "auth": {
     "firstName": "First name",
@@ -53,10 +134,9 @@
     "email": "Email Address",
     "password": "Password",
     "confirmPassword": "Confirm password",
-    "loginWith": "Sign in with",
+    "loginWith": "Continue with",
     "registerWith": "Sign up with",
     "signIn": "Sign in",
-    "registerNow": "Register now",
     "createAccount": "Create new account",
     "firstNameInvalid": "First name is invalid",
     "lastNameInvalid": "Last name is invalid",
@@ -70,7 +150,20 @@
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
-    "registrationFailed": "Registration failed. Please check your details and try again."
+    "registrationFailed": "Registration failed. Please check your details and try again.",
+    "loginLead": "Welcome back to SouqCraft.",
+    "newHere": "New to SouqCraft?",
+    "emailLabel": "Email",
+    "or": "or",
+    "registerTitle": "Create your account",
+    "registerLead": "One account to buy and sell anything.",
+    "haveAccount": "Already have an account?",
+    "termsPrefix": "By registering, you agree to the",
+    "termsAnd": "and the",
+    "ruleLength": "8 characters or more",
+    "ruleCase": "Upper and lower case",
+    "ruleNumber": "A number",
+    "ruleSymbol": "A symbol (! ? # …)"
   },
   "userMenu": {
     "profile": "My profile",
@@ -115,7 +208,12 @@
     "updatePassword": "Update password",
     "twoFactorTitle": "Two-factor authentication",
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
-    "setUp": "Set up"
+    "setUp": "Set up",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
+    "passwordsMismatch": "Passwords don't match."
   },
   "apiKeys": {
     "title": "API keys",
@@ -124,7 +222,41 @@
     "created": "Created at {{date}}",
     "lastUsed": "Last used {{date}}",
     "neverUsed": "Never used",
-    "empty": "No API keys yet. Create one to connect an app."
+    "empty": "No API keys yet. Create one to connect an app.",
+    "formHint": "Keys: {{count}}. Create as many as you need.",
+    "deleteConfirmation": {
+      "title": "Delete API Key?",
+      "message": "Apps that use '{{name}}' stop working right away. This can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "createDialog": {
+      "title": "Create API key",
+      "name": "Name",
+      "placeholder": "API key name",
+      "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
+      "error": "Use 2 to 40 characters: letters, numbers and _ only.",
+      "cancel": "Cancel",
+      "create": "Create"
+    },
+    "createdDialog": {
+      "title": "Copy your new key",
+      "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
+      "copy": "Copy key",
+      "copied": "API key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
+      "done": "Done"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "desc": "How the app looks, reads and contacts you.",
+    "language": "Language",
+    "languageDesc": "App language.",
+    "theme": "Theme",
+    "themeDesc": "Light or dark mode.",
+    "dark": "Dark",
+    "light": "Light"
   },
   "legal": {
     "backHome": "Back to Home",
