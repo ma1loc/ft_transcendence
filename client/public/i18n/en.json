@@ -146,6 +146,7 @@
     "passwordInvalid": "Password must be at least 8 characters with an uppercase, lowercase, number, and special character.",
     "invalidCredentials": "Invalid email or password",
     "loginSuccess": "Logged in successfully!",
+    "googleFailed": "Google sign-in failed. Please try again.",
     "loginFailed": "Login failed. Please try again.",
     "logoutSuccess": "Logged out successfully!",
     "logoutFailed": "Logout failed. Please try again.",
