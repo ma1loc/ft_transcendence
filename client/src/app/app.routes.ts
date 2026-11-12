@@ -46,4 +46,5 @@ export const routes: Routes = [
       { path: "api-keys", component: ApiKeys },
     ],
   },
+  { path: "**", component: Home }, // TODO: Wildcard route for a 404(Component that it's not yet exist)
 ];
