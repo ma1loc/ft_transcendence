@@ -3,8 +3,17 @@
     <h1 class="title">{{"security.title" | transloco }}</h1>
     <p class="desc">{{"security.desc" | transloco }}</p>
   </header>
+
+  @if(passwordAlert(); as alert){
+  <app-alert [type]="alert.type"> {{alert.message | transloco}} </app-alert>
+  }
+
   <div class="security-details">
-    <form class="password-change-form" [formGroup]="securityForm">
+    <form
+      class="password-change-form"
+      [formGroup]="securityForm"
+      (ngSubmit)="onSubmit()"
+    >
       <div class="field cu-password">
         <label for="cu-password"
           >{{"security.currentPassword" | transloco }}</label
