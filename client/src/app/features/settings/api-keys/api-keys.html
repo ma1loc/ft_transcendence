@@ -3,7 +3,7 @@
     <h1 class="title">{{"apiKeys.title" | transloco }}</h1>
     <div class="settings-head">
       <p class="desc">{{"apiKeys.desc" | transloco }}</p>
-      @if (apiKeysList.length) {
+      @if (apiKeysServ.apikeys().length) {
       <button appButton="filled" (click)="openCreateApiKeyDialog()">
         <app-icon name="add"></app-icon>
         {{"apiKeys.create" | transloco }}
@@ -12,11 +12,11 @@
     </div>
   </header>
 
-  <div class="api-keys-list" [class.empty]="!apiKeysList.length">
-    @if (apiKeysList.length) {
+  <div class="api-keys-list" [class.empty]="!apiKeysServ.apikeys().length">
+    @if (apiKeysServ.apikeys().length) {
 
     <ul>
-      @for (key of apiKeysList; track key.id) {
+      @for (key of apiKeysServ.apikeys(); track key.id) {
       <li class="api-key-list">
         <div class="api-key">
           <div class="api-key-detils">
@@ -63,9 +63,9 @@
     </div>
     }
   </div>
-  @if (apiKeysList.length) {
+  @if (apiKeysServ.apikeys().length) {
   <p class="form-hint">
-    {{"apiKeys.formHint" | transloco: { count: apiKeysList.length } }}
+    {{"apiKeys.formHint" | transloco: { count: apiKeysServ.apikeys().length } }}
   </p>
 
   }

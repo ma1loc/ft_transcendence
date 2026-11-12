@@ -74,7 +74,7 @@
       }
     </div>
 
-    <button appButton="filled" type="submit">
+    <button appButton="filled" [loading]="isLoading()" type="submit">
       {{ "nav.login" | transloco }}
     </button>
   </form>

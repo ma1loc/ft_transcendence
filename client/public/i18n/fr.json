@@ -153,6 +153,7 @@
     "serverError": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
     "registrationSuccess": "Compte créé avec succès ! Veuillez vous connecter.",
     "emailAlreadyExists": "Cette adresse e-mail est déjà utilisée.",
+    "invalidRegistration": "Informations d'inscription invalides",
     "registrationFailed": "L'inscription a échoué. Veuillez vérifier vos informations et réessayer.",
     "loginLead": "Bon retour sur SouqCraft.",
     "newHere": "Nouveau sur SouqCraft ?",
@@ -216,7 +217,10 @@
     "hidePassword": "Masquer le mot de passe",
     "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
     "newPasswordInvalid": "Utilisez 8 caractères ou plus, avec majuscules et minuscules, un chiffre et un symbole.",
-    "passwordsMismatch": "Les mots de passe ne correspondent pas."
+    "passwordsMismatch": "Les mots de passe ne correspondent pas.",
+    "passwordUpdated": "Votre mot de passe a été mis à jour.",
+    "wrongCurrentPassword": "Votre mot de passe actuel est incorrect.",
+    "updateFailed": "Impossible de mettre à jour votre mot de passe. Veuillez réessayer."
   },
   "apiKeys": {
     "title": "Clés API",
@@ -240,7 +244,9 @@
       "hint": "L'application qui utilise la clé. 40 caractères maximum. {{count}} / 40",
       "error": "Utilisez 2 à 40 caractères : lettres, chiffres et _ uniquement.",
       "cancel": "Annuler",
-      "create": "Créer"
+      "create": "Créer",
+      "success": "Clé API créée",
+      "failed": "Impossible de créer la clé API. Veuillez réessayer."
     },
     "createdDialog": {
       "title": "Copiez votre nouvelle clé",
