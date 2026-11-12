@@ -1,10 +1,14 @@
-import { HttpClient } from "@angular/common/http";
-import { computed, effect, inject, Injectable, linkedSignal, signal } from "@angular/core";
-import { map, Observable, of, switchMap, tap, throwError } from "rxjs";
+import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { computed, effect, inject, Injectable, linkedSignal, signal, untracked } from "@angular/core";
+import { TranslocoService } from "@jsverse/transloco";
+import { catchError, concatMap, from, map, Observable, of, switchMap, tap, throwError, toArray } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { Cart, LocalCartItem } from "../../shared/models/cart";
+import { Product } from "../../shared/models/product";
 import { User } from "../../shared/models/user";
 import { AccountService } from "./account.service";
+import { ShopService } from "./shop.service";
+import { ToastService, toastTypes } from "./toast.service";
 
 
 // The key of the visitor's cart in localStorage
@@ -22,6 +26,9 @@ export class CartService {
   private http = inject(HttpClient);
   private accountService = inject(AccountService);
   private baseUrl = environment.ApiUrl;
+  private shopService = inject(ShopService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
 
   // A visitor's cart, saved in the browser
   localItems = signal<LocalCartItem[]>(readLocalCart());
@@ -35,12 +42,24 @@ export class CartService {
   // All the items: 2 of one product + 1 of another = 3
   count = computed(() => this.items().reduce((sum, item) => sum + item.quantity, 0));
 
+  // true once a user was here: a user that goes away is a log out
+  private hadUser = false;
+
   constructor() {
-    // Loads the cart each time a user logs in (or is found at app start).
+    // Runs each time the user changes: log in, app start, log out.
     // A new user, or a log out, stops a request that is still running
     effect((onCleanup) => {
-      if (!this.accountService.currentUser()) return;
-      const request = this.loadCart();
+      if (!this.accountService.currentUser()) {
+        // Log out: the next visitor starts with an empty cart
+        if (this.hadUser) this.setLocalItems([]);
+        this.hadUser = false;
+        return;
+      }
+      this.hadUser = true;
+
+      // untracked: a change of the local cart does not run this again
+      const local = untracked(this.localItems);
+      const request = local.length > 0 ? this.mergeLocalCart(local) : this.loadCart();
       onCleanup(() => request.unsubscribe());
     });
   }
@@ -97,6 +116,57 @@ export class CartService {
     );
   }
 
+  // After log in: the visitor's cart goes into the user's cart, in one POST.
+  // Failed: the server cart stays, the local cart too (it tries again at the next log in or reload)
+  private mergeLocalCart(local: LocalCartItem[]) {
+    return this.http
+      .get<Cart>(this.baseUrl + "cart")
+      .pipe(
+        // The server cart shows at once, and stays if the merge fails
+        tap((cart) => this.cart.set(cart)),
+        switchMap((cart) =>
+          this.getStock([...cart.items, ...local]).pipe(
+            map((products) => ({
+              items: mergeItems(cart.items, local, products),
+              deliveryMethodId: cart.deliveryMethodId,
+            })),
+          ),
+        ),
+        switchMap((body) => this.http.post<Cart>(this.baseUrl + "cart", body)),
+      )
+      .subscribe({
+        next: (cart) => {
+          this.cart.set(cart);
+          this.setLocalItems([]);
+        },
+        error: () => {
+          this.toastService.exposeToastEvent(
+            this.transloco.translate("product.mergeError"),
+            toastTypes.Error,
+          );
+        },
+      });
+  }
+
+  // One request per product, one after the other (nginx refuses a burst of more than ~10).
+  // A product that is gone (404) is null. Another error stops the merge
+  private getStock(items: LocalCartItem[]) {
+    const ids = new Set(items.map((item) => item.productId));
+    return from(ids).pipe(
+      concatMap((id) =>
+        this.shopService
+          .getProduct(id)
+          .pipe(
+            catchError((error: HttpErrorResponse) =>
+              error.status === 404 ? of(null) : throwError(() => error),
+            ),
+          ),
+      ),
+      toArray(),
+    );
+  }
+
+
   // Saves the visitor's cart in the signal and in the browser
   private setLocalItems(items: LocalCartItem[]) {
     this.localItems.set(items);
@@ -120,6 +190,29 @@ function withQuantity(items: LocalCartItem[], productId: number, quantity: numbe
     next.push({ productId, quantity });
   }
   return next.filter((item) => item.quantity > 0);
+}
+
+// The user's cart with the visitor's cart added. The same product adds up,
+// never more than its stock or 99; stock 0 or gone: out. Server items first, 50 at most
+function mergeItems(server: LocalCartItem[], local: LocalCartItem[], products: (Product | null)[]) {
+  const stock = new Map<number, number>();
+  for (const product of products) {
+    if (product) stock.set(product.id, product.quantityInStock);
+  }
+
+  // A Map keeps the order: the server items, then the new ones
+  const total = new Map<number, number>();
+  for (const item of [...server, ...local]) {
+    total.set(item.productId, (total.get(item.productId) ?? 0) + item.quantity);
+  }
+
+  return [...total]
+    .map(([productId, quantity]) => ({
+      productId,
+      quantity: Math.min(quantity, MAX_QUANTITY, stock.get(productId) ?? 0),
+    }))
+    .filter((item) => item.quantity > 0)
+    .slice(0, MAX_ITEMS);
 }
 
 // The visitor's cart saved in the browser. Bad JSON, a bad line,

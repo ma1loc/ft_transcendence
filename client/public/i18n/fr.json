@@ -117,7 +117,8 @@
     "updateCart": "Mettre à jour le panier",
     "inCart": "Vous en avez {{count}} dans votre panier",
     "cartUpdated": "Panier mis à jour",
-    "cartFull": "Votre panier est plein : 50 produits au maximum."
+    "cartFull": "Votre panier est plein : 50 produits au maximum.",
+    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard."
   },
   "qtyStepper": {
     "quantity": "Quantité",
