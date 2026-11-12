@@ -34,10 +34,6 @@ public class AccountController(
 
             return ValidationProblem();
         }
-        await notificationService
-            .CreateNotificationAsync(
-            user.Id, 
-            "Welcome! Your account has been created successfully.");
         return Ok();
     }
 
