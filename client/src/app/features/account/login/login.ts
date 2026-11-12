@@ -42,6 +42,7 @@ export class LoginComponent {
   private activatedRoute = inject(ActivatedRoute);
 
   passwordVisibility = signal<boolean>(false);
+  isLoading = signal(false);
 
   constructor() {
     if (history.state.registered) this.registered.set(true);
@@ -90,8 +91,12 @@ export class LoginComponent {
   }
 
   onSubmit() {
-    if (this.loginForm.invalid) return;
+    if (this.loginForm.invalid) {
+      this.authError.set("auth.invalidCredentials");
+      return;
+    }
 
+    this.isLoading.set(true);
     this.account.login(this.loginForm.value).subscribe({
       next: () => {
         this.account.getUserInfo().subscribe({
@@ -103,8 +108,12 @@ export class LoginComponent {
               this.translocoService.translate("auth.loginSuccess"),
               toastTypes.Success,
             );
+            this.isLoading.set(false);
           },
-          error: () => this.authError.set("auth.serverError"),
+          error: () => {
+            this.authError.set("auth.serverError");
+            this.isLoading.set(false);
+          },
         });
       },
       error: (err) => {
@@ -113,6 +122,7 @@ export class LoginComponent {
         } else {
           this.authError.set("auth.serverError");
         }
+        this.isLoading.set(false);
       },
     });
   }

@@ -6,6 +6,7 @@ import { ToastService, toastTypes } from "./toast.service";
 import { ConfirmationDialogService } from "./confirmation-dialog.service";
 import { DialogRequest } from "../../shared/models/confirmation-dialog.model";
 import { Router } from "@angular/router";
+import { ApiKeysService } from "./api-keys.service";
 
 @Injectable({ providedIn: "root" })
 export class LogoutService {
@@ -15,6 +16,7 @@ export class LogoutService {
   private translocoService = inject(TranslocoService);
   private confirmationDialogService = inject(ConfirmationDialogService);
   private router = inject(Router);
+  private apiKeysServ = inject(ApiKeysService);
 
   // Asks "Log out?", then logs out if the user says yes
   confirm() {
@@ -36,6 +38,7 @@ export class LogoutService {
     this.accountService.logout().subscribe({
       next: () => {
         this.accountService.currentUser.set(null);
+        this.apiKeysServ.apikeys.set([]);
         this.router.navigateByUrl("/");
         if (this.avatarService.getAvatarStat) {
           this.avatarService.avatarToggle();
@@ -49,6 +52,7 @@ export class LogoutService {
         if (err.status === 401) {
           this.accountService.currentUser.set(null);
           this.router.navigateByUrl("/");
+          this.apiKeysServ.apikeys.set([]);
           return;
         }
         this.toastService.exposeToastEvent(
