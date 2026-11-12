@@ -116,7 +116,8 @@
     "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez.",
     "updateCart": "Mettre à jour le panier",
     "inCart": "Vous en avez {{count}} dans votre panier",
-    "cartUpdated": "Panier mis à jour"
+    "cartUpdated": "Panier mis à jour",
+    "cartFull": "Votre panier est plein : 50 produits au maximum."
   },
   "qtyStepper": {
     "quantity": "Quantité",

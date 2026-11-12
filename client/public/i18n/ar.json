@@ -116,7 +116,8 @@
     "cartError": "تعذّر حفظ سلتك. حاول مرة أخرى.",
     "updateCart": "تحديث السلة",
     "inCart": "لديك {{count}} في سلتك",
-    "cartUpdated": "تم تحديث السلة"
+    "cartUpdated": "تم تحديث السلة",
+    "cartFull": "سلتك ممتلئة: 50 منتجًا على الأكثر."
   },
   "qtyStepper": {
     "quantity": "الكمية",

@@ -17,3 +17,11 @@ export type Cart = {
   clientSecret: string | null;
   paymentIntentId: string | null;
 };
+
+// One line of a visitor's cart, kept in the browser (localStorage).
+// A CartItem fits it too: it has these two fields
+export type LocalCartItem = {
+  productId: number;
+  quantity: number;
+};
+

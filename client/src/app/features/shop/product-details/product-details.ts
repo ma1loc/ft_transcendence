@@ -1,5 +1,5 @@
 import { Component, computed, DestroyRef, inject, linkedSignal, signal } from "@angular/core";
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CurrencyPipe } from "@angular/common";
@@ -10,8 +10,7 @@ import { Product } from "../../../shared/models/product";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
-import { AccountService } from "../../../core/services/account.service";
-import { CartService } from "../../../core/services/cart.service";
+import { CART_FULL, CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 
 // 5 or fewer: "Only 3 left"
@@ -31,8 +30,6 @@ type StockLevel = "in" | "low" | "out";
 export class ProductDetails {
   private shopService = inject(ShopService);
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private accountService = inject(AccountService);
   private cartService = inject(CartService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
@@ -117,12 +114,6 @@ export class ProductDetails {
 
 
   addToCart(product: Product) {
-    // A visitor logs in first, then comes back here
-    if (!this.accountService.currentUser()) {
-      this.router.navigate(["/account/login"], { queryParams: { returnUrl: this.router.url } });
-      return;
-    }
-
     const wasInCart = this.inCart() > 0;
     this.saving.set(true);
     this.cartService.setQuantity(product.id, this.quantity()).subscribe({
@@ -130,9 +121,9 @@ export class ProductDetails {
         this.saving.set(false);
         this.toast(wasInCart ? "product.cartUpdated" : "product.added", toastTypes.Success);
       },
-      error: () => {
+      error: (error) => {
         this.saving.set(false);
-        this.toast("product.cartError", toastTypes.Error);
+        this.toast(error === CART_FULL ? "product.cartFull" : "product.cartError", toastTypes.Error);
       },
     });
   }

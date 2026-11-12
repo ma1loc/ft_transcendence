@@ -116,7 +116,8 @@
     "cartError": "We couldn't save your cart. Try again.",
     "updateCart": "Update cart",
     "inCart": "You have {{count}} in your cart",
-    "cartUpdated": "Cart updated"
+    "cartUpdated": "Cart updated",
+    "cartFull": "Your cart is full: 50 products at most."
   },
   "qtyStepper": {
     "quantity": "Quantity",
