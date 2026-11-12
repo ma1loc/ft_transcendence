@@ -30,6 +30,11 @@
   --color-on-error-container: #410002;
   --color-info: #1d4ed8;
   --color-warning: #a15c01;
+
+  /* Two breakpoints under sm (40rem), for the smallest phones:
+   max-2xs: under 18rem, max-xs: under 20rem */
+  --breakpoint-2xs: 18rem;
+  --breakpoint-xs: 20rem;
 }
 
 @layer base {
@@ -112,7 +117,8 @@
     @apply ring-on-surface outline-hidden border-on-surface ring-1;
   }
 
-  &.ng-touched.ng-invalid.ng-dirty {
+  &.ng-touched.ng-invalid.ng-dirty,
+  &.input-error {
     @apply border-error bg-error/20 focus:ring-error;
   }
 }
@@ -146,4 +152,9 @@
   @variant md {
     @apply w-2xl;
   }
+}
+
+/* A grey block in place of something that is loading (the shop's cards) */
+.skeleton {
+  @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
 }

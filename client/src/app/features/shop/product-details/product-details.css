@@ -1,0 +1,190 @@
+@reference "#styles";
+
+/* The error states (Error pages 01 and 04 in the design): centered, with room above and below */
+.error-page {
+  @apply flex justify-center py-8 sm:py-16;
+}
+
+.error-block {
+  @apply flex w-full max-w-lg flex-col items-center gap-6 text-center;
+}
+
+/* The arch of the logo around a 48px icon */
+.error-art {
+  --icon-size: 3rem;
+  @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-primary/10 text-primary;
+}
+
+.error-text {
+  @apply flex flex-col items-center gap-2;
+}
+
+/* "Error 404": small, so the title says what happened, not the number */
+.error-code {
+  @apply text-xs font-bold tracking-widest text-primary uppercase;
+}
+
+.error-title {
+  @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+}
+
+.error-lead {
+  @apply max-w-prose text-base text-pretty text-muted;
+}
+
+.error-actions {
+  @apply flex flex-wrap justify-center gap-3;
+}
+
+/* Shop › Type › Name. The arrows point the other way in Arabic (flip-rtl).
+   min-w-0 and wrap-anywhere: a long type or name breaks instead of leaving the page */
+.breadcrumb {
+  --icon-size: 1rem;
+  @apply flex flex-wrap items-center gap-1 text-sm text-muted;
+
+  a {
+    @apply min-w-0 rounded-sm wrap-anywhere hover:text-on-surface hover:underline;
+  }
+
+  [aria-current="page"] {
+    @apply line-clamp-1 min-w-0 text-on-surface wrap-anywhere;
+  }
+}
+
+/* Phones: one column, the photo first. From lg: the photo and the buy box side by side */
+.product-layout {
+  @apply mt-4 grid gap-8 lg:grid-cols-2 lg:gap-12;
+}
+
+/* Phones: the photo at most 32rem (full width on a phone).
+   sm to lg (one column): a grid, the photo at most 32rem in the second column. The first
+   column (auto) is for the small photos; with no small photos it is 0 wide.
+   From lg (two columns): the photo at most 28rem, and it stays in view while the buy box scrolls */
+.gallery {
+  @apply flex w-full max-w-lg min-w-0 flex-col gap-3
+    sm:grid sm:max-w-none sm:grid-cols-[auto_minmax(0,32rem)] sm:justify-start sm:gap-0
+    lg:sticky lg:top-24 lg:flex lg:max-w-md lg:gap-3 lg:self-start;
+}
+
+/* Square, so the page never jumps when the photo comes */
+.gallery-main {
+  @apply flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-on-surface/5
+    sm:col-start-2 sm:row-start-1;
+}
+
+.gallery-image {
+  @apply size-full object-cover;
+}
+
+/* Only with 2 photos or more. More than fit: the list scrolls (sideways in the row,
+   up and down in the column), never "+N". p-1 keeps the focus ring inside the scroll,
+   -m-1 puts the photos back on the edge. The column is exactly as tall as the big photo */
+.gallery-thumbs {
+  @apply -m-1 flex gap-2 overflow-auto p-1
+    sm:col-start-1 sm:row-start-1 sm:me-2 sm:h-0 sm:min-h-[calc(100%+0.5rem)] sm:flex-col
+    lg:-me-1 lg:h-auto lg:min-h-0 lg:flex-row;
+}
+
+/* 64px on every screen. The shown photo has a 2px on-surface frame: a frame, not a color.
+   The primary outline stays for the keyboard focus */
+.gallery-thumb {
+  @apply flex size-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md
+    border-2 border-transparent bg-on-surface/5 hover:border-outline-variant;
+
+  &[aria-current="true"] {
+    @apply border-on-surface;
+  }
+
+  img {
+    @apply size-full object-cover;
+  }
+}
+
+/* min-w-0: a grid item is never thinner than its longest word without it */
+.buy-box {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+.buy-head {
+  @apply flex flex-col gap-2;
+}
+
+/* The brand is a link: the shop, filtered by this brand */
+.product-brand {
+  @apply w-fit max-w-full rounded-sm text-sm font-medium text-primary wrap-break-word hover:underline;
+}
+
+.product-title {
+  @apply w-fit max-w-full text-2xl font-bold tracking-tight text-balance wrap-break-word sm:text-3xl;
+}
+
+.price-stock {
+  @apply flex flex-col gap-2;
+}
+
+.product-price-lg {
+  @apply text-3xl font-bold tabular-nums;
+}
+
+/* An icon and words, never the color alone */
+.stock {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-1.5 text-sm font-medium;
+
+  &.in {
+    @apply text-success;
+  }
+
+  &.low {
+    @apply text-warning;
+  }
+
+  &.out {
+    @apply text-muted;
+  }
+}
+
+/* The parts under the photo and the buy box: 48px space, a line, then 32px */
+.product-section {
+  @apply mt-12 flex flex-col gap-4 border-t border-outline-variant pt-8;
+}
+
+.product-section-title {
+  @apply text-xl font-bold tracking-tight;
+}
+
+/* whitespace-pre-line keeps the seller's line breaks */
+.product-description {
+  @apply w-fit max-w-prose text-base leading-relaxed whitespace-pre-line wrap-anywhere;
+}
+
+/* The product's facts, label then value */
+.details-list {
+  @apply grid max-w-md grid-cols-[auto_1fr] gap-x-8 gap-y-2 text-sm;
+
+  dt {
+    @apply text-muted;
+  }
+
+  dd {
+    @apply min-w-0 wrap-break-word w-fit;
+  }
+}
+
+/* While the product loads: grey blocks in the place of the photo, the brand,
+   the name and the price, so nothing jumps when it comes (.skeleton is in styles.css) */
+.skeleton-photo {
+  @apply aspect-square rounded-xl sm:col-start-2 sm:row-start-1;
+}
+
+.skeleton-brand {
+  @apply h-4 w-20;
+}
+
+.skeleton-title {
+  @apply h-8 w-4/5;
+}
+
+.skeleton-price {
+  @apply h-9 w-32;
+}

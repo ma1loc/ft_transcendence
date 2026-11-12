@@ -1,7 +1,7 @@
 <div class="dialog-card">
   <div class="confirmation-dialog-body">
     @if (CurrentDialog.CurrentDialog()?.iconName; as icon) {
-    <div class="confirmation-dialog-icon">
+    <div class="confirmation-dialog-icon" [class.danger]="isDanger">
       <app-icon [name]="icon"></app-icon>
     </div>
     }

@@ -3,8 +3,10 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
-import { ShopParams } from '../../shared/models/shopParms';
-import { switchMap, of } from "rxjs";
+import { Router } from "@angular/router";
+import { ShopParams } from "../../shared/models/shop-params";
+import { toQueryParams } from "../../shared/utils/shop-query-params";
+import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
@@ -16,61 +18,125 @@ const HOME_PAGE_SIZE = 50;
 export class ShopService {
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = environment.ApiUrl;
+  private router = inject(Router);
   productList = signal<Product[]>([]);
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
   productsCount = signal(0);
-  shopParams = new ShopParams();
+
+  // What the shop shows, read from the address by the shop page.
+  // Change it only with changeParams()
+  shopParams = signal(new ShopParams());
   homeProducts = signal<Product[]>([]);
 
-  getProducts(shopParams: ShopParams) {
+  // true while a page of products loads
+  loading = signal(false);
+  
+  // true when the last page of products did not load
+  error = signal(false);
+  private productsRequest?: Subscription;
+
+  // The query params the API reads. Its pageIndex starts at 1
+  private toHttpParams(shopParams: ShopParams) {
     let params = new HttpParams();
 
-    if (shopParams.types?.length) {
-      params = params.append("types", shopParams.types.join(','));
+    if (shopParams.types.length) {
+      params = params.append("types", shopParams.types.join(","));
     }
 
-    if (shopParams.brands?.length) {
-      params = params.append('brands', shopParams.brands.join(','))
+    if (shopParams.brands.length) {
+      params = params.append("brands", shopParams.brands.join(","));
     }
 
-    if(shopParams.sort) {
-      params = params.append('sort', shopParams.sort);
+    if (shopParams.sort) {
+      params = params.append("sort", shopParams.sort);
     }
 
-    if (shopParams.search()) {
-      params = params.append('search', shopParams.search());
+    if (shopParams.search) {
+      params = params.append("search", shopParams.search);
     }
 
-    params = params.append('pageSize', shopParams.pageSize);
-    params = params.append('pageIndex', shopParams.pageIndex() + 1);
-
-
-    this.http.get<Pagination<Product>>(this.baseUrl + 'products', {params}).subscribe({
-       next: (response) => {
-        this.productList.set(response.data);
-        this.productsCount.set(response.count);
-       },
-       error: err => console.log(err.message)
-    });
+    params = params.append("pageSize", shopParams.pageSize);
+    params = params.append("pageIndex", shopParams.pageIndex + 1);
+    return params;
   }
 
+  getProducts(shopParams: ShopParams) {
+    const params = this.toHttpParams(shopParams);
+
+    // A new request stops the one before, so an old answer can't arrive last
+    this.productsRequest?.unsubscribe();
+    this.loading.set(true);
+    this.error.set(false);
+
+    this.productsRequest = this.http
+      .get<Pagination<Product>>(this.baseUrl + "products", { params })
+      .subscribe({
+        next: (response) => {
+          // A page past the end (an old link, fewer products now): the last page.
+          // replaceUrl: Back does not come back to the wrong page
+          const lastPage = Math.max(0, Math.ceil(response.count / shopParams.pageSize) - 1);
+          if (shopParams.pageIndex > lastPage) {
+            // Only if the user is still on the shop: a late answer must not
+            // pull them back from another page
+            if (this.router.url.split("?")[0] === "/shop") {
+              const queryParams = toQueryParams({ ...shopParams, pageIndex: lastPage });
+              this.router.navigate(["/shop"], { queryParams, replaceUrl: true });
+            }
+            return;
+          }
+
+          this.productList.set(response.data);
+          this.productsCount.set(response.count);
+          this.loading.set(false);
+        },
+        // The page shows the error, not the console (the subject forbids console errors)
+        error: () => {
+          this.loading.set(false);
+          this.error.set(true);
+        },
+      });
+  }
+
+  // How many products these params find, without loading them: one page of
+  // 1 product, and only the count is read
+  countProducts(shopParams: ShopParams) {
+    const params = this.toHttpParams({ ...shopParams, pageIndex: 0, pageSize: 1 });
+    return this.http
+      .get<Pagination<Product>>(this.baseUrl + "products", { params })
+      .pipe(map((response) => response.count));
+  }
+
+  // The current params with some values changed. A new search, filter, sort or
+  // page size starts again at page 1: pageIndex is 0 unless the change has one
+  withChange(change: Partial<ShopParams>): ShopParams {
+    return { ...this.shopParams(), pageIndex: 0, ...change };
+  }
+
+  // The one way to change the search, filters, sort or page. It writes the
+  // address; the shop page reads it back and loads (Back and reload work too)
+  changeParams(change: Partial<ShopParams>) {
+    const queryParams = toQueryParams(this.withChange(change));
+    this.router.navigate(["/shop"], { queryParams });
+  }
+  
   getBrands() {
     this.http.get<string[]>(this.baseUrl + "products/brands").subscribe({
-      next: response => {
-        this.brands.set(response)
-      },
-      error: err => console.log(err.message)
+      next: response => this.brands.set(response),
+      error: () => this.brands.set([]),
     })
   }
 
   getTypes() {
     this.http.get<string[]>(this.baseUrl + "products/types").subscribe({
-      next: (response) => {
-        this.types.set(response);
-      },
-      error: err => console.log(err.message)
+      next: response => this.types.set(response),
+      error: () => this.types.set([]),
     })
+  }
+
+  // One product. The API answers 404 when there is no product with this id
+  getProduct(id: number) {
+    return this.http.get<Product>(this.baseUrl + "products/" + id);
   }
 
   // One page of 50 products (the API's pageIndex starts at 1)
@@ -92,7 +158,7 @@ export class ShopService {
       )
       .subscribe({
         next: (response) => this.homeProducts.set(shuffle(response.data)),
-        error: (err) => console.log(err.message),
+        error: () => this.homeProducts.set([]),
       });
   }
 }

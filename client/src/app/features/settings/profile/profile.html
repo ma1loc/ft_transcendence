@@ -28,25 +28,25 @@
   </div>
 
   <div class="profile-details">
-    <form class="profile-form">
+    <form class="profile-form" [formGroup]="profileGroupForm">
       <div class="field">
         <label for="f-name">{{"profile.firstName" | transloco }}</label>
-        <input appInput id="f-name" />
+        <input appInput id="f-name" formControlName="firstName" />
       </div>
 
       <div class="field">
         <label for="l-name">{{"profile.lastName" | transloco }}</label>
-        <input appInput id="l-name" />
+        <input appInput id="l-name" formControlName="lastName" />
       </div>
 
       <div class="field">
         <label for="username">{{"profile.username" | transloco }}</label>
-        <input appInput id="username" />
+        <input appInput id="username" formControlName="userName" />
       </div>
 
       <div class="field">
         <label for="email">{{"profile.email" | transloco }}</label>
-        <input appInput id="email" type="email" disabled />
+        <input appInput id="email" type="email" formControlName="email" />
       </div>
 
       <div class="form-buttons">

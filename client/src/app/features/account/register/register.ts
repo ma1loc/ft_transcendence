@@ -38,6 +38,7 @@ export class RegisterComponent {
   account = inject(AccountService);
   route = inject(Router);
   authError = signal<string | null>(null);
+  isLoading = signal(false);
 
   passwordVisibility = signal<boolean>(false);
 
@@ -138,14 +139,19 @@ export class RegisterComponent {
     ];
   }
 
-  onBasicRegistration() {
-    if (this.registerForm.invalid) return;
+  onSubmit() {
+    if (this.registerForm.invalid) {
+      this.authError.set("auth.invalidRegistration");
+      return;
+    }
 
+    this.isLoading.set(true);
     this.account.register(this.registerForm.value).subscribe({
       next: (response) => {
         this.route.navigateByUrl("account/login", {
           state: { registered: true },
         });
+        this.isLoading.set(false);
       },
       error: (err) => {
         if (err.status === 400) {
@@ -153,6 +159,7 @@ export class RegisterComponent {
         } else {
           this.authError.set("auth.serverError");
         }
+        this.isLoading.set(false);
       },
     });
   }

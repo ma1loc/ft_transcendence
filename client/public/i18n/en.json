@@ -66,17 +66,52 @@
     "filters": "Filters",
     "sort": "Sort",
     "brand": "Brand",
-    "types": "Types",
-    "applyFilter": "Apply Filter",
+    "category": "Category",
     "sortOptions": {
-      "alphabetical": "Alphabetical",
-      "priceAsc": "Price: Low-High",
-      "priceDesc": "Price: High-Low"
+      "alphabetical": "Name: A to Z",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
     },
     "search": "Search",
-    "noProducts": "No products found.",
-    "noProductsDesc": "Try another search or remove fileters.",
-    "resetFilters": "Clear Filters"
+    "noProducts": "No products match “{{q}}”",
+    "noProductsDesc": "Check the spelling, or remove a filter.",
+    "noProductsInFilters": "No products in these filters",
+    "loadError": "We couldn't load the products",
+    "loadErrorDesc": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "resetFilters": "Clear search and filters",
+    "count": "{{count}} products",
+    "countOne": "1 product",
+    "results": "{{count}} results for “{{q}}”",
+    "resultsOne": "1 result for “{{q}}”",
+    "loading": "Loading the products",
+    "removeFilter": "Remove filter: {{name}}",
+    "clearAll": "Clear all",
+    "showProducts": "Show products",
+    "findFilter": "Find a category or brand",
+    "noFilterMatch": "No category or brand matches “{{q}}”"
+  },
+  "product": {
+    "notFound": {
+      "code": "Error 404",
+      "title": "This product isn't available",
+      "lead": "The seller may have sold it or removed it."
+    },
+    "goToShop": "Go to the shop",
+    "loadError": "We couldn't load the product",
+    "breadcrumb": "Breadcrumb",
+    "stock": {
+      "in": "In stock · {{count}} left",
+      "low": "Only {{count}} left",
+      "out": "Out of stock"
+    },
+    "description": "Description",
+    "type": "Type",
+    "inStock": "In stock",
+    "number": "Product number",
+    "loading": "Loading the product",
+    "photos": "Photos",
+    "photoOf": "Photo {{n}} of {{total}}"
   },
   "paginator": {
     "itemsPerPage": "Per page",
@@ -111,12 +146,14 @@
     "passwordInvalid": "Password must be at least 8 characters with an uppercase, lowercase, number, and special character.",
     "invalidCredentials": "Invalid email or password",
     "loginSuccess": "Logged in successfully!",
+    "googleFailed": "Google sign-in failed. Please try again.",
     "loginFailed": "Login failed. Please try again.",
     "logoutSuccess": "Logged out successfully!",
     "logoutFailed": "Logout failed. Please try again.",
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
+    "invalidRegistration": "Invalid registration details",
     "registrationFailed": "Registration failed. Please check your details and try again.",
     "loginLead": "Welcome back to SouqCraft.",
     "newHere": "New to SouqCraft?",
@@ -177,7 +214,13 @@
     "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
     "setUp": "Set up",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
+    "passwordsMismatch": "Passwords don't match.",
+    "passwordUpdated": "Your password has been updated.",
+    "wrongCurrentPassword": "Your current password is incorrect.",
+    "updateFailed": "Couldn't update your password. Please try again."
   },
   "apiKeys": {
     "title": "API keys",
@@ -201,7 +244,17 @@
       "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
-      "create": "Create"
+      "create": "Create",
+      "success": "API key created",
+      "failed": "Couldn't create the API key. Please try again."
+    },
+    "createdDialog": {
+      "title": "Copy your new key",
+      "hint": "You won't see this key again. Copy it now and keep it somewhere safe.",
+      "copy": "Copy key",
+      "copied": "API key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
+      "done": "Done"
     }
   },
   "preferences": {
