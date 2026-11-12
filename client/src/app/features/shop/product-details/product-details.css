@@ -206,3 +206,8 @@
 .buy-btn {
   @apply min-w-48 flex-1;
 }
+
+.in-cart {
+  --icon-size: 1rem;
+  @apply flex items-center gap-1 text-xs text-muted wrap-anywhere;
+}

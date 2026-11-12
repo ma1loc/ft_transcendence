@@ -62,8 +62,15 @@ export class ProductDetails {
   // Never more than the stock, and 99 at most
   maxQuantity = computed(() => Math.min(this.product()?.quantityInStock ?? 0, MAX_QUANTITY));
 
-  // The number in the stepper. Back to 1 for each new product
-  quantity = linkedSignal({ source: this.product, computation: () => 1 });
+  // How many of this product the cart has (0: none)
+  inCart = computed(() => {
+    const product = this.product();
+    return product ? this.cartService.quantityOf(product.id) : 0;
+  });
+
+  // The number in the stepper: the number in the cart (1 if none), never over the max.
+  // It starts again each time the product or the cart changes
+  quantity = linkedSignal(() => Math.min(Math.max(this.inCart(), 1), this.maxQuantity()));
 
   // true while the cart is saved: the button waits
   saving = signal(false);
@@ -116,11 +123,12 @@ export class ProductDetails {
       return;
     }
 
+    const wasInCart = this.inCart() > 0;
     this.saving.set(true);
     this.cartService.setQuantity(product.id, this.quantity()).subscribe({
       next: () => {
         this.saving.set(false);
-        this.toast("product.added", toastTypes.Success);
+        this.toast(wasInCart ? "product.cartUpdated" : "product.added", toastTypes.Success);
       },
       error: () => {
         this.saving.set(false);

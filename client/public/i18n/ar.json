@@ -113,7 +113,10 @@
     "photos": "الصور",
     "photoOf": "الصورة {{n}} من {{total}}",
     "added": "أُضيف إلى سلتك",
-    "cartError": "تعذّر حفظ سلتك. حاول مرة أخرى."
+    "cartError": "تعذّر حفظ سلتك. حاول مرة أخرى.",
+    "updateCart": "تحديث السلة",
+    "inCart": "لديك {{count}} في سلتك",
+    "cartUpdated": "تم تحديث السلة"
   },
   "qtyStepper": {
     "quantity": "الكمية",

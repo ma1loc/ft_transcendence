@@ -113,7 +113,10 @@
     "photos": "Photos",
     "photoOf": "Photo {{n}} sur {{total}}",
     "added": "Ajouté à votre panier",
-    "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez."
+    "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez.",
+    "updateCart": "Mettre à jour le panier",
+    "inCart": "Vous en avez {{count}} dans votre panier",
+    "cartUpdated": "Panier mis à jour"
   },
   "qtyStepper": {
     "quantity": "Quantité",

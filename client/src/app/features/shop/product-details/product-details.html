@@ -93,16 +93,35 @@
         <div class="buy-row">
           @if (product.quantityInStock > 0) {
             <app-qty-stepper [(value)]="quantity" [max]="maxQuantity()" />
-            <button appButton="filled" class="buy-btn" type="button" [disabled]="saving()" (click)="addToCart(product)">
-              <app-icon name="add_shopping_cart" />
-              {{ "shop.addToCart" | transloco }}
-            </button>
+            @if (inCart()) {
+              <button
+                appButton="filled"
+                class="buy-btn"
+                type="button"
+                [disabled]="saving() || quantity() === inCart()"
+                (click)="addToCart(product)"
+              >
+                <app-icon name="shopping_cart" />
+                {{ "product.updateCart" | transloco }}
+              </button>
+            } @else {
+              <button appButton="filled" class="buy-btn" type="button" [disabled]="saving()" (click)="addToCart(product)">
+                <app-icon name="add_shopping_cart" />
+                {{ "shop.addToCart" | transloco }}
+              </button>
+            }
           } @else {
             <button appButton="filled" class="buy-btn" type="button" disabled>
               {{ "product.stock.out" | transloco }}
             </button>
           }
         </div>
+        @if (inCart()) {
+          <p class="in-cart">
+            <app-icon name="shopping_cart" />
+            {{ "product.inCart" | transloco: { count: inCart() } }}
+          </p>
+        }
       </div>
     </div>
   </div>

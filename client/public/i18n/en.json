@@ -113,7 +113,10 @@
     "photos": "Photos",
     "photoOf": "Photo {{n}} of {{total}}",
     "added": "Added to your cart",
-    "cartError": "We couldn't save your cart. Try again."
+    "cartError": "We couldn't save your cart. Try again.",
+    "updateCart": "Update cart",
+    "inCart": "You have {{count}} in your cart",
+    "cartUpdated": "Cart updated"
   },
   "qtyStepper": {
     "quantity": "Quantity",
