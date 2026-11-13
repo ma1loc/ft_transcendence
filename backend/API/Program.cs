@@ -1,19 +1,28 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography.X509Certificates;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
-using Infrastructure.Services;
 using API.Extensions;
 using Core.Entities;
+using Infrastructure.Services;
 using API.Hubs;
 using API.Services;
 using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var certificate = X509Certificate2.CreateFromPemFile(
+    "/run/secrets/dp_certificate",
+    "/run/secrets/dp_private_key");
+
+builder.Services.AddDataProtection()
+    .ProtectKeysWithCertificate(certificate);
 
 builder.Services.AddControllers();
 builder.Services
@@ -56,7 +65,7 @@ if (!string.IsNullOrWhiteSpace(googleId) &&
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
-    ConnectionMultiplexer.Connect(redisConnection,
+    ConnectionMultiplexer.Connect(redisConnection,  
     options => options.AbortOnConnectFail = false));
 builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
@@ -68,9 +77,7 @@ builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
 
-builder.Services.AddScoped<
-    IRealtimeEventSender,
-    SignalRRealtimeEventSender>();
+builder.Services.AddScoped<IRealtimeEventSender, SignalRRealtimeEventSender>();
 
 var app = builder.Build();
 
@@ -97,8 +104,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
-app.MapHub<RealtimeHub>("/api/hubs/realtime")
-   .RequireAuthorization();
+app.MapHub<RealtimeHub>("/api/hubs/realtime").RequireAuthorization();
 
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);

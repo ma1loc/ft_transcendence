@@ -1,32 +1,25 @@
-using System.Text.Json;
 using Core.Entities;
 using Core.Interfaces;
-using StackExchange.Redis;
 
 namespace Infrastructure.Services;
 
-public class CartService(IConnectionMultiplexer redis) : ICartService
+public class CartService(ICacheService cache) : ICartService
 {
-    private readonly IDatabase _database = redis.GetDatabase();
+    private static readonly TimeSpan CartExpiration = TimeSpan.FromDays(30);
+
     public async Task<bool> DeleteCartAsync(string key)
     {
-        return await _database.KeyDeleteAsync(key);
+        return await cache.DeleteAsync(key);
     }
 
     public async Task<ShoppingCart?> GetCartAsync(string key)
     {
-        var data = await _database.StringGetAsync(key);
-
-        return data.IsNullOrEmpty ? null : JsonSerializer.Deserialize<ShoppingCart>((string)data!);
+        return await cache.GetAsync<ShoppingCart>(key);
     }
 
     public async Task<ShoppingCart?> SetCartAsync(ShoppingCart cart)
     {
-        var created = await _database.StringSetAsync(cart.Id,
-            JsonSerializer.Serialize(cart), TimeSpan.FromDays(30));
-
-        if (!created) return null;
-
+        await cache.SetAsync(cart.Id, cart, CartExpiration);
         return await GetCartAsync(cart.Id);
     }
 }

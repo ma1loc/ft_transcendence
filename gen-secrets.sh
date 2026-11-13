@@ -60,3 +60,39 @@ if [ ! -s "$CERT_FILE" ] || [ ! -s "$KEY_FILE" ]; then
 else
     echo "HTTPS certificate already exists"
 fi
+
+# Certificate used to encrypt saved Data Protection keys.
+DP_CERT_FILE="secrets/dataprotection/certificate.pem"
+DP_KEY_FILE="secrets/dataprotection/private.pem"
+
+mkdir -p secrets/dataprotection
+chmod 700 secrets/dataprotection
+
+if [ -s "$DP_CERT_FILE" ] && [ -s "$DP_KEY_FILE" ]; then
+    echo "Data Protection certificate already exists"
+
+elif [ -e "$DP_CERT_FILE" ] || [ -e "$DP_KEY_FILE" ]; then
+    echo "Error: Data Protection certificate files are incomplete. Restore the original pair." >&2
+    exit 1
+
+else
+    command -v openssl >/dev/null 2>&1 || {
+        echo "Error: openssl is not installed"
+        exit 1
+    }
+
+    openssl req \
+        -x509 \
+        -newkey rsa:3072 \
+        -sha256 \
+        -nodes \
+        -days 3650 \
+        -subj "/CN=SouqCraft-DataProtection" \
+        -out "$DP_CERT_FILE" \
+        -keyout "$DP_KEY_FILE"
+
+    echo "Generated Data Protection certificate"
+fi
+
+# The API reads these mounted files; the parent directory protects them on the host.
+chmod 444 "$DP_CERT_FILE" "$DP_KEY_FILE"
