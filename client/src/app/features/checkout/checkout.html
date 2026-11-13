@@ -7,11 +7,14 @@
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() > 1"
+        [class.active]="checkoutSteps() >= 1"
         [disabled]="checkoutSteps() <= 1"
+		[class.done]="checkoutSteps() > 1"
         (click)="checkoutSteps.set(1)"
       >
-        <span class="step-number">1</span>
+        <span class="step-number">
+          @if (checkoutSteps() > 1) {<app-icon name="check" />} @else {1}
+        </span>
         <span class="step-name">Address</span>
       </button>
     </li>
@@ -19,11 +22,14 @@
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() > 2"
+        [class.active]="checkoutSteps() >= 2"
+		[class.done]="checkoutSteps() > 2"
         [disabled]="checkoutSteps() <= 2"
         (click)="checkoutSteps.set(2)"
       >
-        <span class="step-number">2</span>
+        <span class="step-number">
+          @if (checkoutSteps() > 2) {<app-icon name="check" />} @else {2}
+        </span>
         <span class="step-name">Delivery</span>
       </button>
     </li>
@@ -31,11 +37,14 @@
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() > 3"
+        [class.active]="checkoutSteps() >= 3"
+		[class.done]="checkoutSteps() > 3"
         [disabled]="checkoutSteps() <= 3"
         (click)="checkoutSteps.set(3)"
       >
-        <span class="step-number">3</span>
+        <span class="step-number">
+          @if (checkoutSteps() > 3) {<app-icon name="check" />} @else {3}
+        </span>
         <span class="step-name">Payment</span>
       </button>
     </li>
@@ -43,11 +52,15 @@
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() > 4"
+        [class.active]="checkoutSteps() >= 4"
         [disabled]="checkoutSteps() <= 4"
+		[class.done]="checkoutSteps() > 4"
         (click)="checkoutSteps.set(4)"
       >
-        <span class="step-number">4</span> <span class="step-name">Review</span>
+        <span class="step-number">
+          @if (checkoutSteps() > 4) {<app-icon name="check" />} @else {4}
+        </span>
+        <span class="step-name">Review</span>
       </button>
     </li>
   </ol>

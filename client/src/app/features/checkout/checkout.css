@@ -14,11 +14,16 @@
 }
 
 .step {
-  @apply flex flex-col w-full border-t-4 pt-2 border-muted/50 items-start gap-2 text-xs;
+  @apply flex flex-col w-full border-t-4 pt-2 border-muted/50 items-start gap-2
+  text-xs cursor-pointer disabled:cursor-default;
 
   @variant sm {
     @apply text-sm;
   }
+}
+
+.step:enabled:hover .step-name {
+  @apply underline underline-offset-2;
 }
 
 .summary-line dt {
@@ -26,7 +31,9 @@
 }
 
 .step-number {
-  @apply flex justify-center items-center bg-surface-container size-6 rounded-full border-2 border-primary text-primary font-medium text-xs;
+  --icon-size: 1rem;
+  @apply flex justify-center items-center bg-surface-container
+  size-6 rounded-full border-2 border-primary text-primary font-medium text-xs;
 }
 
 .step-name {
@@ -34,7 +41,11 @@
 }
 
 .active {
-  @apply border-primary text-primary;
+  @apply border-primary;
+}
+
+.done {
+  @apply text-primary;
 }
 
 /* Layout card */
