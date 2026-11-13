@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { booleanAttribute, Component, input } from "@angular/core";
 import { Icon } from "../icon/icon";
 
 type ButtonVariant = "outlined" | "filled" | "soft" | "text" | "danger";
@@ -27,6 +27,6 @@ export class Button {
     alias: "appButton",
     transform: (value) => value || "outlined",
   });
-  loading = input(false);
-  disabled = input(false);
+  loading = input(false, { transform: booleanAttribute });
+  disabled = input(false, { transform: booleanAttribute });
 }
