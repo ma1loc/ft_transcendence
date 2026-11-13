@@ -22,9 +22,6 @@ export const routes: Routes = [
       import("./features/shop/product-details/product-details").then(
         (m) => m.ProductDetails,
       ),
-      import("./features/shop/product-details/product-details").then(
-        (m) => m.ProductDetails,
-      ),
   },
   { path: "", component: Home },
   { path: "shop", component: Shop },
