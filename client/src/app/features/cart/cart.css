@@ -1,0 +1,15 @@
+@reference "#styles";
+
+/* The parts of the page, 24px apart */
+.cart-page {
+  @apply flex flex-col gap-6;
+}
+
+.cart-title {
+  @apply text-2xl font-bold tracking-tight wrap-anywhere;
+}
+
+/* "(3 items)": smaller and grey, next to the title */
+.cart-count {
+  @apply text-base font-normal text-muted;
+}

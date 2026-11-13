@@ -425,5 +425,10 @@
   },
   "toast": {
     "close": "Close"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "count": "({{count}} items)",
+    "countOne": "(1 item)"
   }
 }

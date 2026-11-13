@@ -12,6 +12,7 @@ import { ApiKeys } from "./features/settings/api-keys/api-keys";
 import { Home } from "./features/home/home";
 import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
+import { Cart } from "./features/cart/cart";
 
 export const routes: Routes = [
   {
@@ -21,6 +22,7 @@ export const routes: Routes = [
   },
   { path: "", component: Home },
   { path: "shop", component: Shop },
+  { path: "cart", component: Cart },
   {
     path: "account/login",
     component: LoginComponent,

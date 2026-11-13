@@ -1,0 +1,10 @@
+<div class="cart-page">
+  <h1 class="cart-title">
+    {{ "cart.title" | transloco }}
+    @if (cartService.count() > 0) {
+      <span class="cart-count">
+        {{ (cartService.count() === 1 ? "cart.countOne" : "cart.count") | transloco: { count: cartService.count() } }}
+      </span>
+    }
+  </h1>
+</div>

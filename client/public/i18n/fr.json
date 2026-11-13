@@ -425,5 +425,10 @@
   },
   "toast": {
     "close": "Fermer"
+  },
+  "cart": {
+    "title": "Panier",
+    "count": "({{count}} articles)",
+    "countOne": "(1 article)"
   }
 }
