@@ -434,6 +434,13 @@
     "emptyLead": "What you add from the shop shows here.",
     "loading": "Loading your cart",
     "loadError": "We couldn't load your cart",
-    "remove": "Remove {{name}}"
+    "remove": "Remove {{name}}",
+    "summary": "Summary",
+    "items": "Items ({{count}})",
+    "delivery": "Delivery",
+    "atCheckout": "At checkout",
+    "total": "Total",
+    "checkout": "Checkout",
+    "continueShopping": "Continue shopping"
   }
 }

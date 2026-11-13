@@ -434,6 +434,13 @@
     "emptyLead": "ما تضيفه من المتجر يظهر هنا.",
     "loading": "جارٍ تحميل سلتك",
     "loadError": "تعذّر تحميل سلتك",
-    "remove": "إزالة {{name}}"
+    "remove": "إزالة {{name}}",
+    "summary": "الملخص",
+    "items": "المنتجات ({{count}})",
+    "delivery": "التوصيل",
+    "atCheckout": "عند الدفع",
+    "total": "المجموع",
+    "checkout": "إتمام الشراء",
+    "continueShopping": "متابعة التسوق"
   }
 }

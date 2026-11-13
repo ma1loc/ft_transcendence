@@ -434,6 +434,13 @@
     "emptyLead": "Ce que vous ajoutez depuis la boutique s'affiche ici.",
     "loading": "Chargement de votre panier",
     "loadError": "Nous n'avons pas pu charger votre panier",
-    "remove": "Retirer {{name}}"
+    "remove": "Retirer {{name}}",
+    "summary": "Récapitulatif",
+    "items": "Articles ({{count}})",
+    "delivery": "Livraison",
+    "atCheckout": "Au paiement",
+    "total": "Total",
+    "checkout": "Passer la commande",
+    "continueShopping": "Continuer mes achats"
   }
 }

@@ -1,0 +1,40 @@
+@reference "#styles";
+
+/* The totals, then the buttons, each one full width */
+:host {
+  @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+}
+
+.summary-title {
+  @apply text-base font-bold;
+}
+
+/* One line: the name at the start, the amount at the end */
+.summary-lines {
+  @apply flex flex-col gap-2 text-sm;
+
+  div {
+    @apply flex justify-between gap-4;
+  }
+
+  dt {
+    @apply text-muted;
+  }
+
+  dd {
+    @apply tabular-nums;
+  }
+}
+
+/* No price yet: "At checkout" */
+.summary-later {
+  @apply text-muted;
+}
+
+.summary-total {
+  @apply border-t border-outline-variant pt-3 text-base font-bold;
+
+  dt {
+    @apply text-on-surface;
+  }
+}

@@ -36,3 +36,18 @@
 .skeleton-name {
   @apply h-4 w-3/5;
 }
+
+/* Phone to md: the summary under the lines. From lg: beside them, 22rem wide.
+   min-w-0: the lines never push the summary out of the page */
+.cart-layout {
+  @apply grid items-start gap-6 lg:grid-cols-[1fr_22rem] lg:gap-8;
+
+  > .cart-items {
+    @apply min-w-0;
+  }
+}
+
+/* From lg the summary stays in view under the header while the page scrolls */
+.cart-aside {
+  @apply lg:sticky lg:top-24;
+}

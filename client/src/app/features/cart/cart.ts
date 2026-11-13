@@ -9,13 +9,14 @@ import { ShopService } from "../../core/services/shop.service";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Product } from "../../shared/models/product";
 import { CartItem } from "./cart-item/cart-item";
+import { OrderSummary } from "../../shared/components/order-summary/order-summary";
 
 // A line of the page: the product and how many are in the cart
 type CartLine = { product: Product; quantity: number };
 
 @Component({
   selector: "app-cart",
-  imports: [TranslocoPipe, EmptyState, CartItem],
+  imports: [TranslocoPipe, EmptyState, CartItem, OrderSummary],
   templateUrl: "./cart.html",
   styleUrl: "./cart.css",
 })
@@ -43,6 +44,10 @@ export class Cart {
     }
     return lines;
   });
+
+  // The summary: the items and their price, from the loaded lines
+  itemCount = computed(() => this.lines().reduce((sum, line) => sum + line.quantity, 0));
+  subtotal = computed(() => this.lines().reduce((sum, line) => sum + line.product.price * line.quantity, 0));
 
   // 3 grey lines while the products load
   skeletonLines = Array.from({ length: 3 }, (_, index) => index);

@@ -36,10 +36,15 @@
       (action)="goToShop()"
     />
   } @else {
-    <ul class="cart-items">
-      @for (line of lines(); track line.product.id) {
-        <li><app-cart-item [product]="line.product" [quantity]="line.quantity" /></li>
-      }
-    </ul>
+    <div class="cart-layout">
+      <ul class="cart-items">
+        @for (line of lines(); track line.product.id) {
+          <li><app-cart-item [product]="line.product" [quantity]="line.quantity" /></li>
+        }
+      </ul>
+      <aside class="cart-aside">
+        <app-order-summary [count]="itemCount()" [subtotal]="subtotal()" />
+      </aside>
+    </div>
   }
 </div>
