@@ -61,7 +61,7 @@
 }
 
 .summary-card {
-  @apply flex flex-col border p-6 gap-4 border-muted/50 rounded-lg;
+  @apply flex flex-col h-fit border p-6 gap-4 border-muted/50 rounded-lg;
 }
 
 .summary-title {

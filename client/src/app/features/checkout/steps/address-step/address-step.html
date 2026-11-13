@@ -1,1 +1,64 @@
-<p>address-step works!</p>
+<div class="step-card">
+  <h1 class="card-title">Where should we send it?</h1>
+
+  <span class="stripe-tag">Stripe Address Element</span>
+  <form class="address-form" (ngSubmit)="onSubmit()" [formGroup]="addressForm">
+    <div class="stripe-mock">
+      <div class="form-grid">
+        <div class="form-field full-width">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            type="text"
+            appInput
+            formControlName="fullName"
+          />
+        </div>
+        <div class="form-field full-width">
+          <label for="line1"> Address line 1</label>
+          <input id="line1" type="text" appInput formControlName="line1" />
+        </div>
+        <div class="form-field full-width">
+          <label for="line2">
+            <span class="optional">*</span>Address line 2</label
+          >
+          <input id="line2" type="text" appInput formControlName="line2" />
+        </div>
+        <div class="form-field full-width">
+          <label for="city"> City</label>
+          <input id="city" type="text" appInput formControlName="city" />
+        </div>
+        <div class="form-field full-width">
+          <label for="state"> State</label>
+          <input id="state" type="text" appInput formControlName="state" />
+        </div>
+        <div class="form-field">
+          <label for="country"> Country </label>
+          <input id="country" type="text" appInput formControlName="country" />
+        </div>
+        <div class="form-field">
+          <label for="postalCode"> Postal Code </label>
+          <input
+            id="postalCode"
+            type="number"
+            appInput
+            formControlName="postalCode"
+          />
+        </div>
+      </div>
+    </div>
+    <label for="save" class="save-info">
+      <input id="save" type="checkbox" class="app-checkbox" />
+      <span>Save as my default address</span>
+    </label>
+
+    <hr appSeparator />
+    <div class="step-actions">
+      <button appButton="text" type="button">
+        <app-icon name="arrow_back"></app-icon>
+        Cart
+      </button>
+      <button appButton="filled" type="submit">Next: Delivery</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,48 @@
+@reference '#styles';
+
+.step-card {
+  @apply flex flex-col gap-4;
+}
+
+.card-title {
+  @apply text-lg font-bold;
+}
+
+.stripe-mock {
+  @apply flex flex-col border p-3 rounded-lg border-dotted gap-4;
+}
+
+.stripe-tag {
+  @apply text-sm w-fit text-muted px-1.5 py-0.5 bg-muted/10 rounded-md;
+}
+
+.form-grid {
+  @apply grid grid-cols-1 gap-4;
+  @variant md {
+    @apply grid-cols-2;
+  }
+}
+
+.form-field label {
+  @apply font-medium;
+}
+
+.full-width {
+  @apply md:col-span-2;
+}
+
+.save-info {
+  @apply flex gap-1 items-center;
+}
+
+.optional {
+  @apply text-red-500;
+}
+
+.step-actions {
+  @apply flex justify-between;
+}
+
+.address-form {
+  @apply flex flex-col gap-4;
+}
