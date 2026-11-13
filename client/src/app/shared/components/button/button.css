@@ -24,3 +24,7 @@
 :host(.danger) {
   @apply border-error text-error;
 }
+
+.loading-icon {
+  @apply animate-spin;
+}

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Core.Entities;
 
 public class Product : BaseEntity
@@ -12,5 +14,6 @@ public class Product : BaseEntity
 
     // Null only for legacy/seeded products created before ownership was introduced.
     public string? OwnerId { get; set; }
+    [JsonIgnore]
     public AppUser? Owner { get; set; }
 }
