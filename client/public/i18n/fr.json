@@ -111,7 +111,19 @@
     "number": "Numéro du produit",
     "loading": "Chargement du produit",
     "photos": "Photos",
-    "photoOf": "Photo {{n}} sur {{total}}"
+    "photoOf": "Photo {{n}} sur {{total}}",
+    "added": "Ajouté à votre panier",
+    "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez.",
+    "updateCart": "Mettre à jour le panier",
+    "inCart": "Vous en avez {{count}} dans votre panier",
+    "cartUpdated": "Panier mis à jour",
+    "cartFull": "Votre panier est plein : 50 produits au maximum.",
+    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard."
+  },
+  "qtyStepper": {
+    "quantity": "Quantité",
+    "less": "Un de moins",
+    "more": "Un de plus"
   },
   "paginator": {
     "itemsPerPage": "Par page",
