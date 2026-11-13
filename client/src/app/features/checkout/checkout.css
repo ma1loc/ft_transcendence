@@ -1,5 +1,6 @@
 @reference "#styles";
 
+/* Steps */
 .checkout-page {
   @apply flex flex-col gap-6;
 }
@@ -16,8 +17,12 @@
   @apply flex flex-col w-full border-t-4 pt-2 border-muted/50 items-start gap-2 text-xs;
 
   @variant sm {
-	@apply text-sm
+    @apply text-sm;
   }
+}
+
+.summary-line dt {
+  @apply text-muted;
 }
 
 .step-number {
@@ -30,4 +35,40 @@
 
 .active {
   @apply border-primary text-primary;
+}
+
+/* Layout card */
+.checkout-layout {
+  @apply grid grid-cols-1 gap-6;
+  @variant lg {
+    @apply grid-cols-[2fr_1fr];
+  }
+}
+
+.step-card {
+  @apply border p-6 border-muted/50 rounded-lg;
+}
+
+.summary-card {
+  @apply flex flex-col border p-6 gap-4 border-muted/50 rounded-lg;
+}
+
+.summary-title {
+  @apply text-lg font-bold;
+}
+
+.summary-lines {
+  @apply flex flex-col gap-2;
+}
+
+.summary-line {
+  @apply flex justify-between;
+}
+
+.summary-total {
+  @apply text-lg font-medium;
+}
+
+.summary-total dt {
+  @apply text-on-surface;
 }

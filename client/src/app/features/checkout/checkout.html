@@ -7,7 +7,7 @@
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() >= 1"
+        [class.active]="checkoutSteps() > 1"
         [disabled]="checkoutSteps() <= 1"
         (click)="checkoutSteps.set(1)"
       >
@@ -19,7 +19,7 @@
       <button
         class="step"
         type="button"
-		[class.active]="checkoutSteps() >= 2"
+        [class.active]="checkoutSteps() > 2"
         [disabled]="checkoutSteps() <= 2"
         (click)="checkoutSteps.set(2)"
       >
@@ -31,7 +31,7 @@
       <button
         class="step"
         type="button"
-		[class.active]="checkoutSteps() >= 3"
+        [class.active]="checkoutSteps() > 3"
         [disabled]="checkoutSteps() <= 3"
         (click)="checkoutSteps.set(3)"
       >
@@ -43,7 +43,7 @@
       <button
         class="step"
         type="button"
-		[class.active]="checkoutSteps() >= 4"
+        [class.active]="checkoutSteps() > 4"
         [disabled]="checkoutSteps() <= 4"
         (click)="checkoutSteps.set(4)"
       >
@@ -70,21 +70,28 @@
 
     <section class="summary-card">
       <h2 class="summary-title">Summary</h2>
-      <dl>
-        <div>
+      <dl class="summary-lines">
+        <div class="summary-line">
           <dt>items</dt>
           <dd>2$</dd>
         </div>
 
-        <div>
-          <dt>Delivery</dt>
+        <div class="summary-line">
+          <dt>
+            <span>Delivery</span>
+            ·
+            <span>Free</span>
+          </dt>
           <dd>Free</dd>
         </div>
-
         <!-- TODO: later on (coupon)-->
+      </dl>
 
-        <div>
-          <dt>summary-total</dt>
+      <hr appSeparator />
+
+      <dl>
+        <div class="summary-line summary-total">
+          <dt>Total</dt>
           <dd>2$</dd>
         </div>
       </dl>
