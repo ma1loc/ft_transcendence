@@ -1,26 +1,37 @@
-import { Component, inject, input } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { Product } from '../../../shared/models/product';
-import { CurrencyPipe } from '@angular/common';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { Icon } from '../../../shared/components/icon/icon';
-import { Button } from '../../../shared/components/button/button';
+import { Component, computed, inject, input, signal } from "@angular/core";
+import { Router, RouterLink } from "@angular/router";
+import { CurrencyPipe } from "@angular/common";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { Product } from "../../../shared/models/product";
+import { Icon } from "../../../shared/components/icon/icon";
+import { Button } from "../../../shared/components/button/button";
+import { CART_FULL, CartService } from "../../../core/services/cart.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
+
+// The API takes 1 to 99 of one product
+const MAX_QUANTITY = 99;
 
 @Component({
-  imports: [
-    CurrencyPipe,
-    TranslocoPipe,
-    Icon,
-    Button,
-    RouterLink,
-],
-  selector: 'app-product-item',
-  styleUrl: './product-item.css',
-  templateUrl: './product-item.html',
+  imports: [CurrencyPipe, TranslocoPipe, Icon, Button, RouterLink],
+  selector: "app-product-item",
+  styleUrl: "./product-item.css",
+  templateUrl: "./product-item.html",
 })
 export class ProductItem {
   product = input.required<Product>();
   private router = inject(Router);
+  private cartService = inject(CartService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
+
+  // true while the cart is saved: the button waits
+  saving = signal(false);
+
+  // The cart has all the stock (or 99): one more is not possible
+  allInCart = computed(() => {
+    const product = this.product();
+    return this.cartService.quantityOf(product.id) >= Math.min(product.quantityInStock, MAX_QUANTITY);
+  });
 
   // A click on the card opens the product. The name (a link) and the button
   // do their own job, so the card skips their clicks. Selecting text is not a click
@@ -28,5 +39,25 @@ export class ProductItem {
     const target = event.target as HTMLElement;
     if (target.closest("a, button") || window.getSelection()?.toString()) return;
     this.router.navigate(["/shop", this.product().id]);
+  }
+
+  // One more of this product in the cart
+  addToCart() {
+    const product = this.product();
+    this.saving.set(true);
+    this.cartService.setQuantity(product.id, this.cartService.quantityOf(product.id) + 1).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.toast("product.added", toastTypes.Success);
+      },
+      error: (error) => {
+        this.saving.set(false);
+        this.toast(error === CART_FULL ? "product.cartFull" : "product.cartError", toastTypes.Error);
+      },
+    });
+  }
+
+  private toast(key: string, type: toastTypes) {
+    this.toastService.exposeToastEvent(this.transloco.translate(key), type);
   }
 }

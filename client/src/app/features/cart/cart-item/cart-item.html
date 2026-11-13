@@ -1,0 +1,22 @@
+<span class="cart-photo">
+  <img [src]="product().pictureUrl" alt="" />
+</span>
+
+<span class="cart-name">
+  <a dir="auto" [routerLink]="['/shop', product().id]">{{ product().name }}</a>
+  <span>{{ product().price | currency }}</span>
+</span>
+
+<span class="cart-line-total">{{ product().price * quantity() | currency }}</span>
+
+<fieldset class="cart-qty" [disabled]="saving()">
+  <app-qty-stepper [value]="shown()" [max]="maxQuantity()" (valueChange)="save($event)" />
+  <button
+    appIconButton
+    type="button"
+    [attr.aria-label]="'cart.remove' | transloco: { name: product().name }"
+    (click)="save(0)"
+  >
+    <app-icon name="delete" />
+  </button>
+</fieldset>
