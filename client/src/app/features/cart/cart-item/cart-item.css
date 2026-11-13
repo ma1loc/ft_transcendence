@@ -1,0 +1,32 @@
+@reference "#styles";
+
+/* Photo, name and price, then the line total */
+:host {
+  @apply grid grid-cols-[4rem_1fr_auto] items-center gap-x-4 gap-y-3 sm:grid-cols-[5rem_1fr_auto];
+}
+
+/* bg-on-surface/5: a grey square while the photo loads */
+.cart-photo {
+  @apply row-span-2 aspect-square overflow-hidden rounded-md bg-on-surface/5 sm:row-span-1;
+
+  img {
+    @apply size-full object-cover;
+  }
+}
+
+/* min-w-0 and wrap-anywhere: a long name stays in its column, 2 lines at most */
+.cart-name {
+  @apply flex min-w-0 flex-col gap-0.5;
+
+  a {
+    @apply line-clamp-2 text-sm font-medium wrap-anywhere hover:underline;
+  }
+
+  span {
+    @apply text-xs text-muted tabular-nums;
+  }
+}
+
+.cart-line-total {
+  @apply justify-self-end text-sm font-bold tabular-nums sm:order-last;
+}

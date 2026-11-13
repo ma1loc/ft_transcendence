@@ -13,3 +13,26 @@
 .cart-count {
   @apply text-base font-normal text-muted;
 }
+
+/* The lines in one box, a thin line between two */
+.cart-items {
+  @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant bg-surface-container
+  p-4 sm:p-6;
+
+  > li {
+    @apply py-4 first:pt-0 last:pb-0;
+  }
+}
+
+/* A grey line in place of a product line while it loads: same size, nothing jumps */
+.skeleton-line {
+  @apply grid grid-cols-[4rem_1fr] items-center gap-x-4 sm:grid-cols-[5rem_1fr];
+}
+
+.skeleton-photo {
+  @apply aspect-square;
+}
+
+.skeleton-name {
+  @apply h-4 w-3/5;
+}

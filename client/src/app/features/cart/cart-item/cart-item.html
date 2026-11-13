@@ -1,0 +1,10 @@
+<span class="cart-photo">
+  <img [src]="product().pictureUrl" alt="" />
+</span>
+
+<span class="cart-name">
+  <a dir="auto" [routerLink]="['/shop', product().id]">{{ product().name }}</a>
+  <span>{{ product().price | currency }}</span>
+</span>
+
+<span class="cart-line-total">{{ product().price * quantity() | currency }}</span>
