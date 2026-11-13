@@ -51,6 +51,10 @@ COPY --from=publish /app/publish ./
 
 EXPOSE 8080
 
+RUN mkdir -p /home/app/.aspnet/DataProtection-Keys \
+    && chown "$APP_UID" /home/app/.aspnet/DataProtection-Keys \
+    && chmod 700 /home/app/.aspnet/DataProtection-Keys
+
 USER $APP_UID
 
 ENTRYPOINT ["dotnet", "API.dll"]

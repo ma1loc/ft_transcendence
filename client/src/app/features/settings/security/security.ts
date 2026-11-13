@@ -12,6 +12,7 @@ import {
   ValidatorFn,
   Validators,
 } from "@angular/forms";
+import { Alert } from "../../../shared/components/alert/alert";
 
 const passwordsMatch: ValidatorFn = (group) => {
   const newPass = group.get("newPass")?.value;
@@ -28,6 +29,7 @@ const passwordsMatch: ValidatorFn = (group) => {
     Separator,
     IconButton,
     ReactiveFormsModule,
+    Alert,
   ],
   selector: "app-security",
   styleUrl: "./security.css",
@@ -38,6 +40,15 @@ export class Security {
   showCurrent = signal(false);
   showNew = signal(false);
   showConfirm = signal(false);
+  passwordAlert = signal<{ type: "error" | "success"; message: string } | null>(
+    null,
+  );
+
+  constructor() {
+    this.securityForm.valueChanges.subscribe(() => {
+      if (this.passwordAlert()) this.passwordAlert.set(null);
+    });
+  }
 
   securityForm = new FormGroup(
     {
@@ -85,5 +96,22 @@ export class Security {
       (this.securityForm.controls.confirmPass.invalid ||
         this.securityForm.hasError("passwordsMismatch"))
     );
+  }
+
+  /* > I18N Errors:
+	security.passwordUpdated -> success -> correct
+	security.wrongCurrentPassword -> 400 -> curr incorrect
+	security.updateFailed -> general error
+  */
+  onSubmit() {
+    if (this.securityForm.invalid) {
+      this.passwordAlert.set({
+        type: "error",
+        message: "security.updateFailed",
+      });
+      return;
+    }
+
+    // TODO: API call for later on tasks
   }
 }

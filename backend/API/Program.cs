@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography.X509Certificates;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
@@ -9,9 +11,18 @@ using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
 using Infrastructure.Services;
+using API.Hubs;
+using API.Services;
 using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var certificate = X509Certificate2.CreateFromPemFile(
+    "/run/secrets/dp_certificate",
+    "/run/secrets/dp_private_key");
+
+builder.Services.AddDataProtection()
+    .ProtectKeysWithCertificate(certificate);
 
 builder.Services.AddControllers();
 builder.Services
@@ -60,10 +71,13 @@ builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
+
+builder.Services.AddScoped<IRealtimeEventSender, SignalRRealtimeEventSender>();
 
 var app = builder.Build();
 
@@ -90,6 +104,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+app.MapHub<RealtimeHub>("/api/hubs/realtime").RequireAuthorization();
 
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);

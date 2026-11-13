@@ -12,15 +12,8 @@ import {
   DialogType,
 } from "../../../shared/models/confirmation-dialog.model";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
-
-type apiKeyDto = {
-  id: number; // unique
-  name: string;
-  prefix: string; // -> "sq_live_"
-  last4: string; // -> "7f3a"
-  createdAt: string; // -> ISO date: "2026-10-03T12:00:00Z"
-  lastUsedAt: string | null; // -> null = never used before | ISO date
-};
+import { ApiKey } from "../../../shared/models/api-key";
+import { ApiKeysService } from "../../../core/services/api-keys.service";
 
 @Component({
   imports: [Button, Icon, Separator, IconButton, DatePipe, TranslocoPipe],
@@ -30,51 +23,25 @@ type apiKeyDto = {
 })
 export class ApiKeys {
   dialogHostServ = inject(DialogHostService);
-  confirmationDialogSer = inject(ConfirmationDialogService);
-  translocoService = inject(TranslocoService);
+  confirmationDialogServ = inject(ConfirmationDialogService);
+  translocoServ = inject(TranslocoService);
+  apiKeysServ = inject(ApiKeysService);
+
+  constructor() {
+    this.apiKeysServ.loadApiKeys();
+  }
 
   openCreateApiKeyDialog() {
     this.dialogHostServ.openDialog(CreateApiKeyDialog);
   }
 
-  // TODO: fetch api keys by an api request.
-
-  // TESTING: for now i will just hard-coded a DTO:
-  // readonly apiKeysList: apiKeysDto[] = [];
-  readonly apiKeysList: apiKeyDto[] = [
-    {
-      id: 1,
-      name: "key num 1key num 1key num 1key num 1",
-      prefix: "sq_live_",
-      last4: "7f3a",
-      createdAt: "2026-04-03T12:00:00Z",
-      lastUsedAt: null,
-    },
-    {
-      id: 2,
-      name: "key num 2",
-      prefix: "sq_live_",
-      last4: "sd22",
-      createdAt: "2026-06-03T12:00:00Z",
-      lastUsedAt: "2026-02-03T12:00:00Z",
-    },
-    {
-      id: 3,
-      name: "key num 3",
-      prefix: "sq_live_",
-      last4: "dfa3",
-      createdAt: "2026-10-03T12:00:00Z",
-      lastUsedAt: "2024-09-03T12:00:00Z",
-    },
-  ];
-
-  maskedKey(apiKey: apiKeyDto): string {
-    return `${apiKey.prefix}${"•".repeat(12)}${apiKey.last4}`;
+  maskedKey(apiKey: ApiKey): string {
+    return `${apiKey.keyPrefix}${"•".repeat(12)}${apiKey.keySuffix}`;
   }
 
-  onDelete(key: apiKeyDto) {
+  onDelete(key: ApiKey) {
     const t = (path: string, params?: object) =>
-      this.translocoService.translate(path, params);
+      this.translocoServ.translate(path, params);
     const dialogRequest: DialogRequest = {
       title: t("apiKeys.deleteConfirmation.title"),
       message: t("apiKeys.deleteConfirmation.message", { name: key.name }),
@@ -84,9 +51,11 @@ export class ApiKeys {
       type: DialogType.danger,
     };
 
-    this.confirmationDialogSer.open(dialogRequest, (answer) => {
+    this.confirmationDialogServ.open(dialogRequest, (answer) => {
       if (answer) {
-        // TODO: call the backend to delete key.id
+        this.apiKeysServ
+          .deleteApiKey(key.id)
+          .subscribe(() => this.apiKeysServ.loadApiKeys());
       }
     });
   }

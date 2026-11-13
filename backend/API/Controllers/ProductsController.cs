@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using System.Text.Json;
 using API.DTOs;
+using API.Extensions;
 using API.RequestHelpers;
 using Core.Entities;
 using Core.Interfaces;
@@ -16,15 +16,11 @@ public class ProductsController(
     UserManager<AppUser> userManager,
     ICacheService cache) : BaseApiController
 {
-    private const string CacheVersionKey = "products:cache-version";
-    private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(5);
-
     [HttpGet]
     public async Task<ActionResult> GetProducts([FromQuery] ProductSpecParams productParams)
     {
-        var version = await cache.GetAsync<long?>(CacheVersionKey) ?? 0;
-        var query = JsonSerializer.Serialize(productParams);
-        var cacheKey = $"products:v{version}:list:{query}";
+        var version = await cache.GetProductCacheVersionAsync();
+        var cacheKey = ProductCacheExtensions.GetProductListCacheKey(version, productParams);
         var cached = await cache.GetAsync<Pagination<Product>>(cacheKey);
         if (cached is not null)
             return Ok(cached);
@@ -35,15 +31,15 @@ public class ProductsController(
         var result = new Pagination<Product>(
             productParams.PageIndex, productParams.PageSize, count, items);
 
-        await cache.SetAsync(cacheKey, result, CacheDuration);
+        await cache.SetAsync(cacheKey, result, ProductCacheExtensions.CacheDuration);
         return Ok(result);
     }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Product>> GetProduct(int id)
     {
-        var version = await cache.GetAsync<long?>(CacheVersionKey) ?? 0;
-        var cacheKey = $"products:v{version}:item:{id}";
+        var version = await cache.GetProductCacheVersionAsync();
+        var cacheKey = ProductCacheExtensions.GetProductItemCacheKey(version, id);
         var cached = await cache.GetAsync<Product>(cacheKey);
         if (cached is not null)
             return Ok(cached);
@@ -52,11 +48,11 @@ public class ProductsController(
         if (product == null)
             return NotFound();
 
-        await cache.SetAsync(cacheKey, product, CacheDuration);
+        await cache.SetAsync(cacheKey, product, ProductCacheExtensions.CacheDuration);
         return Ok(product);
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<Product>> CreateProduct(CreateProductDto request)
     {
@@ -80,11 +76,11 @@ public class ProductsController(
         if (!await repo.SaveAllAsync())
             return BadRequest("Problem creating product");
 
-        await InvalidateProductCacheAsync();
+        await cache.ClearProductCacheAsync();
         return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateProduct(int id, CreateProductDto request)
     {
@@ -110,11 +106,11 @@ public class ProductsController(
         if (!await repo.SaveAllAsync())
             return BadRequest("Problem updating product");
 
-        await InvalidateProductCacheAsync();
+        await cache.ClearProductCacheAsync();
         return NoContent();
     }
 
-    [Authorize(AuthenticationSchemes = "Identity.Bearer")]
+    [Authorize]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteProduct(int id)
     {
@@ -133,38 +129,35 @@ public class ProductsController(
         if (!await repo.SaveAllAsync())
             return BadRequest("Problem deleting product");
 
-        await InvalidateProductCacheAsync();
+        await cache.ClearProductCacheAsync();
         return NoContent();
     }
 
     [HttpGet("brands")]
     public async Task<ActionResult<IReadOnlyList<string>>> GetBrands()
     {
-        var version = await cache.GetAsync<long?>(CacheVersionKey) ?? 0;
-        var key = $"products:v{version}:brands";
+        var version = await cache.GetProductCacheVersionAsync();
+        var key = ProductCacheExtensions.GetProductBrandsCacheKey(version);
         var cached = await cache.GetAsync<IReadOnlyList<string>>(key);
         if (cached is not null)
             return Ok(cached);
 
         var result = await repo.ListAsync(new BrandListSpecification());
-        await cache.SetAsync(key, result, CacheDuration);
+        await cache.SetAsync(key, result, ProductCacheExtensions.CacheDuration);
         return Ok(result);
     }
 
     [HttpGet("types")]
     public async Task<ActionResult<IReadOnlyList<string>>> GetTypes()
     {
-        var version = await cache.GetAsync<long?>(CacheVersionKey) ?? 0;
-        var key = $"products:v{version}:types";
+        var version = await cache.GetProductCacheVersionAsync();
+        var key = ProductCacheExtensions.GetProductTypesCacheKey(version);
         var cached = await cache.GetAsync<IReadOnlyList<string>>(key);
         if (cached is not null)
             return Ok(cached);
 
         var result = await repo.ListAsync(new TypeListSpecification());
-        await cache.SetAsync(key, result, CacheDuration);
+        await cache.SetAsync(key, result, ProductCacheExtensions.CacheDuration);
         return Ok(result);
     }
-
-    private Task<long> InvalidateProductCacheAsync()
-        => cache.IncrementAsync(CacheVersionKey);
 }
