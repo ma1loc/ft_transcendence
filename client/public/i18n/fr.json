@@ -432,5 +432,23 @@
   },
   "toast": {
     "close": "Fermer"
+  },
+  "cart": {
+    "title": "Panier",
+    "count": "({{count}} articles)",
+    "countOne": "(1 article)",
+    "empty": "Votre panier est vide",
+    "emptyLead": "Ce que vous ajoutez depuis la boutique s'affiche ici.",
+    "loading": "Chargement de votre panier",
+    "loadError": "Nous n'avons pas pu charger votre panier",
+    "remove": "Retirer {{name}}",
+    "summary": "Récapitulatif",
+    "items": "Articles ({{count}})",
+    "delivery": "Livraison",
+    "atCheckout": "Au paiement",
+    "total": "Total",
+    "checkout": "Passer la commande",
+    "continueShopping": "Continuer mes achats",
+    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
   }
 }

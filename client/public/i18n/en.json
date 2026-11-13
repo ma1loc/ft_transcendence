@@ -432,5 +432,23 @@
   },
   "toast": {
     "close": "Close"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "count": "({{count}} items)",
+    "countOne": "(1 item)",
+    "empty": "Your cart is empty",
+    "emptyLead": "What you add from the shop shows here.",
+    "loading": "Loading your cart",
+    "loadError": "We couldn't load your cart",
+    "remove": "Remove {{name}}",
+    "summary": "Summary",
+    "items": "Items ({{count}})",
+    "delivery": "Delivery",
+    "atCheckout": "At checkout",
+    "total": "Total",
+    "checkout": "Checkout",
+    "continueShopping": "Continue shopping",
+      "stockChanged": "Some products sold out or have less stock now. We changed your cart."
   }
 }

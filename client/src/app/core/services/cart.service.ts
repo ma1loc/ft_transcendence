@@ -166,6 +166,21 @@ export class CartService {
     );
   }
 
+  // Saves this whole list of lines in one go (the cart page fixes the stock with it).
+  // A visitor: the browser. A user: one POST, which replaces the whole cart
+  setItems(items: LocalCartItem[]): Observable<LocalCartItem[]> {
+    if (!this.accountService.currentUser()) {
+      this.setLocalItems(items);
+      return of(items);
+    }
+
+    const body = { items, deliveryMethodId: this.cart()?.deliveryMethodId ?? null };
+    return this.http.post<Cart>(this.baseUrl + "cart", body).pipe(
+      tap((cart) => this.cart.set(cart)),
+      map((cart) => cart.items),
+    );
+  }
+
 
   // Saves the visitor's cart in the signal and in the browser
   private setLocalItems(items: LocalCartItem[]) {
