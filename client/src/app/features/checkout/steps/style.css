@@ -1,4 +1,9 @@
-/* card-title */
+@reference '#styles';
+
+.card-title {
+  @apply text-lg font-bold;
+}
+
 /* stripe-tag */
 /* form-grid */
 /* step-actions */

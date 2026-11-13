@@ -1,1 +1,30 @@
-<p>delivery-step works!</p>
+<div class="delivery-card">
+  <h2 class="card-title">How fast do you want it?</h2>
+
+  <!-- Radio cardis  -->
+  <div class="delivery-options" role="radiogroup" aria-label="Delivery">
+    @for (method of deliveryMethods; track method.id) {
+    <label class="delivery-option">
+      <input type="radio" name="delivery" [value]="method.id" />
+      <span class="delivery-body">
+        <span class="delivery-name">{{ method.name }}</span>
+        <span class="delivery-time"
+          >{{ method.carrier }} · {{ method.time }}</span
+        >
+      </span>
+      <span class="delivery-price">{{ method.price }}</span>
+    </label>
+    }
+  </div>
+
+  <hr appSeparator />
+  <div class="step-actions">
+    <button appButton="text" type="button">
+      <app-icon name="arrow_back"></app-icon>
+      Cart
+    </button>
+    <button appButton="filled" type="button" (click)="next.emit(3)">
+      Next: Payment
+    </button>
+  </div>
+</div>

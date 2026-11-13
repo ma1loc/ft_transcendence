@@ -8,7 +8,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 @Component({
   imports: [Separator, Icon, Button, InputField, ReactiveFormsModule],
   selector: "app-address-step",
-  styleUrl: "./address-step.css",
+  styleUrls: ["../style.css", "./address-step.css"],
   templateUrl: "./address-step.html",
 })
 export class AddressStep {

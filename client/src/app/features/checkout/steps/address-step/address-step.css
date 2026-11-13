@@ -4,10 +4,6 @@
   @apply flex flex-col gap-4;
 }
 
-.card-title {
-  @apply text-lg font-bold;
-}
-
 .stripe-mock {
   @apply flex flex-col border p-3 rounded-lg border-dotted gap-4;
 }
@@ -36,7 +32,7 @@
 }
 
 .optional {
-  @apply text-red-500;
+  @apply text-muted font-normal;
 }
 
 .step-actions {

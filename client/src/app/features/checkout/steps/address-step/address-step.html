@@ -1,5 +1,5 @@
 <div class="step-card">
-  <h1 class="card-title">Where should we send it?</h1>
+  <h2 class="card-title">Where should we send it?</h2>
 
   <span class="stripe-tag">Stripe Address Element</span>
   <form class="address-form" (ngSubmit)="onSubmit()" [formGroup]="addressForm">
@@ -20,7 +20,8 @@
         </div>
         <div class="form-field full-width">
           <label for="line2">
-            <span class="optional">*</span>Address line 2</label
+            <span class="optional">(optional)</span>
+            Address line 2</label
           >
           <input id="line2" type="text" appInput formControlName="line2" />
         </div>
@@ -40,7 +41,7 @@
           <label for="postalCode"> Postal Code </label>
           <input
             id="postalCode"
-            type="number"
+            type="text"
             appInput
             formControlName="postalCode"
           />
