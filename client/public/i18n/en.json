@@ -433,6 +433,7 @@
     "empty": "Your cart is empty",
     "emptyLead": "What you add from the shop shows here.",
     "loading": "Loading your cart",
-    "loadError": "We couldn't load your cart"
+    "loadError": "We couldn't load your cart",
+    "remove": "Remove {{name}}"
   }
 }

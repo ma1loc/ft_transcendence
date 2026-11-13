@@ -1,8 +1,9 @@
 @reference "#styles";
 
-/* Photo, name and price, then the line total */
+/* Photo, name and price, the quantity, then the line total.
+   Phone: the quantity and the bin on a second line */
 :host {
-  @apply grid grid-cols-[4rem_1fr_auto] items-center gap-x-4 gap-y-3 sm:grid-cols-[5rem_1fr_auto];
+  @apply grid grid-cols-[4rem_1fr_auto] items-center gap-x-4 gap-y-3 sm:grid-cols-[5rem_1fr_auto_auto];
 }
 
 /* bg-on-surface/5: a grey square while the photo loads */
@@ -29,4 +30,9 @@
 
 .cart-line-total {
   @apply justify-self-end text-sm font-bold tabular-nums sm:order-last;
+}
+
+/* A fieldset: [disabled] turns off the stepper and the bin together while the cart is saved */
+.cart-qty {
+  @apply col-span-2 col-start-2 flex min-w-0 items-center gap-2 disabled:opacity-60 sm:col-span-1 sm:col-start-auto;
 }

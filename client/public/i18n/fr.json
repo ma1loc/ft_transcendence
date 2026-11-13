@@ -433,6 +433,7 @@
     "empty": "Votre panier est vide",
     "emptyLead": "Ce que vous ajoutez depuis la boutique s'affiche ici.",
     "loading": "Chargement de votre panier",
-    "loadError": "Nous n'avons pas pu charger votre panier"
+    "loadError": "Nous n'avons pas pu charger votre panier",
+    "remove": "Retirer {{name}}"
   }
 }
