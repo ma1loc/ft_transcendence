@@ -146,12 +146,14 @@
     "passwordInvalid": "Password must be at least 8 characters with an uppercase, lowercase, number, and special character.",
     "invalidCredentials": "Invalid email or password",
     "loginSuccess": "Logged in successfully!",
+    "googleFailed": "Google sign-in failed. Please try again.",
     "loginFailed": "Login failed. Please try again.",
     "logoutSuccess": "Logged out successfully!",
     "logoutFailed": "Logout failed. Please try again.",
     "serverError": "Unable to connect to the server. Please try again later.",
     "registrationSuccess": "Account registered successfully! Please sign in.",
     "emailAlreadyExists": "This email address is already in use.",
+    "invalidRegistration": "Invalid registration details",
     "registrationFailed": "Registration failed. Please check your details and try again.",
     "loginLead": "Welcome back to SouqCraft.",
     "newHere": "New to SouqCraft?",
@@ -215,7 +217,10 @@
     "hidePassword": "Hide password",
     "currentPasswordRequired": "Enter your current password.",
     "newPasswordInvalid": "Use 8 or more characters with upper and lower case, a number and a symbol.",
-    "passwordsMismatch": "Passwords don't match."
+    "passwordsMismatch": "Passwords don't match.",
+    "passwordUpdated": "Your password has been updated.",
+    "wrongCurrentPassword": "Your current password is incorrect.",
+    "updateFailed": "Couldn't update your password. Please try again."
   },
   "apiKeys": {
     "title": "API keys",
@@ -239,7 +244,9 @@
       "hint": "The app that uses the key. 40 characters at most. {{count}} / 40",
       "error": "Use 2 to 40 characters: letters, numbers and _ only.",
       "cancel": "Cancel",
-      "create": "Create"
+      "create": "Create",
+      "success": "API key created",
+      "failed": "Couldn't create the API key. Please try again."
     },
     "createdDialog": {
       "title": "Copy your new key",

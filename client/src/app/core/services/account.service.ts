@@ -32,22 +32,11 @@ export class AccountService {
       .pipe(tap((answer) => this.currentUser.set(answer)));
   }
 
-  // ---------------------------------------------------
-
-  // TODO: (skipped for now) Waiting for the back-end to implement google OAuth.
-  onGoogleSignIn() {
-    this.http
-      .post(this.BasedUrl + "account/oauth2", {
-        clientId: `${environment.googleClientId}`,
-      })
-      .subscribe({ next: () => {}, error: (err) => {} });
+  onSubmitWithGoogle() {
+    window.location.href = this.BasedUrl + "account/google/login";
   }
 
-  // TODO: Save cookie
-  // ---------------------------------------------------
-
   // TODO: getAuthStatus
-
   // TODO: on C (skipped for now)
-  updateUserAddress() {}
+  //   updateUserAddress() {}
 }

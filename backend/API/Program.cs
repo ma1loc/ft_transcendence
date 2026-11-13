@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography.X509Certificates;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
@@ -12,6 +14,13 @@ using Infrastructure.Services;
 using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var certificate = X509Certificate2.CreateFromPemFile(
+    "/run/secrets/dp_certificate",
+    "/run/secrets/dp_private_key");
+
+builder.Services.AddDataProtection()
+    .ProtectKeysWithCertificate(certificate);
 
 builder.Services.AddControllers();
 builder.Services

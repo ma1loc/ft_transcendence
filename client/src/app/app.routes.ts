@@ -13,11 +13,15 @@ import { Home } from "./features/home/home";
 import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
 import { Checkout } from "./features/checkout/checkout";
+import { AuthCallback } from "./features/account/auth-callback/auth-callback";
 
 export const routes: Routes = [
   {
     path: "shop/:id",
     loadComponent: () =>
+      import("./features/shop/product-details/product-details").then(
+        (m) => m.ProductDetails,
+      ),
       import("./features/shop/product-details/product-details").then(
         (m) => m.ProductDetails,
       ),
@@ -34,6 +38,7 @@ export const routes: Routes = [
     component: RegisterComponent,
     canActivate: [guestGuard],
   },
+  { path: "account/auth-callback", component: AuthCallback },
   { path: "privacy-policy", component: Privacy },
   { path: "terms-of-service", component: Terms },
 
@@ -50,4 +55,5 @@ export const routes: Routes = [
     ],
   },
   { path: "checkout", component: Checkout, canActivate: [authGuard] },
+  { path: "**", component: Home }, // TODO: Wildcard route for a 404(Component that it's not yet exist)
 ];

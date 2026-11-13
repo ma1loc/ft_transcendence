@@ -96,5 +96,5 @@ public sealed class GoogleAuthController(
     }
 
     private string FrontendCallbackUrl() =>
-        configuration["Frontend:AuthCallbackUrl"] ?? "http://localhost:4200/auth/callback";
+        configuration["Frontend:AuthCallbackUrl"] ?? "https://localhost:8443/account/auth-callback";
 }
