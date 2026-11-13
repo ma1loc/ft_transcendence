@@ -1,0 +1,93 @@
+<div class="checkout-page">
+  <header>
+    <h1 class="title">Checkout</h1>
+  </header>
+  <ol class="stepper">
+    <li>
+      <button
+        class="step"
+        type="button"
+        [class.active]="checkoutSteps() >= 1"
+        [disabled]="checkoutSteps() <= 1"
+        (click)="checkoutSteps.set(1)"
+      >
+        <span class="step-number">1</span>
+        <span class="step-name">Address</span>
+      </button>
+    </li>
+    <li>
+      <button
+        class="step"
+        type="button"
+		[class.active]="checkoutSteps() >= 2"
+        [disabled]="checkoutSteps() <= 2"
+        (click)="checkoutSteps.set(2)"
+      >
+        <span class="step-number">2</span>
+        <span class="step-name">Delivery</span>
+      </button>
+    </li>
+    <li>
+      <button
+        class="step"
+        type="button"
+		[class.active]="checkoutSteps() >= 3"
+        [disabled]="checkoutSteps() <= 3"
+        (click)="checkoutSteps.set(3)"
+      >
+        <span class="step-number">3</span>
+        <span class="step-name">Payment</span>
+      </button>
+    </li>
+    <li>
+      <button
+        class="step"
+        type="button"
+		[class.active]="checkoutSteps() >= 4"
+        [disabled]="checkoutSteps() <= 4"
+        (click)="checkoutSteps.set(4)"
+      >
+        <span class="step-number">4</span> <span class="step-name">Review</span>
+      </button>
+    </li>
+  </ol>
+
+  <div class="checkout-layout">
+    <section class="step-card">
+      @switch(checkoutSteps()) { @case (1) {
+      <app-address-step (next)="checkoutSteps.set(2)" /> } @case (2) {
+      <app-delivery-step
+        (next)="checkoutSteps.set(3)"
+        (back)="checkoutSteps.set(1) "
+      />
+      } @case (3) {
+      <app-payment-step
+        (next)="checkoutSteps.set(4)"
+        (back)="checkoutSteps.set(2)"
+      />
+      } @case(4) { <app-review-step (back)="checkoutSteps.set(3)" /> } }
+    </section>
+
+    <section class="summary-card">
+      <h2 class="summary-title">Summary</h2>
+      <dl>
+        <div>
+          <dt>items</dt>
+          <dd>2$</dd>
+        </div>
+
+        <div>
+          <dt>Delivery</dt>
+          <dd>Free</dd>
+        </div>
+
+        <!-- TODO: later on (coupon)-->
+
+        <div>
+          <dt>summary-total</dt>
+          <dd>2$</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>

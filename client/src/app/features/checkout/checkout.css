@@ -1,0 +1,33 @@
+@reference "#styles";
+
+.checkout-page {
+  @apply flex flex-col gap-6;
+}
+
+.title {
+  @apply text-2xl font-bold;
+}
+
+.stepper {
+  @apply grid grid-cols-4 gap-3;
+}
+
+.step {
+  @apply flex flex-col w-full border-t-4 pt-2 border-muted/50 items-start gap-2 text-xs;
+
+  @variant sm {
+	@apply text-sm
+  }
+}
+
+.step-number {
+  @apply flex justify-center items-center bg-surface-container size-6 rounded-full border-2 border-primary text-primary font-medium text-xs;
+}
+
+.step-name {
+  @apply font-medium;
+}
+
+.active {
+  @apply border-primary text-primary;
+}
