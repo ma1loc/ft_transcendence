@@ -8,6 +8,10 @@
     }
   </h1>
 
+  @if (stockChanged()) {
+    <app-alert>{{ "cart.stockChanged" | transloco }}</app-alert>
+  }
+
   @if (error()) {
     <div role="alert">
       <app-empty-state

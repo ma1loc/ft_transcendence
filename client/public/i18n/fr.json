@@ -441,6 +441,7 @@
     "atCheckout": "Au paiement",
     "total": "Total",
     "checkout": "Passer la commande",
-    "continueShopping": "Continuer mes achats"
+    "continueShopping": "Continuer mes achats",
+    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
   }
 }

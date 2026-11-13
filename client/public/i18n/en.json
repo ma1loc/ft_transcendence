@@ -441,6 +441,7 @@
     "atCheckout": "At checkout",
     "total": "Total",
     "checkout": "Checkout",
-    "continueShopping": "Continue shopping"
+    "continueShopping": "Continue shopping",
+      "stockChanged": "Some products sold out or have less stock now. We changed your cart."
   }
 }

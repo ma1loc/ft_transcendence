@@ -1,11 +1,13 @@
 import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { catchError, concatMap, from, of, throwError, toArray } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { CartService } from "../../core/services/cart.service";
 import { ShopService } from "../../core/services/shop.service";
+import { ToastService, toastTypes } from "../../core/services/toast.service";
+import { Alert } from "../../shared/components/alert/alert";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Product } from "../../shared/models/product";
 import { CartItem } from "./cart-item/cart-item";
@@ -16,7 +18,7 @@ type CartLine = { product: Product; quantity: number };
 
 @Component({
   selector: "app-cart",
-  imports: [TranslocoPipe, EmptyState, CartItem, OrderSummary],
+  imports: [TranslocoPipe, EmptyState, CartItem, OrderSummary, Alert],
   templateUrl: "./cart.html",
   styleUrl: "./cart.css",
 })
@@ -24,12 +26,17 @@ export class Cart {
   private router = inject(Router);
   private accountService = inject(AccountService);
   private shopService = inject(ShopService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
   cartService = inject(CartService);
 
   // The products of the cart, from the API: name, price, photo, stock
   products = signal<Product[]>([]);
   loading = signal(false);
   error = signal(false);
+
+  // true when the page took out or lowered a product: the alert above the lines
+  stockChanged = signal(false);
 
   // A user's cart that is not loaded yet: wait, it is not empty
   cartLoading = computed(() => !!this.accountService.currentUser() && this.cartService.cart() === null);
@@ -91,6 +98,7 @@ export class Cart {
           const found = products.filter((product) => product !== null);
           this.products.update((list) => [...list, ...found]);
           this.loading.set(false);
+          this.checkStock();
         },
         error: () => {
           this.loading.set(false);
@@ -98,6 +106,35 @@ export class Cart {
         },
       });
   }
+
+  // A product that is gone (404), sold out, or with less stock than the cart:
+  // the cart gets the right numbers, in one save. Every product of the cart is loaded here
+  private checkStock() {
+    const items = this.cartService.items();
+    const fixed = items
+      .map((item) => ({
+        productId: item.productId,
+        quantity: Math.min(item.quantity, this.stockOf(item.productId)),
+      }))
+      .filter((item) => item.quantity > 0);
+
+    // Same length: nothing was taken out, so the lines are in the same order
+    const changed =
+      fixed.length !== items.length || fixed.some((item, index) => item.quantity !== items[index].quantity);
+    if (!changed) return;
+
+    this.stockChanged.set(true);
+    this.cartService.setItems(fixed).subscribe({
+      error: () =>
+        this.toastService.exposeToastEvent(this.transloco.translate("product.cartError"), toastTypes.Error),
+    });
+  }
+
+  // The stock of a loaded product. Not loaded (gone): 0
+  private stockOf(productId: number) {
+    return this.products().find((product) => product.id === productId)?.quantityInStock ?? 0;
+  }
+
 
   // "Try again": the effect runs again and loads what is missing
   retry() {

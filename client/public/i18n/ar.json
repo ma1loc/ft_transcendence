@@ -441,6 +441,7 @@
     "atCheckout": "عند الدفع",
     "total": "المجموع",
     "checkout": "إتمام الشراء",
-    "continueShopping": "متابعة التسوق"
+    "continueShopping": "متابعة التسوق",
+    "stockChanged": "نفدت بعض المنتجات أو قلّ مخزونها. عدّلنا سلتك."
   }
 }
