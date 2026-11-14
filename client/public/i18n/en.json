@@ -460,6 +460,8 @@
       "code": "Error 500",
       "title": "Something went wrong on our side",
       "lead": "It's not your fault. Try again in a moment."
-    }
+    },
+    "unauthorized": "Please log in again.",
+    "forbidden": "You can't do this with your account."
   }
 }
