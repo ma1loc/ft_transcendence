@@ -2,9 +2,10 @@ import { Component, output } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
-  imports: [Icon, Button, Separator],
+  imports: [Icon, Button, Separator, CurrencyPipe],
   selector: "app-delivery-step",
   styleUrls: ["../style.css", "./delivery-step.css"],
   templateUrl: "./delivery-step.html",

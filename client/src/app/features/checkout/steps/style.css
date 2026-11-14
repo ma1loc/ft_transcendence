@@ -4,6 +4,10 @@
   @apply text-lg font-bold;
 }
 
+.step-actions {
+  @apply flex justify-between;
+}
+
 /* stripe-tag */
 /* form-grid */
 /* step-actions */

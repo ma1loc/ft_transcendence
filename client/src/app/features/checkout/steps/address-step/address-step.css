@@ -35,10 +35,6 @@
   @apply text-muted font-normal;
 }
 
-.step-actions {
-  @apply flex justify-between;
-}
-
 .address-form {
   @apply flex flex-col gap-4;
 }
