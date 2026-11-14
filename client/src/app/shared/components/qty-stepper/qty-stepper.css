@@ -1,0 +1,23 @@
+@reference "#styles";
+
+/* − 1 + : 44px high, like the button next to it. The focus of the field
+   shows on the whole box, like .app-input */
+:host {
+  --icon-size: 1.25rem;
+  @apply inline-flex h-11 shrink-0 items-center rounded-md border border-outline;
+
+  &:has(.qty-input:focus-visible) {
+    @apply border-on-surface ring-1 ring-on-surface;
+  }
+}
+
+/* [appearance:textfield] and the spin-button rules: no browser arrows in the field */
+.qty-input {
+  @apply h-full w-10 [appearance:textfield] bg-transparent text-center font-medium tabular-nums
+  focus:outline-hidden;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    @apply appearance-none;
+  }
+}

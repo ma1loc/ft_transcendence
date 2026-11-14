@@ -1,0 +1,21 @@
+@reference "#styles";
+
+/* Nothing to show: an icon, why, and a way out. Same look as the shop's "No products" */
+:host {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-4 rounded-lg border border-dashed border-outline-variant px-4 py-16
+  text-center;
+}
+
+app-icon {
+  @apply text-muted;
+}
+
+/* wrap-anywhere: a long word breaks, even in this centered box */
+.empty-title {
+  @apply text-xl font-bold text-balance wrap-anywhere;
+}
+
+.empty-lead {
+  @apply max-w-prose text-sm text-muted wrap-anywhere;
+}

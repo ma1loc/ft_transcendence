@@ -1,0 +1,54 @@
+<div class="cart-page">
+  <h1 class="cart-title">
+    {{ "cart.title" | transloco }}
+    @if (cartService.count() > 0) {
+      <span class="cart-count">
+        {{ (cartService.count() === 1 ? "cart.countOne" : "cart.count") | transloco: { count: cartService.count() } }}
+      </span>
+    }
+  </h1>
+
+  @if (stockChanged()) {
+    <app-alert>{{ "cart.stockChanged" | transloco }}</app-alert>
+  }
+
+  @if (error()) {
+    <div role="alert">
+      <app-empty-state
+        icon="wifi_off"
+        [message]="'cart.loadError' | transloco"
+        [description]="'shop.loadErrorDesc' | transloco"
+        [actionText]="'shop.tryAgain' | transloco"
+        (action)="retry()"
+      />
+    </div>
+  } @else if (cartLoading() || loading()) {
+    <ul class="cart-items" aria-busy="true" [attr.aria-label]="'cart.loading' | transloco">
+      @for (line of skeletonLines; track line) {
+        <li class="skeleton-line">
+          <div class="skeleton skeleton-photo"></div>
+          <div class="skeleton skeleton-name"></div>
+        </li>
+      }
+    </ul>
+  } @else if (lines().length === 0) {
+    <app-empty-state
+      icon="shopping_cart"
+      [message]="'cart.empty' | transloco"
+      [description]="'cart.emptyLead' | transloco"
+      [actionText]="'product.goToShop' | transloco"
+      (action)="goToShop()"
+    />
+  } @else {
+    <div class="cart-layout">
+      <ul class="cart-items">
+        @for (line of lines(); track line.product.id) {
+          <li><app-cart-item [product]="line.product" [quantity]="line.quantity" /></li>
+        }
+      </ul>
+      <aside class="cart-aside">
+        <app-order-summary [count]="itemCount()" [subtotal]="subtotal()" />
+      </aside>
+    </div>
+  }
+</div>

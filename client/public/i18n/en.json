@@ -111,7 +111,19 @@
     "number": "Product number",
     "loading": "Loading the product",
     "photos": "Photos",
-    "photoOf": "Photo {{n}} of {{total}}"
+    "photoOf": "Photo {{n}} of {{total}}",
+    "added": "Added to your cart",
+    "cartError": "We couldn't save your cart. Try again.",
+    "updateCart": "Update cart",
+    "inCart": "You have {{count}} in your cart",
+    "cartUpdated": "Cart updated",
+    "cartFull": "Your cart is full: 50 products at most.",
+    "mergeError": "We couldn't add your earlier cart to your account. We'll try again later."
+  },
+  "qtyStepper": {
+    "quantity": "Quantity",
+    "less": "One less",
+    "more": "One more"
   },
   "paginator": {
     "itemsPerPage": "Per page",
@@ -420,5 +432,23 @@
   },
   "toast": {
     "close": "Close"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "count": "({{count}} items)",
+    "countOne": "(1 item)",
+    "empty": "Your cart is empty",
+    "emptyLead": "What you add from the shop shows here.",
+    "loading": "Loading your cart",
+    "loadError": "We couldn't load your cart",
+    "remove": "Remove {{name}}",
+    "summary": "Summary",
+    "items": "Items ({{count}})",
+    "delivery": "Delivery",
+    "atCheckout": "At checkout",
+    "total": "Total",
+    "checkout": "Checkout",
+    "continueShopping": "Continue shopping",
+      "stockChanged": "Some products sold out or have less stock now. We changed your cart."
   }
 }
