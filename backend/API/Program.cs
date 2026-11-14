@@ -64,6 +64,7 @@ if (!string.IsNullOrWhiteSpace(googleId) &&
 }
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
     ConnectionMultiplexer.Connect(redisConnection,  

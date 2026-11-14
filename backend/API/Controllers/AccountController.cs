@@ -4,14 +4,16 @@ using Core.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-
+using Core.Interfaces;
 namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
-    SignInManager<AppUser> signInManager
+    SignInManager<AppUser> signInManager,
+    INotificationService notificationService
 ) : BaseApiController
 {
+
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
