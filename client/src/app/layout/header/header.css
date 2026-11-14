@@ -9,6 +9,12 @@
   @apply block h-(--header-height) border-b border-outline-variant bg-surface;
 }
 
+/* While a request runs: a thin line on the top edge of the header
+   (the host is sticky, so top-0 is its top edge) */
+.progress-bar {
+  @apply absolute inset-x-0 top-0 h-1 animate-pulse bg-primary motion-reduce:animate-none;
+}
+
 .header-content {
   @apply mx-auto flex h-full max-w-screen-xl items-center gap-2 px-4;
 }

@@ -7,13 +7,14 @@ import { provideTransloco } from '@jsverse/transloco';
 import { environment } from '../environments/environment';
 import { InitService } from './core/services/init.service';
 import { errorInterceptor } from './core/interceptors/error-interceptor';
+import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
 	provideAppInitializer(() => inject(InitService).init()),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
-    provideHttpClient(withInterceptors([errorInterceptor])),
+    provideHttpClient(withInterceptors([errorInterceptor, loadingInterceptor])),
     provideTransloco({
       config: {
         availableLangs: ['en', 'ar', 'fr'],

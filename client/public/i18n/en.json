@@ -59,7 +59,8 @@
     "themeRow": "Theme",
     "languageRow": "Language",
     "account": "Account menu",
-    "main": "Main"
+    "main": "Main",
+    "loading": "Loading"
   },
   "shop": {
     "addToCart": "Add to cart",

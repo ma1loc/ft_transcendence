@@ -59,7 +59,8 @@
     "themeRow": "Thème",
     "languageRow": "Langue",
     "account": "Menu du compte",
-    "main": "Principal"
+    "main": "Principal",
+    "loading": "Chargement"
   },
   "shop": {
     "addToCart": "Ajouter au panier",
