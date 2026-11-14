@@ -1,0 +1,17 @@
+@reference '#styles';
+
+.form-field label {
+  @apply font-medium;
+}
+
+.save-info {
+  @apply flex gap-1 items-center;
+}
+
+.optional {
+  @apply text-muted font-normal;
+}
+
+.address-form {
+  @apply flex flex-col gap-4;
+}
