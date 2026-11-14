@@ -8,10 +8,27 @@ namespace Infrastructure.Services;
 public class NotificationService : INotificationService
 {
     private readonly StoreContext _context;
-
-    public NotificationService(StoreContext context)
+    private readonly IRealtimeEventSender eventSender;
+    public NotificationService(StoreContext context, IRealtimeEventSender eventSender)
     {
         _context = context;
+        this.eventSender = eventSender;
+    }
+
+    public async Task CreateNotificationAsync(string userId, string message)
+    {
+        var notification = new Notification
+        {
+            UserId = userId,
+            Message = message,
+            IsRead = false,
+            CreatedAt = DateTime.UtcNow
+        };
+        await eventSender.SendToUserAsync(userId, 
+                        "ReceivedNotification",
+                        notification);
+        _context.Notifications.Add(notification);
+        await _context.SaveChangesAsync();
     }
 
     public async Task<IReadOnlyList<Notification>> GetUserNotificationsAsync(string userId)
@@ -29,7 +46,7 @@ public class NotificationService : INotificationService
             .OrderByDescending(n => n.CreatedAt)
             .ToListAsync();
     }
-
+ 
     public async Task<bool> MarkAsReadAsync(int notificationId, string userId)
     {
         var notification = await _context.Notifications
@@ -58,17 +75,4 @@ public class NotificationService : INotificationService
         return true;
     }
 
-    public async Task CreateNotificationAsync(string userId, string message)
-{
-    var notification = new Notification
-    {
-        UserId = userId,
-        Message = message,
-        IsRead = false,
-        CreatedAt = DateTime.UtcNow
-    };
-
-    _context.Notifications.Add(notification);
-    await _context.SaveChangesAsync();
-}
 }
