@@ -26,10 +26,6 @@
   @apply underline underline-offset-2;
 }
 
-.summary-line dt {
-  @apply text-muted;
-}
-
 .step-number {
   --icon-size: 1rem;
   @apply flex justify-center items-center bg-surface-container
@@ -57,29 +53,42 @@
 }
 
 .step-card {
-  @apply border p-6 border-muted/50 rounded-lg;
+  @apply border p-6 border-muted/50 rounded-lg bg-surface-container;
 }
 
 .summary-card {
-  @apply flex flex-col h-fit border p-6 gap-4 border-muted/50 rounded-lg;
+  @apply flex h-fit flex-col gap-4 rounded-lg border
+   border-outline-variant bg-surface-container p-4 sm:p-6;
 }
 
 .summary-title {
-  @apply text-lg font-bold;
+  @apply text-base font-bold;
 }
 
 .summary-lines {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-2 text-sm;
+
+  div {
+    @apply flex justify-between gap-4;
+  }
+
+  dt {
+    @apply text-muted;
+  }
+
+  dd {
+    @apply tabular-nums;
+  }
 }
 
-.summary-line {
-  @apply flex justify-between;
+.summary-later {
+  @apply text-muted;
 }
 
 .summary-total {
-  @apply text-lg font-medium;
-}
+  @apply border-t border-outline-variant pt-3 text-base font-bold;
 
-.summary-total dt {
-  @apply text-on-surface;
+  dt {
+    @apply text-on-surface;
+  }
 }

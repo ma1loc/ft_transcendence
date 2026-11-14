@@ -1,9 +1,9 @@
 <div class="step-card">
   <h2 class="card-title">Where should we send it?</h2>
 
-  <span class="stripe-tag">Stripe Address Element</span>
   <form class="address-form" (ngSubmit)="onSubmit()" [formGroup]="addressForm">
     <div class="stripe-mock">
+      <span class="stripe-tag">Stripe Address Element</span>
       <div class="form-grid">
         <div class="form-field full-width">
           <label for="fullName">Full name</label>
@@ -55,10 +55,10 @@
 
     <hr appSeparator />
     <div class="step-actions">
-      <button appButton="text" type="button">
-        <app-icon name="arrow_back"></app-icon>
+      <a appButton="text" routerLink="/cart">
+        <app-icon name="arrow_back" />
         Cart
-      </button>
+      </a>
       <button appButton="filled" type="submit">Next: Delivery</button>
     </div>
   </form>

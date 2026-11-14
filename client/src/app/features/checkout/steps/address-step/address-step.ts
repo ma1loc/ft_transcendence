@@ -4,9 +4,10 @@ import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { InputField } from "../../../../shared/directives/input";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { RouterLink } from "@angular/router";
 
 @Component({
-  imports: [Separator, Icon, Button, InputField, ReactiveFormsModule],
+  imports: [Separator, Icon, Button, InputField, ReactiveFormsModule, RouterLink],
   selector: "app-address-step",
   styleUrls: ["../style.css", "./address-step.css"],
   templateUrl: "./address-step.html",

@@ -19,9 +19,9 @@
 
   <hr appSeparator />
   <div class="step-actions">
-    <button appButton="text" type="button">
+    <button appButton="text" type="button" (click)="back.emit(1)">
       <app-icon name="arrow_back"></app-icon>
-      Cart
+      Back
     </button>
     <button appButton="filled" type="button" (click)="next.emit(3)">
       Next: Payment
