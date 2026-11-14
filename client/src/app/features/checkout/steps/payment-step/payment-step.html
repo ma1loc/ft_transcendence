@@ -1,6 +1,6 @@
 <div class="step-card">
   <h2 class="card-title">How do you want to pay?</h2>
-  <form class="payment-form">
+  <div class="payment-form">
     <div class="stripe-mock">
       <span class="stripe-tag">Stripe Payment Element</span>
       <div class="form-grid">
@@ -36,7 +36,9 @@
         <app-icon name="arrow_back"></app-icon>
         Back
       </button>
-      <button appButton="filled" type="submit">Next: Review</button>
+      <button appButton="filled" type="button" (click)="next.emit(4)">
+        Next: Review
+      </button>
     </div>
-  </form>
+  </div>
 </div>
