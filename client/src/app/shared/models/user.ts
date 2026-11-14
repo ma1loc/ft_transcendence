@@ -1,4 +1,3 @@
-
 export type User = {
   firstName: string;
   lastName: string;
@@ -7,6 +6,7 @@ export type User = {
 };
 
 export type Address = {
+  fullName: string;
   line1: string;
   line2?: string;
   city: string;
