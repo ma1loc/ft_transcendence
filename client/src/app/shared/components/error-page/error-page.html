@@ -1,0 +1,19 @@
+<div class="error-block">
+  <div class="error-art"><app-icon [name]="icon()" /></div>
+
+  <div class="error-text">
+    @if (code()) {
+      <p class="error-code">{{ code() }}</p>
+    }
+    <h1 class="error-title">{{ heading() }}</h1>
+    @if (lead()) {
+      <p class="error-lead">{{ lead() }}</p>
+    }
+  </div>
+
+  <ng-content select="form, pre" />
+
+  <div class="error-actions">
+    <ng-content />
+  </div>
+</div>

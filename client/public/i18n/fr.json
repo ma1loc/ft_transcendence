@@ -450,5 +450,11 @@
     "checkout": "Passer la commande",
     "continueShopping": "Continuer mes achats",
     "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
+  },
+  "errors": {
+    "notFound": {
+      "title": "Nous ne trouvons pas cette page",
+      "lead": "Le lien est peut-être ancien, ou la page a été déplacée. Cherchez ce dont vous avez besoin, ou parcourez la boutique."
+    }
   }
 }

@@ -450,5 +450,11 @@
     "checkout": "Checkout",
     "continueShopping": "Continue shopping",
       "stockChanged": "Some products sold out or have less stock now. We changed your cart."
+  },
+  "errors": {
+    "notFound": {
+      "title": "We can't find this page",
+      "lead": "The link may be old, or the page has moved. Search for what you need, or browse the shop."
+    }
   }
 }
