@@ -5,47 +5,58 @@
   <div class="reviews">
     <div class="review-block">
       <!-- address/location -->
-      <app-icon name="location_on" />
-      <div>
-        <span class="label-review">Delivery to</span>
-        <span class="text-review"
-          >Sara Benali, 12 Rue Ibn Battouta, Casablanca 20250, Morocco</span
-        >
+      <div class="review-main">
+        <app-icon name="location_on" />
+        <div class="review-body">
+          <span class="label-review">Delivery to</span>
+          <span class="text-review"
+            >Sara Benali, 12 Rue Ibn Battouta, Casablanca 20250, Morocco</span
+          >
+        </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(1)">
         Change
       </button>
     </div>
+    <hr appSeparator />
+    <!-- delivery -->
     <div class="review-block">
-      <!-- delivery -->
-      <app-icon name="local_shipping" />
-      <div>
-        <span class="label-review">Delivery</span>
-        <span class="text-review">UPS2 · 2–5 days · $5.00</span>
+      <div class="review-main">
+        <app-icon name="local_shipping" />
+        <div class="review-body">
+          <span class="label-review">Delivery</span>
+          <span class="text-review">UPS2 · 2–5 days · $5.00</span>
+        </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(2)">
         Change
       </button>
     </div>
+    <hr appSeparator />
+    <!-- payment -->
     <div class="review-block">
-      <!-- payment -->
-      <app-icon name="credit_card" />
-      <div>
-        <span class="label-review">Payment</span>
-        <span class="text-review">Visa •••• 4242 · 12/27</span>
+      <div class="review-main">
+        <app-icon name="credit_card" />
+        <div class="review-body">
+          <span class="label-review">Payment</span>
+          <span class="text-review">Visa •••• 4242 · 12/27</span>
+        </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(3)">
         Change
       </button>
     </div>
+    <hr appSeparator />
     <div class="review-block">
       <!-- products -->
-      <app-icon name="inventory" />
-      <div>
-        <span class="label-review">2 packages</span>
-        <span class="text-review"
-          >Aicha: 1 item · Karim: 3 items. Each ships on its own.</span
-        >
+      <div class="review-main">
+        <app-icon name="inventory" />
+        <div class="review-body">
+          <span class="label-review">2 packages</span>
+          <span class="text-review"
+            >Aicha: 1 item · Karim: 3 items. Each ships on its own.</span
+          >
+        </div>
       </div>
       <a appButton="text" routerLink="/cart">Edit cart</a>
     </div>
@@ -60,11 +71,11 @@
     <!-- TODO: RM Hard-coded values -->
     <button appButton="filled" type="button">
       <app-icon name="lock" />
-      Pay: $67.00
+      Pay: $167.00
     </button>
   </div>
-  <p>
-    <span>By paying, you agree to the</span>
+  <p class="terms">
+    <span>By paying, you agree to the </span>
     <a routerLink="/terms-of-service" class="terms">Terms of Service.</a>
   </p>
 </div>

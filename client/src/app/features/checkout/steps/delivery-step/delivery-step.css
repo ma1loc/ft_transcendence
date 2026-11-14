@@ -35,5 +35,5 @@
 }
 
 .app-radio {
-	@apply bg-primary
+  @apply bg-primary;
 }
