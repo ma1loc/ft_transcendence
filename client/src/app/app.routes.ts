@@ -78,6 +78,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/errors/not-found/not-found").then((m) => m.NotFound),
   },
+  {
+    path: "server-error",
+    loadComponent: () =>
+      import("./features/errors/server-error/server-error").then((m) => m.ServerError),
+  },
   // Last: any address the routes above don't know
   { path: "**", redirectTo: "not-found", pathMatch: "full" },
 ];

@@ -456,5 +456,10 @@
       "title": "Nous ne trouvons pas cette page",
       "lead": "Le lien est peut-être ancien, ou la page a été déplacée. Cherchez ce dont vous avez besoin, ou parcourez la boutique."
     }
+  },
+  "serverError": {
+    "code": "Erreur 500",
+    "title": "Un problème est survenu de notre côté",
+    "lead": "Ce n'est pas de votre faute. Réessayez dans un instant."
   }
 }
