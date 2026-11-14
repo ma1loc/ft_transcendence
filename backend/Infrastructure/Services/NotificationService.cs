@@ -24,11 +24,12 @@ public class NotificationService : INotificationService
             IsRead = false,
             CreatedAt = DateTime.UtcNow
         };
-        await eventSender.SendToUserAsync(userId, 
-                        "ReceivedNotification",
-                        notification);
+
         _context.Notifications.Add(notification);
         await _context.SaveChangesAsync();
+        await eventSender.SendToUserAsync(userId, 
+                "ReceivedNotification",
+                notification);
     }
 
     public async Task<IReadOnlyList<Notification>> GetUserNotificationsAsync(string userId)
@@ -74,5 +75,6 @@ public class NotificationService : INotificationService
 
         return true;
     }
+
 
 }
