@@ -34,6 +34,23 @@ public class AccountController(
 
             return ValidationProblem();
         }
+
+        var roleResult = await userManager.AddToRoleAsync(user, "User");
+
+        if (!roleResult.Succeeded)
+        {
+            var rollbackResult = await userManager.DeleteAsync(user);
+
+            if (!rollbackResult.Succeeded)
+                throw new InvalidOperationException(
+                    "Failed to assign Buyer role and roll back user creation.");
+
+            foreach (var error in roleResult.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
         return Ok();
     }
 
@@ -54,13 +71,16 @@ public class AccountController(
         if (user is null)
             return Unauthorized();
 
+        var roles = await userManager.GetRolesAsync(user);
+
         return Ok(new
         {
             user.Id,
             user.FirstName,
             user.LastName,
             user.Email,
-            Address = user.Address?.ToDto()
+            Address = user.Address?.ToDto(),
+            Roles = roles
         });
     }
 

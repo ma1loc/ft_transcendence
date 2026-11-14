@@ -45,6 +45,7 @@ builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(data
 
 builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<StoreContext>();
 
 // Keep the API working until Google credentials are configured.
@@ -85,6 +86,23 @@ var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseForwardedHeaders();
 app.UseRouting();
+// Prevent registration through Identity's built-in endpoint.
+// All registration must go through AccountController.
+app.Use(async (context, next) =>
+{
+    if (HttpMethods.IsPost(context.Request.Method) &&
+        string.Equals(
+            context.Request.Path.Value,
+            "/api/register",
+            StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
+    await next(context);
+});
+
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
     .WithOrigins("http://127.0.0.1:4200", "https://127.0.0.1:4200")
@@ -117,6 +135,28 @@ try
     using var scope = app.Services.CreateScope();
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
+
+    // Create roles if they do not exist , by default the roles are Admin, Seller and Buyer
+    var roleManager = scope.ServiceProvider
+    .GetRequiredService<RoleManager<IdentityRole>>();
+
+    string[] roles = ["Admin", "User"];
+
+    foreach (var roleName in roles)
+    {
+        if (await roleManager.RoleExistsAsync(roleName))
+            continue;
+
+        var result = await roleManager.CreateAsync(
+            new IdentityRole(roleName));
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                $"Failed to create role '{roleName}': " +
+                string.Join(", ", result.Errors.Select(e => e.Description)));
+        }
+    }
 }
 catch (Exception exception)
 {

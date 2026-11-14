@@ -1,0 +1,169 @@
+using API.DTOs;
+using API.RequestHelpers;
+using Core.Entities;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Infrastructure.Data;
+
+namespace API.Controllers;
+
+[Authorize(Roles = "Admin")]
+public class AdminController(
+    UserManager<AppUser> userManager,
+    StoreContext store
+) : BaseApiController
+{
+    [HttpGet("users")]
+    public async Task<ActionResult<Pagination<AdminUserDto>>> GetUsers(
+        [FromQuery] string? search = null,
+        [FromQuery] int pageIndex = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        if (pageIndex < 1 || pageSize < 1 || pageSize > 50)
+            return BadRequest("Invalid pagination parameters.");
+
+        var query = userManager.Users.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+
+            query = query.Where(u =>
+                (u.Email != null && u.Email.Contains(term)) ||
+                (u.FirstName != null && u.FirstName.Contains(term)) ||
+                (u.LastName != null && u.LastName.Contains(term)));
+        }
+
+        var count = await query.CountAsync();
+
+        var users = await query
+            .OrderBy(u => u.Email)
+            .ThenBy(u => u.Id)
+            .Skip((pageIndex - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        var data = new List<AdminUserDto>();
+
+        foreach (var user in users)
+        {
+            var roles = await userManager.GetRolesAsync(user);
+
+            data.Add(new AdminUserDto(
+                user.Id,
+                user.FirstName,
+                user.LastName,
+                user.Email,
+                roles.Contains("Admin") ? "Admin" : "User"
+            ));
+        }
+
+        return Ok(new Pagination<AdminUserDto>(
+            pageIndex, pageSize, count, data
+        ));
+    }
+
+    [HttpPut("users/{id}/role")]
+    public async Task<ActionResult> UpdateUserRole(
+    string id,
+    UpdateUserRoleDto dto)
+    {
+        if (dto.Role is not ("Admin" or "User"))
+            return BadRequest("Role must be Admin or User.");
+
+        var user = await userManager.FindByIdAsync(id);
+
+        if (user is null)
+            return NotFound("User not found.");
+
+        if (user.Id == userManager.GetUserId(User))
+            return Conflict("You cannot change your own role.");
+
+        var isAdmin = await userManager.IsInRoleAsync(user, "Admin");
+
+        // Prevent removing the final administrator.
+        if (dto.Role == "User" && isAdmin)
+        {
+            var admins = await userManager.GetUsersInRoleAsync("Admin");
+
+            if (admins.Count <= 1)
+                return Conflict("Cannot remove the last administrator.");
+        }
+
+        // Every account retains ordinary User permissions.
+        if (!await userManager.IsInRoleAsync(user, "User"))
+        {
+            var result = await userManager.AddToRoleAsync(user, "User");
+
+            if (!result.Succeeded)
+                return BadRequest(result.Errors);
+        }
+
+        IdentityResult? roleResult = null;
+
+        if (dto.Role == "Admin" && !isAdmin)
+        {
+            roleResult = await userManager.AddToRoleAsync(user, "Admin");
+        }
+        else if (dto.Role == "User" && isAdmin)
+        {
+            roleResult = await userManager.RemoveFromRoleAsync(user, "Admin");
+        }
+
+        if (roleResult is { Succeeded: false })
+            return BadRequest(roleResult.Errors);
+
+        if (roleResult is not null)
+        {
+            var stampResult = await userManager.UpdateSecurityStampAsync(user);
+
+            if (!stampResult.Succeeded)
+                throw new InvalidOperationException(
+                    "Role changed, but security stamp update failed.");
+        }
+
+        return NoContent();
+    }
+
+    [HttpDelete("users/{id}")]
+    public async Task<IActionResult> DeleteUser(string id)
+    {
+        var currentUserId = userManager.GetUserId(User);
+
+        // An administrator cannot delete their own account.
+        if (string.Equals(id, currentUserId,
+            StringComparison.OrdinalIgnoreCase))
+            return Conflict("You cannot delete your own account.");
+
+        var user = await userManager.FindByIdAsync(id);
+
+        if (user is null)
+            return NotFound("User not found.");
+
+        // Require demotion before deleting another administrator.
+        if (await userManager.IsInRoleAsync(user, "Admin"))
+            return Conflict("Demote this administrator before deletion.");
+
+        // Do not delete users who own marketplace listings.
+        if (await store.Products
+            .AnyAsync(p => p.OwnerId == user.Id))
+        {
+            return Conflict(
+                "This user owns products. Resolve product ownership before deletion.");
+        }
+
+        var result = await userManager.DeleteAsync(user);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        return NoContent();
+    }
+}

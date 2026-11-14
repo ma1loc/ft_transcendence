@@ -51,6 +51,20 @@ public sealed class GoogleAuthController(
 
         if (signedIn.Succeeded)
         {
+            // Existing Google accounts created before roles were introduced
+            // must also receive the default User role.
+            var existingUser = await userManager.FindByLoginAsync(
+                info.LoginProvider, info.ProviderKey);
+
+            if (existingUser is null || !await EnsureUserRoleAsync(existingUser))
+            {
+                await signInManager.SignOutAsync();
+                await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+                return Failure("account_role_failed");
+            }
+
+            // Reissue the cookie with the latest role claims.
+            await signInManager.RefreshSignInAsync(existingUser);
             await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
             return Redirect(QueryHelpers.AddQueryString(FrontendCallbackUrl(), "status", "success"));
         }
@@ -83,6 +97,17 @@ public sealed class GoogleAuthController(
         if (!created.Succeeded)
             return Failure("account_creation_failed");
 
+        // Assign User before issuing an authentication cookie.
+        if (!await EnsureUserRoleAsync(user))
+        {
+            var rollback = await userManager.DeleteAsync(user);
+            if (!rollback.Succeeded)
+                throw new InvalidOperationException(
+                    "Failed to assign User role and roll back Google registration.");
+
+            return Failure("account_role_failed");
+        }
+
         var linked = await userManager.AddLoginAsync(user, info);
         if (!linked.Succeeded)
         {
@@ -93,6 +118,15 @@ public sealed class GoogleAuthController(
         await signInManager.SignInAsync(user, isPersistent: false);
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
         return Redirect(QueryHelpers.AddQueryString(FrontendCallbackUrl(), "status", "success"));
+    }
+
+    private async Task<bool> EnsureUserRoleAsync(AppUser user)
+    {
+        if (await userManager.IsInRoleAsync(user, "User"))
+            return true;
+
+        var result = await userManager.AddToRoleAsync(user, "User");
+        return result.Succeeded;
     }
 
     private string FrontendCallbackUrl() =>
