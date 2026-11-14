@@ -1,1 +1,42 @@
-<p>payment-step works!</p>
+<div class="step-card">
+  <h2 class="card-title">How do you want to pay?</h2>
+  <form class="payment-form">
+    <div class="stripe-mock">
+      <span class="stripe-tag">Stripe Payment Element</span>
+      <div class="form-grid">
+        <div class="form-field full-width">
+          <label for="cardNumber">Card number</label>
+          <div class="card-field">
+            <input id="cardNumber" appInput />
+            <app-icon class="card-icon" name="credit_card" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="expiry">Expiry</label>
+          <input id="expiry" appInput />
+        </div>
+        <div class="form-field">
+          <label for="cvc">CVC</label>
+          <input id="cvc" appInput />
+        </div>
+      </div>
+    </div>
+    <div class="security-hint">
+      <p>
+        <app-icon name="lock"></app-icon>
+        <span>
+          Stripe handles your card. Neither SouqCraft nor the sellers see it.
+        </span>
+      </p>
+    </div>
+    <hr appSeparator />
+    <div class="step-actions">
+      <button appButton="text" type="button" (click)="back.emit(2)">
+        <app-icon name="arrow_back"></app-icon>
+        Back
+      </button>
+      <button appButton="filled" type="submit">Next: Review</button>
+    </div>
+  </form>
+</div>

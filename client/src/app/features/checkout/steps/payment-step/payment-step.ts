@@ -1,9 +1,13 @@
 import { Component, output } from "@angular/core";
+import { Icon } from "../../../../shared/components/icon/icon";
+import { Button } from "../../../../shared/components/button/button";
+import { Separator } from "../../../../shared/directives/separator";
+import { InputField } from "../../../../shared/directives/input";
 
 @Component({
-  imports: [],
+  imports: [Icon, Button, Separator, InputField],
   selector: "app-payment-step",
-  styleUrl: "./payment-step.css",
+  styleUrls: ["../style.css", "./payment-step.css"],
   templateUrl: "./payment-step.html",
 })
 export class PaymentStep {
