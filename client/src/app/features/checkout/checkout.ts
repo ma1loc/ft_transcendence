@@ -23,7 +23,7 @@ import { CartService } from "../../core/services/cart.service";
   templateUrl: "./checkout.html",
 })
 export class Checkout {
-  checkoutSteps = signal<number>(1);
+  checkoutSteps = signal<number>(4);
   cartServ = inject(CartService);
 
   count = this.cartServ.count;

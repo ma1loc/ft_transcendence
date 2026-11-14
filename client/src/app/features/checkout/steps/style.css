@@ -1,5 +1,9 @@
 @reference '#styles';
 
+.step-card {
+  @apply flex flex-col gap-4;
+}
+
 .card-title {
   @apply text-lg font-bold;
 }
@@ -13,7 +17,7 @@
 }
 
 .stripe-tag {
-  @apply text-sm w-fit text-muted px-1.5 py-0.5 bg-muted/10 rounded-md;
+  @apply text-xs w-fit text-muted px-1.5 py-0.5 bg-muted/10 rounded-md;
 }
 
 .full-width {

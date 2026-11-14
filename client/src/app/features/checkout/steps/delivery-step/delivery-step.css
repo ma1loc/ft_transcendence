@@ -1,9 +1,5 @@
 @reference '#styles';
 
-.delivery-card {
-  @apply flex flex-col gap-4;
-}
-
 .delivery-options {
   @apply grid grid-cols-1 gap-4;
 

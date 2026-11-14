@@ -1,9 +1,5 @@
 @reference '#styles';
 
-.step-card {
-  @apply flex flex-col gap-4;
-}
-
 .form-field label {
   @apply font-medium;
 }

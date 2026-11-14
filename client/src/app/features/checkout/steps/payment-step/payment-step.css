@@ -1,9 +1,5 @@
 @reference '#styles';
 
-.step-card {
-  @apply flex flex-col gap-4;
-}
-
 .security-hint p {
   --icon-size: 1rem;
   @apply flex items-center text-sm text-muted;

@@ -78,7 +78,12 @@
         (next)="checkoutSteps.set(4)"
         (back)="checkoutSteps.set(2)"
       />
-      } @case(4) { <app-review-step (back)="checkoutSteps.set(3)" /> } }
+      } @case(4) {
+      <app-review-step
+        (goTo)="checkoutSteps.set($event)"
+        (back)="checkoutSteps.set(3)"
+      />
+      } }
     </section>
 
     <section class="summary-card">
