@@ -6,15 +6,17 @@ using Core.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-
+using Core.Interfaces;
 namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
-    IAvatarService avatarService
+    IAvatarService avatarService,
+    INotificationService notificationService
 ) : BaseApiController
 {
+
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
@@ -31,6 +33,22 @@ public class AccountController(
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        var roleResult = await userManager.AddToRoleAsync(user, "User");
+
+        if (!roleResult.Succeeded)
+        {
+            var rollbackResult = await userManager.DeleteAsync(user);
+
+            if (!rollbackResult.Succeeded)
+                throw new InvalidOperationException(
+                    "Failed to assign Buyer role and roll back user creation.");
+
+            foreach (var error in roleResult.Errors)
                 ModelState.AddModelError(error.Code, error.Description);
 
             return ValidationProblem();
@@ -56,6 +74,8 @@ public class AccountController(
         if (user is null)
             return Unauthorized();
 
+        var roles = await userManager.GetRolesAsync(user);
+
         return Ok(new
         {
             user.Id,
@@ -63,7 +83,8 @@ public class AccountController(
             user.LastName,
             user.Email,
             Address = user.Address?.ToDto(),
-            Avatar = user.Avatar
+            Avatar = user.Avatar,
+            Roles = roles
         });
     }
 

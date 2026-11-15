@@ -15,6 +15,8 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     public DbSet<ApiKey> Apikeys { get; set; }
     public DbSet<DeliveryMethod> DeliveryMethods { get; set; }
 
+    public DbSet<Notification> Notifications { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

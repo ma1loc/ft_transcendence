@@ -13,6 +13,7 @@ public class AppUser : IdentityUser
     public int? AvatarImageId { get; set; }
     public Image? Avatar { get; set; }
 
+    public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     public ICollection<ApiKey> ApiKeys { get; set; }
         = new List<ApiKey>();
 }
