@@ -615,6 +615,8 @@ namespace Infrastructure.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("SellerOrder");
+                });
+
             modelBuilder.Entity("Core.Entities.Notification", b =>
                 {
                     b.HasOne("Core.Entities.AppUser", "User")
@@ -722,7 +724,6 @@ namespace Infrastructure.Migrations
                 {
                     b.Navigation("OrderItems");
                 });
-#pragma warning restore 612, 618
         }
     }
 }
