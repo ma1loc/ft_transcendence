@@ -78,6 +78,7 @@ request.http
 .vscode
 # personal per-component TODO trackers
 TODO.md
+request.http
 
 
 .claude

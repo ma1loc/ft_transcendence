@@ -12,6 +12,7 @@ import { ApiKeys } from "./features/settings/api-keys/api-keys";
 import { Home } from "./features/home/home";
 import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
+import { Checkout } from "./features/checkout/checkout";
 import { Cart } from "./features/cart/cart";
 import { AuthCallback } from "./features/account/auth-callback/auth-callback";
 
@@ -52,5 +53,6 @@ export const routes: Routes = [
       { path: "api-keys", component: ApiKeys },
     ],
   },
+  { path: "checkout", component: Checkout, canActivate: [authGuard] },
   { path: "**", component: Home }, // TODO: Wildcard route for a 404(Component that it's not yet exist)
 ];

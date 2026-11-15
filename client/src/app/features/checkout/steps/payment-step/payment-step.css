@@ -1,0 +1,22 @@
+@reference '#styles';
+
+.security-hint p {
+  --icon-size: 1rem;
+  @apply flex items-center text-sm text-muted;
+}
+
+.payment-form {
+  @apply flex flex-col gap-4;
+}
+
+.card-field {
+  @apply relative flex items-center;
+}
+
+.card-field input {
+  @apply pe-10;
+}
+
+.card-field .card-icon {
+	@apply absolute end-3;
+}
