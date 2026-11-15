@@ -71,7 +71,8 @@ public class CartController(ICartService cartService, IGenericRepository<Product
                 ProductName = product.Name,
                 Price = product.Price,
                 Quantity = requested.Quantity,
-                PictureUrl = product.PictureUrl,
+                PictureUrl = product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                    .FirstOrDefault()?.Url ?? string.Empty,
                 Brand = product.Brand,
                 Type = product.Type
             });
@@ -81,15 +82,14 @@ public class CartController(ICartService cartService, IGenericRepository<Product
             await deliveryRepository.GetByIdAsync(deliveryId) is null)
             return BadRequest("Invalid delivery method");
 
-        var existing = await cartService.GetCartAsync(key);
-
+        // Cart contents and delivery choice may have changed. Never reuse a
+        // PaymentIntent/client secret for an amount that has not been revalidated.
+        // The payment flow will create or update the intent using fresh totals.
         var cart = new ShoppingCart
         {
             Id = key,
             Items = items,
-            DeliveryMethodId = dto.DeliveryMethodId,
-            PaymentIntentId = existing?.PaymentIntentId,
-            ClientSecret = existing?.ClientSecret
+            DeliveryMethodId = dto.DeliveryMethodId
         };
 
         var saved = await cartService.SetCartAsync(cart);

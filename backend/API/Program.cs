@@ -11,7 +11,14 @@ using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
 using Infrastructure.Services;
+using API.Hubs;
+using API.Services;
 using API.Authentication;
+using Core.Options;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +30,19 @@ builder.Services.AddDataProtection()
     .ProtectKeysWithCertificate(certificate);
 
 builder.Services.AddControllers();
+builder.Services.AddOptions<ImageUploadOptions>()
+    .BindConfiguration(ImageUploadOptions.SectionName)
+    .Validate(options => options.MaxImageSizeBytes > 0,
+        "ImageUpload:MaxImageSizeBytes must be positive.")
+    .Validate(options => options.MaxRequestSizeBytes >= options.MaxImageSizeBytes,
+        "ImageUpload:MaxRequestSizeBytes must be at least MaxImageSizeBytes.")
+    .ValidateOnStart();
+builder.Services.AddOptions<KestrelServerOptions>()
+    .Configure<IOptions<ImageUploadOptions>>((server, upload) =>
+        server.Limits.MaxRequestBodySize = upload.Value.MaxRequestSizeBytes);
+builder.Services.AddOptions<FormOptions>()
+    .Configure<IOptions<ImageUploadOptions>>((form, upload) =>
+        form.MultipartBodyLengthLimit = upload.Value.MaxRequestSizeBytes);
 builder.Services
     .AddAuthentication()
     .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
@@ -43,6 +63,7 @@ builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(data
 
 builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<StoreContext>();
 
 // Keep the API working until Google credentials are configured.
@@ -61,6 +82,16 @@ if (!string.IsNullOrWhiteSpace(googleId) &&
 }
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+var imageStoragePath = Path.GetFullPath(builder.Configuration["ImageStorage:Path"] ?? "uploads",
+    builder.Environment.ContentRootPath);
+Directory.CreateDirectory(imageStoragePath);
+builder.Services.AddSingleton<IImageService>(services => new ImageService(
+    imageStoragePath,
+    services.GetRequiredService<IOptions<ImageUploadOptions>>(),
+    services.GetRequiredService<ILogger<ImageService>>()));
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IAvatarService, AvatarService>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
     ConnectionMultiplexer.Connect(redisConnection,  
@@ -69,16 +100,36 @@ builder.Services.AddScoped<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
+
+builder.Services.AddScoped<IRealtimeEventSender, SignalRRealtimeEventSender>();
 
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseForwardedHeaders();
 app.UseRouting();
+// Prevent registration through Identity's built-in endpoint.
+// All registration must go through AccountController.
+app.Use(async (context, next) =>
+{
+    if (HttpMethods.IsPost(context.Request.Method) &&
+        string.Equals(
+            context.Request.Path.Value,
+            "/api/register",
+            StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
+    await next(context);
+});
+
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200")
     .WithOrigins("http://127.0.0.1:4200", "https://127.0.0.1:4200")
@@ -86,6 +137,12 @@ app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(imageStoragePath),
+    RequestPath = "/api/images",
+    OnPrepareResponse = context => context.Context.Response.Headers["X-Content-Type-Options"] = "nosniff"
+});
 
 if (app.Environment.IsDevelopment())
 {
@@ -99,6 +156,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+app.MapHub<RealtimeHub>("/api/hubs/realtime").RequireAuthorization();
 
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
@@ -110,6 +168,28 @@ try
     using var scope = app.Services.CreateScope();
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
+
+    // Create roles if they do not exist , by default the roles are Admin, Seller and Buyer
+    var roleManager = scope.ServiceProvider
+    .GetRequiredService<RoleManager<IdentityRole>>();
+
+    string[] roles = ["Admin", "User"];
+
+    foreach (var roleName in roles)
+    {
+        if (await roleManager.RoleExistsAsync(roleName))
+            continue;
+
+        var result = await roleManager.CreateAsync(
+            new IdentityRole(roleName));
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                $"Failed to create role '{roleName}': " +
+                string.Join(", ", result.Errors.Select(e => e.Description)));
+        }
+    }
 }
 catch (Exception exception)
 {

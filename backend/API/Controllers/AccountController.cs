@@ -1,17 +1,22 @@
 using API.DTOs;
 using API.Extensions;
+using API.Services;
 using Core.Entities;
+using Core.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-
+using Core.Interfaces;
 namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
-    SignInManager<AppUser> signInManager
+    SignInManager<AppUser> signInManager,
+    IAvatarService avatarService,
+    INotificationService notificationService
 ) : BaseApiController
 {
+
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
@@ -28,6 +33,22 @@ public class AccountController(
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors)
+                ModelState.AddModelError(error.Code, error.Description);
+
+            return ValidationProblem();
+        }
+
+        var roleResult = await userManager.AddToRoleAsync(user, "User");
+
+        if (!roleResult.Succeeded)
+        {
+            var rollbackResult = await userManager.DeleteAsync(user);
+
+            if (!rollbackResult.Succeeded)
+                throw new InvalidOperationException(
+                    "Failed to assign Buyer role and roll back user creation.");
+
+            foreach (var error in roleResult.Errors)
                 ModelState.AddModelError(error.Code, error.Description);
 
             return ValidationProblem();
@@ -53,14 +74,42 @@ public class AccountController(
         if (user is null)
             return Unauthorized();
 
+        var roles = await userManager.GetRolesAsync(user);
+
         return Ok(new
         {
             user.Id,
             user.FirstName,
             user.LastName,
             user.Email,
-            Address = user.Address?.ToDto()
+            Address = user.Address?.ToDto(),
+            Avatar = user.Avatar,
+            Roles = roles
         });
+    }
+
+    [Authorize]
+    [HttpPut("avatar")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<Image>> UpdateAvatar(
+        [FromForm] AvatarUploadDto request, CancellationToken cancellationToken)
+    {
+        var upload = new ImageUpload(
+            request.Image.FileName,
+            request.Image.ContentType,
+            request.Image.Length,
+            request.Image.OpenReadStream);
+
+        return Ok(await avatarService.UpdateAsync(
+            userManager.GetUserId(User), upload, cancellationToken));
+    }
+
+    [Authorize]
+    [HttpDelete("avatar")]
+    public async Task<IActionResult> RemoveAvatar(CancellationToken cancellationToken)
+    {
+        await avatarService.RemoveAsync(userManager.GetUserId(User), cancellationToken);
+        return NoContent();
     }
 
     [HttpGet("auth-status")]

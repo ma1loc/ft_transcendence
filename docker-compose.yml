@@ -140,6 +140,7 @@ services:
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       REDIS_CONNECTION: redis:6379
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
+      ImageStorage__Path: /app/uploads
 
     secrets:
       - db_sa_password
@@ -148,6 +149,7 @@ services:
 
     volumes:
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
+      - image-uploads:/app/uploads
 
     expose:
       - "8080"
@@ -259,3 +261,4 @@ volumes:
   redis-data:
   angular-assets:
   api-dataprotection:
+  image-uploads:

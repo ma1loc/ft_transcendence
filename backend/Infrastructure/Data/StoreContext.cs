@@ -9,10 +9,13 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     : IdentityDbContext<AppUser>(options)
 {
     public DbSet<Product> Products { get; set; }
+    public DbSet<Image> Images { get; set; }
 
     public DbSet<Address> Addresses { get; set; }
     public DbSet<ApiKey> Apikeys { get; set; }
     public DbSet<DeliveryMethod> DeliveryMethods { get; set; }
+
+    public DbSet<Notification> Notifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

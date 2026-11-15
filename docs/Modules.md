@@ -114,7 +114,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ RTL layout mirroring and direction switching
 - [x] ⚑ Responsive layouts and mobile breakpoints
 - [x] ⚑ Custom Tailwind theme — colour palette and typography
-- [ ] Shared components — button, input, card, empty state *(button and input done; card and empty state missing)*
+- [x] Shared components — button, input, card, empty state *(button and input done; card and empty state missing)*
 - [ ] ⚑ Console error and warning cleanup
 
 ---

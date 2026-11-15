@@ -1,0 +1,6 @@
+<app-icon [name]="icon()" />
+<h2 class="empty-title">{{ message() }}</h2>
+@if (description()) {
+  <p class="empty-lead">{{ description() }}</p>
+}
+<button appButton="filled" type="button" (click)="onAction()">{{ actionText() }}</button>

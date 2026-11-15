@@ -1,0 +1,42 @@
+@reference '#styles';
+
+.reviews {
+  @apply flex flex-col gap-2;
+}
+
+.review-block {
+  --icon-size: 1.25rem;
+  @apply flex items-center justify-between gap-4;
+}
+
+.review-body {
+  @apply flex flex-col;
+}
+
+.terms {
+  @apply text-xs text-muted;
+}
+
+.terms a {
+  @apply text-primary hover:underline;
+}
+
+.review-main {
+  @apply flex items-center gap-4;
+}
+
+.text-review {
+  @apply text-muted;
+}
+
+.review-main app-icon {
+  @apply text-muted;
+}
+
+.review-block button {
+  @apply text-primary;
+}
+
+.review-block a {
+  @apply text-primary;
+}
