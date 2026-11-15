@@ -45,6 +45,8 @@ export class AccountService {
   // TODO: getAuthStatus
 
   updateUserAddress(newAddress: Address) {
-    return this.http.post(this.BasedUrl + "account/address", newAddress);
+    return this.http.post(this.BasedUrl + "account/address", newAddress, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
   }
 }
