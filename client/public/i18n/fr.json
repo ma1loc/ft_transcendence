@@ -466,6 +466,32 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+    "delivery": {
+      "title": "En combien de temps le voulez-vous ?",
+      "label": "Livraison",
+      "free": "Gratuit",
+      "back": "Retour",
+      "next": "Suivant : Paiement",
+      "methods": {
+        "1": {
+          "name": "La plus rapide",
+          "time": "1 à 2 jours"
+        },
+        "2": {
+          "name": "Sous 5 jours",
+          "time": "2 à 5 jours"
+        },
+        "3": {
+          "name": "Plus lente, moins chère",
+          "time": "5 à 10 jours"
+        },
+        "4": {
+          "name": "Gratuite",
+          "time": "1 à 2 semaines"
+        }
+      },
+      "noMethod": "Choisissez un mode de livraison pour continuer."
+    },
     "address": {
       "title": "Où devons-nous l'envoyer ?",
       "fullName": "Nom complet",

@@ -466,6 +466,32 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+    "delivery": {
+      "title": "How fast do you want it?",
+      "label": "Delivery",
+      "free": "Free",
+      "back": "Back",
+      "next": "Next: Payment",
+      "methods": {
+        "1": {
+          "name": "Fastest",
+          "time": "1–2 days"
+        },
+        "2": {
+          "name": "Within 5 days",
+          "time": "2–5 days"
+        },
+        "3": {
+          "name": "Slower, cheaper",
+          "time": "5–10 days"
+        },
+        "4": {
+          "name": "Free",
+          "time": "1–2 weeks"
+        }
+      },
+      "noMethod": "Choose a delivery option to continue."
+    },
     "address": {
       "title": "Where should we send it?",
       "fullName": "Full name",

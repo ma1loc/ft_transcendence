@@ -73,6 +73,8 @@
       <app-delivery-step
         (next)="checkoutSteps.set(3)"
         (back)="checkoutSteps.set(1) "
+		[selectedId]="clientDeliveryMethod()?.id ?? null"
+        (deliveryMethod)="clientDeliveryMethod.set($event)"
       />
       } @case (3) {
       <app-payment-step
@@ -96,13 +98,23 @@
           <dd>{{ subtotal() | currency }}</dd>
         </div>
         <div>
-          <!-- TODO: FIX delivery -->
-          <dt>{{ "cart.delivery" | transloco }}</dt>
+          <dt>
+            {{ "cart.delivery" | transloco }} @if
+            (clientDeliveryMethod()?.carrier) { · {{
+            clientDeliveryMethod()?.carrier }} }
+          </dt>
+          @if (clientDeliveryMethod(); as method) {
+          <dd>
+            @if (method.price > 0) { {{ method.price | currency }} } @else {
+            Free }
+          </dd>
+          } @else {
           <dd class="summary-later">{{ "cart.atCheckout" | transloco }}</dd>
+          }
         </div>
         <div class="summary-total">
           <dt>{{ "cart.total" | transloco }}</dt>
-          <dd>{{ subtotal() | currency }}</dd>
+          <dd>{{ total() | currency }}</dd>
         </div>
       </dl>
     </section>
