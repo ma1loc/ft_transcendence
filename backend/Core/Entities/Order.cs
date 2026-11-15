@@ -20,12 +20,13 @@ public class Order : BaseEntity
 
     public decimal Total { get; set; }
 
-    public string ShippingAddress { get; set; } = null!;
+    public required OrderAddress ShippingAddress { get; set; }
 
-    public int? DeliveryMethodId { get; set; }
 
     public string? PaymentIntentId { get; set; }
 
     public ICollection<SellerOrder> SellerOrders { get; set; }
         = new List<SellerOrder>();
+    
+    public Guid CheckoutId { get; set; }
 }

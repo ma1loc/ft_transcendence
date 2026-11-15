@@ -70,5 +70,25 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
                 "CK_Orders_Total",
                 "[Total] >= 0");
         });
+
+        builder.HasIndex(o => new { o.BuyerId, o.CheckoutId })
+                .IsUnique();
+        
+        builder.OwnsOne(o => o.ShippingAddress, address =>
+        {
+            address.Property(a => a.FullName).HasMaxLength(200).IsRequired();
+            address.Property(a => a.Line1).HasMaxLength(200).IsRequired();
+            address.Property(a => a.Line2).HasMaxLength(200);
+            address.Property(a => a.City).HasMaxLength(100).IsRequired();
+            address.Property(a => a.State).HasMaxLength(100).IsRequired();
+            address.Property(a => a.PostalCode).HasMaxLength(30).IsRequired();
+            address.Property(a => a.Country).HasMaxLength(100).IsRequired();
+        });
+
+        builder.Property(o => o.DeliveryFee)
+    .HasColumnType("decimal(18,2)");
+    
+    builder.Property(o => o.PaymentIntentId)
+        .IsRequired(false);
     }
 }
