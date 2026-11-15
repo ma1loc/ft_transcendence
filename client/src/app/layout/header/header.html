@@ -77,4 +77,7 @@
       </button>
     </div>
   </div>
+  @if (busyService.loading()) {
+    <div class="progress-bar" role="progressbar" [attr.aria-label]="'nav.loading' | transloco"></div>
+  }
 </header>

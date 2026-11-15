@@ -1,8 +1,9 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpContext } from "@angular/common/http";
 import { User } from "../../shared/models/user";
 import { tap } from "rxjs";
+import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 
 @Injectable({
   providedIn: "root",
@@ -15,6 +16,7 @@ export class AccountService {
   login(value: any) {
     return this.http.post(this.BasedUrl + "login", value, {
       params: { useCookies: true },
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
   }
 
@@ -28,7 +30,9 @@ export class AccountService {
 
   getUserInfo() {
     return this.http
-      .get<User>(this.BasedUrl + "account/user-info")
+      .get<User>(this.BasedUrl + "account/user-info", {
+        context: new HttpContext().set(SKIP_ERROR_HANDLING, false),
+      })
       .pipe(tap((answer) => this.currentUser.set(answer)));
   }
 

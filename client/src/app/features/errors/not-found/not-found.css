@@ -1,0 +1,11 @@
+@reference "#styles";
+
+/* The field and its button on one line, 448px wide at most */
+.error-search {
+  @apply flex w-full max-w-md gap-2;
+}
+
+/* min-w-0: a flex child won't shrink under its content width without it */
+.search-input {
+  @apply min-w-0 flex-1;
+}
