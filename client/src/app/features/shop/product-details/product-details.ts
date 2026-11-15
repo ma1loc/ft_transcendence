@@ -49,7 +49,7 @@ export class ProductDetails {
   // The product's photos. The API gives one photo today (pictureUrl): a list of one
   photos = computed(() => {
     const product = this.product();
-    return product ? [product.pictureUrl] : [];
+    return product ? product.images : [];
   });
 
   // The place in photos() of the photo in the big frame
