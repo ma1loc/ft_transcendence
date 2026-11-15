@@ -32,8 +32,6 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(o => o.Total)
             .HasPrecision(18, 2);
 
-        builder.Property(o => o.ShippingAddress)
-            .IsRequired();
 
         builder.Property(o => o.PaymentIntentId)
             .HasMaxLength(255);
