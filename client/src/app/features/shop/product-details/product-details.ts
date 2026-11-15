@@ -12,6 +12,7 @@ import { Button } from "../../../shared/components/button/button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
 import { CART_FULL, CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { ErrorPage } from "../../../shared/components/error-page/error-page";
 
 // 5 or fewer: "Only 3 left"
 const LOW_STOCK = 5;
@@ -23,7 +24,7 @@ type StockLevel = "in" | "low" | "out";
 
 @Component({
   selector: "app-product-details",
-  imports: [RouterLink, CurrencyPipe, TranslocoPipe, Icon, Button, QtyStepper],
+  imports: [RouterLink, CurrencyPipe, TranslocoPipe, Icon, Button, QtyStepper, ErrorPage],
   templateUrl: "./product-details.html",
   styleUrl: "./product-details.css",
 })
