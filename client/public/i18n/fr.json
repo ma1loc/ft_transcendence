@@ -466,6 +466,7 @@
       "cart": "Panier",
       "next": "Suivant : Livraison",
       "chooseCountry": "Choisissez un pays",
+      "saveFailed": "Impossible d'enregistrer votre adresse. Vous pouvez quand même continuer.",
       "morocco": "Maroc",
       "algeria": "Algérie",
       "formInvalid": "Certains champs sont vides ou incorrects. Veuillez les vérifier.",

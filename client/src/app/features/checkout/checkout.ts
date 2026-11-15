@@ -7,6 +7,8 @@ import { Icon } from "../../shared/components/icon/icon";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { CurrencyPipe } from "@angular/common";
 import { CartService } from "../../core/services/cart.service";
+import { Address } from "../../shared/models/user";
+import { AccountService } from "../../core/services/account.service";
 
 @Component({
   imports: [
@@ -25,6 +27,7 @@ import { CartService } from "../../core/services/cart.service";
 export class Checkout {
   checkoutSteps = signal<number>(1);
   cartServ = inject(CartService);
+  accountServ = inject(AccountService);
 
   count = this.cartServ.count;
   subtotal = computed(() =>

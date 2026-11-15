@@ -68,7 +68,8 @@
   <div class="checkout-layout">
     <section class="step-card">
       @switch(checkoutSteps()) { @case (1) {
-      <app-address-step (next)="checkoutSteps.set(2)" /> } @case (2) {
+      <app-address-step (next)="checkoutSteps.set(2)" />
+      } @case (2) {
       <app-delivery-step
         (next)="checkoutSteps.set(3)"
         (back)="checkoutSteps.set(1) "

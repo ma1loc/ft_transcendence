@@ -94,13 +94,17 @@
               <app-single-option value="MA">
                 <span class="country">
                   <img alt="" class="flags" src="icons/morocco_flag.svg" />
-                  <span class="country_name">{{ "checkout.address.morocco" | transloco }}</span>
+                  <span class="country_name"
+                    >{{ "checkout.address.morocco" | transloco }}</span
+                  >
                 </span>
               </app-single-option>
               <app-single-option value="DZ">
                 <span class="country">
                   <img alt="" class="flags" src="icons/algeria_flag.svg" />
-                  <span class="country_name">{{ "checkout.address.algeria" | transloco }}</span>
+                  <span class="country_name"
+                    >{{ "checkout.address.algeria" | transloco }}</span
+                  >
                 </span>
               </app-single-option>
             </app-single-list>
@@ -129,8 +133,14 @@
         </div>
       </div>
     </div>
+
     <label for="save" class="save-info">
-      <input id="save" type="checkbox" class="app-checkbox" />
+      <input
+        id="save"
+        type="checkbox"
+        class="app-checkbox"
+        (change)="checkbox.set(!checkbox())"
+      />
       <span>{{ "checkout.address.saveDefault" | transloco }}</span>
     </label>
 

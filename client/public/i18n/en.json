@@ -466,6 +466,7 @@
       "cart": "Cart",
       "next": "Next: Delivery",
       "chooseCountry": "Choose a country",
+      "saveFailed": "We couldn't save your address. You can still continue.",
       "morocco": "Morocco",
       "algeria": "Algeria",
       "formInvalid": "Some fields are missing or wrong. Please check them.",
