@@ -450,5 +450,34 @@
     "checkout": "Checkout",
     "continueShopping": "Continue shopping",
       "stockChanged": "Some products sold out or have less stock now. We changed your cart."
+  },
+  "checkout": {
+    "address": {
+      "title": "Where should we send it?",
+      "fullName": "Full name",
+      "line1": "Address line 1",
+      "line2": "Address line 2",
+      "optional": "(optional)",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "postalCode": "Postal code",
+      "saveDefault": "Save as my default address",
+      "cart": "Cart",
+      "next": "Next: Delivery",
+      "chooseCountry": "Choose a country",
+      "morocco": "Morocco",
+      "algeria": "Algeria",
+      "formInvalid": "Some fields are missing or wrong. Please check them.",
+      "errors": {
+        "fullName": "Enter your full name (2 to 100 characters).",
+        "line1": "Enter your address (2 to 100 characters).",
+        "line2": "Check this line.",
+        "city": "Enter your city.",
+        "state": "Check your state.",
+        "country": "Enter your country.",
+        "postalCode": "Enter a valid postal code (2 to 10 characters)."
+      }
+    }
   }
 }

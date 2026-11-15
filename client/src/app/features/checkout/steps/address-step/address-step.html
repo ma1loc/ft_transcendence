@@ -1,65 +1,148 @@
 <div class="step-card">
-  <h2 class="card-title">Where should we send it?</h2>
+  <h2 class="card-title">{{ "checkout.address.title" | transloco }}</h2>
 
   <form class="address-form" (ngSubmit)="onSubmit()" [formGroup]="addressForm">
     <div class="stripe-mock">
       <span class="stripe-tag">Stripe Address Element</span>
+      @if(alert()) {
+      <app-alert type="error">
+        {{ "checkout.address.formInvalid" | transloco }}
+      </app-alert>
+      }
       <div class="form-grid">
         <div class="form-field full-width">
-          <label for="fullName">Full name</label>
+          <label for="fullName"
+            >{{ "checkout.address.fullName" | transloco }}</label
+          >
           <input
             id="fullName"
             type="text"
             appInput
             formControlName="fullName"
           />
+          @if (isInvalid("fullName")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.fullName" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field full-width">
-          <label for="line1"> Address line 1</label>
+          <label for="line1">{{ "checkout.address.line1" | transloco }}</label>
           <input id="line1" type="text" appInput formControlName="line1" />
+          @if (isInvalid("line1")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.line1" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field full-width">
           <label for="line2">
-            <span class="optional">(optional)</span>
-            Address line 2</label
+            <span class="optional"
+              >{{ "checkout.address.optional" | transloco }}</span
+            >
+            {{ "checkout.address.line2" | transloco }}</label
           >
           <input id="line2" type="text" appInput formControlName="line2" />
+          @if (isInvalid("line2")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.line2" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field full-width">
-          <label for="city"> City</label>
+          <label for="city">{{ "checkout.address.city" | transloco }}</label>
           <input id="city" type="text" appInput formControlName="city" />
+          @if (isInvalid("city")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.city" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field full-width">
-          <label for="state"> State</label>
+          <label for="state">
+            <span class="optional"
+              >{{ "checkout.address.optional" | transloco }}</span
+            >
+            {{ "checkout.address.state" | transloco }}</label
+          >
           <input id="state" type="text" appInput formControlName="state" />
+          @if (isInvalid("state")) {
+
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.state" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field">
-          <label for="country"> Country </label>
-          <input id="country" type="text" appInput formControlName="country" />
+          <span class="field-label"
+            >{{ "checkout.address.country" | transloco }}</span
+          >
+          <app-menu class="country-menu" align="start">
+            <button
+              class="country-button"
+              appButton="outlined"
+              menuTrigger
+              type="button"
+            >
+              <app-icon name="arrow_drop_down"></app-icon>
+              @switch (addressForm.controls.country.value) { @case ("MA") { {{
+              "checkout.address.morocco" | transloco }} } @case ("DZ") { {{
+              "checkout.address.algeria" | transloco }} } @default { {{
+              "checkout.address.chooseCountry" | transloco }} } }
+            </button>
+            <app-single-list formControlName="country">
+              <app-single-option value="MA">
+                <span class="country">
+                  <img alt="" class="flags" src="icons/morocco_flag.svg" />
+                  <span class="country_name">{{ "checkout.address.morocco" | transloco }}</span>
+                </span>
+              </app-single-option>
+              <app-single-option value="DZ">
+                <span class="country">
+                  <img alt="" class="flags" src="icons/algeria_flag.svg" />
+                  <span class="country_name">{{ "checkout.address.algeria" | transloco }}</span>
+                </span>
+              </app-single-option>
+            </app-single-list>
+          </app-menu>
+          @if (isInvalid("country")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.country" | transloco }}
+          </p>
+          }
         </div>
         <div class="form-field">
-          <label for="postalCode"> Postal Code </label>
+          <label for="postalCode"
+            >{{ "checkout.address.postalCode" | transloco }}</label
+          >
           <input
             id="postalCode"
             type="text"
             appInput
             formControlName="postalCode"
           />
+          @if (isInvalid("postalCode")) {
+          <p class="error-hint" role="alert">
+            {{ "checkout.address.errors.postalCode" | transloco }}
+          </p>
+          }
         </div>
       </div>
     </div>
     <label for="save" class="save-info">
       <input id="save" type="checkbox" class="app-checkbox" />
-      <span>Save as my default address</span>
+      <span>{{ "checkout.address.saveDefault" | transloco }}</span>
     </label>
 
     <hr appSeparator />
     <div class="step-actions">
       <a appButton="text" routerLink="/cart">
         <app-icon name="arrow_back" />
-        Cart
+        {{ "checkout.address.cart" | transloco }}
       </a>
-      <button appButton="filled" type="submit">Next: Delivery</button>
+      <button appButton="filled" type="submit">
+        {{ "checkout.address.next" | transloco }}
+      </button>
     </div>
   </form>
 </div>
