@@ -1,0 +1,39 @@
+@reference "#styles";
+
+/* Centered, with room above and below */
+:host {
+  @apply flex justify-center py-8 sm:py-16;
+}
+
+/* min-w-0: a flex child won't shrink under its content width without it */
+.error-block {
+  @apply flex w-full max-w-lg min-w-0 flex-col items-center gap-6 text-center;
+}
+
+/* The arch of the logo around a 48px icon */
+.error-art {
+  --icon-size: 3rem;
+  @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-primary/10 text-primary;
+}
+
+.error-text {
+  @apply flex flex-col items-center gap-2;
+}
+
+/* "Error 404": small, so the title says what happened, not the number */
+.error-code {
+  @apply text-xs font-bold tracking-widest wrap-anywhere text-primary uppercase;
+}
+
+.error-title {
+  @apply text-3xl font-extrabold tracking-tight text-balance wrap-anywhere sm:text-4xl;
+}
+
+.error-lead {
+  @apply max-w-prose text-base text-pretty wrap-anywhere text-muted;
+}
+
+/* One filled button: the best next step. The others are outlined or text */
+.error-actions {
+  @apply flex flex-wrap justify-center gap-3;
+}

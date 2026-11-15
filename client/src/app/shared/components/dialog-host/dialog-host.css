@@ -2,7 +2,7 @@
 
 .dialog-backdrop {
     @apply fixed w-screen h-screen z-30 flex items-center justify-center
-    transition-opacity duration-300 starting:opacity-0;
+    transition-opacity duration-300 starting:opacity-0 ;
 
     &.dialog-leave {
         @apply opacity-0;
@@ -10,12 +10,9 @@
 }
 
 .dialog-panel {
-    @apply w-fit h-fit absolute ;
+    @apply w-fit h-fit absolute;
 }
 
 .dark-background {
-    @apply bg-black/20;
+    @apply bg-black/20 backdrop-blur-xs;
 }
-
-
-

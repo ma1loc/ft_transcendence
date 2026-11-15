@@ -1,36 +1,27 @@
 @if (state() === "notFound") {
-  <div class="error-page">
-    <div class="error-block">
-      <div class="error-art"><app-icon name="search_off" /></div>
-      <div class="error-text">
-        <p class="error-code">{{ "product.notFound.code" | transloco }}</p>
-        <h1 class="error-title">{{ "product.notFound.title" | transloco }}</h1>
-        <p class="error-lead">{{ "product.notFound.lead" | transloco }}</p>
-      </div>
-      <div class="error-actions">
-        <a appButton="filled" routerLink="/shop">
-          <app-icon name="storefront" />
-          {{ "product.goToShop" | transloco }}
-        </a>
-      </div>
-    </div>
-  </div>
+  <app-error-page
+    icon="search_off"
+    [code]="'product.notFound.code' | transloco"
+    [heading]="'product.notFound.title' | transloco"
+    [lead]="'product.notFound.lead' | transloco"
+  >
+    <a appButton="filled" routerLink="/shop">
+      <app-icon name="storefront" />
+      {{ "product.goToShop" | transloco }}
+    </a>
+  </app-error-page>
 } @else if (state() === "error") {
-  <div class="error-page" role="alert">
-    <div class="error-block">
-      <div class="error-art"><app-icon name="wifi_off" /></div>
-      <div class="error-text">
-        <h1 class="error-title">{{ "product.loadError" | transloco }}</h1>
-        <p class="error-lead">{{ "shop.loadErrorDesc" | transloco }}</p>
-      </div>
-      <div class="error-actions">
-        <button appButton="filled" type="button" (click)="load()">
-          <app-icon name="refresh" />
-          {{ "shop.tryAgain" | transloco }}
-        </button>
-      </div>
-    </div>
-  </div>
+  <app-error-page
+    role="alert"
+    icon="wifi_off"
+    [heading]="'product.loadError' | transloco"
+    [lead]="'shop.loadErrorDesc' | transloco"
+  >
+    <button appButton="filled" type="button" (click)="load()">
+      <app-icon name="refresh" />
+      {{ "shop.tryAgain" | transloco }}
+    </button>
+  </app-error-page>
 } @else if (state() === "loading") {
   <div class="product-layout" aria-busy="true" [attr.aria-label]="'product.loading' | transloco">
     <div class="gallery">

@@ -1,0 +1,31 @@
+<app-error-page
+  icon="search_off"
+  [code]="'product.notFound.code' | transloco"
+  [heading]="'errors.notFound.title' | transloco"
+  [lead]="'errors.notFound.lead' | transloco"
+>
+  <form class="error-search" role="search" (ngSubmit)="search()">
+    <input
+      appInput
+      class="search-input"
+      type="search"
+      name="search"
+      [(ngModel)]="query"
+      [attr.aria-label]="'home.hero.searchLabel' | transloco"
+      [placeholder]="'home.hero.searchLabel' | transloco"
+    />
+    <button appButton="filled" type="submit">
+      <app-icon name="search" />
+      {{ "shop.search" | transloco }}
+    </button>
+  </form>
+
+  <a appButton routerLink="/shop">
+    <app-icon name="storefront" />
+    {{ "product.goToShop" | transloco }}
+  </a>
+  <a appButton="text" routerLink="/">
+    <app-icon name="home" />
+    {{ "nav.home" | transloco }}
+  </a>
+</app-error-page>
