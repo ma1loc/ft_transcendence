@@ -46,10 +46,10 @@ export class ProductDetails {
     return quantity <= LOW_STOCK ? "low" : "in";
   });
 
-  // The product's photos. The API gives one photo today (pictureUrl): a list of one
+  // The product's photos, in order: the first is the main photo
   photos = computed(() => {
     const product = this.product();
-    return product ? [product.pictureUrl] : [];
+    return product ? product.images : [];
   });
 
   // The place in photos() of the photo in the big frame

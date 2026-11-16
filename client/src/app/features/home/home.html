@@ -40,7 +40,7 @@
       @for (shape of archShapes; track shape) {
       <div class="arch" [class]="shape">
         @if (heroProducts()[$index]; as product) {
-        <img [src]="product.pictureUrl" alt="" />
+        <img [src]="product.images[0]?.url" alt="" />
         }
       </div>
       }
@@ -61,7 +61,7 @@
       @for (product of categoryTiles(); track product.type) {
         <li>
           <a class="category-tile" routerLink="/shop" [queryParams]="{ types: product.type }">
-            <span class="category-image"><img [src]="product.pictureUrl" alt="" /></span>
+            <span class="category-image"><img [src]="product.images[0]?.url" alt="" /></span>
             <span class="category-name" dir="auto">{{ product.type }}</span>
           </a>
         </li>
