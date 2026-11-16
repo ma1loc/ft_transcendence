@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -15,20 +15,24 @@ namespace Infrastructure.Data.Migrations
                 name: "IX_Orders_BuyerId",
                 table: "Orders");
 
-            migrationBuilder.DropColumn(
-                name: "DeliveryMethodId",
-                table: "Orders");
-
-            migrationBuilder.DropColumn(
-                name: "ShippingAddress",
-                table: "Orders");
-
             migrationBuilder.AddColumn<Guid>(
                 name: "CheckoutId",
                 table: "Orders",
                 type: "uniqueidentifier",
+                nullable: true);
+
+            // Assign unique NEWID() to any existing orders so the unique index will not violate constraints
+            migrationBuilder.Sql("UPDATE [Orders] SET [CheckoutId] = NEWID() WHERE [CheckoutId] IS NULL;");
+
+            migrationBuilder.AlterColumn<Guid>(
+                name: "CheckoutId",
+                table: "Orders",
+                type: "uniqueidentifier",
                 nullable: false,
-                defaultValue: new Guid("00000000-0000-0000-0000-000000000000"));
+                defaultValueSql: "NEWID()",
+                oldClrType: typeof(Guid),
+                oldType: "uniqueidentifier",
+                oldNullable: true);
 
             migrationBuilder.CreateTable(
                 name: "OrderAddresses",
@@ -54,6 +58,31 @@ namespace Infrastructure.Data.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            // Backfill OrderAddresses from legacy ShippingAddress string if any orders exist
+            migrationBuilder.Sql("""
+                INSERT INTO [OrderAddresses] ([OrderId], [FullName], [Line1], [Line2], [City], [State], [PostalCode], [Country])
+                SELECT 
+                    o.[Id],
+                    COALESCE(NULLIF(LTRIM(RTRIM(CONCAT(u.[FirstName], N' ', u.[LastName]))), N''), N'Recipient'),
+                    COALESCE(NULLIF(o.[ShippingAddress], N''), N'Legacy Address'),
+                    NULL,
+                    N'Unknown',
+                    N'Unknown',
+                    N'00000',
+                    N'MA'
+                FROM [Orders] AS o
+                LEFT JOIN [AspNetUsers] AS u ON u.[Id] = o.[BuyerId]
+                WHERE o.[Id] NOT IN (SELECT [OrderId] FROM [OrderAddresses]);
+                """);
+
+            migrationBuilder.DropColumn(
+                name: "DeliveryMethodId",
+                table: "Orders");
+
+            migrationBuilder.DropColumn(
+                name: "ShippingAddress",
+                table: "Orders");
+
             migrationBuilder.CreateIndex(
                 name: "IX_Orders_BuyerId_CheckoutId",
                 table: "Orders",
@@ -64,9 +93,6 @@ namespace Infrastructure.Data.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "OrderAddresses");
-
             migrationBuilder.DropIndex(
                 name: "IX_Orders_BuyerId_CheckoutId",
                 table: "Orders");
@@ -87,6 +113,16 @@ namespace Infrastructure.Data.Migrations
                 type: "nvarchar(max)",
                 nullable: false,
                 defaultValue: "");
+
+            migrationBuilder.Sql("""
+                UPDATE o
+                SET o.[ShippingAddress] = CONCAT(a.[Line1], N', ', a.[City], N', ', a.[Country])
+                FROM [Orders] AS o
+                INNER JOIN [OrderAddresses] AS a ON o.[Id] = a.[OrderId];
+                """);
+
+            migrationBuilder.DropTable(
+                name: "OrderAddresses");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Orders_BuyerId",
