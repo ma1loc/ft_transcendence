@@ -59,7 +59,8 @@
     "themeRow": "Thème",
     "languageRow": "Langue",
     "account": "Menu du compte",
-    "main": "Principal"
+    "main": "Principal",
+    "loading": "Chargement"
   },
   "shop": {
     "addToCart": "Ajouter au panier",
@@ -111,7 +112,19 @@
     "number": "Numéro du produit",
     "loading": "Chargement du produit",
     "photos": "Photos",
-    "photoOf": "Photo {{n}} sur {{total}}"
+    "photoOf": "Photo {{n}} sur {{total}}",
+    "added": "Ajouté à votre panier",
+    "cartError": "Nous n'avons pas pu enregistrer votre panier. Réessayez.",
+    "updateCart": "Mettre à jour le panier",
+    "inCart": "Vous en avez {{count}} dans votre panier",
+    "cartUpdated": "Panier mis à jour",
+    "cartFull": "Votre panier est plein : 50 produits au maximum.",
+    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard."
+  },
+  "qtyStepper": {
+    "quantity": "Quantité",
+    "less": "Un de moins",
+    "more": "Un de plus"
   },
   "paginator": {
     "itemsPerPage": "Par page",
@@ -147,6 +160,15 @@
     "invalidCredentials": "Adresse e-mail ou mot de passe incorrect",
     "loginSuccess": "Connexion réussie !",
     "googleFailed": "La connexion avec Google a échoué. Veuillez réessayer.",
+    "userLoadFailed": "Vous êtes connecté avec Google, mais nous n'avons pas pu charger votre compte. Veuillez réessayer.",
+    "googleErrors": {
+      "google_failed": "La connexion avec Google a échoué. Veuillez réessayer.",
+      "account_exists": "Un compte avec cet e-mail existe déjà. Connectez-vous avec votre mot de passe.",
+      "google_email_not_verified": "Votre e-mail Google n'est pas vérifié. Vérifiez-le auprès de Google, puis réessayez.",
+      "sign_in_not_allowed": "Ce compte n'est pas autorisé à se connecter.",
+      "account_creation_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer.",
+      "account_role_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer."
+    },
     "loginFailed": "Échec de la connexion. Veuillez réessayer.",
     "logoutSuccess": "Déconnexion réussie !",
     "logoutFailed": "Échec de la déconnexion. Veuillez réessayer.",
@@ -420,5 +442,36 @@
   },
   "toast": {
     "close": "Fermer"
+  },
+  "cart": {
+    "title": "Panier",
+    "count": "({{count}} articles)",
+    "countOne": "(1 article)",
+    "empty": "Votre panier est vide",
+    "emptyLead": "Ce que vous ajoutez depuis la boutique s'affiche ici.",
+    "loading": "Chargement de votre panier",
+    "loadError": "Nous n'avons pas pu charger votre panier",
+    "remove": "Retirer {{name}}",
+    "summary": "Récapitulatif",
+    "items": "Articles ({{count}})",
+    "delivery": "Livraison",
+    "atCheckout": "Au paiement",
+    "total": "Total",
+    "checkout": "Passer la commande",
+    "continueShopping": "Continuer mes achats",
+    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
+  },
+  "errors": {
+    "notFound": {
+      "title": "Nous ne trouvons pas cette page",
+      "lead": "Le lien est peut-être ancien, ou la page a été déplacée. Cherchez ce dont vous avez besoin, ou parcourez la boutique."
+    },
+    "serverError": {
+      "code": "Erreur 500",
+      "title": "Un problème est survenu de notre côté",
+      "lead": "Ce n'est pas de votre faute. Réessayez dans un instant."
+    },
+    "unauthorized": "Veuillez vous reconnecter.",
+    "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   }
 }

@@ -1,0 +1,39 @@
+<div class="step-card">
+  <h2 class="card-title">How fast do you want it?</h2>
+
+  <div class="delivery-options" role="radiogroup" aria-label="Delivery">
+    @for (method of deliveryMethods; track method.id) {
+    <label class="delivery-option">
+      <div class="delivery-choice">
+        <input
+          class="app-radio"
+          type="radio"
+          name="delivery"
+          [value]="method.id"
+        />
+        <div class="delivery-body">
+          <span class="delivery-name">{{ method.name }}</span>
+          <span class="delivery-time"
+            >@if (method.carrier) {{{ method.carrier }} ·} {{ method.time
+            }}</span
+          >
+        </div>
+      </div>
+      <div class="delivery-price">
+        @if (method.price > 0) {{{ method.price | currency }}} @else {Free}
+      </div>
+    </label>
+    }
+  </div>
+
+  <hr appSeparator />
+  <div class="step-actions">
+    <button appButton="text" type="button" (click)="back.emit(1)">
+      <app-icon name="arrow_back"></app-icon>
+      Back
+    </button>
+    <button appButton="filled" type="button" (click)="next.emit(3)">
+      Next: Payment
+    </button>
+  </div>
+</div>

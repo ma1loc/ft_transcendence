@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
 import { TranslocoPipe } from "@jsverse/transloco";
@@ -12,11 +12,13 @@ import { IconButton } from "../../shared/components/icon-button/icon-button";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Menu } from "../../shared/components/menu/menu";
 import { DialogHostService } from "../../core/services/dialog-host.service";
+import { CartService } from "../../core/services/cart.service";
 import { SidenavMenu } from "./sidenav-menu/sidenav-menu";
 import { FormsModule } from "@angular/forms";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { Logo } from "../../shared/logo/logo";
+import { BusyService } from "../../core/services/busy.service";
 
 @Component({
   imports: [
@@ -45,8 +47,11 @@ export class Header {
   currentUser = inject(AccountService);
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
+  private cartService = inject(CartService);
+  busyService = inject(BusyService);
 
-  cartCount = signal(0);
+  // All the items of the cart (a visitor, or a cart not loaded yet: 0)
+  cartCount = this.cartService.count;
 
   // null hides the badge (IconButton shows it only when it's not null)
   cartBadge = computed(() => {

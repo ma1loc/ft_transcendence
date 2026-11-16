@@ -1,0 +1,23 @@
+<h2 class="summary-title">{{ "cart.summary" | transloco }}</h2>
+
+<dl class="summary-lines">
+  <div>
+    <dt>{{ "cart.items" | transloco: { count: count() } }}</dt>
+    <dd>{{ subtotal() | currency }}</dd>
+  </div>
+  <div>
+    <dt>{{ "cart.delivery" | transloco }}</dt>
+    <dd class="summary-later">{{ "cart.atCheckout" | transloco }}</dd>
+  </div>
+  <div class="summary-total">
+    <dt>{{ "cart.total" | transloco }}</dt>
+    <dd>{{ subtotal() | currency }}</dd>
+  </div>
+</dl>
+
+<a appButton="filled" routerLink="/checkout">
+  <app-icon name="lock" />
+  {{ "cart.checkout" | transloco }}
+</a>
+<a appButton routerLink="/shop">{{ "cart.continueShopping" | transloco }}</a>
+

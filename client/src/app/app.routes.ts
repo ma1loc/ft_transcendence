@@ -1,53 +1,94 @@
 import { Routes } from "@angular/router";
-import { Shop } from "./features/shop/shop";
-import { LoginComponent } from "./features/account/login/login";
-import { RegisterComponent } from "./features/account/register/register";
-import { Privacy } from "./features/legal/privacy/privacy";
-import { Terms } from "./features/legal/terms/terms";
-import { Settings } from "./features/settings/settings";
-import { Profile } from "./features/settings/profile/profile";
-import { Preferences } from "./features/settings/preferences/preferences";
-import { Security } from "./features/settings/security/security";
-import { ApiKeys } from "./features/settings/api-keys/api-keys";
-import { Home } from "./features/home/home";
 import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
-import { AuthCallback } from "./features/account/auth-callback/auth-callback";
 
 export const routes: Routes = [
   {
+    path: "",
+    loadComponent: () => import("./features/home/home").then((m) => m.Home),
+  },
+  {
+    path: "shop",
+    loadComponent: () => import("./features/shop/shop").then((m) => m.Shop),
+  },
+  {
     path: "shop/:id",
     loadComponent: () =>
-      import("./features/shop/product-details/product-details").then(
-        (m) => m.ProductDetails,
-      ),
+      import("./features/shop/product-details/product-details").then((m) => m.ProductDetails),
   },
-  { path: "", component: Home },
-  { path: "shop", component: Shop },
+  {
+    path: "cart",
+    loadComponent: () => import("./features/cart/cart").then((m) => m.Cart),
+  },
+  {
+    path: "checkout",
+    loadComponent: () =>
+      import("./features/checkout/checkout").then((m) => m.Checkout),
+    canActivate: [authGuard],
+  },
   {
     path: "account/login",
-    component: LoginComponent,
+    loadComponent: () =>
+      import("./features/account/login/login").then((m) => m.LoginComponent),
     canActivate: [guestGuard],
   },
   {
     path: "account/register",
-    component: RegisterComponent,
+    loadComponent: () =>
+      import("./features/account/register/register").then((m) => m.RegisterComponent),
     canActivate: [guestGuard],
   },
-  { path: "account/auth-callback", component: AuthCallback },
-  { path: "privacy-policy", component: Privacy },
-  { path: "terms-of-service", component: Terms },
-
+  {
+    path: "account/auth-callback",
+    loadComponent: () =>
+      import("./features/account/auth-callback/auth-callback").then((m) => m.AuthCallback),
+  },
+  {
+    path: "privacy-policy",
+    loadComponent: () => import("./features/legal/privacy/privacy").then((m) => m.Privacy),
+  },
+  {
+    path: "terms-of-service",
+    loadComponent: () => import("./features/legal/terms/terms").then((m) => m.Terms),
+  },
   {
     path: "account/settings",
-    component: Settings,
+    loadComponent: () => import("./features/settings/settings").then((m) => m.Settings),
     canActivate: [authGuard],
     children: [
       { path: "", redirectTo: "profile", pathMatch: "full" },
-      { path: "profile", component: Profile },
-      { path: "preferences", component: Preferences },
-      { path: "security", component: Security },
-      { path: "api-keys", component: ApiKeys },
+      {
+        path: "profile",
+        loadComponent: () =>
+          import("./features/settings/profile/profile").then((m) => m.Profile),
+      },
+      {
+        path: "preferences",
+        loadComponent: () =>
+          import("./features/settings/preferences/preferences").then((m) => m.Preferences),
+      },
+      {
+        path: "security",
+        loadComponent: () =>
+          import("./features/settings/security/security").then((m) => m.Security),
+      },
+      {
+        path: "api-keys",
+        loadComponent: () =>
+          import("./features/settings/api-keys/api-keys").then((m) => m.ApiKeys),
+      },
     ],
   },
+  {
+    path: "not-found",
+    loadComponent: () =>
+      import("./features/errors/not-found/not-found").then((m) => m.NotFound),
+  },
+  {
+    path: "server-error",
+    loadComponent: () =>
+      import("./features/errors/server-error/server-error").then((m) => m.ServerError),
+  },
+  // Last: any address the routes above don't know
+  { path: "**", redirectTo: "not-found", pathMatch: "full" },
 ];

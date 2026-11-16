@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
 import { Product } from '../../shared/models/product';
@@ -8,6 +8,7 @@ import { ShopParams } from "../../shared/models/shop-params";
 import { toQueryParams } from "../../shared/utils/shop-query-params";
 import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
+import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
 const HOME_PAGE_SIZE = 50;
@@ -134,9 +135,12 @@ export class ShopService {
     })
   }
 
-  // One product. The API answers 404 when there is no product with this id
+  // One product. The API answers 404 when there is no product with this id.
+  // The callers show their own errors
   getProduct(id: number) {
-    return this.http.get<Product>(this.baseUrl + "products/" + id);
+    return this.http.get<Product>(this.baseUrl + "products/" + id, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
   }
 
   // One page of 50 products (the API's pageIndex starts at 1)

@@ -143,6 +143,11 @@ services:
 
     secrets:
       - db_sa_password
+      - dp_certificate
+      - dp_private_key
+
+    volumes:
+      - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
 
     expose:
       - "8080"
@@ -239,6 +244,10 @@ networks:
 secrets:
   db_sa_password:
     file: ./secrets/db_sa_password
+  dp_certificate:
+    file: ./secrets/dataprotection/certificate.pem
+  dp_private_key:
+    file: ./secrets/dataprotection/private.pem
 
 
 volumes:
@@ -249,3 +258,4 @@ volumes:
     external: true
   redis-data:
   angular-assets:
+  api-dataprotection:

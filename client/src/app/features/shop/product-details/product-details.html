@@ -1,36 +1,27 @@
 @if (state() === "notFound") {
-  <div class="error-page">
-    <div class="error-block">
-      <div class="error-art"><app-icon name="search_off" /></div>
-      <div class="error-text">
-        <p class="error-code">{{ "product.notFound.code" | transloco }}</p>
-        <h1 class="error-title">{{ "product.notFound.title" | transloco }}</h1>
-        <p class="error-lead">{{ "product.notFound.lead" | transloco }}</p>
-      </div>
-      <div class="error-actions">
-        <a appButton="filled" routerLink="/shop">
-          <app-icon name="storefront" />
-          {{ "product.goToShop" | transloco }}
-        </a>
-      </div>
-    </div>
-  </div>
+  <app-error-page
+    icon="search_off"
+    [code]="'product.notFound.code' | transloco"
+    [heading]="'product.notFound.title' | transloco"
+    [lead]="'product.notFound.lead' | transloco"
+  >
+    <a appButton="filled" routerLink="/shop">
+      <app-icon name="storefront" />
+      {{ "product.goToShop" | transloco }}
+    </a>
+  </app-error-page>
 } @else if (state() === "error") {
-  <div class="error-page" role="alert">
-    <div class="error-block">
-      <div class="error-art"><app-icon name="wifi_off" /></div>
-      <div class="error-text">
-        <h1 class="error-title">{{ "product.loadError" | transloco }}</h1>
-        <p class="error-lead">{{ "shop.loadErrorDesc" | transloco }}</p>
-      </div>
-      <div class="error-actions">
-        <button appButton="filled" type="button" (click)="load()">
-          <app-icon name="refresh" />
-          {{ "shop.tryAgain" | transloco }}
-        </button>
-      </div>
-    </div>
-  </div>
+  <app-error-page
+    role="alert"
+    icon="wifi_off"
+    [heading]="'product.loadError' | transloco"
+    [lead]="'shop.loadErrorDesc' | transloco"
+  >
+    <button appButton="filled" type="button" (click)="load()">
+      <app-icon name="refresh" />
+      {{ "shop.tryAgain" | transloco }}
+    </button>
+  </app-error-page>
 } @else if (state() === "loading") {
   <div class="product-layout" aria-busy="true" [attr.aria-label]="'product.loading' | transloco">
     <div class="gallery">
@@ -40,6 +31,7 @@
       <div class="skeleton skeleton-brand"></div>
       <div class="skeleton skeleton-title"></div>
       <div class="skeleton skeleton-price"></div>
+      <div class="skeleton skeleton-buy"></div>
     </div>
   </div>
 } @else if (product(); as product) {
@@ -86,6 +78,41 @@
           <app-icon [name]="stockIcons[stock()]" />
           {{ "product.stock." + stock() | transloco: { count: product.quantityInStock } }}
         </p>
+      </div>
+
+      <div class="buy-actions">
+        <div class="buy-row">
+          @if (product.quantityInStock > 0) {
+            <app-qty-stepper [(value)]="quantity" [max]="maxQuantity()" />
+            @if (inCart()) {
+              <button
+                appButton="filled"
+                class="buy-btn"
+                type="button"
+                [disabled]="saving() || quantity() === inCart()"
+                (click)="addToCart(product)"
+              >
+                <app-icon name="shopping_cart" />
+                {{ "product.updateCart" | transloco }}
+              </button>
+            } @else {
+              <button appButton="filled" class="buy-btn" type="button" [disabled]="saving()" (click)="addToCart(product)">
+                <app-icon name="add_shopping_cart" />
+                {{ "shop.addToCart" | transloco }}
+              </button>
+            }
+          } @else {
+            <button appButton="filled" class="buy-btn" type="button" disabled>
+              {{ "product.stock.out" | transloco }}
+            </button>
+          }
+        </div>
+        @if (inCart()) {
+          <p class="in-cart">
+            <app-icon name="shopping_cart" />
+            {{ "product.inCart" | transloco: { count: inCart() } }}
+          </p>
+        }
       </div>
     </div>
   </div>

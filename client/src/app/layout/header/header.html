@@ -40,7 +40,7 @@
       </div>
 
       <!-- 09: cart -->
-      <a appIconButton routerLink="/checkout" [badge]="cartBadge()"
+      <a appIconButton routerLink="/cart" [badge]="cartBadge()"
         [attr.aria-label]="'nav.cartItems' | transloco: { count: cartCount() }">
         <app-icon name="shopping_cart" />
       </a>
@@ -77,4 +77,7 @@
       </button>
     </div>
   </div>
+  @if (busyService.loading()) {
+    <div class="progress-bar" role="progressbar" [attr.aria-label]="'nav.loading' | transloco"></div>
+  }
 </header>
