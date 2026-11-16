@@ -466,6 +466,19 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+    "review": {
+      "title": "Vérifiez, puis payez",
+      "deliveryTo": "Livraison à",
+      "delivery": "Livraison",
+      "payment": "Paiement",
+      "change": "Modifier",
+      "editCart": "Modifier le panier",
+      "packages": "{{count}} colis",
+      "back": "Retour",
+      "pay": "Payer :",
+      "termsPrefix": "En payant, vous acceptez les",
+      "termsLink": "Conditions d'utilisation."
+    },
     "payment": {
       "title": "Comment voulez-vous payer ?",
       "cardNumber": "Numéro de carte",

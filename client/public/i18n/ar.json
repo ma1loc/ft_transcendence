@@ -453,6 +453,19 @@
     "stockChanged": "نفدت بعض المنتجات أو قلّ مخزونها. عدّلنا سلتك."
   },
   "checkout": {
+    "review": {
+      "title": "راجِع ثم ادفع",
+      "deliveryTo": "التوصيل إلى",
+      "delivery": "التوصيل",
+      "payment": "الدفع",
+      "change": "تغيير",
+      "editCart": "تعديل السلة",
+      "packages": "{{count}} طرود",
+      "back": "رجوع",
+      "pay": "ادفع:",
+      "termsPrefix": "بالدفع، فإنك توافق على",
+      "termsLink": "شروط الخدمة."
+    },
     "payment": {
       "title": "كيف تريد أن تدفع؟",
       "cardNumber": "رقم البطاقة",

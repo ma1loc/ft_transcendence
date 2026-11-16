@@ -466,6 +466,19 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+    "review": {
+      "title": "Check, then pay",
+      "deliveryTo": "Delivery to",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "change": "Change",
+      "editCart": "Edit cart",
+      "packages": "{{count}} packages",
+      "back": "Back",
+      "pay": "Pay:",
+      "termsPrefix": "By paying, you agree to the",
+      "termsLink": "Terms of Service."
+    },
     "payment": {
       "title": "How do you want to pay?",
       "cardNumber": "Card number",

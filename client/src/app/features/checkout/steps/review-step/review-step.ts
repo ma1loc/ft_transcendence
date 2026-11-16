@@ -1,11 +1,15 @@
-import { Component, output } from "@angular/core";
+import { Component, input, output } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
 import { RouterLink } from "@angular/router";
+import { TranslocoPipe } from "@jsverse/transloco";
+import { Address } from "../../../../shared/models/user";
+import { DeliveryMethod } from "../delivery-step/delivery-step";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
-  imports: [Icon, Button, Separator, RouterLink],
+  imports: [Icon, Button, Separator, RouterLink, TranslocoPipe, CurrencyPipe],
   selector: "app-review-step",
   styleUrls: ["../style.css", "./review-step.css"],
   templateUrl: "./review-step.html",
@@ -13,4 +17,10 @@ import { RouterLink } from "@angular/router";
 export class ReviewStep {
   back = output<number>();
   goTo = output<number>();
+
+  address = input<Address | null>(null);
+  delivery = input<DeliveryMethod | null>(null);
+  total = input<number>(0);
+  count = input<number>(0);
+
 }

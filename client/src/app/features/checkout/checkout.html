@@ -73,7 +73,7 @@
       <app-delivery-step
         (next)="checkoutSteps.set(3)"
         (back)="checkoutSteps.set(1) "
-		[selectedId]="clientDeliveryMethod()?.id ?? null"
+        [selectedId]="clientDeliveryMethod()?.id ?? null"
         (deliveryMethod)="clientDeliveryMethod.set($event)"
       />
       } @case (3) {
@@ -83,6 +83,10 @@
       />
       } @case(4) {
       <app-review-step
+        [address]="accountServ.currentUser()?.address ?? null"
+        [delivery]="clientDeliveryMethod()"
+        [count]="cartServ.count()"
+        [total]="total()"
         (goTo)="checkoutSteps.set($event)"
         (back)="checkoutSteps.set(3)"
       />
