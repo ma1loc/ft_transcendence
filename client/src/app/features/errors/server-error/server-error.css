@@ -1,0 +1,8 @@
+@reference "#styles";
+
+/* The API's message, and its stack trace in development.
+   pre-wrap keeps the lines; wrap-anywhere breaks a long path; long traces scroll */
+.error-details {
+  @apply max-h-64 w-full overflow-auto rounded-md bg-on-surface/5 p-3 text-start font-mono
+  text-xs whitespace-pre-wrap wrap-anywhere text-muted;
+}
