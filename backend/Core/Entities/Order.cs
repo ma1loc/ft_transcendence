@@ -22,6 +22,9 @@ public class Order : BaseEntity
 
     public required OrderAddress ShippingAddress { get; set; }
 
+    public int? DeliveryMethodId { get; set; }
+
+    public DeliveryMethod? DeliveryMethod { get; set; }
 
     public string? PaymentIntentId { get; set; }
 

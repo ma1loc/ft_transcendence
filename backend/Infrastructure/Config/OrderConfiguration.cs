@@ -48,6 +48,12 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
             .HasForeignKey(so => so.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        // Optional delivery method reference. If deleted, preserve historical order.
+        builder.HasOne(o => o.DeliveryMethod)
+            .WithMany()
+            .HasForeignKey(o => o.DeliveryMethodId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         // A Stripe PaymentIntent can belong to only one order.
         builder.HasIndex(o => o.PaymentIntentId)
             .IsUnique()

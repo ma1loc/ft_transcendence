@@ -10,5 +10,12 @@ public class DeliveryMethodConfiguration : IEntityTypeConfiguration<DeliveryMeth
     {
         builder.Property(d => d.Price)
             .HasPrecision(18, 2);
+
+        builder.ToTable(t =>
+        {
+            t.HasCheckConstraint(
+                "CK_DeliveryMethods_Price",
+                "[Price] >= 0");
+        });
     }
 }

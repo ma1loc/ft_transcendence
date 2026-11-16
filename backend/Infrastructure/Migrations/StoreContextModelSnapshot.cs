@@ -198,6 +198,7 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ShortName")
@@ -206,7 +207,10 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("DeliveryMethods");
+                    b.ToTable("DeliveryMethods", t =>
+                        {
+                            t.HasCheckConstraint("CK_DeliveryMethods_Price", "[Price] >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.Notification", b =>
@@ -265,6 +269,9 @@ namespace Infrastructure.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("DeliveryMethodId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
@@ -284,6 +291,8 @@ namespace Infrastructure.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DeliveryMethodId");
 
                     b.HasIndex("PaymentIntentId")
                         .IsUnique()
@@ -389,7 +398,12 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", t =>
+                        {
+                            t.HasCheckConstraint("CK_Products_Price", "[Price] >= 0");
+
+                            t.HasCheckConstraint("CK_Products_QuantityInStock", "[QuantityInStock] >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.SellerOrder", b =>
@@ -604,6 +618,11 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Core.Entities.DeliveryMethod", "DeliveryMethod")
+                        .WithMany()
+                        .HasForeignKey("DeliveryMethodId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.OwnsOne("Core.Entities.OrderAddress", "ShippingAddress", b1 =>
                         {
                             b1.Property<int>("OrderId")
@@ -652,6 +671,8 @@ namespace Infrastructure.Migrations
                         });
 
                     b.Navigation("Buyer");
+
+                    b.Navigation("DeliveryMethod");
 
                     b.Navigation("ShippingAddress")
                         .IsRequired();

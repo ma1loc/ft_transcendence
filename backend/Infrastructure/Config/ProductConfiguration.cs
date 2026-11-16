@@ -19,5 +19,16 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .WithMany()
             .HasForeignKey(p => p.OwnerId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.ToTable(t =>
+        {
+            t.HasCheckConstraint(
+                "CK_Products_Price",
+                "[Price] >= 0");
+
+            t.HasCheckConstraint(
+                "CK_Products_QuantityInStock",
+                "[QuantityInStock] >= 0");
+        });
     }
 }
