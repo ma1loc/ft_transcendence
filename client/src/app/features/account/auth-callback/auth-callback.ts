@@ -18,19 +18,46 @@ export class AuthCallback {
 
   constructor() {
     const query = this.activatedRoute.snapshot.queryParams;
+    const knownErrors = [
+      "google_failed",
+      "account_role_failed",
+      "sign_in_not_allowed",
+      "google_email_not_verified",
+      "account_exists",
+      "account_creation_failed",
+    ];
 
-    if (query["status"] === "success" && this.accountServ.currentUser()) {
-      this.toastServ.exposeToastEvent(
-        this.translocoServ.translate("auth.loginSuccess"),
-        toastTypes.Success,
-      );
-      this.router.navigateByUrl("/shop", { replaceUrl: true });
+    if (query["status"] === "success") {
+      if (this.accountServ.currentUser()) {
+        this.onSuccess();
+      } else {
+        this.accountServ.getUserInfo().subscribe({
+          next: () => this.onSuccess(),
+          error: () => this.onFailure("auth.userLoadFailed"),
+        });
+      }
     } else {
-      this.toastServ.exposeToastEvent(
-        this.translocoServ.translate("auth.googleFailed"),
-        toastTypes.Error,
-      );
-      this.router.navigateByUrl("/account/login", { replaceUrl: true });
+      const error = query["error"];
+      const key = knownErrors.includes(error)
+        ? "auth.googleErrors." + error
+        : "auth.googleFailed";
+      this.onFailure(key);
     }
+  }
+
+  private onSuccess() {
+    this.toastServ.exposeToastEvent(
+      this.translocoServ.translate("auth.loginSuccess"),
+      toastTypes.Success,
+    );
+    this.router.navigateByUrl("/shop", { replaceUrl: true });
+  }
+
+  private onFailure(key: string) {
+    this.toastServ.exposeToastEvent(
+      this.translocoServ.translate(key),
+      toastTypes.Error,
+    );
+    this.router.navigateByUrl("/account/login", { replaceUrl: true });
   }
 }

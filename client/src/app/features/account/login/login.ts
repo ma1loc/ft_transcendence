@@ -77,20 +77,19 @@ export class LoginComponent {
   get isEmailInvalid() {
     return (
       this.loginForm.controls.email.touched &&
-      this.loginForm.controls.email.invalid &&
-      this.loginForm.controls.email.dirty
+      this.loginForm.controls.email.invalid
     );
   }
 
   get isPasswordInvalid() {
     return (
       this.loginForm.controls.password.touched &&
-      this.loginForm.controls.password.invalid &&
-      this.loginForm.controls.password.dirty
+      this.loginForm.controls.password.invalid
     );
   }
 
   onSubmit() {
+    this.loginForm.markAllAsTouched();
     if (this.loginForm.invalid) {
       this.authError.set("auth.invalidCredentials");
       return;
