@@ -466,6 +466,13 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+    "title": "Checkout",
+    "steps": {
+      "address": "Address",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "review": "Review"
+    },
     "review": {
       "title": "Check, then pay",
       "deliveryTo": "Delivery to",

@@ -31,6 +31,7 @@ export class Checkout {
   cartServ = inject(CartService);
   accountServ = inject(AccountService);
   clientDeliveryMethod = signal<DeliveryMethod | null>(null);
+  steps = ["address", "delivery", "payment", "review"];
 
   count = this.cartServ.count;
   subtotal = computed(() =>

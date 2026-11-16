@@ -1,68 +1,34 @@
 <div class="checkout-page">
   <header>
-    <h1 class="title">Checkout</h1>
+    <h1 class="title">{{ "checkout.title" | transloco }}</h1>
   </header>
   <ol class="stepper">
-    <li>
+    @for(name of steps; track name; let i = $index) {
+    <li class="step-item">
       <button
         class="step"
         type="button"
-        [class.active]="checkoutSteps() >= 1"
-        [disabled]="checkoutSteps() <= 1"
-        [class.done]="checkoutSteps() > 1"
-        (click)="checkoutSteps.set(1)"
+        [class.current]="checkoutSteps() === i + 1"
+        [disabled]="checkoutSteps() <= i + 1"
+        [class.done]="checkoutSteps() > i + 1"
+        (click)="checkoutSteps.set(i + 1)"
       >
         <span class="step-number">
-          @if (checkoutSteps() > 1) {<app-icon name="check" />} @else {1}
+          @if (checkoutSteps() > i + 1){
+          <app-icon name="check_circle" />
+          } @else {
+          <app-icon [name]="'counter_' +  (i + 1)" />
+          }
         </span>
-        <span class="step-name">Address</span>
+        <span class="step-name"
+          >{{ "checkout.steps." + name | transloco }}</span
+        >
       </button>
+      @if (i < steps.length - 1) {
+      <span class="step-line" [class.done]="checkoutSteps() > i + 1"></span>
+      }
     </li>
-    <li>
-      <button
-        class="step"
-        type="button"
-        [class.active]="checkoutSteps() >= 2"
-        [class.done]="checkoutSteps() > 2"
-        [disabled]="checkoutSteps() <= 2"
-        (click)="checkoutSteps.set(2)"
-      >
-        <span class="step-number">
-          @if (checkoutSteps() > 2) {<app-icon name="check" />} @else {2}
-        </span>
-        <span class="step-name">Delivery</span>
-      </button>
-    </li>
-    <li>
-      <button
-        class="step"
-        type="button"
-        [class.active]="checkoutSteps() >= 3"
-        [class.done]="checkoutSteps() > 3"
-        [disabled]="checkoutSteps() <= 3"
-        (click)="checkoutSteps.set(3)"
-      >
-        <span class="step-number">
-          @if (checkoutSteps() > 3) {<app-icon name="check" />} @else {3}
-        </span>
-        <span class="step-name">Payment</span>
-      </button>
-    </li>
-    <li>
-      <button
-        class="step"
-        type="button"
-        [class.active]="checkoutSteps() >= 4"
-        [disabled]="checkoutSteps() <= 4"
-        [class.done]="checkoutSteps() > 4"
-        (click)="checkoutSteps.set(4)"
-      >
-        <span class="step-number">
-          @if (checkoutSteps() > 4) {<app-icon name="check" />} @else {4}
-        </span>
-        <span class="step-name">Review</span>
-      </button>
-    </li>
+    }
   </ol>
 
   <div class="checkout-layout">

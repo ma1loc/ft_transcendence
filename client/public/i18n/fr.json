@@ -466,6 +466,13 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+    "title": "Commande",
+    "steps": {
+      "address": "Adresse",
+      "delivery": "Livraison",
+      "payment": "Paiement",
+      "review": "Récapitulatif"
+    },
     "review": {
       "title": "Vérifiez, puis payez",
       "deliveryTo": "Livraison à",

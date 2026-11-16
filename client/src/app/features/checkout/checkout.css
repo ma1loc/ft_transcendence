@@ -1,6 +1,5 @@
 @reference "#styles";
 
-/* Steps */
 .checkout-page {
   @apply flex flex-col gap-6;
 }
@@ -10,16 +9,15 @@
 }
 
 .stepper {
-  @apply grid grid-cols-4 gap-3;
+  @apply grid grid-cols-4;
 }
 
 .step {
-  @apply flex flex-col w-full border-t-4 pt-2 border-muted/50 items-start gap-2
-  text-xs cursor-pointer disabled:cursor-default;
+  @apply flex flex-col justify-center items-center w-full gap-2;
+}
 
-  @variant sm {
-    @apply text-sm;
-  }
+.step-name {
+  @apply font-medium text-muted;
 }
 
 .step:enabled:hover .step-name {
@@ -27,24 +25,35 @@
 }
 
 .step-number {
-  --icon-size: 1rem;
-  @apply flex justify-center items-center bg-surface-container
-  size-6 rounded-full border-2 border-primary text-primary font-medium text-xs;
+  --icon-size: 1.8rem;
+  @apply relative z-10 flex items-center justify-center size-6 rounded-full text-muted bg-surface;
 }
 
-.step-name {
-  @apply font-medium;
-}
-
-.active {
-  @apply border-primary;
-}
-
-.done {
+.done .step-number,
+.done .step-name {
   @apply text-primary;
 }
 
-/* Layout card */
+.current .step-number {
+  @apply text-primary ring-4 ring-primary/25;
+}
+
+.current .step-name {
+  @apply text-on-surface font-bold;
+}
+
+.step-item {
+  @apply relative;
+}
+
+.step-line {
+  @apply absolute h-0.5 w-full top-3 left-1/2 bg-outline-variant;
+}
+
+.step-line.done {
+  @apply bg-primary;
+}
+
 .checkout-layout {
   @apply grid grid-cols-1 gap-6;
   @variant lg {
