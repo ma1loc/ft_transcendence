@@ -160,6 +160,15 @@
     "invalidCredentials": "Adresse e-mail ou mot de passe incorrect",
     "loginSuccess": "Connexion réussie !",
     "googleFailed": "La connexion avec Google a échoué. Veuillez réessayer.",
+    "userLoadFailed": "Vous êtes connecté avec Google, mais nous n'avons pas pu charger votre compte. Veuillez réessayer.",
+    "googleErrors": {
+      "google_failed": "La connexion avec Google a échoué. Veuillez réessayer.",
+      "account_exists": "Un compte avec cet e-mail existe déjà. Connectez-vous avec votre mot de passe.",
+      "google_email_not_verified": "Votre e-mail Google n'est pas vérifié. Vérifiez-le auprès de Google, puis réessayez.",
+      "sign_in_not_allowed": "Ce compte n'est pas autorisé à se connecter.",
+      "account_creation_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer.",
+      "account_role_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer."
+    },
     "loginFailed": "Échec de la connexion. Veuillez réessayer.",
     "logoutSuccess": "Déconnexion réussie !",
     "logoutFailed": "Échec de la déconnexion. Veuillez réessayer.",
