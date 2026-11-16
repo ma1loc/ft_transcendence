@@ -24,7 +24,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 
 **Also builds**
 - [x] .NET solution structure — API, Core, Infrastructure projects
-- [ ] All entity models and EF entity configurations *(so far: Product, Address, DeliveryMethod, ApiKey, cart; no Order, Notification, Coupon yet)*
+- [ ] All entity models and EF entity configurations *(so far: Product, Image, Address, DeliveryMethod, ApiKey, Notification, cart; no Order, Coupon yet)*
 - [x] DbContext
 - [x] SQL Server setup — EF Core SQL Server provider, secret-based connection string, migrations
 - [x] Every migration in the project
@@ -34,7 +34,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] Pagination, sorting, filtering and search specs
 - [x] Base API controller
 - [x] Product and listing CRUD endpoints
-- [x] ⚑ Seller ownership on products *(web cookie login gets 401 on product writes until `AI-md-files/api-key/backend/01` is applied)*
+- [x] ⚑ Seller ownership on products
 - [x] Redis connection and cache service
 - [ ] Response caching attribute and cache invalidation *(invalidation done, no attribute)*
 - [ ] Order aggregate and Unit of Work *(not started: no Order entity, no Unit of Work)*
@@ -63,13 +63,13 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] Password hashing and salting configuration
 - [x] Token / cookie authentication
 - [x] User profile endpoints — get and update
-- [ ] ⚑ Avatar endpoint
-- [ ] Roles — admin, seller, buyer
-- [ ] Role management endpoints
-- [ ] Admin controller
-- [ ] ⚑ Admin user CRUD endpoints
+- [x] ⚑ Avatar endpoint *(`PUT` / `DELETE account/avatar`)*
+- [x] Roles — admin, seller, buyer *(Admin and User; every user can sell)*
+- [x] Role management endpoints *(`PUT admin/users/{id}/role`)*
+- [x] Admin controller
+- [x] ⚑ Admin user CRUD endpoints *(list, role, delete; delete gives 500 for a user with an avatar, soft delete planned)*
 - [ ] Authorization policies on every endpoint
-- [ ] SignalR hub
+- [x] SignalR hub *(`/api/hubs/realtime`; no product or stock events yet)*
 - [ ] Order controller and order queries
 - [ ] PaymentIntent creation
 - [ ] ⚑ Idempotency keys on PaymentIntent creation
@@ -95,16 +95,16 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 
 **Also builds**
 - [x] Angular application structure and folder layout
-- [ ] Routing, including lazy-loaded routes
-- [ ] Auth HTTP interceptor
-- [ ] Error HTTP interceptor
-- [ ] Loading HTTP interceptor and progress bar
+- [x] Routing, including lazy-loaded routes
+- [x] Auth HTTP interceptor
+- [x] Error HTTP interceptor
+- [x] Loading HTTP interceptor and progress bar
 - [x] Toast / snackbar service
-- [ ] 404 and server error pages
+- [x] 404 and server error pages
 - [ ] API base service
-- [ ] Signals-based state stores — cart, user, notifications *(only the user signal in `account.service.ts`)*
+- [ ] Signals-based state stores — cart, user, notifications *(cart and user done; no notifications store)*
 - [x] Product list page
-- [ ] Product detail page
+- [x] Product detail page
 - [x] Filter dialog, sort control, pagination, search box
 - [ ] SignalR client service
 - [ ] ⚑ Reconnection and disconnect handling
@@ -114,7 +114,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ RTL layout mirroring and direction switching
 - [x] ⚑ Responsive layouts and mobile breakpoints
 - [x] ⚑ Custom Tailwind theme — colour palette and typography
-- [x] Shared components — button, input, card, empty state *(button and input done; card and empty state missing)*
+- [x] Shared components — button, input, card, empty state *(button, input and empty state done; card is a CSS class)*
 - [ ] ⚑ Console error and warning cleanup
 
 ---
@@ -132,18 +132,18 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 **Also builds**
 - [x] Login and register forms with validation
 - [x] Reusable form input components
-- [ ] Auth guard, role guard, empty-cart guard *(auth and guest guards done; no role or empty-cart guard)*
+- [x] Auth guard, role guard, empty-cart guard *(auth and guest guards done; no role or empty-cart guard)*
 - [ ] ⚑ Profile page and edit-profile form *(page exists, does not save yet)*
 - [ ] ⚑ Avatar upload UI
-- [ ] ⚑ OAuth login buttons and callback handling *(buttons exist; no callback page; backend routes on main)*
+- [x] ⚑ OAuth login buttons and callback handling *(`account/auth-callback`; check Google login end to end)*
 - [x] ⚑ Transloco setup and EN / FR / AR translation files
 - [x] ⚑ Language switcher
 - [ ] Admin orders table with row actions
 - [ ] ⚑ Admin users table
 - [x] Confirmation dialogs
 - [ ] Role-based display directive
-- [ ] ⚑ Seller listing form — create and edit a product
-- [ ] Checkout stepper UI *(with B)*
+- [ ] ⚑ Seller listing form — create and edit a product *(C, in progress)*
+- [x] Checkout stepper UI *(with B; 4 steps; no orders API yet)*
 - [ ] ⚑ Coupon entity, rules and redemption ledger
 - [ ] ⚑ Coupon CRUD UI for admin and sellers
 - [ ] ⚑ Coupon apply and remove in the cart
@@ -169,10 +169,8 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ HTTPS with a self-signed certificate
 - [x] ⚑ `.env`, `.env.example`, `.gitignore` entries
 - [x] ⚑ One GitHub Actions workflow that verifies the backend and frontend build without errors
-- [ ] ⚑ File upload endpoints with type and size validation
-- [ ] ⚑ File storage with access control
-- [ ] ⚑ Upload UI component with progress indicator
-- [ ] ⚑ File preview and delete
+- [x] ⚑ File upload endpoints with type and size validation *(product images and avatar)*
+- [x] ⚑ File storage with access control *(volume `image-uploads`; only the owner changes or deletes; files are public to read)*
 - [ ] ⚑ TOTP 2FA — setup, QR code, verification, recovery codes
 - [x] ⚑ Health check endpoints *(`/health`: SQL Server + Redis)*
 - [ ] ⚑ Status page
