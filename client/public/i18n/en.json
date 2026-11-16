@@ -59,7 +59,8 @@
     "themeRow": "Theme",
     "languageRow": "Language",
     "account": "Account menu",
-    "main": "Main"
+    "main": "Main",
+    "loading": "Loading"
   },
   "shop": {
     "addToCart": "Add to cart",
@@ -159,6 +160,15 @@
     "invalidCredentials": "Invalid email or password",
     "loginSuccess": "Logged in successfully!",
     "googleFailed": "Google sign-in failed. Please try again.",
+    "userLoadFailed": "You signed in with Google, but we couldn't load your account. Please try again.",
+    "googleErrors": {
+      "google_failed": "Google sign-in failed. Please try again.",
+      "account_exists": "An account with this email already exists. Log in with your password.",
+      "google_email_not_verified": "Your Google email is not verified. Verify it with Google, then try again.",
+      "sign_in_not_allowed": "This account is not allowed to sign in.",
+      "account_creation_failed": "We couldn't create your account. Please try again.",
+      "account_role_failed": "We couldn't create your account. Please try again."
+    },
     "loginFailed": "Login failed. Please try again.",
     "logoutSuccess": "Logged out successfully!",
     "logoutFailed": "Logout failed. Please try again.",
@@ -450,5 +460,18 @@
     "checkout": "Checkout",
     "continueShopping": "Continue shopping",
       "stockChanged": "Some products sold out or have less stock now. We changed your cart."
+  },
+  "errors": {
+    "notFound": {
+      "title": "We can't find this page",
+      "lead": "The link may be old, or the page has moved. Search for what you need, or browse the shop."
+    },
+    "serverError": {
+      "code": "Error 500",
+      "title": "Something went wrong on our side",
+      "lead": "It's not your fault. Try again in a moment."
+    },
+    "unauthorized": "Please log in again.",
+    "forbidden": "You can't do this with your account."
   }
 }

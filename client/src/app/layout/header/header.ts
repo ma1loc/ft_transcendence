@@ -18,6 +18,7 @@ import { FormsModule } from "@angular/forms";
 import { SingleOption } from "../../shared/components/lists/single-list/single-option";
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { Logo } from "../../shared/logo/logo";
+import { BusyService } from "../../core/services/busy.service";
 
 @Component({
   imports: [
@@ -47,6 +48,7 @@ export class Header {
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
   private cartService = inject(CartService);
+  busyService = inject(BusyService);
 
   // All the items of the cart (a visitor, or a cart not loaded yet: 0)
   cartCount = this.cartService.count;

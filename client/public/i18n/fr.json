@@ -59,7 +59,8 @@
     "themeRow": "Thème",
     "languageRow": "Langue",
     "account": "Menu du compte",
-    "main": "Principal"
+    "main": "Principal",
+    "loading": "Chargement"
   },
   "shop": {
     "addToCart": "Ajouter au panier",
@@ -159,6 +160,15 @@
     "invalidCredentials": "Adresse e-mail ou mot de passe incorrect",
     "loginSuccess": "Connexion réussie !",
     "googleFailed": "La connexion avec Google a échoué. Veuillez réessayer.",
+    "userLoadFailed": "Vous êtes connecté avec Google, mais nous n'avons pas pu charger votre compte. Veuillez réessayer.",
+    "googleErrors": {
+      "google_failed": "La connexion avec Google a échoué. Veuillez réessayer.",
+      "account_exists": "Un compte avec cet e-mail existe déjà. Connectez-vous avec votre mot de passe.",
+      "google_email_not_verified": "Votre e-mail Google n'est pas vérifié. Vérifiez-le auprès de Google, puis réessayez.",
+      "sign_in_not_allowed": "Ce compte n'est pas autorisé à se connecter.",
+      "account_creation_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer.",
+      "account_role_failed": "Nous n'avons pas pu créer votre compte. Veuillez réessayer."
+    },
     "loginFailed": "Échec de la connexion. Veuillez réessayer.",
     "logoutSuccess": "Déconnexion réussie !",
     "logoutFailed": "Échec de la déconnexion. Veuillez réessayer.",
@@ -450,5 +460,18 @@
     "checkout": "Passer la commande",
     "continueShopping": "Continuer mes achats",
     "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
+  },
+  "errors": {
+    "notFound": {
+      "title": "Nous ne trouvons pas cette page",
+      "lead": "Le lien est peut-être ancien, ou la page a été déplacée. Cherchez ce dont vous avez besoin, ou parcourez la boutique."
+    },
+    "serverError": {
+      "code": "Erreur 500",
+      "title": "Un problème est survenu de notre côté",
+      "lead": "Ce n'est pas de votre faute. Réessayez dans un instant."
+    },
+    "unauthorized": "Veuillez vous reconnecter.",
+    "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   }
 }

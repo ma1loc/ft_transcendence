@@ -86,30 +86,26 @@ export class RegisterComponent {
   get isFirstNameInvalid() {
     return (
       this.registerForm.controls.firstName.touched &&
-      this.registerForm.controls.firstName.invalid &&
-      this.registerForm.controls.firstName.dirty
+      this.registerForm.controls.firstName.invalid
     );
   }
 
   get isLastNameInvalid() {
     return (
       this.registerForm.controls.lastName.touched &&
-      this.registerForm.controls.lastName.invalid &&
-      this.registerForm.controls.lastName.dirty
+      this.registerForm.controls.lastName.invalid
     );
   }
   get isEmailInvalid() {
     return (
       this.registerForm.controls.email.touched &&
-      this.registerForm.controls.email.invalid &&
-      this.registerForm.controls.email.dirty
+      this.registerForm.controls.email.invalid
     );
   }
   get isPasswordInvalid() {
     return (
       this.registerForm.controls.password.touched &&
-      this.registerForm.controls.password.invalid &&
-      this.registerForm.controls.password.dirty
+      this.registerForm.controls.password.invalid
     );
   }
 
@@ -140,6 +136,7 @@ export class RegisterComponent {
   }
 
   onSubmit() {
+    this.registerForm.markAllAsTouched();
     if (this.registerForm.invalid) {
       this.authError.set("auth.invalidRegistration");
       return;

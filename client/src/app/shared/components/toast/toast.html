@@ -1,36 +1,35 @@
 <div class="toast-container">
   @switch (this.toastService.getToastType) { @case (toastTypes.Success) {
   <div class="toast toast-success">
-	  <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
-		<app-icon name="close"/>
-	  </button>
-	  <p class="msg">{{toastService.getToastMassage}}</p>
-	  <app-icon class="icon" name="check_circle"/>
-  </div>
-  } @case (toastTypes.Info) {
-  <div class="toast toast-info">
-	  <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
-		<app-icon name="close"/>
-	  </button>
-	  <p class="msg">{{toastService.getToastMassage}}</p>
-    <app-icon class="icon" name="privacy_tip"/>
-  </div>
-  } @case (toastTypes.Warning) {
-  <div class="toast toast-warning">
-	  <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
-		<app-icon name="close"/>
-	  </button>
-	  <p class="msg">{{toastService.getToastMassage}}</p>
-	  <app-icon class="icon" name="error"/>
-  </div>
-  } @case (toastTypes.Error) {
-  <div class="toast toast-error">
+	<app-icon class="icon" name="check_circle"/>
+	<p class="msg">{{toastService.getToastMassage}}</p>
 	<button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
 		<app-icon name="close"/>
 	</button>
+  </div>
+  } @case (toastTypes.Info) {
+  <div class="toast toast-info">
+	  <app-icon class="icon" name="privacy_tip"/>
+	  <p class="msg">{{toastService.getToastMassage}}</p>
+	  <button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
+		<app-icon name="close"/>
+	  </button>
+  </div>
+  } @case (toastTypes.Warning) {
+  <div class="toast toast-warning">
+	<app-icon class="icon" name="error"/>
 	<p class="msg">{{toastService.getToastMassage}}</p>
+	<button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
+		<app-icon name="close"/>
+	</button>
+  </div>
+  } @case (toastTypes.Error) {
+  <div class="toast toast-error">
 	<app-icon class="icon" name="cancel"/>
-
+	<p class="msg">{{toastService.getToastMassage}}</p>
+	<button appIconButton [attr.aria-label]="'toast.close' | transloco" (click)="closeToastEvent()">
+		<app-icon name="close"/>
+	</button>
   </div>
   } }
 </div>

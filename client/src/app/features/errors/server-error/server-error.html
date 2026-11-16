@@ -1,0 +1,20 @@
+<app-error-page
+  icon="error"
+  [code]="'errors.serverError.code' | transloco"
+  [heading]="'errors.serverError.title' | transloco"
+  [lead]="'errors.serverError.lead' | transloco"
+>
+  @if (error?.message) {
+    <pre class="error-details" dir="ltr">{{ error.message }}
+{{ error.details }}</pre>
+  }
+
+  <a appButton="filled" routerLink="/shop">
+    <app-icon name="storefront" />
+    {{ "product.goToShop" | transloco }}
+  </a>
+  <a appButton="text" routerLink="/">
+    <app-icon name="home" />
+    {{ "nav.home" | transloco }}
+  </a>
+</app-error-page>
