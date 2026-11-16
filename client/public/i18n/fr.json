@@ -466,6 +466,15 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+    "payment": {
+      "title": "Comment voulez-vous payer ?",
+      "cardNumber": "Numéro de carte",
+      "expiry": "Expiration",
+      "cvc": "CVC",
+      "securityHint": "Stripe gère votre carte. Ni SouqCraft ni les vendeurs ne la voient.",
+      "back": "Retour",
+      "next": "Suivant : Récapitulatif"
+    },
     "delivery": {
       "title": "En combien de temps le voulez-vous ?",
       "label": "Livraison",

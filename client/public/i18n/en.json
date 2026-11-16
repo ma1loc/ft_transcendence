@@ -466,6 +466,15 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+    "payment": {
+      "title": "How do you want to pay?",
+      "cardNumber": "Card number",
+      "expiry": "Expiry",
+      "cvc": "CVC",
+      "securityHint": "Stripe handles your card. Neither SouqCraft nor the sellers see it.",
+      "back": "Back",
+      "next": "Next: Review"
+    },
     "delivery": {
       "title": "How fast do you want it?",
       "label": "Delivery",
