@@ -47,7 +47,7 @@
 }
 
 .step-line {
-  @apply absolute h-0.5 w-full top-3 left-1/2 bg-outline-variant;
+  @apply absolute h-0.5 w-full top-3 start-1/2 bg-outline-variant;
 }
 
 .step-line.done {
