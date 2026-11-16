@@ -36,7 +36,8 @@ export class AccountService {
       .pipe(tap((answer) => this.currentUser.set(answer)));
   }
 
-  onSubmitWithGoogle() {
+  onSubmitWithGoogle(returnUrl?: string) {
+    if (returnUrl) sessionStorage.setItem("returnUrl", returnUrl);
     window.location.href = this.BasedUrl + "account/google/login";
   }
 

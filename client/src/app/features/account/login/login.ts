@@ -88,6 +88,10 @@ export class LoginComponent {
     );
   }
 
+  get returnUrl() {
+    return this.activatedRoute.snapshot.queryParams["returnUrl"] ?? "/shop";
+  }
+
   onSubmit() {
     this.loginForm.markAllAsTouched();
     if (this.loginForm.invalid) {
@@ -100,9 +104,7 @@ export class LoginComponent {
       next: () => {
         this.account.getUserInfo().subscribe({
           next: () => {
-            const returnUrl =
-              this.activatedRoute.snapshot.queryParams["returnUrl"] ?? "/shop";
-            this.route.navigateByUrl(returnUrl);
+            this.route.navigateByUrl(this.returnUrl);
             this.toastService.exposeToastEvent(
               this.translocoService.translate("auth.loginSuccess"),
               toastTypes.Success,

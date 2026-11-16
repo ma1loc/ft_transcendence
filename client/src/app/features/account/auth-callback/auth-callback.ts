@@ -50,7 +50,13 @@ export class AuthCallback {
       this.translocoServ.translate("auth.loginSuccess"),
       toastTypes.Success,
     );
-    this.router.navigateByUrl("/shop", { replaceUrl: true });
+    const saved = sessionStorage.getItem("returnUrl");
+    sessionStorage.removeItem("returnUrl");
+    const safe =
+      saved && saved.startsWith("/") && !saved.startsWith("//")
+        ? saved
+        : "/shop";
+    this.router.navigateByUrl(safe, { replaceUrl: true });
   }
 
   private onFailure(key: string) {
@@ -58,6 +64,7 @@ export class AuthCallback {
       this.translocoServ.translate(key),
       toastTypes.Error,
     );
+    sessionStorage.removeItem("returnUrl");
     this.router.navigateByUrl("/account/login", { replaceUrl: true });
   }
 }
