@@ -9,9 +9,7 @@ namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
-    SignInManager<AppUser> signInManager,
-    INotificationService notificationService
-) : BaseApiController
+    SignInManager<AppUser> signInManager) : BaseApiController
 {
 
     [HttpPost("register")]
