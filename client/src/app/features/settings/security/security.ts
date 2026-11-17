@@ -1,11 +1,10 @@
 import { Component, inject, signal } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { InputField } from "../../../shared/directives/input";
 import { Separator } from "../../../shared/directives/separator";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
-import { DialogHost } from "../../../shared/components/dialog-host/dialog-host";
 import {
   FormControl,
   FormGroup,
@@ -54,6 +53,7 @@ export class Security {
   twoFactorEnabled = signal<boolean>(false);
   dialogServ = inject(ConfirmationDialogService);
   dialogHost = inject(DialogHostService);
+  translocoServ = inject(TranslocoService);
 
   constructor() {
     this.securityForm.valueChanges.subscribe(() => {
@@ -134,12 +134,17 @@ export class Security {
 
   on2FADisable() {
     const dialog: DialogRequest = {
-      title: "Turn off two-factor authentication?",
-      message:
-        "You will no longer need a code from your authenticator app to sign in. Your recovery codes will stop working.",
+      title: this.translocoServ.translate("security.turnOffConfirmation.title"),
+      message: this.translocoServ.translate(
+        "security.turnOffConfirmation.message",
+      ),
       iconName: "safety_check_off",
-      confirmButtonLabel: "Turn off",
-      cancelButtonLabel: "Cancel",
+      confirmButtonLabel: this.translocoServ.translate(
+        "security.turnOffConfirmation.confirm",
+      ),
+      cancelButtonLabel: this.translocoServ.translate(
+        "security.turnOffConfirmation.cancel",
+      ),
       type: DialogType.danger,
     };
     this.dialogServ.open(dialog, (answer) => {

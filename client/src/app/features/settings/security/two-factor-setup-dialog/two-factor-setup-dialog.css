@@ -1,0 +1,48 @@
+@reference "#styles";
+
+.dialog-step {
+  @apply text-muted;
+}
+
+.dialog-body {
+  @apply flex flex-col gap-4;
+}
+
+.title {
+  @apply text-lg font-bold;
+}
+.setup-scan {
+  @apply flex flex-col justify-center items-center gap-4;
+  @variant md {
+    @apply flex-row;
+  }
+}
+
+.setup-key {
+  @apply flex flex-col gap-4;
+}
+
+/* Hard-coded qr space for later rm */
+.qr {
+  @apply text-9xl bg-surface;
+}
+
+.copy-box {
+  @apply flex items-center relative;
+}
+
+.copy-box input {
+  @apply pe-12 truncate;
+}
+
+.copy-box button {
+  @apply absolute end-3;
+}
+
+.form-field {
+  @apply flex flex-col gap-4;
+}
+
+.form-body {
+  @apply flex flex-col gap-1;
+}
