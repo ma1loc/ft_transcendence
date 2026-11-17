@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from "@angular/core";
+import { Component, computed, effect, inject, signal } from "@angular/core";
 import { AddressStep } from "./steps/address-step/address-step";
 import {
   DeliveryMethod,
@@ -32,6 +32,13 @@ export class Checkout {
   accountServ = inject(AccountService);
   clientDeliveryMethod = signal<DeliveryMethod | null>(null);
   steps = ["address", "delivery", "payment", "review"];
+
+  constructor() {
+    effect(() => {
+      this.checkoutSteps(); // run again every time the step changes
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   count = this.cartServ.count;
   subtotal = computed(() =>
