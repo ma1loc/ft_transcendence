@@ -1,0 +1,224 @@
+<div class="form-page-head">
+  <h1 class="form-page-title">{{ "sell.newTitle" | transloco }}</h1>
+  <p class="form-page-lead">{{ "sell.newLead" | transloco }}</p>
+</div>
+
+<div class="product-form-layout">
+  <form class="product-form" novalidate [formGroup]="form" (ngSubmit)="onSubmit()">
+    <section class="form-card">
+      <h2 class="form-card-title">{{ "product.photos" | transloco }}</h2>
+      <input
+        #fileInput
+        type="file"
+        hidden
+        multiple
+        accept="image/jpeg,image/png,image/webp,image/gif"
+        (change)="addPhotos(fileInput)"
+      />
+      @if (photos().length === 0) {
+        <button
+          class="dropzone"
+          type="button"
+          [class.input-error]="showError(form.controls.photos)"
+          (click)="fileInput.click()"
+        >
+          <app-icon name="add_a_photo" />
+          <span class="dropzone-title">{{ "sell.photosChoose" | transloco }}</span>
+          <span class="dropzone-rules">{{ "sell.photosRules" | transloco }}</span>
+        </button>
+      } @else {
+        <ul class="photo-list">
+          @for (photo of photos(); track photo.url) {
+            <li class="photo">
+              <img [src]="photo.url" alt="" />
+              @if ($index === 0) {
+                <span class="photo-badge">{{ "sell.photoMain" | transloco }}</span>
+              }
+              <button
+                appIconButton
+                class="photo-remove"
+                type="button"
+                [attr.aria-label]="'sell.photoRemove' | transloco: { n: $index + 1 }"
+                (click)="removePhoto(photo)"
+              >
+                <app-icon name="close" />
+              </button>
+            </li>
+          }
+          @if (photos().length < photosMax) {
+            <li>
+              <button class="dropzone photo-add" type="button" (click)="fileInput.click()">
+                <app-icon name="add_a_photo" />
+                <span class="photo-add-label">{{ "sell.photoAdd" | transloco }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+      @if (showError(form.controls.photos)) {
+        <p class="error-hint" role="alert">{{ "sell.photosError" | transloco }}</p>
+      } @else if (photosSkipped()) {
+        <p class="error-hint" role="alert">{{ "sell.photosSkipped" | transloco }}</p>
+      } @else if (photos().length > 0) {
+        <p class="form-hint">{{ "sell.photosHint" | transloco }}</p>
+      }
+    </section>
+
+    <section class="form-card">
+      <h2 class="form-card-title">{{ "sell.about" | transloco }}</h2>
+      <div class="form-field">
+        <label class="form-label" for="name">
+          {{ "sell.name" | transloco }}
+          <span class="form-label-extra">{{ values().name?.length ?? 0 }} / {{ nameMax }}</span>
+        </label>
+        <input
+          appInput
+          id="name"
+          dir="auto"
+          [maxlength]="nameMax"
+          [placeholder]="'sell.namePlaceholder' | transloco"
+          formControlName="name"
+          [class.input-error]="showError(form.controls.name)"
+        />
+        @if (showError(form.controls.name)) {
+          <p class="error-hint" role="alert">{{ "sell.nameError" | transloco }}</p>
+        }
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="description">
+          {{ "product.description" | transloco }}
+          <span class="form-label-extra">{{ values().description?.length ?? 0 }} / {{ descriptionMax }}</span>
+        </label>
+        <textarea
+          class="description-input"
+          id="description"
+          dir="auto"
+          [maxlength]="descriptionMax"
+          [placeholder]="'sell.descriptionPlaceholder' | transloco"
+          formControlName="description"
+          [class.input-error]="showError(form.controls.description)"
+        ></textarea>
+        @if (showError(form.controls.description)) {
+          <p class="error-hint" role="alert">{{ "sell.descriptionError" | transloco }}</p>
+        }
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2 class="form-card-title">{{ "shop.category" | transloco }}</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="type">{{ "product.type" | transloco }}</label>
+          <app-menu class="type-menu" align="start" #typeMenu>
+            <button
+              menuTrigger
+              class="app-input type-trigger"
+              id="type"
+              type="button"
+              [class.input-error]="showError(form.controls.type)"
+              [attr.aria-expanded]="typeMenu.isOpen()"
+            >
+              @if (values().type; as type) {
+                <span class="type-value" dir="auto">{{ type }}</span>
+              } @else {
+                <span class="type-value type-placeholder">{{ "sell.chooseType" | transloco }}</span>
+              }
+              <app-icon name="arrow_drop_down" />
+            </button>
+            <app-single-list class="type-list" formControlName="type">
+              @for (type of shopService.types(); track type) {
+                <app-single-option [value]="type"><span dir="auto">{{ type }}</span></app-single-option>
+              }
+            </app-single-list>
+          </app-menu>
+          @if (showError(form.controls.type)) {
+            <p class="error-hint" role="alert">{{ "sell.chooseType" | transloco }}</p>
+          }
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brand">{{ "shop.brand" | transloco }}</label>
+          <input
+            appInput
+            id="brand"
+            dir="auto"
+            list="brand-list"
+            formControlName="brand"
+            [class.input-error]="showError(form.controls.brand)"
+          />
+          <datalist id="brand-list">
+            @for (brand of shopService.brands(); track brand) {
+              <option [value]="brand"></option>
+            }
+          </datalist>
+          @if (showError(form.controls.brand)) {
+            <p class="error-hint" role="alert">{{ "sell.brandError" | transloco }}</p>
+          } @else {
+            <p class="form-hint">{{ "sell.brandHint" | transloco }}</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2 class="form-card-title">{{ "sell.priceStock" | transloco }}</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="price">{{ "sell.price" | transloco }}</label>
+          <div class="input-prefix" dir="ltr">
+            <span>$</span>
+            <input
+              appInput
+              id="price"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              formControlName="price"
+              [class.input-error]="showError(form.controls.price)"
+            />
+          </div>
+          @if (showError(form.controls.price)) {
+            <p class="error-hint" role="alert">{{ "sell.priceError" | transloco }}</p>
+          } @else {
+            <p class="form-hint">{{ "sell.priceHint" | transloco }}</p>
+          }
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="quantityInStock">{{ "sell.stock" | transloco }}</label>
+          <input
+            appInput
+            id="quantityInStock"
+            type="number"
+            min="1"
+            step="1"
+            formControlName="quantityInStock"
+            [class.input-error]="showError(form.controls.quantityInStock)"
+          />
+          @if (showError(form.controls.quantityInStock)) {
+            <p class="error-hint" role="alert">{{ "sell.stockError" | transloco }}</p>
+          } @else {
+            <p class="form-hint">{{ "sell.stockHint" | transloco }}</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (error(); as error) {
+      <app-alert type="error">{{ error | transloco }}</app-alert>
+    }
+
+    <div class="form-bar">
+      <span class="form-bar-note">{{ "sell.notSaved" | transloco }}</span>
+      <a appButton="text" routerLink="/shop">{{ "profile.cancel" | transloco }}</a>
+      <button appButton="filled" type="submit" [loading]="saving()">
+        {{ "sell.publish" | transloco }}
+      </button>
+    </div>
+  </form>
+
+  <aside class="preview">
+    <p class="preview-label">{{ "sell.preview" | transloco }}</p>
+    <app-product-item inert [product]="preview()" />
+  </aside>
+</div>

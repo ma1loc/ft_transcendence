@@ -1,0 +1,184 @@
+@reference "#styles";
+
+.form-page-head {
+  @apply flex flex-col gap-1;
+}
+
+.form-page-title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.form-page-lead {
+  @apply text-sm text-muted;
+}
+
+/* Phones: the form alone. From lg: the form, and the preview beside it */
+.product-form-layout {
+  @apply mt-6 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12;
+}
+
+/* min-w-0: a grid item is never thinner than its longest word without it */
+.product-form {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+/* One card per group of fields: a border, no shadow.
+   wrap-anywhere: a long word in a hint breaks instead of leaving the card */
+.form-card {
+  @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 wrap-anywhere sm:p-6;
+}
+
+.form-card-title {
+  @apply text-base font-bold;
+}
+
+/* No photo yet: a big dashed box. The whole box is the button */
+.dropzone {
+  --icon-size: 2rem;
+  @apply flex w-full cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-outline-variant
+    px-4 py-8 text-center text-sm hover:border-primary hover:bg-primary/5;
+
+  app-icon {
+    @apply text-primary;
+  }
+
+  &.input-error {
+    @apply border-error bg-error/10;
+  }
+}
+
+.dropzone-title {
+  @apply font-medium;
+}
+
+.dropzone-rules {
+  @apply text-xs text-muted;
+}
+
+/* 3 photos per row on phones, 5 from sm */
+.photo-list {
+  @apply grid grid-cols-3 gap-3 sm:grid-cols-5;
+}
+
+/* A square: every photo has the same size */
+.photo {
+  @apply relative aspect-square overflow-hidden rounded-md border border-outline-variant bg-on-surface/5;
+
+  img {
+    @apply size-full object-cover;
+  }
+}
+
+/* The first photo is the one on the card in the shop. At the bottom, away
+   from Remove. A long word ends with "…" */
+.photo-badge {
+  @apply absolute inset-s-1.5 bottom-1.5 max-w-4/5 truncate rounded-sm bg-surface-container px-1.5 py-0.5 text-xs
+    font-medium shadow-sm;
+}
+
+/* The shared icon button, on the photo's corner */
+.photo-remove {
+  --icon-size: 1.25rem;
+  @apply absolute inset-e-1 top-1 bg-surface-container shadow-sm hover:bg-surface;
+}
+
+/* The last square of the list: Add */
+.photo-add {
+  @apply aspect-square h-full justify-center overflow-hidden p-2;
+}
+
+.photo-add-label {
+  @apply max-w-full truncate;
+}
+
+/* Two fields side by side from sm */
+.form-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.form-field {
+  @apply flex min-w-0 flex-col gap-1.5;
+}
+
+/* The label, and the count at the end of its row */
+.form-label {
+  @apply flex items-baseline justify-between gap-2 text-sm font-medium;
+}
+
+.form-label-extra {
+  @apply text-xs font-normal text-muted tabular-nums;
+}
+
+.form-hint {
+  @apply text-xs text-muted;
+}
+
+/* Same border as appInput. It grows with the text, up to 20rem */
+.description-input {
+  @apply max-h-80 min-h-32 w-full resize-y rounded-md border border-outline bg-transparent px-4 py-3
+    leading-relaxed field-sizing-content placeholder:text-muted;
+
+  @variant focus {
+    @apply border-on-surface ring-1 ring-on-surface outline-hidden;
+  }
+
+  &.input-error {
+    @apply border-error bg-error/20 focus:ring-error;
+  }
+}
+
+/* $ before the number: the sign is inside the field */
+.input-prefix {
+  @apply relative;
+
+  span {
+    @apply pointer-events-none absolute inset-y-0 inset-s-4 flex items-center text-muted;
+  }
+
+  input {
+    @apply ps-8 tabular-nums;
+  }
+}
+
+/* The Type menu takes the whole width of its field */
+.type-menu {
+  @apply block;
+}
+
+.type-trigger {
+  @apply flex cursor-pointer items-center justify-between gap-2 text-start;
+}
+
+/* A long type ends with "…" */
+.type-value {
+  @apply min-w-0 truncate;
+}
+
+.type-placeholder {
+  @apply text-muted;
+}
+
+/* Many types: the list scrolls */
+.type-list {
+  @apply max-h-72 overflow-y-auto;
+}
+
+/* The buttons stay at the bottom of the window while the form scrolls.
+   Phones: the full width (-mx-4 undoes the page's padding) */
+.form-bar {
+  @apply sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t
+    border-outline-variant bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border;
+}
+
+.form-bar-note {
+  @apply me-auto text-xs text-muted;
+}
+
+/* From lg: the shop card as buyers will see it, in view while the form scrolls */
+.preview {
+  @apply hidden flex-col gap-3 lg:sticky lg:top-24 lg:flex lg:self-start;
+}
+
+.preview-label {
+  @apply text-xs font-bold tracking-wide text-muted uppercase;
+}

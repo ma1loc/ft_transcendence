@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
-import { Product } from '../../shared/models/product';
+import { CreateProductDto, Product } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
@@ -97,6 +97,27 @@ export class ShopService {
           this.error.set(true);
         },
       });
+  }
+
+  // The product as a multipart body, with the names of the API's DTO.
+  // A list is the same name once per item
+  private toFormData(product: CreateProductDto) {
+    const formData = new FormData();
+    formData.append("Name", product.name);
+    formData.append("Description", product.description);
+    formData.append("Price", String(product.price));
+    formData.append("Type", product.type);
+    formData.append("Brand", product.brand);
+    formData.append("QuantityInStock", String(product.quantityInStock));
+    for (const file of product.images) {
+      formData.append("Images", file);
+    }
+    return formData;
+  }
+
+  // A new product for sale. The API answers with the product, its new id and its photos
+  createProduct(product: CreateProductDto) {
+    return this.http.post<Product>(this.baseUrl + "products", this.toFormData(product));
   }
 
   // How many products these params find, without loading them: one page of

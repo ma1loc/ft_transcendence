@@ -4,7 +4,8 @@
       <app-logo />
     </a>
 
-    <!-- 07 -->
+    <!-- 07 links, Home, shop, (Seller profile), (Admin dashbord), 
+     contact (no page yet, and it will change to About)  -->
     <nav class="nav-links" [attr.aria-label]="'nav.main' | transloco">
       <a class="nav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: true }">
@@ -22,6 +23,7 @@
     </nav>
 
     <div class="nav-actions">
+      <!-- dark/light mode, language -->
       <div class="nav-tools">
         <button appIconButton type="button" [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.setTheme(!themeToggleService.theme)">
           <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />

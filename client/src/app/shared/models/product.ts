@@ -15,3 +15,14 @@ export type ProductImage = {
   id: number;
   url: string;
 }
+
+// What POST products sends (CreateProductDto in the API): the fields and 1 to 5 photo files
+export type CreateProductDto = {
+  name: string;
+  description: string;
+  price: number;
+  type: string;
+  brand: string;
+  quantityInStock: number;
+  images: File[];
+};
