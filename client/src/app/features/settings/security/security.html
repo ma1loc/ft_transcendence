@@ -104,13 +104,35 @@
 
     <div class="two-factor">
       <div class="text">
-        <h5>{{"security.twoFactorTitle" | transloco }}</h5>
+        <h5>
+          {{"security.twoFactorTitle" | transloco }} @if (twoFactorEnabled()) {
+          <span class="two-factor-status on"
+            ><app-icon name="check_circle" /> {{"security.twoFactorOn" |
+            transloco }}</span
+          >
+          } @else {
+          <span class="two-factor-status off"
+            >{{"security.twoFactorOff" | transloco }}</span
+          >
+          }
+        </h5>
+        @if (twoFactorEnabled()) {
+        <p>{{"security.twoFactorEnabledDesc" | transloco: { count: 8 } }}</p>
+        } @else {
         <p>{{"security.twoFactorDesc" | transloco }}</p>
+        }
       </div>
-      <button appButton="soft">
+
+      @if (twoFactorEnabled()) {
+      <button appButton="danger" (click)="on2FADisable()">
+        {{"security.turnOff" | transloco }}
+      </button>
+      } @else {
+      <button appButton="soft" (click)="on2FASetup()">
         <app-icon name="security"></app-icon>
         {{"security.setUp" | transloco }}
       </button>
+      }
     </div>
   </div>
 </div>

@@ -1,10 +1,11 @@
-import { Component, signal } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { InputField } from "../../../shared/directives/input";
 import { Separator } from "../../../shared/directives/separator";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
+import { DialogHost } from "../../../shared/components/dialog-host/dialog-host";
 import {
   FormControl,
   FormGroup,
@@ -13,6 +14,13 @@ import {
   Validators,
 } from "@angular/forms";
 import { Alert } from "../../../shared/components/alert/alert";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
+import {
+  DialogRequest,
+  DialogType,
+} from "../../../shared/models/confirmation-dialog.model";
+import { DialogHostService } from "../../../core/services/dialog-host.service";
+import { TwoFactorSetupDialog } from "./two-factor-setup-dialog/two-factor-setup-dialog";
 
 const passwordsMatch: ValidatorFn = (group) => {
   const newPass = group.get("newPass")?.value;
@@ -43,6 +51,9 @@ export class Security {
   passwordAlert = signal<{ type: "error" | "success"; message: string } | null>(
     null,
   );
+  twoFactorEnabled = signal<boolean>(false);
+  dialogServ = inject(ConfirmationDialogService);
+  dialogHost = inject(DialogHostService);
 
   constructor() {
     this.securityForm.valueChanges.subscribe(() => {
@@ -113,5 +124,28 @@ export class Security {
     }
 
     // TODO: API call for later on tasks
+  }
+
+  on2FASetup() {
+    this.dialogHost.openDialog(TwoFactorSetupDialog);
+    // TODO: only for testing.
+    this.twoFactorEnabled.set(!this.twoFactorEnabled());
+  }
+
+  on2FADisable() {
+    const dialog: DialogRequest = {
+      title: "Turn off two-factor authentication?",
+      message:
+        "You will no longer need a code from your authenticator app to sign in. Your recovery codes will stop working.",
+      iconName: "safety_check_off",
+      confirmButtonLabel: "Turn off",
+      cancelButtonLabel: "Cancel",
+      type: DialogType.danger,
+    };
+    this.dialogServ.open(dialog, (answer) => {
+      if (answer) {
+        this.twoFactorEnabled.set(false);
+      }
+    });
   }
 }

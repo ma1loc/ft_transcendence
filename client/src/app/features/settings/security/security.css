@@ -56,3 +56,20 @@
 .password-input input {
   @apply pe-12;
 }
+
+.text h5 {
+  --icon-size: 1rem;
+  @apply flex gap-2;
+}
+
+.two-factor-status {
+  @apply flex items-center;
+}
+
+.two-factor-status.off {
+  @apply text-muted;
+}
+
+.two-factor-status.on {
+  @apply text-success;
+}
