@@ -47,6 +47,17 @@ export class AccountService {
     );
   }
 
+  changePassword(oldPassword: string, newPassword: string) {
+    return this.http.post(
+      this.BasedUrl + "manage/info",
+      {
+        oldPassword,
+        newPassword,
+      },
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
   // TODO: on C (skipped for now)
   //   updateUserAddress() {}
 }
