@@ -22,9 +22,8 @@
   @apply flex flex-col gap-4;
 }
 
-/* Hard-coded qr space for later rm */
-.qr {
-  @apply text-9xl bg-surface;
+.qr img {
+	@apply rounded-lg
 }
 
 .copy-box {

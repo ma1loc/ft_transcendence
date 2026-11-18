@@ -116,11 +116,7 @@
           >
           }
         </h5>
-        @if (twoFactorEnabled()) {
-        <p>{{"security.twoFactorEnabledDesc" | transloco: { count: 8 } }}</p>
-        } @else {
         <p>{{"security.twoFactorDesc" | transloco }}</p>
-        }
       </div>
 
       @if (twoFactorEnabled()) {

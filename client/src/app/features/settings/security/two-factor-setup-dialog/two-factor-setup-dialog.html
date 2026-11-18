@@ -7,7 +7,9 @@
     @switch(towFactorSteps()) { @case (1) {
     <h2 class="title">{{ "security.twoFactorSetup.scanTitle" | transloco }}</h2>
     <div class="setup-scan">
-      <div class="qr">QR</div>
+      <div class="qr">
+		<img [alt]="'security.twoFactorSetup.qrAlt' | transloco" [src]="qrImage()">
+	  </div>
       <div class="setup-key">
         <p>{{ "security.twoFactorSetup.scanDesc" | transloco }}</p>
         <p class="text-muted">
@@ -65,7 +67,6 @@
         <button type="button" appButton="text" (click)="towFactorSteps.set(1)">
           {{ "security.twoFactorSetup.back" | transloco }}
         </button>
-        <!-- TODO: later on -->
         <button type="submit" appButton="filled">
           {{ "security.twoFactorSetup.verify" | transloco }}
         </button>

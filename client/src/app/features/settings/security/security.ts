@@ -20,6 +20,8 @@ import {
 } from "../../../shared/models/confirmation-dialog.model";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
 import { TwoFactorSetupDialog } from "./two-factor-setup-dialog/two-factor-setup-dialog";
+import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 
 const passwordsMatch: ValidatorFn = (group) => {
   const newPass = group.get("newPass")?.value;
@@ -50,14 +52,26 @@ export class Security {
   passwordAlert = signal<{ type: "error" | "success"; message: string } | null>(
     null,
   );
-  twoFactorEnabled = signal<boolean>(false);
   dialogServ = inject(ConfirmationDialogService);
   dialogHost = inject(DialogHostService);
+  toastServ = inject(ToastService);
   translocoServ = inject(TranslocoService);
+  twoFactorEnabled = signal<boolean>(false);
+  accountServ = inject(AccountService);
 
   constructor() {
     this.securityForm.valueChanges.subscribe(() => {
       if (this.passwordAlert()) this.passwordAlert.set(null);
+    });
+
+    this.accountServ.twoFactorAuth({}).subscribe((response) => {
+      this.twoFactorEnabled.set(response.isTwoFactorEnabled);
+    });
+
+    this.dialogHost.closed.subscribe(() => {
+      this.accountServ.twoFactorAuth({}).subscribe((response) => {
+        this.twoFactorEnabled.set(response.isTwoFactorEnabled);
+      });
     });
   }
 
@@ -128,8 +142,6 @@ export class Security {
 
   on2FASetup() {
     this.dialogHost.openDialog(TwoFactorSetupDialog);
-    // TODO: only for testing.
-    this.twoFactorEnabled.set(!this.twoFactorEnabled());
   }
 
   on2FADisable() {
@@ -149,7 +161,25 @@ export class Security {
     };
     this.dialogServ.open(dialog, (answer) => {
       if (answer) {
-        this.twoFactorEnabled.set(false);
+        this.accountServ.twoFactorAuth({ enable: false }).subscribe({
+          next: () => {
+            this.twoFactorEnabled.set(false);
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate(
+                "security.turnOffConfirmation.disabled",
+              ),
+              toastTypes.Success,
+            );
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate(
+                "security.turnOffConfirmation.disableFailed",
+              ),
+              toastTypes.Warning,
+            );
+          },
+        });
       }
     });
   }

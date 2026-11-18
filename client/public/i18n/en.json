@@ -237,17 +237,19 @@
     "setUp": "Set up",
     "twoFactorOn": "On",
     "twoFactorOff": "Off",
-    "twoFactorEnabledDesc": "You enter a code from your app when you sign in. {{count}} recovery codes left.",
     "turnOff": "Turn off",
     "turnOffConfirmation": {
       "title": "Turn off two-factor authentication?",
       "message": "You will no longer need a code from your authenticator app to sign in. Your recovery codes will stop working.",
       "confirm": "Turn off",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "disabled": "Two-factor authentication is off.",
+      "disableFailed": "Couldn't turn off two-factor authentication. Please try again."
     },
     "twoFactorSetup": {
       "step": "Step {{current}} of {{total}}",
       "scanTitle": "Scan the QR code",
+      "qrAlt": "QR code for your authenticator app",
       "scanDesc": "Scan it with an authenticator app, like Google Authenticator or Microsoft Authenticator.",
       "cantScan": "Can't scan it? Type this key in the app.",
       "copied": "Key copied",
@@ -259,6 +261,7 @@
       "codeLabel": "6-digit code",
       "codeRequired": "Enter the 6-digit code.",
       "wrongCode": "Wrong code. Check your app and try again.",
+      "enabled": "Two-factor authentication is on.",
       "back": "Back",
       "verify": "Verify"
     },

@@ -15,6 +15,8 @@ import {
   ToastService,
   toastTypes,
 } from "../../../../core/services/toast.service";
+import { AccountService } from "../../../../core/services/account.service";
+import { toDataURL } from "qrcode";
 
 @Component({
   imports: [
@@ -33,15 +35,26 @@ export class TwoFactorSetupDialog {
   dialogHostServ = inject(DialogHostService);
   toastServ = inject(ToastService);
   translocoServ = inject(TranslocoService);
+  accountServ = inject(AccountService);
   towFactorSteps = signal(1);
   towFactorTotalSteps = 2;
   isDigitsInvalid = signal(false);
-  // Testing only
-  towFactorKey = signal("kq7m 2xvb p4nd hy6r t3wc 5gfa jzle q2ua");
+  towFactorKey = signal("");
+  qrImage = signal("");
 
   constructor() {
     this.confirmationCodeForm.valueChanges.subscribe(() => {
       if (this.isDigitsInvalid()) this.isDigitsInvalid.set(false);
+    });
+    this.accountServ.twoFactorAuth({}).subscribe(async (response) => {
+      this.towFactorKey.set(response.sharedKey);
+      const link =
+        "otpauth://totp/SouqCraft:" +
+        this.accountServ.currentUser()?.email +
+        "?secret=" +
+        response.sharedKey +
+        "&issuer=SouqCraft";
+      this.qrImage.set(await toDataURL(link));
     });
   }
 
@@ -79,5 +92,24 @@ export class TwoFactorSetupDialog {
 
   onVerify() {
     this.confirmationCodeForm.markAllAsTouched();
+    if (this.confirmationCodeForm.invalid) return;
+
+    this.accountServ
+      .twoFactorAuth({
+        enable: true,
+        twoFactorCode: this.confirmationCodeForm.value.sixDigit ?? "",
+      })
+      .subscribe({
+        next: () => {
+          this.dialogHostServ.close();
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("security.twoFactorSetup.enabled"),
+            toastTypes.Success,
+          );
+        },
+        error: () => {
+          this.isDigitsInvalid.set(true);
+        },
+      });
   }
 }

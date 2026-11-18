@@ -67,7 +67,7 @@
 }
 
 .two-factor-status.off {
-  @apply text-muted;
+  @apply text-error;
 }
 
 .two-factor-status.on {
