@@ -189,7 +189,16 @@
     "ruleLength": "8 caractères ou plus",
     "ruleCase": "Majuscules et minuscules",
     "ruleNumber": "Un chiffre",
-    "ruleSymbol": "Un symbole (! ? # …)"
+    "ruleSymbol": "Un symbole (! ? # …)",
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "desc": "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres pour SouqCraft.",
+      "codeLabel": "Code à 6 chiffres",
+      "codeRequired": "Saisissez le code à 6 chiffres.",
+      "wrongCode": "Code incorrect. Vérifiez votre application et réessayez.",
+      "back": "Retour à la connexion",
+      "verify": "Vérifier"
+    }
   },
   "userMenu": {
     "profile": "Mon profil",

@@ -189,7 +189,16 @@
     "ruleLength": "8 characters or more",
     "ruleCase": "Upper and lower case",
     "ruleNumber": "A number",
-    "ruleSymbol": "A symbol (! ? # …)"
+    "ruleSymbol": "A symbol (! ? # …)",
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "desc": "Open your authenticator app and enter the 6-digit code for SouqCraft.",
+      "codeLabel": "6-digit code",
+      "codeRequired": "Enter the 6-digit code.",
+      "wrongCode": "Wrong code. Check your app and try again.",
+      "back": "Back to log in",
+      "verify": "Verify"
+    }
   },
   "userMenu": {
     "profile": "My profile",
