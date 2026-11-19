@@ -221,8 +221,7 @@
     }
 
     <div class="form-bar">
-      <span class="form-bar-note">{{ "sell.notSaved" | transloco }}</span>
-      <a appButton="text" routerLink="/shop">{{ "profile.cancel" | transloco }}</a>
+      <a appButton="outlined" routerLink="/shop">{{ "profile.cancel" | transloco }}</a>
       <button appButton="filled" type="submit" [loading]="saving()">
         {{ "sell.publish" | transloco }}
       </button>

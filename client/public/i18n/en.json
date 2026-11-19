@@ -507,7 +507,6 @@
     "stockError": "Use a whole number, 1 or more.",
     "checkFields": "Some fields need a fix. Look for the red text.",
     "saveError": "We couldn't save the product. Try again.",
-    "notSaved": "Nothing is saved yet.",
     "publish": "Publish product",
     "published": "Your product is in the shop.",
     "preview": "Preview in the shop"

@@ -159,16 +159,13 @@
   @apply max-h-80;
 }
 
-
-/* The buttons stay at the bottom of the window while the form scrolls.
-   Phones: the full width (-mx-4 undoes the page's padding) */
+/* Cancel and Publish, at the end of the form */
 .form-bar {
-  @apply flex flex-wrap items-center justify-end gap-3 border-t
-    border-outline-variant bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border;
-}
+  @apply grid border-outline-variant gap-3 bg-surface-container px-4 py-3 rounded-lg border;
 
-.form-bar-note {
-  @apply me-auto text-xs text-muted;
+  @variant sm {
+    @apply flex flex-wrap items-center justify-end;
+  }
 }
 
 /* From lg: the shop card as buyers will see it, in view while the form scrolls */

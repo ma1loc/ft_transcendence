@@ -507,7 +507,6 @@
     "stockError": "Utilisez un nombre entier, 1 ou plus.",
     "checkFields": "Certains champs sont à corriger. Regardez le texte en rouge.",
     "saveError": "Nous n'avons pas pu enregistrer le produit. Réessayez.",
-    "notSaved": "Rien n'est encore enregistré.",
     "publish": "Publier le produit",
     "published": "Votre produit est en boutique.",
     "preview": "Aperçu dans la boutique"
