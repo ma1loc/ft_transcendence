@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
-import { CreateProductDto, Product } from '../../shared/models/product';
+import { CreateProductDto, Product, UpdateProductDto } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
@@ -118,6 +118,19 @@ export class ShopService {
   // A new product for sale. The API answers with the product, its new id and its photos
   createProduct(product: CreateProductDto) {
     return this.http.post<Product>(this.baseUrl + "products", this.toFormData(product));
+  }
+
+  // Change a product. The new files go after the kept photos.
+  // The API answers with the saved product, and 403 to a user who is not its owner
+  updateProduct(id: number, product: UpdateProductDto) {
+    const formData = this.toFormData(product);
+    for (const imageId of product.removeImageIds) {
+      formData.append("RemoveImageIds", String(imageId));
+    }
+    for (const imageId of product.imageOrder) {
+      formData.append("ImageOrder", String(imageId));
+    }
+    return this.http.put<Product>(this.baseUrl + "products/" + id, formData);
   }
 
   // How many products these params find, without loading them: one page of

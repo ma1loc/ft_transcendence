@@ -26,3 +26,10 @@ export type CreateProductDto = {
   quantityInStock: number;
   images: File[];
 };
+
+// What PUT products/{id} sends (UpdateProductDto in the API): the same, plus
+// the saved photos to delete, and the ids of the photos kept, in order
+export type UpdateProductDto = CreateProductDto & {
+  removeImageIds: number[];
+  imageOrder: number[];
+};

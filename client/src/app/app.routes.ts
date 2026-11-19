@@ -23,6 +23,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: "products/:id/edit",
+    loadComponent: () =>
+      import("./features/product-form/product-form").then((m) => m.ProductForm),
+    canActivate: [authGuard],
+  },
+  {
     path: "cart",
     loadComponent: () => import("./features/cart/cart").then((m) => m.Cart),
   },

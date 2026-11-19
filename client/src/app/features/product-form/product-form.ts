@@ -1,7 +1,8 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { Router, RouterLink } from "@angular/router";
-import { toSignal } from "@angular/core/rxjs-interop";
+import { HttpErrorResponse } from "@angular/common/http";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { ShopService } from "../../core/services/shop.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
@@ -25,8 +26,12 @@ const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 // At least one character that is not a space: the API refuses "   "
 const NOT_BLANK = /\S/;
 
-// One photo of the list: the picked file, and the address of its preview
-type PhotoItem = { url: string; file: File };
+// One photo of the list. A saved photo has its id, a picked file has the file
+type PhotoItem = {
+  url: string;
+  file?: File;
+  id?: number;
+};
 
 @Component({
   selector: "app-product-form",
@@ -49,6 +54,7 @@ type PhotoItem = { url: string; file: File };
 export class ProductForm {
   shopService = inject(ShopService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -112,10 +118,77 @@ export class ProductForm {
   // The text key of the message above the buttons (null: no message)
   error = signal<string | null>(null);
 
+  // true on /products/:id/edit
+  isEdit = signal(false);
+
+  // The product to edit. null on the new page, and while it loads
+  product = signal<Product | null>(null);
+
+  // true when the product to edit did not load
+  loadError = signal(false);
+
+  // Cancel goes back to the product page, or to the shop for a new product
+  cancelLink = computed(() => {
+    const product = this.product();
+    return product ? ["/shop", product.id] : ["/shop"];
+  });
+
   constructor() {
     // The lists of the Type and Brand menus
     this.shopService.getTypes();
     this.shopService.getBrands();
+
+    // The id in the address: only on /products/:id/edit. Another id loads again
+    this.route.paramMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const id = params.get("id");
+        if (id !== null) {
+          this.isEdit.set(true);
+          this.load(Number(id));
+        }
+      });
+  }
+
+  // Fills the form with the product and its saved photos
+  private load(id: number) {
+    this.product.set(null);
+    this.loadError.set(false);
+
+    // /products/abc/edit, /products/0/edit: no such product, no request
+    if (!Number.isInteger(id) || id < 1) {
+      this.router.navigateByUrl("/not-found");
+      return;
+    }
+
+    this.shopService
+      .getProduct(id)
+      .subscribe({
+        next: (product) => {
+          const photos = product.images.map((image) => ({
+            id: image.id,
+            url: image.url,
+          }));
+          this.form.setValue({
+            photos: photos,
+            name: product.name,
+            description: product.description,
+            type: product.type,
+            brand: product.brand,
+            price: product.price,
+            quantityInStock: product.quantityInStock,
+          });
+          this.product.set(product);
+        },
+        // getProduct leaves its errors to us: 404 opens the 404 page
+        error: (error: HttpErrorResponse) => {
+          if (error.status === 404) {
+            this.router.navigateByUrl("/not-found");
+          } else {
+            this.loadError.set(true);
+          }
+        },
+      });
   }
 
   // true when the field is wrong and the user left it (or pressed Publish)
@@ -160,19 +233,63 @@ export class ProductForm {
 
     // The form is valid here: no field is empty
     const { photos, ...fields } = this.form.getRawValue();
-    const product = { ...fields, images: photos.map((photo) => photo.file) } as CreateProductDto;
+
+    // The picked files, and the ids of the saved photos still in the list, in order
+    const images: File[] = [];
+    const imageOrder: number[] = [];
+    for (const photo of photos) {
+      if (photo.file) {
+        images.push(photo.file);
+      }
+      if (photo.id) {
+        imageOrder.push(photo.id);
+      }
+    }
+    const values = {
+      ...fields,
+      images: images,
+    } as CreateProductDto;
 
     this.saving.set(true);
     this.error.set(null);
-    this.shopService.createProduct(product).subscribe({
-      next: (created) => {
-        this.toastService.exposeToastEvent(this.transloco.translate("sell.published"), toastTypes.Success);
-        this.router.navigate(["/shop", created.id]);
-      },
-      error: () => {
-        this.saving.set(false);
-        this.error.set("sell.saveError");
-      },
-    });
+    const product = this.product();
+
+    if (product) {
+      // The saved photos the user removed
+      const removeImageIds = product.images
+        .filter((image) => !imageOrder.includes(image.id))
+        .map((image) => image.id);
+      const changes = {
+        ...values,
+        removeImageIds: removeImageIds,
+        imageOrder: imageOrder,
+      };
+
+      this.shopService
+        .updateProduct(product.id, changes)
+        .subscribe({
+          next: () => this.saved(product.id, "sell.saved"),
+          error: () => this.failed(),
+        });
+    } else {
+      this.shopService
+        .createProduct(values)
+        .subscribe({
+          next: (created) => this.saved(created.id, "sell.published"),
+          error: () => this.failed(),
+        });
+    }
+  }
+
+  // A toast, then the product page
+  private saved(id: number, key: string) {
+    const text = this.transloco.translate(key);
+    this.toastService.exposeToastEvent(text, toastTypes.Success);
+    this.router.navigate(["/shop", id]);
+  }
+
+  private failed() {
+    this.saving.set(false);
+    this.error.set("sell.saveError");
   }
 }

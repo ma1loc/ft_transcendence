@@ -8,8 +8,17 @@
   @apply text-2xl font-bold tracking-tight;
 }
 
+/* wrap-anywhere: a long product name breaks instead of leaving the page */
 .form-page-lead {
-  @apply text-sm text-muted;
+  @apply text-sm text-muted wrap-anywhere;
+}
+
+.view-link {
+  @apply rounded-sm text-primary hover:underline;
+}
+
+.load-error {
+  @apply mt-6;
 }
 
 /* Phones: the form alone. From lg: the form, and the preview beside it */
