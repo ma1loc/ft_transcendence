@@ -28,20 +28,35 @@
   </div>
 
   <div class="profile-details">
-    <form class="profile-form" [formGroup]="profileGroupForm">
+    <form class="profile-form" [formGroup]="profileGroupForm" (ngSubmit)="onSave()">
       <div class="field">
         <label for="f-name">{{"profile.firstName" | transloco }}</label>
         <input appInput id="f-name" formControlName="firstName" />
+        @if (isInvalid("firstName")) {
+        <span role="alert" class="error-hint"
+          >{{ "profile.firstNameInvalid" | transloco }}</span
+        >
+        }
       </div>
 
       <div class="field">
         <label for="l-name">{{"profile.lastName" | transloco }}</label>
         <input appInput id="l-name" formControlName="lastName" />
+        @if (isInvalid("lastName")) {
+        <span role="alert" class="error-hint"
+          >{{ "profile.lastNameInvalid" | transloco }}</span
+        >
+        }
       </div>
 
       <div class="field">
         <label for="username">{{"profile.username" | transloco }}</label>
         <input appInput id="username" formControlName="userName" />
+        @if (isInvalid("userName")) {
+        <span role="alert" class="error-hint"
+          >{{ "profile.usernameInvalid" | transloco }}</span
+        >
+        }
       </div>
 
       <div class="field">
@@ -50,10 +65,20 @@
       </div>
 
       <div class="form-buttons">
-        <button appButton="soft" type="button">
+        <button
+          appButton="soft"
+          type="button"
+          [disabled]="profileGroupForm.pristine"
+		  (click)="onCancel()"
+        >
           {{"profile.cancel" | transloco }}
         </button>
-        <button appButton="filled" type="submit">
+        <button
+          appButton="filled"
+          type="submit"
+          [disabled]="profileGroupForm.pristine"
+		  (click)="onSave()"
+        >
           {{"profile.save" | transloco }}
         </button>
       </div>
