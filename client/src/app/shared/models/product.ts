@@ -8,6 +8,8 @@ export type Product = {
   type: string;
   brand: string;
   quantityInStock: number;
+  // The seller's user id. null for the products of the seed data
+  ownerId: string | null;
 }
 
 // One photo of a product. The API sends them in order: the first is the main photo

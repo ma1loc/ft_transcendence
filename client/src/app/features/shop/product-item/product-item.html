@@ -10,7 +10,12 @@
     <p class="product-price">{{ product().price | currency }}</p>
   </div>
 
-  @if (product().quantityInStock > 0) {
+  @if (isMine()) {
+    <a appButton class="add-to-cart-btn" [routerLink]="['/products', product().id, 'edit']">
+      <app-icon name="edit" />
+      {{ "sell.edit" | transloco }}
+    </a>
+  } @else if (product().quantityInStock > 0) {
     <button
       appButton
       class="add-to-cart-btn"

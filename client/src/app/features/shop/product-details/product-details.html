@@ -79,7 +79,14 @@
           {{ "product.stock." + stock() | transloco: { count: product.quantityInStock } }}
         </p>
       </div>
-
+      @if (isMine()) {
+        <div class="buy-row">
+          <a appButton="filled" class="buy-btn" [routerLink]="['/products', product.id, 'edit']">
+            <app-icon name="edit" />
+            {{ "sell.editTitle" | transloco }}
+          </a>
+        </div>
+      } @else {
       <div class="buy-actions">
         <div class="buy-row">
           @if (product.quantityInStock > 0) {
@@ -114,6 +121,7 @@
           </p>
         }
       </div>
+      }
     </div>
   </div>
 

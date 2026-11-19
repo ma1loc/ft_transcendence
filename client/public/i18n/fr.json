@@ -599,6 +599,7 @@
     "preview": "Aperçu dans la boutique",
     "editTitle": "Modifier le produit",
     "viewInShop": "Voir dans la boutique",
-    "saved": "Vos modifications sont enregistrées."
+    "saved": "Vos modifications sont enregistrées.",
+    "edit": "Modifier"
   }
 }

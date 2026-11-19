@@ -241,7 +241,7 @@
       }
 
       <div class="form-bar">
-        <a appButton="outlined" routerLink="cancelLink()">{{ "profile.cancel" | transloco }}</a>
+        <a appButton="outlined" [routerLink]="cancelLink()">{{ "profile.cancel" | transloco }}</a>
         <button appButton="filled" type="submit" [loading]="saving()">
           {{ (isEdit() ? "profile.save" : "sell.publish") | transloco }}
         </button>

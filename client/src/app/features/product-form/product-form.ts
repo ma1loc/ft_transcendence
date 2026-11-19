@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { ShopService } from "../../core/services/shop.service";
+import { AccountService } from "../../core/services/account.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { CreateProductDto, Product } from "../../shared/models/product";
 import { Button } from "../../shared/components/button/button";
@@ -55,6 +56,7 @@ export class ProductForm {
   shopService = inject(ShopService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private accountService = inject(AccountService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -106,6 +108,8 @@ export class ProductForm {
       type: values.type ?? "",
       brand: values.brand ?? "",
       quantityInStock: values.quantityInStock ?? 0,
+      // No owner: the preview shows what a buyer sees
+      ownerId: null,
     };
   });
 
@@ -165,6 +169,11 @@ export class ProductForm {
       .getProduct(id)
       .subscribe({
         next: (product) => {
+          // Not your product: for you, this edit page does not exist
+          if (product.ownerId !== this.accountService.currentUser()?.id) {
+            this.router.navigateByUrl("/not-found");
+            return;
+          }
           const photos = product.images.map((image) => ({
             id: image.id,
             url: image.url,

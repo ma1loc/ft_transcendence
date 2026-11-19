@@ -599,6 +599,7 @@
     "preview": "Preview in the shop",
     "editTitle": "Edit product",
     "viewInShop": "View in the shop",
-    "saved": "Your changes are saved."
+    "saved": "Your changes are saved.",
+    "edit": "Edit"
   }
 }
