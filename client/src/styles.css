@@ -62,7 +62,6 @@
     --color-warning: #fbbf24;
   }
 
-
   html {
     --header-height: 4.0625rem;
     @apply min-h-dvh scheme-light dark:scheme-dark;
@@ -84,7 +83,11 @@
 }
 
 .error-hint {
-  @apply text-xs text-error;
+  @apply flex text-xs text-error items-center gap-1;
+}
+
+.hint-icon {
+  --icon-size: 1rem;
 }
 
 /* Arrows point the other way in Arabic. Don't use it on the logo, photos,

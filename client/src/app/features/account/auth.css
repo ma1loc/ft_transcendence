@@ -25,6 +25,10 @@
   @apply text-primary font-medium;
 }
 
+.auth-back {
+  @apply mx-auto text-primary font-medium cursor-pointer hover:underline;
+}
+
 header {
   @apply text-center;
 }
@@ -63,4 +67,8 @@ header {
 
 .auth-form {
   @apply flex flex-col gap-4;
+}
+
+.auth-icon {
+  --icon-size: 5rem;
 }
