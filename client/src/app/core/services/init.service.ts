@@ -1,15 +1,16 @@
 import { inject, Service } from "@angular/core";
 import { AccountService } from "./account.service";
-import { catchError, of } from "rxjs";
+import { firstValueFrom } from "rxjs";
 
-/*	NOTE:
-	init = services needed before webapp launches
-*/
 @Service()
 export class InitService {
   private accountService = inject(AccountService);
 
-  init() {
-    return this.accountService.getUserInfo().pipe(catchError(() => of(null)));
+  async init() {
+    try {
+		const status = await firstValueFrom(this.accountService.getAuthStatus());
+		if (status.isAuthenticated)
+			await firstValueFrom(this.accountService.getUserInfo())
+    } catch {}
   }
 }

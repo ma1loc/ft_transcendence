@@ -45,7 +45,7 @@
   <div class="product-layout">
     <div class="gallery">
       <div class="gallery-main">
-        <img class="gallery-image" [src]="photos()[shown()]" [alt]="product.name" />
+        <img class="gallery-image" [src]="photos()[shown()]?.url" [alt]="product.name" />
       </div>
       @if (photos().length > 1) {
         <div class="gallery-thumbs" role="group" [attr.aria-label]="'product.photos' | transloco">
@@ -57,7 +57,7 @@
               [attr.aria-label]="'product.photoOf' | transloco: { n: $index + 1, total: photos().length }"
               (click)="shown.set($index)"
             >
-              <img [src]="photo" alt="" />
+              <img [src]="photo.url" alt="" />
             </button>
           }
         </div>

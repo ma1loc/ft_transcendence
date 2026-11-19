@@ -484,5 +484,90 @@
     },
     "unauthorized": "Veuillez vous reconnecter.",
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
+  },
+  "checkout": {
+    "title": "Commande",
+    "steps": {
+      "address": "Adresse",
+      "delivery": "Livraison",
+      "payment": "Paiement",
+      "review": "Récapitulatif"
+    },
+    "review": {
+      "title": "Vérifiez, puis payez",
+      "deliveryTo": "Livraison à",
+      "delivery": "Livraison",
+      "payment": "Paiement",
+      "change": "Modifier",
+      "editCart": "Modifier le panier",
+      "packages": "{{count}} colis",
+      "back": "Retour",
+      "pay": "Payer :",
+      "termsPrefix": "En payant, vous acceptez les",
+      "termsLink": "Conditions d'utilisation."
+    },
+    "payment": {
+      "title": "Comment voulez-vous payer ?",
+      "cardNumber": "Numéro de carte",
+      "expiry": "Expiration",
+      "cvc": "CVC",
+      "securityHint": "Stripe gère votre carte. Ni SouqCraft ni les vendeurs ne la voient.",
+      "back": "Retour",
+      "next": "Suivant : Récapitulatif"
+    },
+    "delivery": {
+      "title": "En combien de temps le voulez-vous ?",
+      "label": "Livraison",
+      "free": "Gratuit",
+      "back": "Retour",
+      "next": "Suivant : Paiement",
+      "methods": {
+        "1": {
+          "name": "La plus rapide",
+          "time": "1 à 2 jours"
+        },
+        "2": {
+          "name": "Sous 5 jours",
+          "time": "2 à 5 jours"
+        },
+        "3": {
+          "name": "Plus lente, moins chère",
+          "time": "5 à 10 jours"
+        },
+        "4": {
+          "name": "Gratuite",
+          "time": "1 à 2 semaines"
+        }
+      },
+      "noMethod": "Choisissez un mode de livraison pour continuer."
+    },
+    "address": {
+      "title": "Où devons-nous l'envoyer ?",
+      "fullName": "Nom complet",
+      "line1": "Adresse ligne 1",
+      "line2": "Adresse ligne 2",
+      "optional": "(facultatif)",
+      "city": "Ville",
+      "state": "Région",
+      "country": "Pays",
+      "postalCode": "Code postal",
+      "saveDefault": "Enregistrer comme adresse par défaut",
+      "cart": "Panier",
+      "next": "Suivant : Livraison",
+      "chooseCountry": "Choisissez un pays",
+      "saveFailed": "Impossible d'enregistrer votre adresse. Vous pouvez quand même continuer.",
+      "morocco": "Maroc",
+      "algeria": "Algérie",
+      "formInvalid": "Certains champs sont vides ou incorrects. Veuillez les vérifier.",
+      "errors": {
+        "fullName": "Saisissez votre nom complet (2 à 100 caractères).",
+        "line1": "Saisissez votre adresse (2 à 100 caractères).",
+        "line2": "Vérifiez cette ligne.",
+        "city": "Saisissez votre ville.",
+        "state": "Vérifiez votre région.",
+        "country": "Saisissez votre pays.",
+        "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
+      }
+    }
   }
 }
