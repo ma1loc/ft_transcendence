@@ -25,6 +25,10 @@
   @apply text-primary font-medium;
 }
 
+.auth-back {
+  @apply mx-auto text-primary font-medium cursor-pointer hover:underline;
+}
+
 header {
   @apply text-center;
 }

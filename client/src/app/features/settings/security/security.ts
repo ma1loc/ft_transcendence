@@ -1,4 +1,4 @@
-import { Component, inject, inject, signal } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
@@ -13,7 +13,6 @@ import {
   Validators,
 } from "@angular/forms";
 import { Alert } from "../../../shared/components/alert/alert";
-import { AccountService } from "../../../core/services/account.service";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 import {
   DialogRequest,
@@ -60,7 +59,6 @@ export class Security {
   toastServ = inject(ToastService);
   translocoServ = inject(TranslocoService);
   twoFactorEnabled = signal<boolean>(false);
-  accountServ = inject(AccountService);
 
   constructor() {
     this.securityForm.valueChanges.subscribe(() => {

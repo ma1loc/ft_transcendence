@@ -52,7 +52,6 @@ export class AccountService {
     );
   }
 
-
   getAuthStatus() {
     return this.http.get<{ isAuthenticated: boolean }>(
       this.BasedUrl + "account/auth-status",
@@ -69,10 +68,6 @@ export class AccountService {
       { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
     );
   }
-
-  // TODO: on C (skipped for now)
-  //   updateUserAddress() {}
-  // TODO: getAuthStatus
 
   updateUserAddress(newAddress: Address) {
     return this.http.post(this.BasedUrl + "account/address", newAddress, {
