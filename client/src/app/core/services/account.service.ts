@@ -6,6 +6,7 @@ import { Address, User } from "../../shared/models/user";
 
 import { tap } from "rxjs";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
+import { TwoFactorRequest, TwoFactorResponse } from "../../shared/models/2fa";
 
 @Injectable({
   providedIn: "root",
@@ -43,6 +44,14 @@ export class AccountService {
     window.location.href = this.BasedUrl + "account/google/login";
   }
 
+  twoFactorAuth(body: TwoFactorRequest) {
+    return this.http.post<TwoFactorResponse>(
+      this.BasedUrl + "manage/2fa",
+      body,
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
   getAuthStatus() {
     return this.http.get<{ isAuthenticated: boolean }>(
       this.BasedUrl + "account/auth-status",
@@ -59,10 +68,6 @@ export class AccountService {
       { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
     );
   }
-
-  // TODO: on C (skipped for now)
-  //   updateUserAddress() {}
-  // TODO: getAuthStatus
 
   updateUserAddress(newAddress: Address) {
     return this.http.post(this.BasedUrl + "account/address", newAddress, {
