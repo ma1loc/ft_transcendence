@@ -26,11 +26,7 @@
   }
 
   <!-- > Basic Registration -->
-  <form
-    class="auth-form"
-    [formGroup]="registerForm"
-    (ngSubmit)="onSubmit()"
-  >
+  <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
     <!-- form-field form-wide -->
     <div class="name-row">
       <div class="form-field">
@@ -40,6 +36,7 @@
           appInput
           formControlName="firstName"
           type="text"
+          [class.input-error]="isFirstNameInvalid"
           attr.aria-label="{{ 'auth.firstName' | transloco }}"
         />
         @if (isFirstNameInvalid) {
@@ -56,6 +53,7 @@
           appInput
           formControlName="lastName"
           type="text"
+          [class.input-error]="isLastNameInvalid"
           attr.aria-label="{{ 'auth.lastName' | transloco }}"
         />
         @if (isLastNameInvalid) {
@@ -73,6 +71,7 @@
         appInput
         formControlName="email"
         type="email"
+        [class.input-error]="isEmailInvalid"
         attr.aria-label="{{ 'auth.email' | transloco }}"
       />
       @if (isEmailInvalid) {
@@ -88,6 +87,7 @@
           appInput
           id="password"
           formControlName="password"
+          [class.input-error]="isPasswordInvalid"
           [type]="passwordVisibility() ? 'text' : 'password'"
           attr.aria-label="{{ 'auth.password' | transloco }}"
         />
