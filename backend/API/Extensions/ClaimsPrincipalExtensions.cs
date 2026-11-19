@@ -39,6 +39,7 @@ public static class ClaimsPrincipalExtensions
 
         return await userManager.Users
             .Include(u => u.Address)
+            .Include(u => u.Avatar)
             .FirstOrDefaultAsync(u => u.Id == userId);
     }
 }

@@ -73,7 +73,7 @@ public sealed class GoogleAuthController(
             return Failure("sign_in_not_allowed");
 
         var verified = string.Equals(
-            info.Principal.FindFirst("google:verified_email")?.Value,
+            info.Principal.FindFirst("google:email_verified")?.Value,
             "true", StringComparison.OrdinalIgnoreCase);
         var email = info.Principal.FindFirstValue(ClaimTypes.Email);
         if (!verified || string.IsNullOrWhiteSpace(email))

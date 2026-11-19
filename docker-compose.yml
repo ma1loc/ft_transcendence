@@ -12,6 +12,8 @@ services:
       - .env
 
     environment:
+      # Override the shared .env credential for services that do not use Google OAuth.
+      GOOGLE_CLIENT_SECRET: ""
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
@@ -49,6 +51,9 @@ services:
 
     env_file:
       - .env
+
+    environment:
+      GOOGLE_CLIENT_SECRET: ""
 
     secrets:
       - db_sa_password
@@ -98,6 +103,7 @@ services:
 
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
+      GOOGLE_CLIENT_SECRET: ""
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:
@@ -140,6 +146,10 @@ services:
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       REDIS_CONNECTION: redis:6379
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
+      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
+      Frontend__AuthCallbackUrl: ${FRONTEND_AUTH_CALLBACK_URL:-https://localhost:8443/account/auth-callback}
+      ImageStorage__Path: /app/uploads
 
     secrets:
       - db_sa_password
@@ -148,6 +158,7 @@ services:
 
     volumes:
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
+      - image-uploads:/app/uploads
 
     expose:
       - "8080"
@@ -259,3 +270,4 @@ volumes:
   redis-data:
   angular-assets:
   api-dataprotection:
+  image-uploads:
