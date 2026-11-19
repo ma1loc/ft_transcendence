@@ -130,10 +130,13 @@
               formControlName="type"
               [options]="shopService.types()"
               [search]="'sell.searchType' | transloco"
+              [addLabel]="'sell.addType' | transloco"
             />
           </app-menu>
           @if (showError(form.controls.type)) {
             <p class="error-hint" role="alert">{{ "sell.chooseType" | transloco }}</p>
+          } @else {
+            <p class="form-hint">{{ "sell.typeHint" | transloco }}</p>
           }
         </div>
         <div class="form-field">

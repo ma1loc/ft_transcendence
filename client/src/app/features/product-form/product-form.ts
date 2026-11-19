@@ -68,7 +68,9 @@ export class ProductForm {
     description: new FormControl("", {
       validators: [Validators.required, Validators.pattern(NOT_BLANK), Validators.maxLength(DESCRIPTION_MAX)],
     }),
-    type: new FormControl("", { validators: [Validators.required] }),
+    type: new FormControl("", {
+      validators: [Validators.required, Validators.pattern(NOT_BLANK)],
+    }),
     brand: new FormControl("", {
       validators: [Validators.required, Validators.pattern(NOT_BLANK)],
     }),
