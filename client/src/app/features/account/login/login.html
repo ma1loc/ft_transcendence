@@ -36,6 +36,7 @@
         appInput
         formControlName="email"
         attr.aria-label="{{ 'auth.email' | transloco }}"
+        [class.input-error]="isEmailInvalid"
         type="email"
       />
       @if (isEmailInvalid) {
@@ -53,6 +54,7 @@
           id="password"
           [type]="passwordVisibility() ? 'text' : 'password'"
           formControlName="password"
+          [class.input-error]="isPasswordInvalid"
           attr.aria-label="{{ 'auth.password' | transloco }}"
         />
         <button
