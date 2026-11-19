@@ -512,5 +512,90 @@
     },
     "unauthorized": "Please log in again.",
     "forbidden": "You can't do this with your account."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "steps": {
+      "address": "Address",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "review": "Review"
+    },
+    "review": {
+      "title": "Check, then pay",
+      "deliveryTo": "Delivery to",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "change": "Change",
+      "editCart": "Edit cart",
+      "packages": "{{count}} packages",
+      "back": "Back",
+      "pay": "Pay:",
+      "termsPrefix": "By paying, you agree to the",
+      "termsLink": "Terms of Service."
+    },
+    "payment": {
+      "title": "How do you want to pay?",
+      "cardNumber": "Card number",
+      "expiry": "Expiry",
+      "cvc": "CVC",
+      "securityHint": "Stripe handles your card. Neither SouqCraft nor the sellers see it.",
+      "back": "Back",
+      "next": "Next: Review"
+    },
+    "delivery": {
+      "title": "How fast do you want it?",
+      "label": "Delivery",
+      "free": "Free",
+      "back": "Back",
+      "next": "Next: Payment",
+      "methods": {
+        "1": {
+          "name": "Fastest",
+          "time": "1–2 days"
+        },
+        "2": {
+          "name": "Within 5 days",
+          "time": "2–5 days"
+        },
+        "3": {
+          "name": "Slower, cheaper",
+          "time": "5–10 days"
+        },
+        "4": {
+          "name": "Free",
+          "time": "1–2 weeks"
+        }
+      },
+      "noMethod": "Choose a delivery option to continue."
+    },
+    "address": {
+      "title": "Where should we send it?",
+      "fullName": "Full name",
+      "line1": "Address line 1",
+      "line2": "Address line 2",
+      "optional": "(optional)",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "postalCode": "Postal code",
+      "saveDefault": "Save as my default address",
+      "cart": "Cart",
+      "next": "Next: Delivery",
+      "chooseCountry": "Choose a country",
+      "saveFailed": "We couldn't save your address. You can still continue.",
+      "morocco": "Morocco",
+      "algeria": "Algeria",
+      "formInvalid": "Some fields are missing or wrong. Please check them.",
+      "errors": {
+        "fullName": "Enter your full name (2 to 100 characters).",
+        "line1": "Enter your address (2 to 100 characters).",
+        "line2": "Check this line.",
+        "city": "Enter your city.",
+        "state": "Check your state.",
+        "country": "Enter your country.",
+        "postalCode": "Enter a valid postal code (2 to 10 characters)."
+      }
+    }
   }
 }

@@ -20,6 +20,7 @@
         >
         <div class="password-input">
           <input
+            [class.input-error]="currentPassInvalid"
             formControlName="currentPass"
             [type]="showCurrent() ? 'text' : 'password'"
             id="cu-password"
@@ -45,6 +46,7 @@
         <label for="n-password">{{"security.newPassword" | transloco }}</label>
         <div class="password-input">
           <input
+            [class.input-error]="newPassInvalid"
             formControlName="newPass"
             [type]="showNew() ? 'text' : 'password'"
             id="n-password"
@@ -94,7 +96,7 @@
         }
       </div>
       <div class="form-buttons">
-        <button appButton="filled" type="submit">
+        <button [loading]="isLoading()" appButton="filled" type="submit">
           {{"security.updatePassword" | transloco }}
         </button>
       </div>

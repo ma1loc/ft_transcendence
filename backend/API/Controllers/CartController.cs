@@ -71,7 +71,8 @@ public class CartController(ICartService cartService, IGenericRepository<Product
                 ProductName = product.Name,
                 Price = product.Price,
                 Quantity = requested.Quantity,
-                PictureUrl = product.PictureUrl,
+                PictureUrl = product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                    .FirstOrDefault()?.Url ?? string.Empty,
                 Brand = product.Brand,
                 Type = product.Type
             });

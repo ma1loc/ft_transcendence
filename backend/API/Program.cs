@@ -14,6 +14,11 @@ using Infrastructure.Services;
 using API.Hubs;
 using API.Services;
 using API.Authentication;
+using Core.Options;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +30,19 @@ builder.Services.AddDataProtection()
     .ProtectKeysWithCertificate(certificate);
 
 builder.Services.AddControllers();
+builder.Services.AddOptions<ImageUploadOptions>()
+    .BindConfiguration(ImageUploadOptions.SectionName)
+    .Validate(options => options.MaxImageSizeBytes > 0,
+        "ImageUpload:MaxImageSizeBytes must be positive.")
+    .Validate(options => options.MaxRequestSizeBytes >= options.MaxImageSizeBytes,
+        "ImageUpload:MaxRequestSizeBytes must be at least MaxImageSizeBytes.")
+    .ValidateOnStart();
+builder.Services.AddOptions<KestrelServerOptions>()
+    .Configure<IOptions<ImageUploadOptions>>((server, upload) =>
+        server.Limits.MaxRequestBodySize = upload.Value.MaxRequestSizeBytes);
+builder.Services.AddOptions<FormOptions>()
+    .Configure<IOptions<ImageUploadOptions>>((form, upload) =>
+        form.MultipartBodyLengthLimit = upload.Value.MaxRequestSizeBytes);
 builder.Services
     .AddAuthentication()
     .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
@@ -59,11 +77,20 @@ if (!string.IsNullOrWhiteSpace(googleId) &&
         options.ClientId = googleId;
         options.ClientSecret = googleSecret;
         options.SignInScheme = IdentityConstants.ExternalScheme;
-        options.ClaimActions.MapJsonKey("google:verified_email", "verified_email");
+        options.ClaimActions.MapJsonKey("google:email_verified", "email_verified");
     });
 }
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+var imageStoragePath = Path.GetFullPath(builder.Configuration["ImageStorage:Path"] ?? "uploads",
+    builder.Environment.ContentRootPath);
+Directory.CreateDirectory(imageStoragePath);
+builder.Services.AddSingleton<IImageService>(services => new ImageService(
+    imageStoragePath,
+    services.GetRequiredService<IOptions<ImageUploadOptions>>(),
+    services.GetRequiredService<ILogger<ImageService>>()));
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
@@ -110,6 +137,12 @@ app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(imageStoragePath),
+    RequestPath = "/api/images",
+    OnPrepareResponse = context => context.Context.Response.Headers["X-Content-Type-Options"] = "nosniff"
+});
 
 if (app.Environment.IsDevelopment())
 {

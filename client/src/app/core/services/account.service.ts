@@ -1,7 +1,9 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
+
 import { HttpClient, HttpContext } from "@angular/common/http";
-import { User } from "../../shared/models/user";
+import { Address, User } from "../../shared/models/user";
+
 import { tap } from "rxjs";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { TwoFactorRequest, TwoFactorResponse } from "../../shared/models/2fa";
@@ -51,7 +53,30 @@ export class AccountService {
   }
 
 
-  // TODO: getAuthStatus
+  getAuthStatus() {
+    return this.http.get<{ isAuthenticated: boolean }>(
+      this.BasedUrl + "account/auth-status",
+    );
+  }
+
+  changePassword(oldPassword: string, newPassword: string) {
+    return this.http.post(
+      this.BasedUrl + "manage/info",
+      {
+        oldPassword,
+        newPassword,
+      },
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
   // TODO: on C (skipped for now)
   //   updateUserAddress() {}
+  // TODO: getAuthStatus
+
+  updateUserAddress(newAddress: Address) {
+    return this.http.post(this.BasedUrl + "account/address", newAddress, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
+  }
 }

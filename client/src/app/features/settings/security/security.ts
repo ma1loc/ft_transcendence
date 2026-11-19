@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, inject, signal } from "@angular/core";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
@@ -13,6 +13,7 @@ import {
   Validators,
 } from "@angular/forms";
 import { Alert } from "../../../shared/components/alert/alert";
+import { AccountService } from "../../../core/services/account.service";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 import {
   DialogRequest,
@@ -52,6 +53,8 @@ export class Security {
   passwordAlert = signal<{ type: "error" | "success"; message: string } | null>(
     null,
   );
+  isLoading = signal(false);
+  accountServ = inject(AccountService);
   dialogServ = inject(ConfirmationDialogService);
   dialogHost = inject(DialogHostService);
   toastServ = inject(ToastService);
@@ -101,7 +104,6 @@ export class Security {
 
   get currentPassInvalid() {
     return (
-      this.securityForm.controls.currentPass.dirty &&
       this.securityForm.controls.currentPass.invalid &&
       this.securityForm.controls.currentPass.touched
     );
@@ -109,26 +111,20 @@ export class Security {
 
   get newPassInvalid() {
     return (
-      this.securityForm.controls.newPass.dirty &&
       this.securityForm.controls.newPass.invalid &&
       this.securityForm.controls.newPass.touched
     );
   }
   get confirmPassInvalid() {
     return (
-      this.securityForm.controls.confirmPass.dirty &&
       this.securityForm.controls.confirmPass.touched &&
       (this.securityForm.controls.confirmPass.invalid ||
         this.securityForm.hasError("passwordsMismatch"))
     );
   }
 
-  /* > I18N Errors:
-	security.passwordUpdated -> success -> correct
-	security.wrongCurrentPassword -> 400 -> curr incorrect
-	security.updateFailed -> general error
-  */
   onSubmit() {
+    this.securityForm.markAllAsTouched();
     if (this.securityForm.invalid) {
       this.passwordAlert.set({
         type: "error",
@@ -136,8 +132,35 @@ export class Security {
       });
       return;
     }
-
-    // TODO: API call for later on tasks
+    this.isLoading.set(true);
+    this.accountServ
+      .changePassword(
+        this.securityForm.value.currentPass ?? "",
+        this.securityForm.value.newPass ?? "",
+      )
+      .subscribe({
+        next: () => {
+          this.passwordAlert.set({
+            type: "success",
+            message: "security.passwordUpdated",
+          });
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          if (err.status === 400) {
+            this.passwordAlert.set({
+              type: "error",
+              message: "security.wrongCurrentPassword",
+            });
+          } else {
+            this.passwordAlert.set({
+              type: "error",
+              message: "security.updateFailed",
+            });
+          }
+          this.isLoading.set(false);
+        },
+      });
   }
 
   on2FASetup() {
