@@ -140,33 +140,30 @@
   }
 }
 
-/* The Type menu takes the whole width of its field */
-.type-menu {
-  @apply block;
-}
-
-.type-trigger {
+/* The button of Type and Brand: looks like an input, with the arrow at the end */
+.select-trigger {
   @apply flex cursor-pointer items-center justify-between gap-2 text-start;
 }
 
-/* A long type ends with "…" */
-.type-value {
+/* A long type or brand ends with "…" */
+.select-value {
   @apply min-w-0 truncate;
 }
 
-.type-placeholder {
+.select-placeholder {
   @apply text-muted;
 }
 
-/* Many types: the list scrolls */
-.type-list {
-  @apply max-h-72 overflow-y-auto;
+/* Long lists: the rows scroll, the search box stays at the top */
+.select-list {
+  @apply max-h-80;
 }
+
 
 /* The buttons stay at the bottom of the window while the form scrolls.
    Phones: the full width (-mx-4 undoes the page's padding) */
 .form-bar {
-  @apply sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t
+  @apply flex flex-wrap items-center justify-end gap-3 border-t
     border-outline-variant bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border;
 }
 

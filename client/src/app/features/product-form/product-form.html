@@ -109,27 +109,28 @@
       <div class="form-grid">
         <div class="form-field">
           <label class="form-label" for="type">{{ "product.type" | transloco }}</label>
-          <app-menu class="type-menu" align="start" #typeMenu>
+          <app-menu align="full" #typeMenu>
             <button
               menuTrigger
-              class="app-input type-trigger"
+              class="app-input select-trigger"
               id="type"
               type="button"
               [class.input-error]="showError(form.controls.type)"
               [attr.aria-expanded]="typeMenu.isOpen()"
             >
               @if (values().type; as type) {
-                <span class="type-value" dir="auto">{{ type }}</span>
+                <span class="select-value" dir="auto">{{ type }}</span>
               } @else {
-                <span class="type-value type-placeholder">{{ "sell.chooseType" | transloco }}</span>
+                <span class="select-value select-placeholder">{{ "sell.chooseType" | transloco }}</span>
               }
               <app-icon name="arrow_drop_down" />
             </button>
-            <app-single-list class="type-list" formControlName="type">
-              @for (type of shopService.types(); track type) {
-                <app-single-option [value]="type"><span dir="auto">{{ type }}</span></app-single-option>
-              }
-            </app-single-list>
+            <app-search-list
+              class="select-list"
+              formControlName="type"
+              [options]="shopService.types()"
+              [search]="'sell.searchType' | transloco"
+            />
           </app-menu>
           @if (showError(form.controls.type)) {
             <p class="error-hint" role="alert">{{ "sell.chooseType" | transloco }}</p>
@@ -137,19 +138,30 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="brand">{{ "shop.brand" | transloco }}</label>
-          <input
-            appInput
-            id="brand"
-            dir="auto"
-            list="brand-list"
-            formControlName="brand"
-            [class.input-error]="showError(form.controls.brand)"
-          />
-          <datalist id="brand-list">
-            @for (brand of shopService.brands(); track brand) {
-              <option [value]="brand"></option>
-            }
-          </datalist>
+          <app-menu align="full" #brandMenu>
+            <button
+              menuTrigger
+              class="app-input select-trigger"
+              id="brand"
+              type="button"
+              [class.input-error]="showError(form.controls.brand)"
+              [attr.aria-expanded]="brandMenu.isOpen()"
+            >
+              @if (values().brand; as brand) {
+                <span class="select-value" dir="auto">{{ brand }}</span>
+              } @else {
+                <span class="select-value select-placeholder">{{ "sell.chooseBrand" | transloco }}</span>
+              }
+              <app-icon name="arrow_drop_down" />
+            </button>
+            <app-search-list
+              class="select-list"
+              formControlName="brand"
+              [options]="shopService.brands()"
+              [search]="'sell.searchBrand' | transloco"
+              [addLabel]="'sell.addBrand' | transloco"
+            />
+          </app-menu>
           @if (showError(form.controls.brand)) {
             <p class="error-hint" role="alert">{{ "sell.brandError" | transloco }}</p>
           } @else {

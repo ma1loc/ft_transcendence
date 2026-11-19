@@ -12,8 +12,7 @@ import { InputField } from "../../shared/directives/input";
 import { Alert } from "../../shared/components/alert/alert";
 import { Icon } from "../../shared/components/icon/icon";
 import { Menu } from "../../shared/components/menu/menu";
-import { SingleList } from "../../shared/components/lists/single-list/single-list";
-import { SingleOption } from "../../shared/components/lists/single-list/single-option";
+import { SearchList } from "../../shared/components/lists/search-list/search-list";
 import { ProductItem } from "../shop/product-item/product-item";
 
 // The API's limits (CreateProductDto.cs, ImageService.cs)
@@ -41,8 +40,7 @@ type PhotoItem = { url: string; file: File };
     Alert,
     Icon,
     Menu,
-    SingleList,
-    SingleOption,
+    SearchList,
     ProductItem,
   ],
   templateUrl: "./product-form.html",
@@ -113,7 +111,7 @@ export class ProductForm {
   error = signal<string | null>(null);
 
   constructor() {
-    // The lists of the Type menu and the Brand suggestions
+    // The lists of the Type and Brand menus
     this.shopService.getTypes();
     this.shopService.getBrands();
   }
