@@ -1,7 +1,9 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
+
 import { HttpClient, HttpContext } from "@angular/common/http";
-import { User } from "../../shared/models/user";
+import { Address, User } from "../../shared/models/user";
+
 import { tap } from "rxjs";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 
@@ -42,6 +44,10 @@ export class AccountService {
   }
 
   // TODO: getAuthStatus
-  // TODO: on C (skipped for now)
-  //   updateUserAddress() {}
+
+  updateUserAddress(newAddress: Address) {
+    return this.http.post(this.BasedUrl + "account/address", newAddress, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
+  }
 }
