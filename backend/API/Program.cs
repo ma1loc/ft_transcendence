@@ -77,7 +77,7 @@ if (!string.IsNullOrWhiteSpace(googleId) &&
         options.ClientId = googleId;
         options.ClientSecret = googleSecret;
         options.SignInScheme = IdentityConstants.ExternalScheme;
-        options.ClaimActions.MapJsonKey("google:verified_email", "verified_email");
+        options.ClaimActions.MapJsonKey("google:email_verified", "email_verified");
     });
 }
 
