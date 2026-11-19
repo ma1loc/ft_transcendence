@@ -168,9 +168,10 @@
   @apply max-h-80;
 }
 
-/* Edit only: Delete in its own red box */
+/* Edit only: Delete in its own red box.
+   wrap-anywhere: a long word breaks instead of leaving the box */
 .danger-zone {
-  @apply flex flex-wrap items-center justify-between gap-4 rounded-lg border border-error/40 p-4 sm:p-6;
+  @apply flex flex-wrap items-center justify-between gap-4 rounded-lg border border-error/40 p-4 wrap-anywhere sm:p-6;
 }
 
 .danger-text {

@@ -1,0 +1,25 @@
+@reference "#styles";
+
+/* The person, then their products: two groups, far apart */
+.seller-profile {
+  @apply flex flex-col gap-10;
+}
+
+/* The avatar, then the name and the count */
+.profile-head {
+  @apply flex items-center gap-5;
+}
+
+/* min-w-0: a long name can shrink the text, not push the page */
+.profile-head-text {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+/* A long name wraps, even one long word */
+.profile-name {
+  @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
+}
+
+.profile-meta {
+  @apply text-sm text-muted;
+}

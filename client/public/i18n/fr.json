@@ -47,6 +47,7 @@
   "nav": {
     "home": "Accueil",
     "shop": "Boutique",
+    "sellerProfile": "Profil vendeur",
     "contact": "Contact",
     "login": "Connexion",
     "register": "S'inscrire",
@@ -608,5 +609,10 @@
     "deleteConfirmMessage": "Il quitte la boutique. Cette action est définitive.",
     "deleted": "Votre produit est supprimé.",
     "deleteError": "Nous n'avons pas pu supprimer le produit. Réessayez."
+  },
+  "sellerProfile": {
+    "productCount": "{{count}} produits",
+    "emptyTitle": "Pas encore de produits",
+    "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde."
   }
 }

@@ -47,6 +47,7 @@
   "nav": {
     "home": "Home",
     "shop": "Shop",
+    "sellerProfile": "Seller profile",
     "contact": "Contact",
     "login": "Log in",
     "register": "Register",
@@ -608,5 +609,10 @@
     "deleteConfirmMessage": "It leaves the shop. This can't be undone.",
     "deleted": "Your product is deleted.",
     "deleteError": "We couldn't delete the product. Try again."
+  },
+  "sellerProfile": {
+    "productCount": "{{count}} products",
+    "emptyTitle": "No products yet",
+    "emptyLead": "What you sell shows here, for everyone."
   }
 }

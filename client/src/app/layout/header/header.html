@@ -16,6 +16,13 @@
         <app-icon name="storefront" />
         {{ "nav.shop" | transloco }}
       </a>
+      @if (currentUser.currentUser(); as user) {
+        <a class="nav-link" [routerLink]="['/sellers', user.id]" routerLinkActive="active"
+          ariaCurrentWhenActive="page">
+          <app-icon name="badge" />
+          {{ "nav.sellerProfile" | transloco }}
+        </a>
+      }
       <a class="nav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">
         <app-icon name="mail" />
         {{ "nav.contact" | transloco }}

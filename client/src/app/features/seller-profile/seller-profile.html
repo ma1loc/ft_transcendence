@@ -1,0 +1,23 @@
+<div class="seller-profile">
+  @if (accountService.currentUser(); as user) {
+    <section class="profile-head">
+      <app-avatar size="md" />
+      <div class="profile-head-text">
+        <h1 class="profile-name">
+          {{ user.firstName }} {{ user.lastName }}
+        </h1>
+        <p class="profile-meta">
+          {{ "sellerProfile.productCount" | transloco: { count: 0 } }}
+        </p>
+      </div>
+    </section>
+  }
+
+  <app-empty-state
+    icon="inventory"
+    [message]="'sellerProfile.emptyTitle' | transloco"
+    [description]="'sellerProfile.emptyLead' | transloco"
+    [actionText]="'sell.newTitle' | transloco"
+    (action)="newProduct()"
+  />
+</div>
