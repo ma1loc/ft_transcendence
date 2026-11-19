@@ -232,7 +232,9 @@
       "message": "Your changes to your profile will be lost.",
       "confirm": "Discard",
       "cancel": "Keep editing"
-    }
+    },
+    "invalidPhotoType": "Only JPG or PNG images are allowed.",
+    "photoTooLarge": "The image is too large. Max size is 2 MB."
   },
   "security": {
     "title": "Security",

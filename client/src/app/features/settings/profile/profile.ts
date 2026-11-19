@@ -17,6 +17,7 @@ import {
   DialogRequest,
   DialogType,
 } from "../../../shared/models/confirmation-dialog.model";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 @Component({
   imports: [
     TranslocoPipe,
@@ -35,6 +36,7 @@ export class Profile {
   accountServ = inject(AccountService);
   ConfirmationDialogServ = inject(ConfirmationDialogService);
   translocoServ = inject(TranslocoService);
+  toastServ = inject(ToastService);
   isLoading = signal<boolean>(false);
 
   profileGroupForm = new FormGroup({
@@ -90,7 +92,6 @@ export class Profile {
       ),
       type: DialogType.normal,
     };
-    // this.profileGroupForm.markAsPristine;
     this.ConfirmationDialogServ.open(dialogReq, (answer) => {
       if (answer) {
         this.profileGroupForm.reset({
@@ -102,6 +103,29 @@ export class Profile {
         });
       }
     });
+  }
+
+  onFileSelected(input: HTMLInputElement) {
+    const file = input.files?.[0];
+	input.value = "";
+
+    if (!file) return;
+
+    if (file.type !== "image/png" && file.type !== "image/jpeg") {
+      this.toastServ.exposeToastEvent(
+        this.translocoServ.translate("profile.invalidPhotoType"),
+        toastTypes.Warning,
+      );
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      this.toastServ.exposeToastEvent(
+        this.translocoServ.translate("profile.photoTooLarge"),
+        toastTypes.Warning,
+      );
+      return;
+    }
   }
 
   // TODO: profile info update.
