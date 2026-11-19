@@ -6,12 +6,14 @@ import { Component, input, signal } from "@angular/core";
   templateUrl: "./menu.html",
   host: {
     "[class.align-start]": "align() === 'start'",
+    "[class.align-full]": "align() === 'full'",
     "(document:keydown.escape)": "close()",
   },
 })
 export class Menu {
-  // The side of the trigger the panel lines up with.
-  align = input<"start" | "end">("end");
+  // The side of the trigger the panel lines up with. "full": both sides,
+  // the panel is as wide as the trigger (a field of a form)
+  align = input<"start" | "end" | "full">("end");
 
   isOpen = signal(false);
 
