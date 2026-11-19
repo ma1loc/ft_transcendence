@@ -9,6 +9,7 @@ import { toQueryParams } from "../../shared/utils/shop-query-params";
 import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
+import { Seller } from "../../shared/models/seller";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
 const HOME_PAGE_SIZE = 50;
@@ -178,6 +179,14 @@ export class ShopService {
   // The callers show their own errors
   getProduct(id: number) {
     return this.http.get<Product>(this.baseUrl + "products/" + id, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
+  }
+
+  // A seller's public page. The API answers 404 when the seller has no
+  // products, or does not exist. The seller page shows its own errors
+  getSeller(id: string) {
+    return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
   }

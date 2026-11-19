@@ -5,9 +5,9 @@
   @apply flex flex-col gap-10;
 }
 
-/* The avatar, then the name and the count */
+/* The avatar, the name and the count, then your buttons */
 .profile-head {
-  @apply flex items-center gap-5;
+  @apply flex flex-wrap items-center gap-x-5 gap-y-4;
 }
 
 /* min-w-0: a long name can shrink the text, not push the page */
@@ -22,4 +22,28 @@
 
 .profile-meta {
   @apply text-sm text-muted;
+}
+
+/* Your buttons. On a phone: a full row under the name */
+.profile-actions {
+  @apply grid w-full gap-2;
+
+  @variant sm {
+    @apply flex w-fit;
+  }
+  
+
+  & > a {
+    @apply max-sm:flex-1;
+  }
+}
+
+/* The products part: the title, then the cards */
+.profile-products {
+  @apply flex flex-col gap-6;
+}
+
+/* "Products" */
+.profile-products-title {
+  @apply text-xl font-bold tracking-tight;
 }

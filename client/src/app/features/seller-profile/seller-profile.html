@@ -1,23 +1,49 @@
 <div class="seller-profile">
-  @if (accountService.currentUser(); as user) {
+  @if (seller(); as seller) {
     <section class="profile-head">
-      <app-avatar size="md" />
+      @if (isMine()) {
+        <app-avatar size="md" />
+      }
       <div class="profile-head-text">
         <h1 class="profile-name">
-          {{ user.firstName }} {{ user.lastName }}
+          {{ seller.displayName }}
         </h1>
         <p class="profile-meta">
-          {{ "sellerProfile.productCount" | transloco: { count: 0 } }}
+          {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
         </p>
       </div>
+      @if (isMine()) {
+        <div class="profile-actions">
+          <a
+            appButton
+            routerLink="/account/settings/profile"
+          >
+            <app-icon name="edit" />
+            {{ "sellerProfile.editProfile" | transloco }}
+          </a>
+            <a
+              appButton="filled"
+              routerLink="/products/new"
+            >
+              <app-icon name="add" />
+              {{ "sell.newTitle" | transloco }}
+            </a>
+        </div>
+      }
     </section>
-  }
 
-  <app-empty-state
-    icon="inventory"
-    [message]="'sellerProfile.emptyTitle' | transloco"
-    [description]="'sellerProfile.emptyLead' | transloco"
-    [actionText]="'sell.newTitle' | transloco"
-    (action)="newProduct()"
-  />
+    @if (isMine() && seller.productCount === 0) {
+      <app-empty-state
+        icon="inventory"
+        [message]="'sellerProfile.emptyTitle' | transloco"
+        [description]="'sellerProfile.emptyLead' | transloco"
+        [actionText]="'sell.newTitle' | transloco"
+        (action)="newProduct()"
+      />
+    } @else {
+      <section class="profile-products">
+        <h2 class="profile-products-title">{{ "sellerProfile.products" | transloco }}</h2>
+      </section>
+    }
+  }
 </div>

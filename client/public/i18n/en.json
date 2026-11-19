@@ -613,6 +613,8 @@
   "sellerProfile": {
     "productCount": "{{count}} products",
     "emptyTitle": "No products yet",
-    "emptyLead": "What you sell shows here, for everyone."
+    "emptyLead": "What you sell shows here, for everyone.",
+    "editProfile": "Edit profile",
+    "products": "Products"
   }
 }
