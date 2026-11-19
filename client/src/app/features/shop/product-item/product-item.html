@@ -1,6 +1,6 @@
 <article class="product-card" (click)="openProduct($event)">
   <div class="image-container">
-    <img class="product-image" [src]="product().pictureUrl" alt="" />
+    <img class="product-image" [src]="product().images[0]?.url" alt="" />
   </div>
 
   <div class="product-info">

@@ -1,81 +1,106 @@
-<!-- TODO: RM Hardcoded values later on -->
 <div class="step-card">
-  <h2 class="card-title">Check, then pay</h2>
+  <h2 class="card-title">{{ "checkout.review.title" | transloco }}</h2>
 
   <div class="reviews">
     <div class="review-block">
-      <!-- address/location -->
       <div class="review-main">
         <app-icon name="location_on" />
         <div class="review-body">
-          <span class="label-review">Delivery to</span>
-          <span class="text-review"
-            >Sara Benali, 12 Rue Ibn Battouta, Casablanca 20250, Morocco</span
+          <span class="label-review"
+            >{{ "checkout.review.deliveryTo" | transloco }}</span
           >
+          @if (address(); as a) {
+          <span class="text-review">
+            {{ a.fullName }}, {{ a.line1 }}, @if (a.line2) { {{ a.line2 }}, } {{
+            a.city }} {{ a.postalCode }}, @if (a.state) { {{ a.state }}, }
+            @switch (a.country) { @case ("MA") { {{ "checkout.address.morocco" |
+            transloco }} } @case ("DZ") { {{ "checkout.address.algeria" |
+            transloco }} } @default { {{ a.country }} } }
+          </span>
+          }
         </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(1)">
-        Change
+        {{ "checkout.review.change" | transloco }}
       </button>
     </div>
+
     <hr appSeparator />
-    <!-- delivery -->
+
     <div class="review-block">
       <div class="review-main">
         <app-icon name="local_shipping" />
         <div class="review-body">
-          <span class="label-review">Delivery</span>
-          <span class="text-review">UPS2 · 2–5 days · $5.00</span>
+          <span class="label-review"
+            >{{ "checkout.review.delivery" | transloco }}</span
+          >
+          @if (delivery(); as method) {
+          <span class="text-review">
+            @if (method.carrier) { {{ method.carrier }} · } {{ method.time }} ·
+            @if (method.price > 0) { {{ method.price | currency }} } @else { {{
+            "checkout.delivery.free" | transloco }} }
+          </span>
+          }
         </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(2)">
-        Change
+        {{ "checkout.review.change" | transloco }}
       </button>
     </div>
+
     <hr appSeparator />
-    <!-- payment -->
+
     <div class="review-block">
       <div class="review-main">
         <app-icon name="credit_card" />
         <div class="review-body">
-          <span class="label-review">Payment</span>
+          <span class="label-review"
+            >{{ "checkout.review.payment" | transloco }}</span
+          >
+          <!-- Hardcoded -->
           <span class="text-review">Visa •••• 4242 · 12/27</span>
         </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(3)">
-        Change
+        {{ "checkout.review.change" | transloco }}
       </button>
     </div>
     <hr appSeparator />
     <div class="review-block">
-      <!-- products -->
       <div class="review-main">
         <app-icon name="inventory" />
         <div class="review-body">
-          <span class="label-review">2 packages</span>
+          <span class="label-review">{{
+            "checkout.review.packages" | transloco: { count: count() }
+          }}</span>
+          <!-- Hardcoded -->
           <span class="text-review"
             >Aicha: 1 item · Karim: 3 items. Each ships on its own.</span
           >
         </div>
       </div>
-      <a appButton="text" routerLink="/cart">Edit cart</a>
+      <a appButton="text" routerLink="/cart"
+        >{{ "checkout.review.editCart" | transloco }}</a
+      >
     </div>
   </div>
 
   <hr appSeparator />
+
   <div class="step-actions">
     <button appButton="text" type="button" (click)="back.emit(3)">
       <app-icon name="arrow_back"></app-icon>
-      Back
+      {{ "checkout.review.back" | transloco }}
     </button>
-    <!-- TODO: RM Hard-coded values -->
     <button appButton="filled" type="button">
       <app-icon name="lock" />
-      Pay: $167.00
+      {{ "checkout.review.pay" | transloco }} {{total() | currency}}
     </button>
   </div>
   <p class="terms">
-    <span>By paying, you agree to the </span>
-    <a routerLink="/terms-of-service" class="terms">Terms of Service.</a>
+    <span>{{ "checkout.review.termsPrefix" | transloco }} </span>
+    <a routerLink="/terms-of-service" class="terms"
+      >{{ "checkout.review.termsLink" | transloco }}</a
+    >
   </p>
 </div>
