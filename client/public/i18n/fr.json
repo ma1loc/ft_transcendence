@@ -600,6 +600,13 @@
     "editTitle": "Modifier le produit",
     "viewInShop": "Voir dans la boutique",
     "saved": "Vos modifications sont enregistrées.",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "deleteTitle": "Supprimer ce produit",
+    "deleteLead": "Les acheteurs ne peuvent plus le voir ni l'acheter.",
+    "delete": "Supprimer",
+    "deleteConfirmTitle": "Supprimer « {{name}} » ?",
+    "deleteConfirmMessage": "Il quitte la boutique. Cette action est définitive.",
+    "deleted": "Votre produit est supprimé.",
+    "deleteError": "Nous n'avons pas pu supprimer le produit. Réessayez."
   }
 }

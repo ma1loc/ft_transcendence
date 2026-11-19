@@ -600,6 +600,13 @@
     "editTitle": "Edit product",
     "viewInShop": "View in the shop",
     "saved": "Your changes are saved.",
-    "edit": "Edit"
+    "edit": "Edit",
+    "deleteTitle": "Delete this product",
+    "deleteLead": "Buyers can't see it or buy it anymore.",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete “{{name}}”?",
+    "deleteConfirmMessage": "It leaves the shop. This can't be undone.",
+    "deleted": "Your product is deleted.",
+    "deleteError": "We couldn't delete the product. Try again."
   }
 }

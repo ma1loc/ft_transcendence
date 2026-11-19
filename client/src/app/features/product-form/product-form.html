@@ -236,6 +236,25 @@
         </div>
       </section>
 
+      <!-- Edit only: in its own red box, and it asks first -->
+      @if (isEdit()) {
+        <section class="danger-zone">
+          <div class="danger-text">
+            <h2 class="danger-title">{{ "sell.deleteTitle" | transloco }}</h2>
+            <p class="danger-lead">{{ "sell.deleteLead" | transloco }}</p>
+          </div>
+          <button
+            appButton="danger"
+            type="button"
+            [loading]="deleting()"
+            (click)="deleteProduct()"
+          >
+            <app-icon name="delete" />
+            {{ "sell.delete" | transloco }}
+          </button>
+        </section>
+      }
+
       @if (error(); as error) {
         <app-alert type="error">{{ error | transloco }}</app-alert>
       }

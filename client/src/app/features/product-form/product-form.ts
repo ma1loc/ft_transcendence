@@ -6,6 +6,8 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { ShopService } from "../../core/services/shop.service";
 import { AccountService } from "../../core/services/account.service";
+import { ConfirmationDialogService } from "../../core/services/confirmation-dialog.service";
+import { DialogRequest, DialogType } from "../../shared/models/confirmation-dialog.model";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { CreateProductDto, Product } from "../../shared/models/product";
 import { Button } from "../../shared/components/button/button";
@@ -57,6 +59,7 @@ export class ProductForm {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private accountService = inject(AccountService);
+  private confirmationDialogService = inject(ConfirmationDialogService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -121,6 +124,9 @@ export class ProductForm {
 
   // The text key of the message above the buttons (null: no message)
   error = signal<string | null>(null);
+
+  // true while the product is deleted: the Delete button waits
+  deleting = signal(false);
 
   // true on /products/:id/edit
   isEdit = signal(false);
@@ -300,5 +306,44 @@ export class ProductForm {
   private failed() {
     this.saving.set(false);
     this.error.set("sell.saveError");
+  }
+
+  // Asks first. Yes: deletes the product, then opens the shop
+  deleteProduct() {
+    const product = this.product();
+    if (!product) {
+      return;
+    }
+
+    const request: DialogRequest = {
+      title: this.transloco.translate("sell.deleteConfirmTitle", { name: product.name }),
+      message: this.transloco.translate("sell.deleteConfirmMessage"),
+      iconName: "delete",
+      cancelButtonLabel: this.transloco.translate("profile.cancel"),
+      confirmButtonLabel: this.transloco.translate("sell.delete"),
+      type: DialogType.danger,
+    };
+
+    this.confirmationDialogService.open(request, (answer) => {
+      if (!answer) {
+        return;
+      }
+
+      this.deleting.set(true);
+      this.error.set(null);
+      this.shopService
+        .deleteProduct(product.id)
+        .subscribe({
+          next: () => {
+            const text = this.transloco.translate("sell.deleted");
+            this.toastService.exposeToastEvent(text, toastTypes.Success);
+            this.router.navigateByUrl("/shop");
+          },
+          error: () => {
+            this.deleting.set(false);
+            this.error.set("sell.deleteError");
+          },
+        });
+    });
   }
 }

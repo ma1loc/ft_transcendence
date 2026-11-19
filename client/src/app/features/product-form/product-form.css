@@ -168,6 +168,23 @@
   @apply max-h-80;
 }
 
+/* Edit only: Delete in its own red box */
+.danger-zone {
+  @apply flex flex-wrap items-center justify-between gap-4 rounded-lg border border-error/40 p-4 sm:p-6;
+}
+
+.danger-text {
+  @apply flex max-w-prose flex-col gap-1;
+}
+
+.danger-title {
+  @apply text-base font-bold text-error;
+}
+
+.danger-lead {
+  @apply text-sm text-muted;
+}
+
 /* Cancel and Publish, at the end of the form */
 .form-bar {
   @apply grid border-outline-variant gap-3 bg-surface-container px-4 py-3 rounded-lg border;

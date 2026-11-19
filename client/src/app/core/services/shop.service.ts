@@ -133,6 +133,11 @@ export class ShopService {
     return this.http.put<Product>(this.baseUrl + "products/" + id, formData);
   }
 
+  // Delete a product. The API answers 204, and 403 to a user who is not its owner
+  deleteProduct(id: number) {
+    return this.http.delete(this.baseUrl + "products/" + id);
+  }
+
   // How many products these params find, without loading them: one page of
   // 1 product, and only the count is read
   countProducts(shopParams: ShopParams) {
