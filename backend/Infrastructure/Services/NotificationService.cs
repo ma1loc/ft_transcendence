@@ -1,5 +1,6 @@
 using Core.Entities;
 using Core.Interfaces;
+using Core.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,14 +16,15 @@ public class NotificationService : INotificationService
         this.eventSender = eventSender;
     }
 
-    public async Task CreateNotificationAsync(string userId, string message)
+    public async Task CreateNotificationAsync(string userId, NotificationType type, int? referenceId)
     {
         var notification = new Notification
         {
             UserId = userId,
-            Message = message,
+            Type = type,
             IsRead = false,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            ReferenceId = referenceId
         };
 
         _context.Notifications.Add(notification);

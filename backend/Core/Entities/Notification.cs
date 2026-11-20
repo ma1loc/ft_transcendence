@@ -1,8 +1,9 @@
+using Core.Enums;
 namespace Core.Entities;
 
 public class Notification : BaseEntity
 {
-    public string Message { get; set; } = "";
+    public NotificationType Type {get; set;}
 
     public bool IsRead { get; set; } = false;
 
@@ -11,4 +12,5 @@ public class Notification : BaseEntity
     public string UserId { get; set; } = "";
 
     public AppUser User { get; set; } = null!;
+    public int? ReferenceId { get; set; }
 }
