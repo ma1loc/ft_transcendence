@@ -171,7 +171,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ One GitHub Actions workflow that verifies the backend and frontend build without errors
 - [x] ⚑ File upload endpoints with type and size validation *(product images and avatar)*
 - [x] ⚑ File storage with access control *(volume `image-uploads`; only the owner changes or deletes; files are public to read)*
-- [x] ⚑ TOTP 2FA — setup, QR code, verification *(through Identity `manage/2fa` + `login`; recovery codes left out, team choice; bug: logout keeps the 2FA remember-me cookie, so the next login skips the code)*
+- [x] ⚑ TOTP 2FA — setup, QR code, verification *(through Identity `manage/2fa` + `login`; recovery codes left out, team choice; logout forgets the 2FA browser cookie)*
 - [x] ⚑ Health check endpoints *(`/health`: SQL Server + Redis)*
 - [ ] ⚑ Status page
 - [x] ⚑ Database backup script scheduled in compose
