@@ -14,3 +14,5 @@ export type Address = {
   country: string;
   postalCode: string;
 };
+
+export type userProfile = { firstName: string; lastName: string };

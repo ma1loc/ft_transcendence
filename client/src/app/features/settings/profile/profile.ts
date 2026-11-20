@@ -56,14 +56,6 @@ export class Profile {
         Validators.pattern(/^[A-Za-z_]+$/),
       ],
     }),
-    userName: new FormControl("No_done_yet", {
-      validators: [
-        Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(15),
-        Validators.pattern(/^[A-Za-z_]+$/),
-      ],
-    }),
     email: new FormControl({
       value: this.accountServ.currentUser()?.email ?? "",
       disabled: true,
@@ -98,8 +90,6 @@ export class Profile {
           firstName: this.accountServ.currentUser()?.firstName,
           lastName: this.accountServ.currentUser()?.lastName,
           email: this.accountServ.currentUser()?.email,
-          // TODO: Username for later on.
-          userName: "IT'S_NOT_DONE_YET",
         });
       }
     });
@@ -107,7 +97,7 @@ export class Profile {
 
   onFileSelected(input: HTMLInputElement) {
     const file = input.files?.[0];
-	input.value = "";
+    input.value = "";
 
     if (!file) return;
 
@@ -128,6 +118,33 @@ export class Profile {
     }
   }
 
-  // TODO: profile info update.
-  onSave() {}
+  onSave() {
+    if (this.profileGroupForm.invalid) return;
+
+    this.isLoading.set(true);
+
+    this.accountServ
+      .updateProfile({
+        firstName: this.profileGroupForm.value.firstName ?? "",
+        lastName: this.profileGroupForm.value.lastName ?? "",
+      })
+      .subscribe({
+        next: () => {
+          this.isLoading.set(false);
+          this.profileGroupForm.markAsPristine();
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("profile.saved"),
+            toastTypes.Success,
+          );
+          this.accountServ.getUserInfo().subscribe();
+        },
+        error: () => {
+          this.isLoading.set(false);
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("profile.saveFailed"),
+            toastTypes.Error,
+          );
+        },
+      });
+  }
 }

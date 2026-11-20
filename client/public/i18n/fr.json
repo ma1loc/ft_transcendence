@@ -229,13 +229,11 @@
     "removePhoto": "Supprimer",
     "firstName": "Prénom",
     "lastName": "Nom",
-    "username": "Nom d'utilisateur",
     "email": "E-mail",
     "cancel": "Annuler",
     "save": "Enregistrer",
     "firstNameInvalid": "Le prénom doit contenir 2 à 15 lettres.",
     "lastNameInvalid": "Le nom doit contenir 2 à 15 lettres.",
-    "usernameInvalid": "Le nom d'utilisateur doit contenir 2 à 15 lettres.",
     "discardConfirmation": {
       "title": "Annuler les modifications ?",
       "message": "Les modifications de votre profil seront perdues.",
@@ -243,7 +241,9 @@
       "cancel": "Continuer"
     },
     "invalidPhotoType": "Seules les images JPG ou PNG sont acceptées.",
-    "photoTooLarge": "L'image est trop lourde. Taille max : 2 Mo."
+    "photoTooLarge": "L'image est trop lourde. Taille max : 2 Mo.",
+    "saved": "Votre profil a été mis à jour.",
+    "saveFailed": "Impossible de mettre à jour votre profil. Veuillez réessayer."
   },
   "security": {
     "title": "Sécurité",

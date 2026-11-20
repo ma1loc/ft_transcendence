@@ -63,17 +63,7 @@
         }
       </div>
 
-      <div class="field">
-        <label for="username">{{"profile.username" | transloco }}</label>
-        <input appInput id="username" formControlName="userName" />
-        @if (isInvalid("userName")) {
-        <span role="alert" class="error-hint"
-          >{{ "profile.usernameInvalid" | transloco }}</span
-        >
-        }
-      </div>
-
-      <div class="field">
+      <div class="field email">
         <label for="email">{{"profile.email" | transloco }}</label>
         <input appInput id="email" type="email" formControlName="email" />
       </div>
@@ -90,8 +80,8 @@
         <button
           appButton="filled"
           type="submit"
+          [loading]="isLoading()"
           [disabled]="profileGroupForm.pristine"
-          (click)="onSave()"
         >
           {{"profile.save" | transloco }}
         </button>
