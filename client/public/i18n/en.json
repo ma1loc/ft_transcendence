@@ -608,5 +608,18 @@
     "delivered": "Delivered",
     "cancelled": "Cancelled",
     "refunded": "Refunded"
+  },
+  "orders": {
+    "title": "My orders",
+    "lead": "{{count}} orders",
+    "filters": {
+      "all": "All",
+      "inProgress": "In progress",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "orderNumber": "Order #{{id}}",
+    "payAgain": "Pay again",
+    "viewOrder": "View order"
   }
 }

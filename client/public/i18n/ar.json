@@ -608,5 +608,18 @@
     "delivered": "تم التسليم",
     "cancelled": "ملغى",
     "refunded": "تم الاسترداد"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "lead": "{{count}} طلبات",
+    "filters": {
+      "all": "الكل",
+      "inProgress": "قيد التنفيذ",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغاة"
+    },
+    "orderNumber": "الطلب #{{id}}",
+    "payAgain": "ادفع مجددًا",
+    "viewOrder": "عرض الطلب"
   }
 }

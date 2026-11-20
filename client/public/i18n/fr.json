@@ -608,5 +608,18 @@
     "delivered": "Livrée",
     "cancelled": "Annulée",
     "refunded": "Remboursée"
+  },
+  "orders": {
+    "title": "Mes commandes",
+    "lead": "{{count}} commandes",
+    "filters": {
+      "all": "Toutes",
+      "inProgress": "En cours",
+      "delivered": "Livrées",
+      "cancelled": "Annulées"
+    },
+    "orderNumber": "Commande n°{{id}}",
+    "payAgain": "Payer à nouveau",
+    "viewOrder": "Voir la commande"
   }
 }

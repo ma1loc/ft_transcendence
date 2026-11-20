@@ -1,0 +1,98 @@
+@reference "#styles";
+
+.my-order-page {
+  @apply flex flex-col gap-6;
+}
+
+.order-header {
+  @apply flex flex-col gap-1;
+}
+
+.filter-chips {
+  @apply flex flex-row gap-2 flex-wrap;
+}
+
+.filter-chip {
+  @apply flex w-fit rounded-full font-medium border-1
+  border-muted/40 whitespace-nowrap;
+}
+
+.onClick {
+  @apply bg-primary/10 text-primary border-transparent;
+}
+
+.filter-chip button {
+  @apply cursor-pointer px-3 py-2.5;
+}
+
+.filter-chip button span {
+  @apply text-muted;
+}
+
+.order-list {
+  @apply flex flex-col gap-4;
+}
+
+.order-card {
+  @apply grid border p-4 border-muted/40 rounded-2xl gap-4
+ bg-surface-container;
+  @variant sm {
+    @apply grid-cols-[1fr_auto] items-center;
+  }
+}
+
+.title {
+  @apply text-2xl font-bold;
+}
+
+.lead {
+  @apply text-muted;
+}
+
+.order-card-main {
+  @apply flex flex-col gap-2;
+}
+
+.order-card-head {
+  @apply flex flex-row gap-4 items-center;
+}
+
+.order-desc {
+  @apply text-muted;
+}
+
+.order-number {
+  @apply text-sm font-medium;
+}
+.order-items {
+  @apply flex flex-row gap-2;
+}
+
+.thumb {
+  @apply size-12 border border-current/20 rounded-lg;
+  @variant md {
+    @apply size-16;
+  }
+}
+
+.thumb-more {
+  @apply flex text-sm font-medium justify-center items-center text-muted;
+  @variant md {
+    @apply text-lg;
+  }
+}
+
+.order-card-side {
+  @apply flex justify-between items-center gap-4;
+  @variant sm {
+    @apply flex-col items-end;
+  }
+}
+
+.order-total {
+  @apply text-base font-medium tabular-nums;
+}
+
+.order-link {
+  @apply text-sm text-primary hover:underline underline-offset-2;
+}
