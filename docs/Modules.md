@@ -110,7 +110,6 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] Angular application structure and folder layout
 - [x] Routing
 - [x] Lazy-loaded routes
-- [ ] Auth HTTP interceptor *(not needed: the cookie goes with every same-origin request, so no interceptor was built)*
 - [x] Error HTTP interceptor
 - [x] Loading HTTP interceptor
 - [x] Progress bar
