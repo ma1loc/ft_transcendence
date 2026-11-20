@@ -142,7 +142,10 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [ ] ⚑ Admin users table
 - [x] Confirmation dialogs
 - [ ] Role-based display directive
-- [x] ⚑ Seller listing form — create and edit a product *(done by C: new, edit and delete product, photos 1–5, own seller page with "New product", header link)*
+- [x] ⚑ Add product *(done by C: `/products/new`, photos 1–5)*
+- [x] ⚑ Edit product *(done by C: `/products/:id/edit`, photos)*
+- [x] ⚑ Delete product *(done by C)*
+- [x] ⚑ Seller profile page *(done by C: own page with "New product", header link)*
 - [x] Checkout stepper UI *(with B; 4 steps; address saved with `account/address`; no orders API yet)*
 - [ ] ⚑ Coupon entity, rules and redemption ledger
 - [ ] ⚑ Coupon CRUD UI for admin and sellers
