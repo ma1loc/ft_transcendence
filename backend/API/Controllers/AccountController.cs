@@ -61,6 +61,7 @@ public class AccountController(
     [HttpPost("logout")]
     public async Task<ActionResult> Logout()
     {
+        await signInManager.ForgetTwoFactorClientAsync();
         await signInManager.SignOutAsync();
         return NoContent();
     }

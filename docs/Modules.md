@@ -96,7 +96,7 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 **Also builds**
 - [x] Angular application structure and folder layout
 - [x] Routing, including lazy-loaded routes
-- [x] Auth HTTP interceptor
+- [ ] Auth HTTP interceptor *(not needed: the cookie goes with every same-origin request, so no interceptor was built)*
 - [x] Error HTTP interceptor
 - [x] Loading HTTP interceptor and progress bar
 - [x] Toast / snackbar service
@@ -142,8 +142,8 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [ ] ⚑ Admin users table
 - [x] Confirmation dialogs
 - [ ] Role-based display directive
-- [ ] ⚑ Seller listing form — create and edit a product *(C, in progress)*
-- [x] Checkout stepper UI *(with B; 4 steps; no orders API yet)*
+- [x] ⚑ Seller listing form — create and edit a product *(done by C: new, edit and delete product, photos 1–5, own seller page with "New product", header link)*
+- [x] Checkout stepper UI *(with B; 4 steps; address saved with `account/address`; no orders API yet)*
 - [ ] ⚑ Coupon entity, rules and redemption ledger
 - [ ] ⚑ Coupon CRUD UI for admin and sellers
 - [ ] ⚑ Coupon apply and remove in the cart
@@ -167,11 +167,11 @@ Across the whole project, 72 of 133 items are ⚑ — the course covers about 46
 - [x] ⚑ `docker-compose.yml` — api, client, SQL Server, Redis, migration job and nginx
 - [x] ⚑ nginx configuration and reverse proxy
 - [x] ⚑ HTTPS with a self-signed certificate
-- [x] ⚑ `.env`, `.env.example`, `.gitignore` entries
+- [x] ⚑ `.env`, `.env.example`, `.gitignore` entries *(⚠ the real Google client secret is in `.env.example` on `main` since #95: revoke it and empty the values)*
 - [x] ⚑ One GitHub Actions workflow that verifies the backend and frontend build without errors
 - [x] ⚑ File upload endpoints with type and size validation *(product images and avatar)*
 - [x] ⚑ File storage with access control *(volume `image-uploads`; only the owner changes or deletes; files are public to read)*
-- [ ] ⚑ TOTP 2FA — setup, QR code, verification, recovery codes
+- [x] ⚑ TOTP 2FA — setup, QR code, verification *(through Identity `manage/2fa` + `login`; recovery codes left out, team choice; bug: logout keeps the 2FA remember-me cookie, so the next login skips the code)*
 - [x] ⚑ Health check endpoints *(`/health`: SQL Server + Redis)*
 - [ ] ⚑ Status page
 - [x] ⚑ Database backup script scheduled in compose
