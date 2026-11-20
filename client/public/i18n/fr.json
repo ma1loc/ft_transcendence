@@ -189,7 +189,16 @@
     "ruleLength": "8 caractères ou plus",
     "ruleCase": "Majuscules et minuscules",
     "ruleNumber": "Un chiffre",
-    "ruleSymbol": "Un symbole (! ? # …)"
+    "ruleSymbol": "Un symbole (! ? # …)",
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "desc": "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres pour SouqCraft.",
+      "codeLabel": "Code à 6 chiffres",
+      "codeRequired": "Saisissez le code à 6 chiffres.",
+      "wrongCode": "Code incorrect. Vérifiez votre application et réessayez.",
+      "back": "Retour à la connexion",
+      "verify": "Vérifier"
+    }
   },
   "userMenu": {
     "profile": "Mon profil",
@@ -244,8 +253,38 @@
     "confirmPassword": "Confirmer le mot de passe",
     "updatePassword": "Mettre à jour le mot de passe",
     "twoFactorTitle": "Authentification à deux facteurs",
-    "twoFactorDesc": "Désactivée. Demander un code depuis une application d'authentification à la connexion.",
+    "twoFactorDesc": "Demander un code depuis une application d'authentification à la connexion.",
     "setUp": "Configurer",
+    "twoFactorOn": "Activée",
+    "twoFactorOff": "Désactivée",
+    "turnOff": "Désactiver",
+    "turnOffConfirmation": {
+      "title": "Désactiver l'authentification à deux facteurs ?",
+      "message": "Vous n'aurez plus besoin d'un code de votre application d'authentification pour vous connecter. Vos codes de récupération ne fonctionneront plus.",
+      "confirm": "Désactiver",
+      "cancel": "Annuler",
+      "disabled": "L'authentification à deux facteurs est désactivée.",
+      "disableFailed": "Impossible de désactiver l'authentification à deux facteurs. Veuillez réessayer."
+    },
+    "twoFactorSetup": {
+      "step": "Étape {{current}} sur {{total}}",
+      "scanTitle": "Scannez le code QR",
+      "qrAlt": "Code QR pour votre application d'authentification",
+      "scanDesc": "Scannez-le avec une application d'authentification, comme Google Authenticator ou Microsoft Authenticator.",
+      "cantScan": "Impossible de le scanner ? Saisissez cette clé dans l'application.",
+      "copied": "Clé copiée",
+      "copyFailed": "Impossible de copier la clé. Veuillez réessayer.",
+      "cancel": "Annuler",
+      "next": "Suivant",
+      "codeTitle": "Saisissez le code",
+      "codeDesc": "Ouvrez votre application et saisissez le code affiché pour SouqCraft.",
+      "codeLabel": "Code à 6 chiffres",
+      "codeRequired": "Saisissez le code à 6 chiffres.",
+      "wrongCode": "Code incorrect. Vérifiez votre application et réessayez.",
+      "enabled": "L'authentification à deux facteurs est activée.",
+      "back": "Retour",
+      "verify": "Vérifier"
+    },
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
     "currentPasswordRequired": "Saisissez votre mot de passe actuel.",

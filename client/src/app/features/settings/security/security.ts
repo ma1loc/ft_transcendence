@@ -1,5 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 import { InputField } from "../../../shared/directives/input";
@@ -13,7 +13,15 @@ import {
   Validators,
 } from "@angular/forms";
 import { Alert } from "../../../shared/components/alert/alert";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
+import {
+  DialogRequest,
+  DialogType,
+} from "../../../shared/models/confirmation-dialog.model";
+import { DialogHostService } from "../../../core/services/dialog-host.service";
+import { TwoFactorSetupDialog } from "./two-factor-setup-dialog/two-factor-setup-dialog";
 import { AccountService } from "../../../core/services/account.service";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
 
 const passwordsMatch: ValidatorFn = (group) => {
   const newPass = group.get("newPass")?.value;
@@ -46,10 +54,25 @@ export class Security {
   );
   isLoading = signal(false);
   accountServ = inject(AccountService);
+  dialogServ = inject(ConfirmationDialogService);
+  dialogHost = inject(DialogHostService);
+  toastServ = inject(ToastService);
+  translocoServ = inject(TranslocoService);
+  twoFactorEnabled = signal<boolean>(false);
 
   constructor() {
     this.securityForm.valueChanges.subscribe(() => {
       if (this.passwordAlert()) this.passwordAlert.set(null);
+    });
+
+    this.accountServ.twoFactorAuth({}).subscribe((response) => {
+      this.twoFactorEnabled.set(response.isTwoFactorEnabled);
+    });
+
+    this.dialogHost.closed.subscribe(() => {
+      this.accountServ.twoFactorAuth({}).subscribe((response) => {
+        this.twoFactorEnabled.set(response.isTwoFactorEnabled);
+      });
     });
   }
 
@@ -136,5 +159,49 @@ export class Security {
           this.isLoading.set(false);
         },
       });
+  }
+
+  on2FASetup() {
+    this.dialogHost.openDialog(TwoFactorSetupDialog);
+  }
+
+  on2FADisable() {
+    const dialog: DialogRequest = {
+      title: this.translocoServ.translate("security.turnOffConfirmation.title"),
+      message: this.translocoServ.translate(
+        "security.turnOffConfirmation.message",
+      ),
+      iconName: "safety_check_off",
+      confirmButtonLabel: this.translocoServ.translate(
+        "security.turnOffConfirmation.confirm",
+      ),
+      cancelButtonLabel: this.translocoServ.translate(
+        "security.turnOffConfirmation.cancel",
+      ),
+      type: DialogType.danger,
+    };
+    this.dialogServ.open(dialog, (answer) => {
+      if (answer) {
+        this.accountServ.twoFactorAuth({ enable: false }).subscribe({
+          next: () => {
+            this.twoFactorEnabled.set(false);
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate(
+                "security.turnOffConfirmation.disabled",
+              ),
+              toastTypes.Success,
+            );
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate(
+                "security.turnOffConfirmation.disableFailed",
+              ),
+              toastTypes.Warning,
+            );
+          },
+        });
+      }
+    });
   }
 }

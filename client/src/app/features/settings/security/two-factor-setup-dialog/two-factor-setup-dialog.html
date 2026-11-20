@@ -1,0 +1,77 @@
+<div class="dialog-card">
+  <div class="dialog-step">
+    {{ "security.twoFactorSetup.step" | transloco: { current: towFactorSteps(),
+    total: towFactorTotalSteps } }}
+  </div>
+  <div class="dialog-body">
+    @switch(towFactorSteps()) { @case (1) {
+    <h2 class="title">{{ "security.twoFactorSetup.scanTitle" | transloco }}</h2>
+    <div class="setup-scan">
+      <div class="qr">
+		<img [alt]="'security.twoFactorSetup.qrAlt' | transloco" [src]="qrImage()">
+	  </div>
+      <div class="setup-key">
+        <p>{{ "security.twoFactorSetup.scanDesc" | transloco }}</p>
+        <p class="text-muted">
+          {{ "security.twoFactorSetup.cantScan" | transloco }}
+        </p>
+        <div class="copy-box">
+          <input appInput readonly [value]="towFactorKey()" />
+          <button type="button" appIconButton (click)="onCopy()">
+            <app-icon name="content_copy" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" appButton="text" (click)="dialogHostServ.close()">
+        {{ "security.twoFactorSetup.cancel" | transloco }}
+      </button>
+      <button type="button" appButton="filled" (click)="towFactorSteps.set(2)">
+        {{ "security.twoFactorSetup.next" | transloco }}
+      </button>
+    </div>
+
+    } @case (2) {
+    <h2 class="title">{{ "security.twoFactorSetup.codeTitle" | transloco }}</h2>
+    <p>{{ "security.twoFactorSetup.codeDesc" | transloco }}</p>
+    <form
+      class="form-field"
+      (ngSubmit)="onVerify()"
+      [formGroup]="confirmationCodeForm"
+    >
+      <div class="form-body">
+        <label for="six-digit"
+          >{{ "security.twoFactorSetup.codeLabel" | transloco }}</label
+        >
+        <input
+          inputmode="numeric"
+          maxlength="6"
+          appInput
+          id="six-digit"
+		  [class.input-error]="isSixDigitInvalid || isDigitsInvalid()"
+          formControlName="sixDigit"
+        />
+        @if (isSixDigitInvalid) {
+        <p class="error-hint">
+          {{ "security.twoFactorSetup.codeRequired" | transloco }}
+        </p>
+        }@else if (isDigitsInvalid()) {
+        <p class="error-hint">
+          <span><app-icon class="hint-icon" name="error"></app-icon></span>
+          {{ "security.twoFactorSetup.wrongCode" | transloco }}
+        </p>
+        }
+      </div>
+      <div class="dialog-actions">
+        <button type="button" appButton="text" (click)="towFactorSteps.set(1)">
+          {{ "security.twoFactorSetup.back" | transloco }}
+        </button>
+        <button type="submit" appButton="filled">
+          {{ "security.twoFactorSetup.verify" | transloco }}
+        </button>
+      </div>
+    </form>
+    }}
+  </div>
+</div>
