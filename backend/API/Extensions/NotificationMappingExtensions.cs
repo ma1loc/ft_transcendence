@@ -13,7 +13,8 @@ public static class NotificationMappingExtensions
             Id = notification.Id,
             Type = notification.Type,
             IsRead = notification.IsRead,
-            CreatedAt = notification.CreatedAt
+            CreatedAt = notification.CreatedAt,
+            ReferenceId = notification.ReferenceId
         };
     }
 }

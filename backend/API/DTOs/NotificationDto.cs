@@ -6,4 +6,5 @@ public class NotificationDto
     public NotificationType Type { get; set; }
     public bool IsRead { get; set; }
     public DateTime CreatedAt { get; set; }
+    public int? ReferenceId { get; set; }
 }
