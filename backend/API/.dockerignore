@@ -1,6 +1,7 @@
 # Host build artifacts must not replace restore artifacts created in the image.
 **/bin/
 **/obj/
+**/uploads/
 
 # Never include runtime secrets or developer-specific configuration in an image.
 .env

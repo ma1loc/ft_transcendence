@@ -49,6 +49,8 @@ ENV ASPNETCORE_ENVIRONMENT=Production \
 # Copy only the published application
 COPY --from=publish /app/publish ./
 
+RUN mkdir -p /app/uploads && chown "$APP_UID" /app/uploads
+
 EXPOSE 8080
 
 RUN mkdir -p /home/app/.aspnet/DataProtection-Keys \

@@ -1,6 +1,7 @@
 # Exclude host build artifacts from the shared backend build context.
 **/bin/
 **/obj/
+**/uploads/
 
 # Secrets are mounted at runtime.
 .env

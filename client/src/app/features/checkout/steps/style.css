@@ -13,7 +13,7 @@
 }
 
 .stripe-mock {
-  @apply flex flex-col border p-3 rounded-lg border-dotted gap-4;
+  @apply flex flex-col border p-3 rounded-lg border-dashed border-outline-variant gap-4;
 }
 
 .stripe-tag {

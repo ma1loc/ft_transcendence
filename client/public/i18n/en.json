@@ -160,6 +160,15 @@
     "invalidCredentials": "Invalid email or password",
     "loginSuccess": "Logged in successfully!",
     "googleFailed": "Google sign-in failed. Please try again.",
+    "userLoadFailed": "You signed in with Google, but we couldn't load your account. Please try again.",
+    "googleErrors": {
+      "google_failed": "Google sign-in failed. Please try again.",
+      "account_exists": "An account with this email already exists. Log in with your password.",
+      "google_email_not_verified": "Your Google email is not verified. Verify it with Google, then try again.",
+      "sign_in_not_allowed": "This account is not allowed to sign in.",
+      "account_creation_failed": "We couldn't create your account. Please try again.",
+      "account_role_failed": "We couldn't create your account. Please try again."
+    },
     "loginFailed": "Login failed. Please try again.",
     "logoutSuccess": "Logged out successfully!",
     "logoutFailed": "Logout failed. Please try again.",
@@ -180,7 +189,16 @@
     "ruleLength": "8 characters or more",
     "ruleCase": "Upper and lower case",
     "ruleNumber": "A number",
-    "ruleSymbol": "A symbol (! ? # …)"
+    "ruleSymbol": "A symbol (! ? # …)",
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "desc": "Open your authenticator app and enter the 6-digit code for SouqCraft.",
+      "codeLabel": "6-digit code",
+      "codeRequired": "Enter the 6-digit code.",
+      "wrongCode": "Wrong code. Check your app and try again.",
+      "back": "Back to log in",
+      "verify": "Verify"
+    }
   },
   "userMenu": {
     "profile": "My profile",
@@ -224,8 +242,38 @@
     "confirmPassword": "Confirm password",
     "updatePassword": "Update password",
     "twoFactorTitle": "Two-factor authentication",
-    "twoFactorDesc": "Off. Ask for a code from an authenticator app when you sign in.",
+    "twoFactorDesc": "Ask for a code from an authenticator app when you sign in.",
     "setUp": "Set up",
+    "twoFactorOn": "On",
+    "twoFactorOff": "Off",
+    "turnOff": "Turn off",
+    "turnOffConfirmation": {
+      "title": "Turn off two-factor authentication?",
+      "message": "You will no longer need a code from your authenticator app to sign in. Your recovery codes will stop working.",
+      "confirm": "Turn off",
+      "cancel": "Cancel",
+      "disabled": "Two-factor authentication is off.",
+      "disableFailed": "Couldn't turn off two-factor authentication. Please try again."
+    },
+    "twoFactorSetup": {
+      "step": "Step {{current}} of {{total}}",
+      "scanTitle": "Scan the QR code",
+      "qrAlt": "QR code for your authenticator app",
+      "scanDesc": "Scan it with an authenticator app, like Google Authenticator or Microsoft Authenticator.",
+      "cantScan": "Can't scan it? Type this key in the app.",
+      "copied": "Key copied",
+      "copyFailed": "Couldn't copy the key. Please try again.",
+      "cancel": "Cancel",
+      "next": "Next",
+      "codeTitle": "Enter the code",
+      "codeDesc": "Open your app and enter the code it shows for SouqCraft.",
+      "codeLabel": "6-digit code",
+      "codeRequired": "Enter the 6-digit code.",
+      "wrongCode": "Wrong code. Check your app and try again.",
+      "enabled": "Two-factor authentication is on.",
+      "back": "Back",
+      "verify": "Verify"
+    },
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "currentPasswordRequired": "Enter your current password.",
@@ -464,5 +512,90 @@
     },
     "unauthorized": "Please log in again.",
     "forbidden": "You can't do this with your account."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "steps": {
+      "address": "Address",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "review": "Review"
+    },
+    "review": {
+      "title": "Check, then pay",
+      "deliveryTo": "Delivery to",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "change": "Change",
+      "editCart": "Edit cart",
+      "packages": "{{count}} packages",
+      "back": "Back",
+      "pay": "Pay:",
+      "termsPrefix": "By paying, you agree to the",
+      "termsLink": "Terms of Service."
+    },
+    "payment": {
+      "title": "How do you want to pay?",
+      "cardNumber": "Card number",
+      "expiry": "Expiry",
+      "cvc": "CVC",
+      "securityHint": "Stripe handles your card. Neither SouqCraft nor the sellers see it.",
+      "back": "Back",
+      "next": "Next: Review"
+    },
+    "delivery": {
+      "title": "How fast do you want it?",
+      "label": "Delivery",
+      "free": "Free",
+      "back": "Back",
+      "next": "Next: Payment",
+      "methods": {
+        "1": {
+          "name": "Fastest",
+          "time": "1–2 days"
+        },
+        "2": {
+          "name": "Within 5 days",
+          "time": "2–5 days"
+        },
+        "3": {
+          "name": "Slower, cheaper",
+          "time": "5–10 days"
+        },
+        "4": {
+          "name": "Free",
+          "time": "1–2 weeks"
+        }
+      },
+      "noMethod": "Choose a delivery option to continue."
+    },
+    "address": {
+      "title": "Where should we send it?",
+      "fullName": "Full name",
+      "line1": "Address line 1",
+      "line2": "Address line 2",
+      "optional": "(optional)",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "postalCode": "Postal code",
+      "saveDefault": "Save as my default address",
+      "cart": "Cart",
+      "next": "Next: Delivery",
+      "chooseCountry": "Choose a country",
+      "saveFailed": "We couldn't save your address. You can still continue.",
+      "morocco": "Morocco",
+      "algeria": "Algeria",
+      "formInvalid": "Some fields are missing or wrong. Please check them.",
+      "errors": {
+        "fullName": "Enter your full name (2 to 100 characters).",
+        "line1": "Enter your address (2 to 100 characters).",
+        "line2": "Check this line.",
+        "city": "Enter your city.",
+        "state": "Check your state.",
+        "country": "Enter your country.",
+        "postalCode": "Enter a valid postal code (2 to 10 characters)."
+      }
+    }
   }
 }

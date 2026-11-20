@@ -1,11 +1,21 @@
-import { Component, output } from "@angular/core";
+import { Component, input, output, signal } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
 import { CurrencyPipe } from "@angular/common";
+import { Alert } from "../../../../shared/components/alert/alert";
+import { TranslocoPipe } from "@jsverse/transloco";
+
+export type DeliveryMethod = {
+  id: number;
+  name: string;
+  carrier: string;
+  time: string;
+  price: number;
+};
 
 @Component({
-  imports: [Icon, Button, Separator, CurrencyPipe],
+  imports: [Icon, Button, Separator, CurrencyPipe, Alert, TranslocoPipe],
   selector: "app-delivery-step",
   styleUrls: ["../style.css", "./delivery-step.css"],
   templateUrl: "./delivery-step.html",
@@ -13,8 +23,11 @@ import { CurrencyPipe } from "@angular/common";
 export class DeliveryStep {
   next = output<number>();
   back = output<number>();
+  deliveryMethod = output<DeliveryMethod>();
+  selectedId = input<number | null>(null);
+  alert = signal<boolean>(false);
 
-  deliveryMethods = [
+  deliveryMethods: DeliveryMethod[] = [
     { id: 1, name: "Fastest", carrier: "UPS1", time: "1–2 days", price: 10 },
     {
       id: 2,
@@ -32,4 +45,13 @@ export class DeliveryStep {
     },
     { id: 4, name: "Free", carrier: "", time: "1–2 weeks", price: 0 },
   ];
+
+  onSubmit() {
+    if (this.selectedId() === null) {
+      this.alert.set(true);
+      return;
+    }
+
+    this.next.emit(3);
+  }
 }

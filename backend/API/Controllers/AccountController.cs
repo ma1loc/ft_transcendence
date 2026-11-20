@@ -1,6 +1,8 @@
 using API.DTOs;
 using API.Extensions;
+using API.Services;
 using Core.Entities;
+using Core.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +11,10 @@ namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
-    SignInManager<AppUser> signInManager) : BaseApiController
+    SignInManager<AppUser> signInManager,
+    IAvatarService avatarService,
+    INotificationService notificationService
+) : BaseApiController
 {
 
     [HttpPost("register")]
@@ -78,8 +83,33 @@ public class AccountController(
             user.LastName,
             user.Email,
             Address = user.Address?.ToDto(),
+            Avatar = user.Avatar,
             Roles = roles
         });
+    }
+
+    [Authorize]
+    [HttpPut("avatar")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<Image>> UpdateAvatar(
+        [FromForm] AvatarUploadDto request, CancellationToken cancellationToken)
+    {
+        var upload = new ImageUpload(
+            request.Image.FileName,
+            request.Image.ContentType,
+            request.Image.Length,
+            request.Image.OpenReadStream);
+
+        return Ok(await avatarService.UpdateAsync(
+            userManager.GetUserId(User), upload, cancellationToken));
+    }
+
+    [Authorize]
+    [HttpDelete("avatar")]
+    public async Task<IActionResult> RemoveAvatar(CancellationToken cancellationToken)
+    {
+        await avatarService.RemoveAsync(userManager.GetUserId(User), cancellationToken);
+        return NoContent();
     }
 
     [HttpGet("auth-status")]

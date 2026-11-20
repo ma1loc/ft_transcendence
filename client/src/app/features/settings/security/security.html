@@ -20,6 +20,7 @@
         >
         <div class="password-input">
           <input
+            [class.input-error]="currentPassInvalid"
             formControlName="currentPass"
             [type]="showCurrent() ? 'text' : 'password'"
             id="cu-password"
@@ -45,6 +46,7 @@
         <label for="n-password">{{"security.newPassword" | transloco }}</label>
         <div class="password-input">
           <input
+            [class.input-error]="newPassInvalid"
             formControlName="newPass"
             [type]="showNew() ? 'text' : 'password'"
             id="n-password"
@@ -94,7 +96,7 @@
         }
       </div>
       <div class="form-buttons">
-        <button appButton="filled" type="submit">
+        <button [loading]="isLoading()" appButton="filled" type="submit">
           {{"security.updatePassword" | transloco }}
         </button>
       </div>
@@ -104,13 +106,31 @@
 
     <div class="two-factor">
       <div class="text">
-        <h5>{{"security.twoFactorTitle" | transloco }}</h5>
+        <h5>
+          {{"security.twoFactorTitle" | transloco }} @if (twoFactorEnabled()) {
+          <span class="two-factor-status on"
+            ><app-icon name="check_circle" /> {{"security.twoFactorOn" |
+            transloco }}</span
+          >
+          } @else {
+          <span class="two-factor-status off"
+            >{{"security.twoFactorOff" | transloco }}</span
+          >
+          }
+        </h5>
         <p>{{"security.twoFactorDesc" | transloco }}</p>
       </div>
-      <button appButton="soft">
+
+      @if (twoFactorEnabled()) {
+      <button appButton="danger" (click)="on2FADisable()">
+        {{"security.turnOff" | transloco }}
+      </button>
+      } @else {
+      <button appButton="soft" (click)="on2FASetup()">
         <app-icon name="security"></app-icon>
         {{"security.setUp" | transloco }}
       </button>
+      }
     </div>
   </div>
 </div>

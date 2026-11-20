@@ -1,4 +1,44 @@
 <div class="auth-card">
+  @if (requiresTwoFactor()) {
+  <header>
+    <app-icon class="auth-icon" name="shield_lock"></app-icon>
+    <h1 class="auth-title">{{ "auth.twoFactor.title" | transloco }}</h1>
+    <p class="auth-lead">{{ "auth.twoFactor.desc" | transloco }}</p>
+  </header>
+  <form
+    class="auth-form"
+    (ngSubmit)="onVerify()"
+    [formGroup]="confirmationCodeForm"
+  >
+    <div class="form-field">
+      <label for="six-digit"
+        >{{ "auth.twoFactor.codeLabel" | transloco }}</label
+      >
+      <input
+        inputmode="numeric"
+        maxlength="6"
+        appInput
+        id="six-digit"
+        [class.input-error]="isSixDigitInvalid || isDigitsInvalid()"
+        formControlName="sixDigit"
+      />
+      @if (isSixDigitInvalid) {
+      <p class="error-hint">{{ "auth.twoFactor.codeRequired" | transloco }}</p>
+      }@else if (isDigitsInvalid()) {
+      <p class="error-hint">
+        <span><app-icon class="hint-icon" name="error"></app-icon></span>
+        {{ "auth.twoFactor.wrongCode" | transloco }}
+      </p>
+      }
+    </div>
+    <button type="submit" appButton="filled" [loading]="isLoading()">
+      {{ "auth.twoFactor.verify" | transloco }}
+    </button>
+  </form>
+  <a class="auth-back" (click)="requiresTwoFactor.set(false)">
+    {{ "auth.twoFactor.back" | transloco }}
+  </a>
+  } @else {
   <header>
     <h1 class="auth-title">{{ "nav.login" | transloco }}</h1>
     <p class="auth-lead">{{ "auth.loginLead" | transloco }}</p>
@@ -8,7 +48,7 @@
     class="o-auth"
     appButton
     type="button"
-    (click)="this.account.onSubmitWithGoogle()"
+    (click)="this.accountServ.onSubmitWithGoogle(returnUrl)"
   >
     <img src="icons/google_favicon.svg" alt="" aria-hidden="true" />
     {{ "auth.loginWith" | transloco }} Google
@@ -36,6 +76,7 @@
         appInput
         formControlName="email"
         attr.aria-label="{{ 'auth.email' | transloco }}"
+        [class.input-error]="isEmailInvalid"
         type="email"
       />
       @if (isEmailInvalid) {
@@ -53,6 +94,7 @@
           id="password"
           [type]="passwordVisibility() ? 'text' : 'password'"
           formControlName="password"
+          [class.input-error]="isPasswordInvalid"
           attr.aria-label="{{ 'auth.password' | transloco }}"
         />
         <button
@@ -82,4 +124,5 @@
     <span>{{ "auth.newHere" | transloco }}</span>
     <a routerLink="/account/register"> {{ "nav.register" | transloco }}</a>
   </p>
+  }
 </div>

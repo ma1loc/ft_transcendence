@@ -1,9 +1,12 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { environment } from "../../../environments/environment";
+
 import { HttpClient, HttpContext } from "@angular/common/http";
-import { User } from "../../shared/models/user";
+import { Address, User } from "../../shared/models/user";
+
 import { tap } from "rxjs";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
+import { TwoFactorRequest, TwoFactorResponse } from "../../shared/models/2fa";
 
 @Injectable({
   providedIn: "root",
@@ -36,11 +39,39 @@ export class AccountService {
       .pipe(tap((answer) => this.currentUser.set(answer)));
   }
 
-  onSubmitWithGoogle() {
+  onSubmitWithGoogle(returnUrl?: string) {
+    if (returnUrl) sessionStorage.setItem("returnUrl", returnUrl);
     window.location.href = this.BasedUrl + "account/google/login";
   }
 
-  // TODO: getAuthStatus
-  // TODO: on C (skipped for now)
-  //   updateUserAddress() {}
+  twoFactorAuth(body: TwoFactorRequest) {
+    return this.http.post<TwoFactorResponse>(
+      this.BasedUrl + "manage/2fa",
+      body,
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
+  getAuthStatus() {
+    return this.http.get<{ isAuthenticated: boolean }>(
+      this.BasedUrl + "account/auth-status",
+    );
+  }
+
+  changePassword(oldPassword: string, newPassword: string) {
+    return this.http.post(
+      this.BasedUrl + "manage/info",
+      {
+        oldPassword,
+        newPassword,
+      },
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
+  updateUserAddress(newAddress: Address) {
+    return this.http.post(this.BasedUrl + "account/address", newAddress, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
+  }
 }

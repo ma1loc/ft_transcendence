@@ -23,24 +23,24 @@ public static class ProductCacheExtensions
     {
         var query = JsonSerializer.Serialize(productParams);
 
-        return $"products:v{version}:list:{query}";
+        return $"products:images:v{version}:list:{query}";
     }
 
     public static string GetProductItemCacheKey(
         long version,
         int id)
     {
-        return $"products:v{version}:item:{id}";
+        return $"products:images:v{version}:item:{id}";
     }
 
     public static string GetProductBrandsCacheKey(long version)
     {
-        return $"products:v{version}:brands";
+        return $"products:images:v{version}:brands";
     }
 
     public static string GetProductTypesCacheKey(long version)
     {
-        return $"products:v{version}:types";
+        return $"products:images:v{version}:types";
     }
 
     public static Task<long> ClearProductCacheAsync(

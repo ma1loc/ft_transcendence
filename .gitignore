@@ -1,12 +1,11 @@
 # Local environment and secrets
 .env
-.env.*
-!.env.example
 secrets/
 
 # .NET build and tooling output
 **/bin/
 **/obj/
+backend/API/uploads/
 *.user
 *.suo
 *.rsuser
