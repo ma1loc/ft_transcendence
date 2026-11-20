@@ -201,6 +201,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "Mes commandes",
+    "sales": "Ventes",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
@@ -597,5 +599,14 @@
         "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
       }
     }
+  },
+  "status": {
+    "waiting": "En attente de paiement",
+    "paymentFailed": "Paiement échoué",
+    "preparing": "En préparation",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "cancelled": "Annulée",
+    "refunded": "Remboursée"
   }
 }

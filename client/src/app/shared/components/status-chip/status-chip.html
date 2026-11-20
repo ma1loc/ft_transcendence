@@ -1,1 +1,4 @@
-<p>status-chip works!</p>
+<div class="status" [class]="result().color">
+    <app-icon [name]="result().icon"></app-icon>
+    <span> {{ result().label | transloco}} </span>
+</div>

@@ -201,6 +201,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "My orders",
+    "sales": "Sales",
     "profile": "My profile",
     "settings": "Settings",
     "logout": "Log out",
@@ -597,5 +599,14 @@
         "postalCode": "Enter a valid postal code (2 to 10 characters)."
       }
     }
+  },
+  "status": {
+    "waiting": "Waiting for payment",
+    "paymentFailed": "Payment failed",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "refunded": "Refunded"
   }
 }

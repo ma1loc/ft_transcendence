@@ -201,6 +201,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "طلباتي",
+    "sales": "المبيعات",
     "profile": "ملفي الشخصي",
     "settings": "الإعدادات",
     "logout": "تسجيل الخروج",
@@ -597,5 +599,14 @@
     },
     "unauthorized": "يرجى تسجيل الدخول مرة أخرى.",
     "forbidden": "لا يمكنك القيام بذلك بحسابك."
+  },
+  "status": {
+    "waiting": "في انتظار الدفع",
+    "paymentFailed": "فشل الدفع",
+    "preparing": "قيد التجهيز",
+    "shipped": "تم الشحن",
+    "delivered": "تم التسليم",
+    "cancelled": "ملغى",
+    "refunded": "تم الاسترداد"
   }
 }

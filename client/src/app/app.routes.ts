@@ -14,7 +14,9 @@ export const routes: Routes = [
   {
     path: "shop/:id",
     loadComponent: () =>
-      import("./features/shop/product-details/product-details").then((m) => m.ProductDetails),
+      import("./features/shop/product-details/product-details").then(
+        (m) => m.ProductDetails,
+      ),
   },
   {
     path: "cart",
@@ -35,25 +37,32 @@ export const routes: Routes = [
   {
     path: "account/register",
     loadComponent: () =>
-      import("./features/account/register/register").then((m) => m.RegisterComponent),
+      import("./features/account/register/register").then(
+        (m) => m.RegisterComponent,
+      ),
     canActivate: [guestGuard],
   },
   {
     path: "account/auth-callback",
     loadComponent: () =>
-      import("./features/account/auth-callback/auth-callback").then((m) => m.AuthCallback),
+      import("./features/account/auth-callback/auth-callback").then(
+        (m) => m.AuthCallback,
+      ),
   },
   {
     path: "privacy-policy",
-    loadComponent: () => import("./features/legal/privacy/privacy").then((m) => m.Privacy),
+    loadComponent: () =>
+      import("./features/legal/privacy/privacy").then((m) => m.Privacy),
   },
   {
     path: "terms-of-service",
-    loadComponent: () => import("./features/legal/terms/terms").then((m) => m.Terms),
+    loadComponent: () =>
+      import("./features/legal/terms/terms").then((m) => m.Terms),
   },
   {
     path: "account/settings",
-    loadComponent: () => import("./features/settings/settings").then((m) => m.Settings),
+    loadComponent: () =>
+      import("./features/settings/settings").then((m) => m.Settings),
     canActivate: [authGuard],
     children: [
       { path: "", redirectTo: "profile", pathMatch: "full" },
@@ -65,17 +74,23 @@ export const routes: Routes = [
       {
         path: "preferences",
         loadComponent: () =>
-          import("./features/settings/preferences/preferences").then((m) => m.Preferences),
+          import("./features/settings/preferences/preferences").then(
+            (m) => m.Preferences,
+          ),
       },
       {
         path: "security",
         loadComponent: () =>
-          import("./features/settings/security/security").then((m) => m.Security),
+          import("./features/settings/security/security").then(
+            (m) => m.Security,
+          ),
       },
       {
         path: "api-keys",
         loadComponent: () =>
-          import("./features/settings/api-keys/api-keys").then((m) => m.ApiKeys),
+          import("./features/settings/api-keys/api-keys").then(
+            (m) => m.ApiKeys,
+          ),
       },
     ],
   },
@@ -87,8 +102,42 @@ export const routes: Routes = [
   {
     path: "server-error",
     loadComponent: () =>
-      import("./features/errors/server-error/server-error").then((m) => m.ServerError),
+      import("./features/errors/server-error/server-error").then(
+        (m) => m.ServerError,
+      ),
   },
+  {
+    path: "account/my-orders",
+    loadComponent: () =>
+      import("./features/orders/my-orders/my-orders").then((m) => m.MyOrders),
+    canActivate: [authGuard],
+  },
+
+  {
+    path: "account/order-details/:id",
+    loadComponent: () =>
+      import("./features/orders/order-details/order-details").then(
+        (m) => m.OrderDetails,
+      ),
+    canActivate: [authGuard],
+  },
+
+  {
+    path: "account/sales",
+    loadComponent: () =>
+      import("./features/orders/sales/sales").then((m) => m.Sales),
+    canActivate: [authGuard],
+  },
+
+  {
+    path: "account/sale-details/:id",
+    loadComponent: () =>
+      import("./features/orders/sale-details/sale-details").then(
+        (m) => m.SaleDetails,
+      ),
+    canActivate: [authGuard],
+  },
+
   // Last: any address the routes above don't know
   { path: "**", redirectTo: "not-found", pathMatch: "full" },
 ];

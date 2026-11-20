@@ -1,9 +1,48 @@
-import { Component } from "@angular/core";
+import { Component, computed, input } from "@angular/core";
+import { Icon } from "../icon/icon";
+import { TranslocoPipe } from "@jsverse/transloco";
+
+export type ChipStatus =
+  | "PendingPayment"
+  | "PaymentFailed"
+  | "Processing"
+  | "Shipped"
+  | "Delivered"
+  | "Cancelled"
+  | "Refunded";
+
+const CHIPS = {
+  PendingPayment: {
+    color: "waiting",
+    icon: "schedule",
+    label: "status.waiting",
+  },
+  PaymentFailed: {
+    color: "failed",
+    icon: "error",
+    label: "status.paymentFailed",
+  },
+  Processing: {
+    color: "active",
+    icon: "inventory",
+    label: "status.preparing",
+  },
+  Shipped: { color: "active", icon: "local_shipping", label: "status.shipped" },
+  Delivered: { color: "done", icon: "check_circle", label: "status.delivered" },
+  Cancelled: { color: "closed", icon: "cancel", label: "status.cancelled" },
+  Refunded: { color: "closed", icon: "credit_card", label: "status.refunded" },
+};
 
 @Component({
-  imports: [],
+  imports: [Icon, TranslocoPipe],
   selector: "app-status-chip",
   styleUrl: "./status-chip.css",
   templateUrl: "./status-chip.html",
 })
-export class StatusChip {}
+export class StatusChip {
+  status = input.required<ChipStatus>();
+
+  result = computed(() => {
+    return CHIPS[this.status()];
+  });
+}
