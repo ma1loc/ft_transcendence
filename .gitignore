@@ -81,4 +81,4 @@ request.http
 
 
 .claude
-./tests
+tests/
