@@ -6,5 +6,14 @@ public enum NotificationType
     ProductUpdated, // 1
     ProductDeleted, // 2
     OrderPlaced, // 3
-    OrderPaid // 4
+    OrderPaid, // 4
+    ApiKeyCreated, // 5
+    ApiKeyRevoked, // 6
+    AccountCreated, // 7
+    ProfileUpdated, // 8
+    AddressSaved, // 9
+    AvatarUpdated, // 10
+    AvatarRemoved, // 11
+    RoleChanged, // 12
+    UserDeleted, // 13
 }
