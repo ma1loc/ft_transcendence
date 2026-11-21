@@ -1,0 +1,127 @@
+@baseUrl = https://localhost:8443
+@email = imane@example.com
+@password = Test123!Aa
+@firstName = Notification
+@lastName = Tester
+
+# After running LOGIN, copy the accessToken from its response below.
+@token = CfDJ8Oozqq77ORdMukXpX6pivXhEIZ3Sv__wS_poODvPGInMXPt0xhGTFRCCz-DFqXEE8Es6ROZPMM1Lm6Xm_SxgVpedCcTQtr3qjUeQumF3tEaZrGrdL_fCHC2CwmfcETeqDYw-47qMY6tS06HcTDNcpOsqLBUL-WCDVxI8wV0m_9BobYiHzmQC42Swam54yp2tyJrRuPEFXIW8xChvy-U6MzPSxPweqU__I8z0Z0Xl3znB7iKyq--vzhBwihgbLSalSeyMnCZj7GoFGr6AwahKSI3XZoEFumGx4cnBO7nBVis1XTTe5KD48hKoKHF-HJZLaqo8P81qq-XxeCZlYFXncusLmHjpqZAdT0Jnvo_6E822agrEwXJ9l62_mMDFCDvHuRRLwHF5LCb3-ObCMfWndqB-5JMzk8jYjDixqVA6yJwdq3Hx4RmkrWbWOKzwtdPa8yoke9vYmqB0xJhiLLA3AUPnPKGkltMptLSqua8fZUvj2x9KUdQPvYlqykihKzggTv8Nav3Gdi3LVHjQv0qdQ83pyslPvCOEt65l64M4lrCwXX3h9IQFmFRtr-kcPAQyryoLz1KLR4xhQFuJZKukdnBegtZ4Vx_cm7jNMrysoDwDC22muraGafoIjltbOBNp4lL_ZNBnZ0kBrc4g5tz4hh3Mbbp34Z-Gs1pAqapm3XtgvQHCED_Z6D-WpBeX9eTo6L039i9zH1rPN7PWUR2SV8682ljIhM6NrbRdddnFM7X6Kszh2otCjhmJXODhRLb7nAu_6zgrGJfaatZu7cKGAthK-umoAoiwrhHYHs3gTy9L
+@productId = 197
+
+### 1. Register a new user
+POST {{baseUrl}}/api/account/register
+Content-Type: application/json
+
+{
+  "firstName": "{{firstName}}",
+  "lastName": "{{lastName}}",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 2. Login
+# Copy the "accessToken" from the response and paste it into @token above.
+POST {{baseUrl}}/api/login?useCookies=false
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 3. Create a product
+# Copy the returned product id and paste it into @productId above.
+### 3. Create a product
+### Create product
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="Name"
+
+Test product
+--boundary
+Content-Disposition: form-data; name="Description"
+
+Testing product notifications
+--boundary
+Content-Disposition: form-data; name="Price"
+
+99.99
+--boundary
+Content-Disposition: form-data; name="Type"
+
+Electronics
+--boundary
+Content-Disposition: form-data; name="Brand"
+
+TestBrand
+--boundary
+Content-Disposition: form-data; name="QuantityInStock"
+
+5
+--boundary
+Content-Disposition: form-data; name="Images"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./test.jpg
+
+--boundary--
+
+### 4. Check notifications after product creation
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+### 5. Update the product
+PUT {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=ProductBoundary
+
+--ProductBoundary
+Content-Disposition: form-data; name="lipstic"
+
+Updated notification test product
+--ProductBoundary
+Content-Disposition: form-data; name="Description"
+
+Product updated to test product notifications.
+--ProductBoundary
+Content-Disposition: form-data; name="Price"
+
+109.99
+--ProductBoundary
+Content-Disposition: form-data; name="Type"
+
+Electronics
+--ProductBoundary
+Content-Disposition: form-data; name="Brand"
+
+TestBrand
+--ProductBoundary
+Content-Disposition: form-data; name="QuantityInStock"
+
+8
+--ProductBoundary--
+
+### 6. Check notifications after product update
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+### 7. Delete the product
+GET {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/api/products/
+Authorization: Bearer {{token}}
+
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### 8. Check notifications after product deletion
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+### 9. Check only unread notifications
+GET {{baseUrl}}/api/notifications/unread
+Authorization: Bearer {{token}}
