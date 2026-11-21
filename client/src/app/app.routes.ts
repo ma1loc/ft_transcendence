@@ -17,6 +17,24 @@ export const routes: Routes = [
       import("./features/shop/product-details/product-details").then((m) => m.ProductDetails),
   },
   {
+    path: "products/new",
+    loadComponent: () =>
+      import("./features/product-form/product-form").then((m) => m.ProductForm),
+    canActivate: [authGuard],
+  },
+  {
+    path: "products/:id/edit",
+    loadComponent: () =>
+      import("./features/product-form/product-form").then((m) => m.ProductForm),
+    canActivate: [authGuard],
+  },
+  {
+    path: "sellers/:id",
+    loadComponent: () =>
+      import("./features/seller-profile/seller-profile").then((m) => m.SellerProfile),
+    canActivate: [authGuard],
+  },
+  {
     path: "cart",
     loadComponent: () => import("./features/cart/cart").then((m) => m.Cart),
   },

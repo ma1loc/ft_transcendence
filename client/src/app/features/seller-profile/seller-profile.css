@@ -1,0 +1,49 @@
+@reference "#styles";
+
+/* The person, then their products: two groups, far apart */
+.seller-profile {
+  @apply flex flex-col gap-10;
+}
+
+/* The avatar, the name and the count, then your buttons */
+.profile-head {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-4;
+}
+
+/* min-w-0: a long name can shrink the text, not push the page */
+.profile-head-text {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+/* A long name wraps, even one long word */
+.profile-name {
+  @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
+}
+
+.profile-meta {
+  @apply text-sm text-muted;
+}
+
+/* Your buttons. On a phone: a full row under the name */
+.profile-actions {
+  @apply grid w-full gap-2;
+
+  @variant sm {
+    @apply flex w-fit;
+  }
+  
+
+  & > a {
+    @apply max-sm:flex-1;
+  }
+}
+
+/* The products part: the title, then the cards */
+.profile-products {
+  @apply flex flex-col gap-6;
+}
+
+/* "Products" */
+.profile-products-title {
+  @apply text-xl font-bold tracking-tight;
+}
