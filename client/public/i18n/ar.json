@@ -621,5 +621,30 @@
     "orderNumber": "الطلب #{{id}}",
     "payAgain": "ادفع مجددًا",
     "viewOrder": "عرض الطلب"
+  },
+  "sales": {
+    "title": "المبيعات",
+    "lead": "الطلبات التي تحتوي على منتجاتك.",
+    "stats": {
+      "toShip": "للشحن",
+      "onTheWay": "في الطريق",
+      "thisMonth": "هذا الشهر"
+    },
+    "filters": {
+      "toShip": "للشحن",
+      "shipped": "تم الشحن",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغاة",
+      "all": "الكل"
+    },
+    "columns": {
+      "order": "الطلب",
+      "date": "التاريخ",
+      "buyer": "المشتري",
+      "items": "المنتجات",
+      "yourTotal": "مجموعك",
+      "status": "الحالة"
+    },
+    "ship": "شحن"
   }
 }

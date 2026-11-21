@@ -37,6 +37,7 @@ type OrderCard = {
 export class MyOrders {
   selectedFilter = signal<FilterTypes>("all");
 
+  // TODO: fake data, Must be done on the back-end.
   orders: OrderCard[] = [
     {
       id: 1000,
@@ -121,6 +122,7 @@ export class MyOrders {
     },
   ];
 
+  // TODO: order filter(my-order?status=all), Must be done on the back-end
   filteredOrders = computed(() => {
     return this.orders.filter((order) => {
       if (this.selectedFilter() === "all") return true;

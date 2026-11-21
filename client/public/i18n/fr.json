@@ -621,5 +621,30 @@
     "orderNumber": "Commande n°{{id}}",
     "payAgain": "Payer à nouveau",
     "viewOrder": "Voir la commande"
+  },
+  "sales": {
+    "title": "Ventes",
+    "lead": "Les commandes qui contiennent vos produits.",
+    "stats": {
+      "toShip": "À expédier",
+      "onTheWay": "En route",
+      "thisMonth": "Ce mois-ci"
+    },
+    "filters": {
+      "toShip": "À expédier",
+      "shipped": "Expédiées",
+      "delivered": "Livrées",
+      "cancelled": "Annulées",
+      "all": "Toutes"
+    },
+    "columns": {
+      "order": "Commande",
+      "date": "Date",
+      "buyer": "Acheteur",
+      "items": "Articles",
+      "yourTotal": "Votre total",
+      "status": "Statut"
+    },
+    "ship": "Expédier"
   }
 }

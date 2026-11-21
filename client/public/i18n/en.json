@@ -621,5 +621,30 @@
     "orderNumber": "Order #{{id}}",
     "payAgain": "Pay again",
     "viewOrder": "View order"
+  },
+  "sales": {
+    "title": "Sales",
+    "lead": "The orders with your products in them.",
+    "stats": {
+      "toShip": "To ship",
+      "onTheWay": "On the way",
+      "thisMonth": "This month"
+    },
+    "filters": {
+      "toShip": "To ship",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "columns": {
+      "order": "Order",
+      "date": "Date",
+      "buyer": "Buyer",
+      "items": "Items",
+      "yourTotal": "Your total",
+      "status": "Status"
+    },
+    "ship": "Ship"
   }
 }

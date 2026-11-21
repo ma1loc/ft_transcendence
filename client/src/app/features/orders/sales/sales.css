@@ -1,0 +1,78 @@
+@reference "#styles";
+
+.sales-page {
+  @apply flex flex-col gap-6;
+}
+
+.stat-tiles {
+  @apply grid grid-cols-3 gap-4;
+}
+
+.stat-tile {
+  @apply flex flex-col border border-muted/40 rounded-lg p-3 gap-2
+   bg-surface-container;
+}
+
+.stat-tile .stat-label {
+  @apply text-muted text-xs;
+  @variant md {
+    @apply text-sm;
+  }
+}
+
+.stat-tile .stat-value {
+  @apply text-lg font-bold;
+  @variant md {
+    @apply text-2xl;
+  }
+}
+
+.to-ship {
+  @apply text-primary;
+}
+
+.sales-list {
+  @apply border border-muted/40 rounded-xl bg-surface-container;
+}
+
+.sales-row {
+  @apply py-3 px-4 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1;
+  @variant xl {
+    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr_2fr] items-center;
+  }
+}
+
+.sales-row-head {
+  @apply hidden text-muted;
+  @variant xl {
+    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr_2fr];
+  }
+}
+
+.sales-action {
+  @apply w-fit col-span-2 justify-self-start;
+  @variant xl {
+    @apply col-span-1 justify-self-end;
+  }
+}
+
+.hidden-separator {
+  @apply hidden;
+  @variant xl {
+    @apply block;
+  }
+}
+
+.sales-total {
+  @apply tabular-nums text-base font-medium justify-self-end;
+}
+
+.sales-status {
+  @apply justify-self-end;
+  @variant max-xl {
+	@apply row-start-1 col-start-2
+  }
+  @variant xl {
+    @apply justify-self-start;
+  }
+}
