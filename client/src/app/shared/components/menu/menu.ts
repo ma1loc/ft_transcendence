@@ -15,6 +15,9 @@ export class Menu {
   // the panel is as wide as the trigger (a field of a form)
   align = input<"start" | "end" | "full">("end");
 
+  // true: a click inside the panel does not close it
+  stayOpen = input(false);
+
   isOpen = signal(false);
 
   toggle() {
@@ -23,5 +26,11 @@ export class Menu {
 
   close() {
     this.isOpen.set(false);
+  }
+
+  onPanelClick() {
+    if (!this.stayOpen()) {
+      this.close();
+    }
   }
 }
