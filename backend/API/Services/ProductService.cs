@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Authentication;
 using Core.Entities;
+using Core.Enums;
 using Core.Exceptions;
 using Core.Interfaces;
 using Core.Models;
@@ -82,6 +83,7 @@ public class ProductService(
             throw;
         }
         await cache.ClearProductCacheAsync();
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id);
         return product;
     }
 
@@ -133,6 +135,7 @@ public class ProductService(
         }
         await DeleteFilesAsync(removed);
         await cache.ClearProductCacheAsync();
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductUpdated, product.Id);
         return product;
     }
 
@@ -146,7 +149,7 @@ public class ProductService(
         await repository.SaveAllAsync();
         await DeleteFilesAsync(images);
         await cache.ClearProductCacheAsync();
-        // await Notification.CreateNotificAsync(userId, ProductDeleted, id); //=========> Notif
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductDeleted, id);
     }
 
     public async Task<IReadOnlyList<string>> GetBrandsAsync(CancellationToken cancellationToken = default)
