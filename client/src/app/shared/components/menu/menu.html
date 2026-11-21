@@ -1,4 +1,4 @@
-<div class="trigger" (click)="toggle()">
+<div #trigger class="trigger" (click)="toggle()">
   <ng-content select="[menuTrigger]" />
 </div>
 
@@ -6,6 +6,12 @@
   <div class="backdrop" (click)="close()"></div>
 }
 
-<div class="panel" [hidden]="!isOpen()" (click)="onPanelClick()">
+<div
+  #panel
+  class="panel"
+  [hidden]="!isOpen()"
+  [style.top.px]="top()"
+  [style.inset-inline-end.px]="end()"
+  (click)="onPanelClick()">
   <ng-content />
 </div>
