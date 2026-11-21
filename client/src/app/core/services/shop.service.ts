@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Pagination } from '../../shared/models/pagination';
-import { Product } from '../../shared/models/product';
+import { CreateProductDto, Product, UpdateProductDto } from '../../shared/models/product';
 import { environment } from '../../../environments/environment';	
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
@@ -9,6 +9,7 @@ import { toQueryParams } from "../../shared/utils/shop-query-params";
 import { map, Subscription, switchMap, of } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
+import { Seller } from "../../shared/models/seller";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
 const HOME_PAGE_SIZE = 50;
@@ -99,6 +100,45 @@ export class ShopService {
       });
   }
 
+  // The product as a multipart body, with the names of the API's DTO.
+  // A list is the same name once per item
+  private toFormData(product: CreateProductDto) {
+    const formData = new FormData();
+    formData.append("Name", product.name);
+    formData.append("Description", product.description);
+    formData.append("Price", String(product.price));
+    formData.append("Type", product.type);
+    formData.append("Brand", product.brand);
+    formData.append("QuantityInStock", String(product.quantityInStock));
+    for (const file of product.images) {
+      formData.append("Images", file);
+    }
+    return formData;
+  }
+
+  // A new product for sale. The API answers with the product, its new id and its photos
+  createProduct(product: CreateProductDto) {
+    return this.http.post<Product>(this.baseUrl + "products", this.toFormData(product));
+  }
+
+  // Change a product. The new files go after the kept photos.
+  // The API answers with the saved product, and 403 to a user who is not its owner
+  updateProduct(id: number, product: UpdateProductDto) {
+    const formData = this.toFormData(product);
+    for (const imageId of product.removeImageIds) {
+      formData.append("RemoveImageIds", String(imageId));
+    }
+    for (const imageId of product.imageOrder) {
+      formData.append("ImageOrder", String(imageId));
+    }
+    return this.http.put<Product>(this.baseUrl + "products/" + id, formData);
+  }
+
+  // Delete a product. The API answers 204, and 403 to a user who is not its owner
+  deleteProduct(id: number) {
+    return this.http.delete(this.baseUrl + "products/" + id);
+  }
+
   // How many products these params find, without loading them: one page of
   // 1 product, and only the count is read
   countProducts(shopParams: ShopParams) {
@@ -139,6 +179,14 @@ export class ShopService {
   // The callers show their own errors
   getProduct(id: number) {
     return this.http.get<Product>(this.baseUrl + "products/" + id, {
+      context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+    });
+  }
+
+  // A seller's public page. The API answers 404 when the seller has no
+  // products, or does not exist. The seller page shows its own errors
+  getSeller(id: string) {
+    return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
   }

@@ -33,6 +33,13 @@
       <app-icon name="storefront" />
       {{ "nav.shop" | transloco }}
     </a>
+    @if (currentUser.currentUser(); as user) {
+      <a class="sidenav-link" [routerLink]="['/sellers', user.id]" routerLinkActive="active"
+        ariaCurrentWhenActive="page" (click)="close()">
+        <app-icon name="badge" />
+        {{ "nav.sellerProfile" | transloco }}
+      </a>
+    }
     <a
       class="sidenav-link"
       routerLink="/contact"

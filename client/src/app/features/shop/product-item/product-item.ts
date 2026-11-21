@@ -7,6 +7,7 @@ import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
 import { CART_FULL, CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { AccountService } from "../../../core/services/account.service";
 
 // The API takes 1 to 99 of one product
 const MAX_QUANTITY = 99;
@@ -23,9 +24,16 @@ export class ProductItem {
   private cartService = inject(CartService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
+  private accountService = inject(AccountService);
 
   // true while the cart is saved: the button waits
   saving = signal(false);
+
+  // true when you sell this product: Edit in place of Add to cart
+  isMine = computed(() => {
+    const user = this.accountService.currentUser();
+    return !!user && this.product().ownerId === user.id;
+  });
 
   // The cart has all the stock (or 99): one more is not possible
   allInCart = computed(() => {

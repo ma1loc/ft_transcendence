@@ -7,13 +7,16 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Core.Interfaces;
+using Infrastructure.Services;
+using Core.Enums;
+
 namespace API.Controllers;
 
 public class AccountController(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
     IAvatarService avatarService,
-    INotificationService notificationService
+    INotificationService notification
 ) : BaseApiController
 {
 
@@ -53,7 +56,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AccountCreated, null);
         return Ok();
     }
 
@@ -61,6 +64,7 @@ public class AccountController(
     [HttpPost("logout")]
     public async Task<ActionResult> Logout()
     {
+        await signInManager.ForgetTwoFactorClientAsync();
         await signInManager.SignOutAsync();
         return NoContent();
     }
@@ -94,11 +98,15 @@ public class AccountController(
     public async Task<ActionResult<Image>> UpdateAvatar(
         [FromForm] AvatarUploadDto request, CancellationToken cancellationToken)
     {
+        var user = await userManager.GetUserWithAddressAsync(User);
+        if (user is null)
+            return Unauthorized();
         var upload = new ImageUpload(
             request.Image.FileName,
             request.Image.ContentType,
             request.Image.Length,
             request.Image.OpenReadStream);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AvatarUpdated, null);
 
         return Ok(await avatarService.UpdateAsync(
             userManager.GetUserId(User), upload, cancellationToken));
@@ -108,7 +116,11 @@ public class AccountController(
     [HttpDelete("avatar")]
     public async Task<IActionResult> RemoveAvatar(CancellationToken cancellationToken)
     {
-        await avatarService.RemoveAsync(userManager.GetUserId(User), cancellationToken);
+        var user = userManager.GetUserId(User);
+        if (user is null)
+            return Unauthorized();
+        await avatarService.RemoveAsync(user, cancellationToken);
+        await notification.CreateNotificationAsync(user, NotificationType.AvatarRemoved, null);
         return NoContent();
     }
 
@@ -146,7 +158,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AddressSaved, null);
         return Ok(user.Address.ToDto());
     }
 
@@ -171,7 +183,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-
+        await notification.CreateNotificationAsync(user.Id, NotificationType.ProfileUpdated, null);
         return NoContent();
     }
 }

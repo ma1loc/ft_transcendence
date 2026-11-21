@@ -21,6 +21,7 @@
   }
 }
 
+/* min-w-0 and wrap-anywhere: a long name in the title breaks instead of leaving the dialog */
 .confirmation-dialog-text {
-  @apply pt-2;
+  @apply min-w-0 pt-2 wrap-anywhere;
 }

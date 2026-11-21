@@ -13,6 +13,7 @@ import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
 import { CART_FULL, CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { ErrorPage } from "../../../shared/components/error-page/error-page";
+import { AccountService } from "../../../core/services/account.service";
 
 // 5 or fewer: "Only 3 left"
 const LOW_STOCK = 5;
@@ -34,6 +35,7 @@ export class ProductDetails {
   private cartService = inject(CartService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
+  private accountService = inject(AccountService);
 
   // null while it loads, and when it failed
   product = signal<Product | null>(null);
@@ -64,6 +66,13 @@ export class ProductDetails {
   inCart = computed(() => {
     const product = this.product();
     return product ? this.cartService.quantityOf(product.id) : 0;
+  });
+
+  // true when you sell this product: Edit product in place of Add to cart
+  isMine = computed(() => {
+    const product = this.product();
+    const user = this.accountService.currentUser();
+    return !!product && !!user && product.ownerId === user.id;
   });
 
   // The number in the stepper: the number in the cart (1 if none), never over the max.

@@ -6,13 +6,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Infrastructure.Data;
+using Core.Interfaces;
+using Core.Enums;
 
 namespace API.Controllers;
 
 [Authorize(Roles = "Admin")]
 public class AdminController(
     UserManager<AppUser> userManager,
-    StoreContext store
+    StoreContext store,
+    INotificationService notification
 ) : BaseApiController
 {
     [HttpGet("users")]
@@ -123,7 +126,9 @@ public class AdminController(
                 throw new InvalidOperationException(
                     "Role changed, but security stamp update failed.");
         }
-
+        
+        await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null);
+        
         return NoContent();
     }
 
@@ -163,7 +168,7 @@ public class AdminController(
 
             return ValidationProblem();
         }
-
+        await notification.CreateNotificationAsync(user.Id, NotificationType.UserDeleted, null);
         return NoContent();
     }
 }
