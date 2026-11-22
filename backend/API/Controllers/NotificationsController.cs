@@ -1,7 +1,9 @@
 using API.DTOs;
 using API.Extensions;
+using API.RequestHelpers;
 using Core.Entities;
 using Core.Interfaces;
+using Core.Specifications;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,19 +13,35 @@ namespace API.Controllers;
 [Authorize]
 public class NotificationsController(
     INotificationService notificationService,
-    UserManager<AppUser> userManager
+    UserManager<AppUser> userManager,
+    IGenericRepository<Notification> repository
 ) : BaseApiController
 {
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<NotificationDto>>> GetNotifications([FromQuery] bool unreadOnly = false)
+    public async Task<ActionResult<Pagination<NotificationDto>>> GetNotifications(
+        [FromQuery] NotificationSpecParams p)
     {
         var user = await userManager.GetUserByEmail(User);
 
-        var notifications = unreadOnly
-            ? await notificationService.GetUnreadNotificationsAsync(user.Id)
-            : await notificationService.GetUserNotificationsAsync(user.Id);
+        var spec = new NotificationSpecification(user.Id, p);
+        var items = await repository.ListAsync(spec);
+        var count = await repository.CountAsync(spec);
 
-        return Ok(notifications.Select(n => n.ToDto()));
+        return Ok(new Pagination<NotificationDto>(
+            p.PageIndex,
+            p.PageSize,
+            count,
+            items.Select(n => n.ToDto()).ToList()));
+    }
+
+    [HttpPut("read")]
+    public async Task<ActionResult> MarkAllAsRead()
+    {
+        var user = await userManager.GetUserByEmail(User);
+
+        await notificationService.MarkAllAsReadAsync(user.Id);
+
+        return NoContent();
     }
 
     [HttpGet("unread")]
@@ -63,4 +81,3 @@ public class NotificationsController(
         return NoContent();
     }
 }
-

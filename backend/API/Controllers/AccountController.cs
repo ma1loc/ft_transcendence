@@ -56,7 +56,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-        await notification.CreateNotificationAsync(user.Id, NotificationType.AccountCreated, null);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AccountCreated, null, null);
         return Ok();
     }
 
@@ -105,7 +105,7 @@ public class AccountController(
             request.Image.ContentType,
             request.Image.Length,
             request.Image.OpenReadStream);
-        await notification.CreateNotificationAsync(user.Id, NotificationType.AvatarUpdated, null);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AvatarUpdated, null, null);
 
         return Ok(await avatarService.UpdateAsync(
             userManager.GetUserId(User), upload, cancellationToken));
@@ -119,7 +119,7 @@ public class AccountController(
         if (user is null)
             return Unauthorized();
         await avatarService.RemoveAsync(user, cancellationToken);
-        await notification.CreateNotificationAsync(user, NotificationType.AvatarRemoved, null);
+        await notification.CreateNotificationAsync(user, NotificationType.AvatarRemoved, null, null);
         return NoContent();
     }
 
@@ -157,7 +157,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-        await notification.CreateNotificationAsync(user.Id, NotificationType.AddressSaved, null);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.AddressSaved, null, null);
         return Ok(user.Address.ToDto());
     }
 
@@ -182,7 +182,7 @@ public class AccountController(
 
             return ValidationProblem();
         }
-        await notification.CreateNotificationAsync(user.Id, NotificationType.ProfileUpdated, null);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.ProfileUpdated, null, null);
         return NoContent();
     }
 }

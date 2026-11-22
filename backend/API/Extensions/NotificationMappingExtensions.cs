@@ -13,7 +13,7 @@ public static class NotificationMappingExtensions
             Id = notification.Id,
             Type = notification.Type.ToString(),
             IsRead = notification.IsRead,
-            CreatedAt = notification.CreatedAt,
+            CreatedAt = DateTime.SpecifyKind(notification.CreatedAt, DateTimeKind.Utc),
             ReferenceId = notification.ReferenceId,
             ReferenceName = notification.ReferenceName
         };
