@@ -46,6 +46,12 @@ public sealed class GoogleAuthController(
         if (info is null || info.LoginProvider != GoogleDefaults.AuthenticationScheme)
             return Failure("google_failed");
 
+        // Reject deleted users before any external-login cookie can be issued.
+        var linkedUser = await userManager.FindByLoginAsync(
+            info.LoginProvider, info.ProviderKey);
+        if (linkedUser?.IsDeleted == true)
+            return Failure("sign_in_not_allowed");
+
         var signedIn = await signInManager.ExternalLoginSignInAsync(
             info.LoginProvider, info.ProviderKey, isPersistent: false);
 
