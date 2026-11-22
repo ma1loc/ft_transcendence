@@ -18,6 +18,9 @@ public sealed class SellersController(
         string id,
         CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
+            return BadRequest("Invalid seller ID.");
+
         var productCount = await store.Products
             .CountAsync(p => p.OwnerId == id, cancellationToken);
 
