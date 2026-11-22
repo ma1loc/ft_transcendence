@@ -52,6 +52,76 @@ public sealed class OrderPaymentService(
         return new PaymentStartResult(intent.Id, intent.ClientSecret);
     }
 
+    public async Task HandleVerifiedEventAsync(
+        string eventId, string eventType, string paymentIntentId,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(eventId) || eventId.Length > 255)
+            throw new InvalidOperationException("Invalid Stripe event ID.");
+
+        // Fast path for genuine signed retries: do not depend on Stripe API
+        // availability when this event has already been committed.
+        if (await context.StripeProcessedEvents.AsNoTracking()
+            .AnyAsync(e => e.Id == eventId, cancellationToken))
+            return;
+
+        var intent = await stripe.RetrieveAsync(paymentIntentId, cancellationToken);
+
+        await using var transaction = await context.Database.BeginTransactionAsync(
+            IsolationLevel.Serializable, cancellationToken);
+
+        if (await context.StripeProcessedEvents
+            .AsNoTracking()
+            .AnyAsync(e => e.Id == eventId, cancellationToken))
+            return;
+
+        var order = await context.Orders
+            .Include(o => o.SellerOrders)
+            .SingleOrDefaultAsync(o => o.PaymentIntentId == intent.Id,
+                cancellationToken);
+
+        if (order is null && intent.OrderId is int metadataOrderId)
+        {
+            order = await context.Orders
+                .Include(o => o.SellerOrders)
+                .SingleOrDefaultAsync(o => o.Id == metadataOrderId, cancellationToken);
+        }
+
+        // Events that do not belong to this application are ignored and recorded
+        // once. Events for a not-yet-committed order must be retried by Stripe.
+        if (order is null && intent.OrderId.HasValue)
+            throw new InvalidOperationException(
+                $"Stripe event refers to an order that is not persisted yet.");
+        if (order is not null)
+        {
+            VerifyOwnershipAndAmount(order, intent);
+            if (order.PaymentIntentId is not null &&
+                !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
+                throw new InvalidOperationException("Order already has another PaymentIntent.");
+
+            order.PaymentIntentId ??= intent.Id;
+            ApplyState(order, intent, eventType);
+        }
+
+        context.StripeProcessedEvents.Add(
+            new StripeProcessedEvent { Id = eventId });
+
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (IsUniqueViolation(ex))
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            // Only acknowledge a collision if this exact Stripe event is stored.
+            if (await context.StripeProcessedEvents.AsNoTracking()
+                .AnyAsync(e => e.Id == eventId, cancellationToken))
+                return;
+            throw;
+        }
+    }
+
     private static long ValidateAmount(Order order)
     {
         if (!string.Equals(order.Currency, "MAD", StringComparison.OrdinalIgnoreCase) ||
@@ -97,6 +167,10 @@ public sealed class OrderPaymentService(
         if (intent.Status == "succeeded")
         {
             order.Status = OrderStatus.Paid;
+            // Seller fulfillment begins only once the buyer's payment is confirmed.
+            foreach (var sellerOrder in order.SellerOrders)
+                if (sellerOrder.FulfillmentStatus == FulfillmentStatus.Pending)
+                    sellerOrder.FulfillmentStatus = FulfillmentStatus.Processing;
             return;
         }
 
@@ -111,4 +185,7 @@ public sealed class OrderPaymentService(
             order.Status = OrderStatus.PaymentFailed;
     }
 
+    private static bool IsUniqueViolation(DbUpdateException ex) =>
+        ex.InnerException is SqlException sql &&
+        (sql.Number == 2601 || sql.Number == 2627);
 }
