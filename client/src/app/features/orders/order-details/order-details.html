@@ -1,1 +1,90 @@
-<p>order-details works!</p>
+<div class="order-details-page">
+  <header>
+    <a appButton="text" routerLink="/account/my-orders">
+      <app-icon name="arrow_back" />
+      My orders
+    </a>
+    <h1 class="title">Order # {{myOrder.id}}</h1>
+    <p class="lead">Placed on {{myOrder.date | date}}</p>
+  </header>
+  <div class="order-layout">
+    <div class="order-main">
+      <ul class="package-list">
+        @for (order of myOrder.packages; track order) {
+        <li>
+          <div class="package-seller">
+            <span class="package-avatar"></span>
+            <div class="package-desc">
+              <h3>From {{order.sellerName}}</h3>
+              <span>{{order.city}} · {{order.items.length}} items</span>
+            </div>
+            <app-status-chip [status]="order.status" />
+          </div>
+          <div>
+            <!-- TODO: timeline will skip for later on -->
+          </div>
+          <ul class="item-list">
+            @for (item of order.items; track item) {
+            <li>
+              <span class="item-avatar">
+                <img [alt]="item.name" [src]="item.photo" />
+              </span>
+              <span class="item-desc">
+                <a>{{item.name}}</a>
+                <span class="item-qty">
+                  {{item.quantity}} × {{item.unitPrice | currency }}
+                </span>
+              </span>
+              <span class="item-price">
+                {{itemsTotalPrice(item.quantity, item.unitPrice) | currency}}
+              </span>
+            </li>
+            }
+          </ul>
+          <!-- TODO: Delivery method skip for later on-->
+        </li>
+        }
+      </ul>
+    </div>
+    <aside class="order-aside">
+      <!-- side-order -->
+      <section class="summary-card">
+        <!-- summary section -->
+        <h2 class="summary-title">{{ "cart.summary" | transloco }}</h2>
+
+        <dl class="summary-lines">
+          <div>
+            <dt>{{ "cart.items" | transloco: { count: itemsCounter() } }}</dt>
+            <dd>{{ myOrder.total - myOrder.deliveryPrice | currency }}</dd>
+          </div>
+          <div>
+            <dt>{{ "cart.delivery" | transloco }}</dt>
+            <dd>{{ myOrder.deliveryPrice| currency }}</dd>
+          </div>
+          <div class="summary-total">
+            <dt>{{ "cart.total" | transloco }}</dt>
+            <dd>{{ myOrder.total| currency }}</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="summary-card">
+        <!-- payment into | delivery destination -->
+        <div class="info-block">
+          <p class="info-label">Payment</p>
+          <p class="info-text">Visa •••• 4242 · 12/27</p>
+        </div>
+        <div class="info-block">
+          <p class="info-label">Delivery to</p>
+          <p class="info-text">
+            {{myOrder.address?.fullName}}
+            <br />
+            {{myOrder.address?.line1}}
+            <br />
+            {{myOrder.address?.city}} {{myOrder.address?.postalCode}}, @if
+            (myOrder.address?.country === 'MA') { Morocco } @else { Algeria }
+          </p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
