@@ -5,6 +5,10 @@ namespace API.DTOs;
 public class AddressDto
 {
     [Required]
+    [MaxLength(200)]
+    public string FullName { get; set; } = string.Empty;
+
+    [Required]
     public string Line1 { get; set; } = string.Empty;
 
     public string? Line2 { get; set; }

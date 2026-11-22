@@ -11,6 +11,7 @@ public static class AddressMappingExtensions
 
         return new AddressDto
         {
+            FullName = address.FullName,
             Line1 = address.Line1,
             Line2 = address.Line2,
             City = address.City,
@@ -24,6 +25,7 @@ public static class AddressMappingExtensions
     {
         return new Address
         {
+            FullName = dto.FullName.Trim(),
             Line1 = dto.Line1,
             Line2 = dto.Line2,
             City = dto.City,
@@ -35,6 +37,7 @@ public static class AddressMappingExtensions
 
     public static void UpdateFromDto(this Address address, AddressDto dto)
     {
+        address.FullName = dto.FullName.Trim();
         address.Line1 = dto.Line1;
         address.Line2 = dto.Line2;
         address.City = dto.City;
