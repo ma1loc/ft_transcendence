@@ -17,6 +17,7 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     public DbSet<Order> Orders { get; set; }
     public DbSet<SellerOrder> SellerOrders { get; set; }
     public DbSet<OrderItem> OrderItems { get; set; }
+    public DbSet<StripeProcessedEvent> StripeProcessedEvents { get; set; }
     public DbSet<Notification> Notifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
