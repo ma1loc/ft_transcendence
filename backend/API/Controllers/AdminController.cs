@@ -27,7 +27,8 @@ public class AdminController(
         if (pageIndex < 1 || pageSize < 1 || pageSize > 50)
             return BadRequest("Invalid pagination parameters.");
 
-        var query = userManager.Users.AsNoTracking();
+        var query = userManager.Users.AsNoTracking()
+            .Where(u => !u.IsDeleted);
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -78,7 +79,7 @@ public class AdminController(
 
         var user = await userManager.FindByIdAsync(id);
 
-        if (user is null)
+        if (user is null || user.IsDeleted)
             return NotFound("User not found.");
 
         if (user.Id == userManager.GetUserId(User))
@@ -91,7 +92,7 @@ public class AdminController(
         {
             var admins = await userManager.GetUsersInRoleAsync("Admin");
 
-            if (admins.Count <= 1)
+            if (admins.Count(u => !u.IsDeleted) <= 1)
                 return Conflict("Cannot remove the last administrator.");
         }
 
@@ -144,22 +145,16 @@ public class AdminController(
 
         var user = await userManager.FindByIdAsync(id);
 
-        if (user is null)
+        if (user is null || user.IsDeleted)
             return NotFound("User not found.");
 
         // Require demotion before deleting another administrator.
         if (await userManager.IsInRoleAsync(user, "Admin"))
             return Conflict("Demote this administrator before deletion.");
 
-        // Do not delete users who own marketplace listings.
-        if (await store.Products
-            .AnyAsync(p => p.OwnerId == user.Id))
-        {
-            return Conflict(
-                "This user owns products. Resolve product ownership before deletion.");
-        }
-
-        var result = await userManager.DeleteAsync(user);
+        // Soft deletion preserves avatar, orders, products and foreign keys.
+        user.IsDeleted = true;
+        var result = await userManager.UpdateAsync(user);
 
         if (!result.Succeeded)
         {
@@ -168,6 +163,11 @@ public class AdminController(
 
             return ValidationProblem();
         }
+        // Invalidate old cookies and refresh tokens as well as marking the user deleted.
+        var stampResult = await userManager.UpdateSecurityStampAsync(user);
+        if (!stampResult.Succeeded)
+            throw new InvalidOperationException("User was soft-deleted, but its security stamp could not be rotated.");
+
         await notification.CreateNotificationAsync(user.Id, NotificationType.UserDeleted, null);
         return NoContent();
     }
