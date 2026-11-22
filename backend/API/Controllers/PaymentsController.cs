@@ -42,4 +42,28 @@ public sealed class PaymentsController(
         }
     }
 
+    // Admin-only: refunds must never be initiated by an arbitrary buyer.
+    [Authorize(Roles = "Admin")]
+    [HttpPost("{orderId:int}/refund")]
+    public async Task<ActionResult<PaymentRefundResult>> Refund(
+        int orderId, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
+            return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                "Payments are temporarily unavailable.");
+        try
+        {
+            var result = await payments.RefundAsync(orderId, cancellationToken);
+            return result is null ? NotFound() : Ok(result);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(ex.Message);
+        }
+        catch (StripeException)
+        {
+            return StatusCode(StatusCodes.Status502BadGateway, "Payment provider unavailable.");
+        }
+    }
+
 }

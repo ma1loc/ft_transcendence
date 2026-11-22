@@ -11,6 +11,8 @@ public sealed record IntentState(
     bool FullyRefunded,
     string? ClientSecret);
 
+public sealed record RefundState(string Id, string Status);
+
 public interface IStripePaymentGateway
 {
     Task<IntentState> CreateForOrderAsync(
@@ -20,4 +22,7 @@ public interface IStripePaymentGateway
     Task<IntentState> RetrieveAsync(
         string paymentIntentId, CancellationToken cancellationToken = default);
 
+    Task<RefundState> RefundFullAsync(
+        int orderId, string paymentIntentId,
+        CancellationToken cancellationToken = default);
 }

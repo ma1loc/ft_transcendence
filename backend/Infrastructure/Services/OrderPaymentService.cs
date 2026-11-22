@@ -122,6 +122,53 @@ public sealed class OrderPaymentService(
         }
     }
 
+    public async Task<PaymentRefundResult?> RefundAsync(
+        int orderId, CancellationToken cancellationToken = default)
+    {
+        var order = await context.Orders
+            .Include(o => o.SellerOrders)
+            .SingleOrDefaultAsync(o => o.Id == orderId, cancellationToken);
+        if (order is null) return null;
+
+        if (order.Status == OrderStatus.Refunded)
+            return new PaymentRefundResult("succeeded");
+
+        if (order.Status != OrderStatus.Paid ||
+            string.IsNullOrWhiteSpace(order.PaymentIntentId))
+            throw new InvalidOperationException("Only paid orders may be refunded.");
+
+        var intentBefore = await stripe.RetrieveAsync(order.PaymentIntentId, cancellationToken);
+        VerifyOwnershipAndAmount(order, intentBefore);
+        if (intentBefore.Status != "succeeded")
+            throw new InvalidOperationException("Stripe has not confirmed this payment.");
+
+        // A refund may have been issued directly in the Stripe dashboard.
+        // Do not attempt a second refund when Stripe confirms nothing remains.
+        if (intentBefore.FullyRefunded)
+        {
+            order.Status = OrderStatus.Refunded;
+            await context.SaveChangesAsync(cancellationToken);
+            return new PaymentRefundResult("succeeded");
+        }
+
+        var refund = await stripe.RefundFullAsync(
+            order.Id, order.PaymentIntentId, cancellationToken);
+
+        if (refund.Status == "succeeded")
+        {
+            var verified = await stripe.RetrieveAsync(
+                order.PaymentIntentId, cancellationToken);
+            VerifyOwnershipAndAmount(order, verified);
+            if (verified.FullyRefunded)
+            {
+                order.Status = OrderStatus.Refunded;
+                await context.SaveChangesAsync(cancellationToken);
+            }
+        }
+
+        return new PaymentRefundResult(refund.Status);
+    }
+
     public async Task<ReconciliationResult> ReconcileAsync(
         int afterOrderId, CancellationToken cancellationToken = default)
     {
