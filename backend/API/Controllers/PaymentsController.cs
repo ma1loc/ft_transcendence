@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -16,7 +17,7 @@ public sealed class PaymentsController(
     // No amount, currency or user ID is accepted from the client.
     [HttpPost("{orderId:int}/intent")]
     public async Task<ActionResult<PaymentStartResult>> CreatePaymentIntent(
-        int orderId, CancellationToken cancellationToken)
+        [Range(1, int.MaxValue)] int orderId, CancellationToken cancellationToken)
     {
         var buyerId = users.GetUserId(User);
         if (string.IsNullOrWhiteSpace(buyerId))
