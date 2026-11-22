@@ -1,0 +1,32 @@
+<input
+  #searchBox
+  appInput
+  class="list-search"
+  dir="auto"
+  [placeholder]="search()"
+  [attr.aria-label]="search()"
+  [value]="query()"
+  (input)="query.set(searchBox.value)"
+  (click)="$event.stopPropagation()"
+  (keydown.enter)="$event.preventDefault(); add()"
+/>
+
+<app-single-list
+  class="list-rows"
+  [ngModel]="value()"
+  (ngModelChange)="select($event)"
+  [disabled]="disabled()"
+>
+  @for (option of shown(); track option) {
+    <app-single-option [value]="option"><span dir="auto">{{ option }}</span></app-single-option>
+  }
+</app-single-list>
+
+@if (canAdd()) {
+  <button class="list-add" type="button" (click)="add()">
+    <app-icon name="add" />
+    <span class="list-add-label">
+      {{ addLabel() }}: <span dir="auto">{{ newValue() }}</span>
+    </span>
+  </button>
+}

@@ -1,4 +1,5 @@
 export type User = {
+  id: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -14,3 +15,5 @@ export type Address = {
   country: string;
   postalCode: string;
 };
+
+export type userProfile = { firstName: string; lastName: string };

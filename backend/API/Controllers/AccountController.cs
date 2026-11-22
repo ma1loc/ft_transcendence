@@ -23,6 +23,14 @@ public class AccountController(
     [HttpPost("register")]
     public async Task<ActionResult> Register(RegisterDto dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.FirstName) ||
+            string.IsNullOrWhiteSpace(dto.LastName) ||
+            string.IsNullOrWhiteSpace(dto.Email))
+            return BadRequest("First name, last name and email are required.");
+
+        dto.FirstName = dto.FirstName.Trim();
+        dto.LastName = dto.LastName.Trim();
+        dto.Email = dto.Email.Trim();
         var user = new AppUser
         {
             UserName = dto.Email,
@@ -64,6 +72,7 @@ public class AccountController(
     [HttpPost("logout")]
     public async Task<ActionResult> Logout()
     {
+        await signInManager.ForgetTwoFactorClientAsync();
         await signInManager.SignOutAsync();
         return NoContent();
     }
@@ -138,6 +147,14 @@ public class AccountController(
     public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(
         AddressDto addressDto)
     {
+        if (string.IsNullOrWhiteSpace(addressDto.FullName) ||
+            string.IsNullOrWhiteSpace(addressDto.Line1) ||
+            string.IsNullOrWhiteSpace(addressDto.City) ||
+            string.IsNullOrWhiteSpace(addressDto.State) ||
+            string.IsNullOrWhiteSpace(addressDto.PostalCode) ||
+            string.IsNullOrWhiteSpace(addressDto.Country))
+            return BadRequest("A complete shipping address and recipient name are required.");
+
         var user = await userManager.GetUserWithAddressAsync(User);
 
         if (user is null)
@@ -165,13 +182,17 @@ public class AccountController(
     [HttpPut("profile")]
     public async Task<ActionResult> UpdateProfile(UpdateProfileDto dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.FirstName) ||
+            string.IsNullOrWhiteSpace(dto.LastName))
+            return BadRequest("First name and last name cannot be blank.");
+
         var user = await userManager.GetUserAsync(User);
 
         if (user is null)
             return Unauthorized();
 
-        user.FirstName = dto.FirstName;
-        user.LastName = dto.LastName;
+        user.FirstName = dto.FirstName.Trim();
+        user.LastName = dto.LastName.Trim();
 
         var result = await userManager.UpdateAsync(user);
 

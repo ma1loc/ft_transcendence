@@ -157,6 +157,19 @@
   }
 }
 
+/* A row of an app-menu (a link or a button). The rows are written
+   by the component that uses the menu, so their style is global */
+.menu-row {
+  --icon-size: 1.25rem;
+  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-base;
+  @apply wrap-anywhere hover:bg-on-surface/8;
+
+  /* The red row: Log out, Delete */
+  &.danger {
+    @apply text-error hover:bg-error/8;
+  }
+}
+
 /* A grey block in place of something that is loading (the shop's cards) */
 .skeleton {
   @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
