@@ -28,11 +28,11 @@ public sealed class OrderCheckoutService(
 
         var cartKey = $"cart:user:{buyerId}";
         var cart = await carts.GetCartAsync(cartKey);
-        if (cart is null || cart.Items.Count == 0)
+        if (cart is null || cart.Items is null || cart.Items.Count == 0)
             return new CheckoutResult(null, "Cart is empty.");
 
         if (cart.Items.Count > 50 ||
-            cart.Items.Any(x => x.Quantity < 1 || x.Quantity > 99) ||
+            cart.Items.Any(x => x is null || x.ProductId <= 0 || x.Quantity < 1 || x.Quantity > 99) ||
             cart.Items.Select(x => x.ProductId).Distinct().Count() != cart.Items.Count)
             return new CheckoutResult(null, "Invalid cart items.");
 
