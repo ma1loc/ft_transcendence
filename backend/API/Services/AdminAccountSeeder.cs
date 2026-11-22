@@ -54,6 +54,13 @@ public static class AdminAccountSeeder
                 "Admin creation failed: " +
                 string.Join(", ", created.Errors.Select(error => error.Description)));
 
+        var baseRole = await users.AddToRoleAsync(user, "User");
+        if (!baseRole.Succeeded)
+        {
+            await users.DeleteAsync(user);
+            throw new InvalidOperationException("Could not grant User role to bootstrap account.");
+        }
+
         var assigned = await users.AddToRoleAsync(user, "Admin");
         if (!assigned.Succeeded)
         {
