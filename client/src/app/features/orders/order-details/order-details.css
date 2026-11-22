@@ -1,0 +1,169 @@
+@reference "#styles";
+
+.order-details-page {
+  @apply flex flex-col gap-8;
+}
+
+header {
+  @apply flex flex-col gap-2;
+}
+
+.back {
+  @apply text-muted w-fit;
+}
+
+.order-layout {
+  @apply grid grid-cols-1 gap-4;
+  @variant lg {
+    @apply grid grid-cols-[3fr_1fr] gap-8;
+  }
+}
+
+.package {
+  @apply flex flex-col gap-8;
+}
+
+.package-list {
+  @apply flex flex-col gap-6;
+}
+
+.package-head {
+  @apply flex flex-row items-center justify-between;
+}
+
+.package-seller {
+  @apply flex items-center flex-row gap-4;
+}
+
+.package-desc h3 {
+  @apply font-medium;
+}
+
+.package-desc span {
+  @apply text-xs text-muted;
+}
+
+.item-list {
+  @apply flex flex-col gap-3;
+}
+
+.item-row {
+  @apply flex flex-row items-center justify-between;
+}
+
+.item-seller {
+  @apply flex flex-row gap-4;
+}
+
+.item-avatar {
+  @apply size-12 border border-current/20 rounded-lg;
+}
+
+.item-desc {
+  @apply flex flex-col;
+}
+
+.item-desc a {
+  @apply text-base font-medium;
+  @variant hover {
+    @apply underline cursor-pointer;
+  }
+}
+
+.item-desc span {
+  @apply text-muted text-xs;
+}
+
+.item-price {
+  @apply font-medium;
+}
+
+/* summary */
+.summary-card {
+  @apply flex flex-col gap-4;
+}
+
+.summary-lines {
+  @apply flex flex-col gap-2;
+}
+
+.summary-lines > * {
+  @apply flex justify-between;
+}
+
+.summary-total {
+  @apply text-base font-medium;
+}
+
+.summary-lines .key {
+  @apply text-muted;
+}
+
+/* info */
+.order-aside {
+  @apply flex flex-col gap-4;
+  @variant lg {
+    @apply sticky top-25 self-start;
+  }
+}
+
+.summary-title {
+  @apply text-base font-medium;
+}
+
+.info-block {
+  @apply flex flex-row gap-3;
+}
+
+.info-block .icon {
+  --icon-size: 1.2rem;
+  @apply text-muted mt-1;
+}
+
+.info-text {
+  @apply text-sm text-muted;
+}
+
+/* timeline */
+
+.stepper {
+  @apply grid grid-cols-4;
+}
+
+.step {
+  @apply flex flex-col justify-center items-center w-full gap-2;
+}
+
+.step-line.done {
+  @apply bg-primary;
+}
+
+.step-name {
+  @apply font-medium text-xs text-muted;
+}
+
+.timeline-step {
+  --icon-size: 1.5rem;
+  @apply relative z-10 flex items-center justify-center size-5 rounded-full
+   text-outline-variant bg-surface-container;
+}
+
+.done {
+  @apply text-primary;
+}
+
+.timeline-step.current {
+  @apply text-primary ring-4 ring-primary/25;
+}
+
+.step-item {
+  @apply relative;
+}
+
+.step-line {
+  @apply absolute h-0.5 w-full top-2.5 start-1/2 bg-outline-variant;
+}
+
+.step-info {
+  @apply text-on-surface font-medium;
+}

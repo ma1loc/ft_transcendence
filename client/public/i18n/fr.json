@@ -610,6 +610,14 @@
     "cancelled": "Annulée",
     "refunded": "Remboursée"
   },
+  "timeline": {
+    "steps": {
+      "Paid": "Payée",
+      "Preparing": "En préparation",
+      "Shipped": "Expédiée",
+      "Delivered": "Livrée"
+    }
+  },
   "orders": {
     "title": "Mes commandes",
     "lead": "{{count}} commandes",

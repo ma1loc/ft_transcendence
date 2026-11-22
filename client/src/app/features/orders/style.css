@@ -39,3 +39,7 @@
     @apply block;
   }
 }
+
+.set-border {
+  @apply border border-muted/40 rounded-lg bg-surface-container p-4;
+}

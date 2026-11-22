@@ -10,6 +10,8 @@ import { Icon } from "../../../shared/components/icon/icon";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { RouterLink } from "@angular/router";
+import { Avatar } from "../../../shared/components/avatar/avatar";
+import { Separator } from "../../../shared/directives/separator";
 
 type OrderItem = {
   name: string;
@@ -44,6 +46,8 @@ type OrderDetail = {
     TranslocoPipe,
     RouterLink,
     DatePipe,
+    Avatar,
+    Separator
   ],
   selector: "app-order-details",
   styleUrls: ["../style.css", "./order-details.css"],
@@ -52,7 +56,7 @@ type OrderDetail = {
 export class OrderDetails {
   accountServ = inject(AccountService);
 
-  // TODO: fake data,
+  // TODO: RM fake data when API is ready.
   myOrder: OrderDetail = {
     id: 1001,
     date: "2026-10-30",
@@ -76,6 +80,12 @@ export class OrderDetails {
         status: "Shipped",
         items: [
           {
+            name: "IPhone X",
+            photo: "/images/products/smartphones-iphone-x.webp",
+            quantity: 1,
+            unitPrice: 450,
+          },
+          {
             name: "IPhone 3",
             photo: "/images/products/smartphones-iphone-13-pro.webp",
             quantity: 1,
@@ -86,7 +96,7 @@ export class OrderDetails {
     ],
     deliveryName: "UPS",
     deliveryPrice: 5,
-    total: 300 + 600 + 5,
+    total: 300 + 450 + 600 + 5,
     address: {
       fullName: "youness",
       city: "case",
@@ -97,6 +107,10 @@ export class OrderDetails {
     },
   };
 
+  timelineProgress = ["Paid",
+    "Preparing",
+    "Shipped",
+    "Delivered"];
 
   itemsTotalPrice(quantity: number, unitPrice: number) {
     return unitPrice * quantity;
@@ -109,5 +123,22 @@ export class OrderDetails {
         counter += item.quantity;
     }
     return (counter);
+  }
+
+  stepOf(status: ChipStatus) {
+    switch (status) {
+      case "Processing": {
+        return 2;
+      }
+      case "Shipped": {
+        return 3;
+      }
+      case "Delivered": {
+        return 4;
+      }
+      default: {
+        return 0;
+      }
+    }
   }
 }

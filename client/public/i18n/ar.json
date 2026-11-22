@@ -667,6 +667,14 @@
     "cancelled": "ملغى",
     "refunded": "تم الاسترداد"
   },
+  "timeline": {
+    "steps": {
+      "Paid": "تم الدفع",
+      "Preparing": "قيد التحضير",
+      "Shipped": "تم الشحن",
+      "Delivered": "تم التسليم"
+    }
+  },
   "orders": {
     "title": "طلباتي",
     "lead": "{{count}} طلبات",
