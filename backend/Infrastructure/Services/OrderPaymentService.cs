@@ -122,6 +122,83 @@ public sealed class OrderPaymentService(
         }
     }
 
+    public async Task<ReconciliationResult> ReconcileAsync(
+        int afterOrderId, CancellationToken cancellationToken = default)
+    {
+        // Rotate through all recent orders using the worker's cursor, rather
+        // than repeatedly inspecting only the oldest 100 every interval.
+        // Include Paid to reconcile refunds whose webhook was missed.
+        var cutoff = DateTime.UtcNow.AddDays(-90);
+        var ids = await context.Orders.AsNoTracking()
+            .Where(o => o.PaymentIntentId != null &&
+                o.Id > afterOrderId &&
+                o.OrderDate >= cutoff &&
+                (o.Status == OrderStatus.PendingPayment ||
+                 o.Status == OrderStatus.PaymentFailed ||
+                 o.Status == OrderStatus.Paid))
+            .OrderBy(o => o.Id)
+            .Select(o => o.Id)
+            .Take(100)
+            .ToListAsync(cancellationToken);
+
+        if (ids.Count == 0)
+            return new ReconciliationResult(0, 0); // Restart scan next pass.
+
+        var reconciled = 0;
+        foreach (var id in ids)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                var paymentIntentId = await context.Orders.AsNoTracking()
+                    .Where(o => o.Id == id)
+                    .Select(o => o.PaymentIntentId)
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (string.IsNullOrWhiteSpace(paymentIntentId))
+                    continue;
+
+                // Perform the remote request outside the SQL transaction.
+                var intent = await stripe.RetrieveAsync(
+                    paymentIntentId, cancellationToken);
+
+                // Reload state under a serializable transaction so a late
+                // reconciliation cannot overwrite a concurrent webhook refund.
+                await using var transaction = await context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable, cancellationToken);
+                var order = await context.Orders
+                    .Include(o => o.SellerOrders)
+                    .SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
+                if (order is null || order.PaymentIntentId != intent.Id)
+                    continue;
+
+                VerifyOwnershipAndAmount(order, intent);
+                var before = order.Status;
+                var hadPendingFulfillment = order.SellerOrders.Any(
+                    so => so.FulfillmentStatus == FulfillmentStatus.Pending);
+                ApplyState(order, intent, eventType: null);
+                if (order.Status != before ||
+                    (hadPendingFulfillment && order.SellerOrders.Any(
+                        so => so.FulfillmentStatus == FulfillmentStatus.Processing)))
+                {
+                    await context.SaveChangesAsync(cancellationToken);
+                    reconciled++;
+                }
+                await transaction.CommitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Stripe reconciliation failed for order {OrderId}", id);
+                context.ChangeTracker.Clear();
+            }
+        }
+
+        return new ReconciliationResult(reconciled, ids[^1]);
+    }
+
     private static long ValidateAmount(Order order)
     {
         if (!string.Equals(order.Currency, "MAD", StringComparison.OrdinalIgnoreCase) ||
