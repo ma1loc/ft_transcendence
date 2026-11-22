@@ -53,6 +53,20 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
         return await ToStateAsync(intent, cancellationToken);
     }
 
+    public async Task<RefundState> RefundFullAsync(
+        int orderId, string paymentIntentId, CancellationToken cancellationToken = default)
+    {
+        var refund = await new RefundService(Client()).CreateAsync(
+            new RefundCreateOptions
+            {
+                PaymentIntent = paymentIntentId,
+                Reason = "requested_by_customer"
+            },
+            new RequestOptions { IdempotencyKey = $"souqcraft:order:{orderId}:full-refund:v1" },
+            cancellationToken);
+        return new RefundState(refund.Id, refund.Status);
+    }
+
     private async Task<IntentState> ToStateAsync(
         PaymentIntent intent, CancellationToken cancellationToken)
     {

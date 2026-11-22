@@ -24,7 +24,7 @@ public sealed class OrderPaymentService(
             .SingleOrDefaultAsync(o => o.Id == orderId && o.BuyerId == buyerId,
                 cancellationToken);
         if (order is null) return null;
-        if (order.Status is OrderStatus.Cancelled or OrderStatus.Refunded)
+        if (order.Status is OrderStatus.Cancelled or OrderStatus.Refunded or OrderStatus.Paid)
             throw new InvalidOperationException("This order cannot be paid.");
 
         var amountMinor = ValidateAmount(order);
@@ -120,6 +120,130 @@ public sealed class OrderPaymentService(
                 return;
             throw;
         }
+    }
+
+    public async Task<PaymentRefundResult?> RefundAsync(
+        int orderId, CancellationToken cancellationToken = default)
+    {
+        var order = await context.Orders
+            .Include(o => o.SellerOrders)
+            .SingleOrDefaultAsync(o => o.Id == orderId, cancellationToken);
+        if (order is null) return null;
+
+        if (order.Status == OrderStatus.Refunded)
+            return new PaymentRefundResult("succeeded");
+
+        if (order.Status != OrderStatus.Paid ||
+            string.IsNullOrWhiteSpace(order.PaymentIntentId))
+            throw new InvalidOperationException("Only paid orders may be refunded.");
+
+        var intentBefore = await stripe.RetrieveAsync(order.PaymentIntentId, cancellationToken);
+        VerifyOwnershipAndAmount(order, intentBefore);
+        if (intentBefore.Status != "succeeded")
+            throw new InvalidOperationException("Stripe has not confirmed this payment.");
+
+        // A refund may have been issued directly in the Stripe dashboard.
+        // Do not attempt a second refund when Stripe confirms nothing remains.
+        if (intentBefore.FullyRefunded)
+        {
+            order.Status = OrderStatus.Refunded;
+            await context.SaveChangesAsync(cancellationToken);
+            return new PaymentRefundResult("succeeded");
+        }
+
+        var refund = await stripe.RefundFullAsync(
+            order.Id, order.PaymentIntentId, cancellationToken);
+
+        if (refund.Status == "succeeded")
+        {
+            var verified = await stripe.RetrieveAsync(
+                order.PaymentIntentId, cancellationToken);
+            VerifyOwnershipAndAmount(order, verified);
+            if (verified.FullyRefunded)
+            {
+                order.Status = OrderStatus.Refunded;
+                await context.SaveChangesAsync(cancellationToken);
+            }
+        }
+
+        return new PaymentRefundResult(refund.Status);
+    }
+
+    public async Task<ReconciliationResult> ReconcileAsync(
+        int afterOrderId, CancellationToken cancellationToken = default)
+    {
+        // Rotate through all recent orders using the worker's cursor, rather
+        // than repeatedly inspecting only the oldest 100 every interval.
+        // Include Paid to reconcile refunds whose webhook was missed.
+        var cutoff = DateTime.UtcNow.AddDays(-90);
+        var ids = await context.Orders.AsNoTracking()
+            .Where(o => o.PaymentIntentId != null &&
+                o.Id > afterOrderId &&
+                o.OrderDate >= cutoff &&
+                (o.Status == OrderStatus.PendingPayment ||
+                 o.Status == OrderStatus.PaymentFailed ||
+                 o.Status == OrderStatus.Paid))
+            .OrderBy(o => o.Id)
+            .Select(o => o.Id)
+            .Take(100)
+            .ToListAsync(cancellationToken);
+
+        if (ids.Count == 0)
+            return new ReconciliationResult(0, 0); // Restart scan next pass.
+
+        var reconciled = 0;
+        foreach (var id in ids)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                var paymentIntentId = await context.Orders.AsNoTracking()
+                    .Where(o => o.Id == id)
+                    .Select(o => o.PaymentIntentId)
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (string.IsNullOrWhiteSpace(paymentIntentId))
+                    continue;
+
+                // Perform the remote request outside the SQL transaction.
+                var intent = await stripe.RetrieveAsync(
+                    paymentIntentId, cancellationToken);
+
+                // Reload state under a serializable transaction so a late
+                // reconciliation cannot overwrite a concurrent webhook refund.
+                await using var transaction = await context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable, cancellationToken);
+                var order = await context.Orders
+                    .Include(o => o.SellerOrders)
+                    .SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
+                if (order is null || order.PaymentIntentId != intent.Id)
+                    continue;
+
+                VerifyOwnershipAndAmount(order, intent);
+                var before = order.Status;
+                var hadPendingFulfillment = order.SellerOrders.Any(
+                    so => so.FulfillmentStatus == FulfillmentStatus.Pending);
+                ApplyState(order, intent, eventType: null);
+                if (order.Status != before ||
+                    (hadPendingFulfillment && order.SellerOrders.Any(
+                        so => so.FulfillmentStatus == FulfillmentStatus.Processing)))
+                {
+                    await context.SaveChangesAsync(cancellationToken);
+                    reconciled++;
+                }
+                await transaction.CommitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Stripe reconciliation failed for order {OrderId}", id);
+                context.ChangeTracker.Clear();
+            }
+        }
+
+        return new ReconciliationResult(reconciled, ids[^1]);
     }
 
     private static long ValidateAmount(Order order)
