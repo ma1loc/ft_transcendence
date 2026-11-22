@@ -26,8 +26,12 @@ public class NotificationService : INotificationService
             ReferenceId = referenceId,
             ReferenceName = referenceName
         };
-        
-        var Notif = new 
+
+        _context.Notifications.Add(notification);
+
+        await _context.SaveChangesAsync();
+
+        var Notif = new
         {
             notification.Id,
             Type = notification.Type.ToString(),
@@ -36,10 +40,6 @@ public class NotificationService : INotificationService
             notification.ReferenceId,
             notification.ReferenceName
         };
-    
-        _context.Notifications.Add(notification);
-        
-        await _context.SaveChangesAsync();
 
         await eventSender.SendToUserAsync(userId, 
                 "ReceivedNotification",

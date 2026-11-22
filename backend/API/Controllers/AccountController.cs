@@ -114,10 +114,11 @@ public class AccountController(
             request.Image.ContentType,
             request.Image.Length,
             request.Image.OpenReadStream);
+        var image = await avatarService.UpdateAsync(
+            userManager.GetUserId(User), upload, cancellationToken);
         await notification.CreateNotificationAsync(user.Id, NotificationType.AvatarUpdated, null, null);
 
-        return Ok(await avatarService.UpdateAsync(
-            userManager.GetUserId(User), upload, cancellationToken));
+        return Ok(image);
     }
 
     [Authorize]
