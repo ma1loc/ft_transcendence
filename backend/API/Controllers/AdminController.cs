@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Infrastructure.Data;
 using Core.Interfaces;
 using Core.Enums;
 
@@ -14,7 +13,6 @@ namespace API.Controllers;
 [Authorize(Roles = "Admin")]
 public class AdminController(
     UserManager<AppUser> userManager,
-    StoreContext store,
     INotificationService notification
 ) : BaseApiController
 {
