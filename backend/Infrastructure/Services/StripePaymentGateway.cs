@@ -1,0 +1,82 @@
+using Core.Interfaces;
+using Microsoft.Extensions.Configuration;
+using Stripe;
+
+namespace Infrastructure.Services;
+
+// Uses an explicitly scoped StripeClient instead of a process-global API key.
+public sealed class StripePaymentGateway(IConfiguration configuration) : IStripePaymentGateway
+{
+    private StripeClient Client()
+    {
+        var key = configuration["Stripe:SecretKey"];
+        if (string.IsNullOrWhiteSpace(key))
+            throw new InvalidOperationException("Stripe:SecretKey is not configured.");
+        return new StripeClient(key);
+    }
+
+    public async Task<IntentState> CreateForOrderAsync(
+        int orderId, string buyerId, long amountMinor, string currency,
+        CancellationToken cancellationToken = default)
+    {
+        var service = new PaymentIntentService(Client());
+        var intent = await service.CreateAsync(
+            new PaymentIntentCreateOptions
+            {
+                Amount = amountMinor,
+                Currency = currency.ToLowerInvariant(),
+                AutomaticPaymentMethods = new PaymentIntentAutomaticPaymentMethodsOptions
+                {
+                    Enabled = true
+                },
+                Metadata = new Dictionary<string, string>
+                {
+                    ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    ["buyer_id"] = buyerId
+                }
+            },
+            new RequestOptions
+            {
+                // Stable across network retries and even a crash after Stripe creates it.
+                IdempotencyKey = $"souqcraft:order:{orderId}:payment:v1"
+            },
+            cancellationToken);
+
+        return await ToStateAsync(intent, cancellationToken);
+    }
+
+    public async Task<IntentState> RetrieveAsync(
+        string paymentIntentId, CancellationToken cancellationToken = default)
+    {
+        var service = new PaymentIntentService(Client());
+        var intent = await service.GetAsync(paymentIntentId, cancellationToken: cancellationToken);
+        return await ToStateAsync(intent, cancellationToken);
+    }
+
+    private async Task<IntentState> ToStateAsync(
+        PaymentIntent intent, CancellationToken cancellationToken)
+    {
+        int? orderId = null;
+        if (intent.Metadata is not null &&
+            intent.Metadata.TryGetValue("order_id", out var orderText) &&
+            int.TryParse(orderText, out var parsedOrderId))
+            orderId = parsedOrderId;
+
+        var fullyRefunded = false;
+        if (!string.IsNullOrWhiteSpace(intent.LatestChargeId))
+        {
+            var charge = await new ChargeService(Client())
+                .GetAsync(intent.LatestChargeId, cancellationToken: cancellationToken);
+            fullyRefunded = charge.Amount > 0 && charge.AmountRefunded >= charge.Amount;
+        }
+
+        string? buyerId = null;
+        if (intent.Metadata is not null &&
+            intent.Metadata.TryGetValue("buyer_id", out var parsedBuyerId))
+            buyerId = parsedBuyerId;
+
+        return new IntentState(
+            intent.Id, intent.Status, intent.Amount, intent.Currency,
+            orderId, buyerId, fullyRefunded, intent.ClientSecret);
+    }
+}
