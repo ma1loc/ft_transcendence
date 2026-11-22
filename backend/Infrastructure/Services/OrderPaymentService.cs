@@ -24,7 +24,7 @@ public sealed class OrderPaymentService(
             .SingleOrDefaultAsync(o => o.Id == orderId && o.BuyerId == buyerId,
                 cancellationToken);
         if (order is null) return null;
-        if (order.Status is OrderStatus.Cancelled or OrderStatus.Refunded)
+        if (order.Status is OrderStatus.Cancelled or OrderStatus.Refunded or OrderStatus.Paid)
             throw new InvalidOperationException("This order cannot be paid.");
 
         var amountMinor = ValidateAmount(order);
