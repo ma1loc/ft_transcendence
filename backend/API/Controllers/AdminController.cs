@@ -22,11 +22,13 @@ public class AdminController(
         [FromQuery] int pageIndex = 1,
         [FromQuery] int pageSize = 10)
     {
-        if (pageIndex < 1 || pageSize < 1 || pageSize > 50)
+        if (pageIndex < 1 || pageIndex > 100_000 || pageSize < 1 || pageSize > 50)
             return BadRequest("Invalid pagination parameters.");
 
-        var query = userManager.Users.AsNoTracking()
-            .Where(u => !u.IsDeleted);
+        if (search is { Length: > 100 })
+            return BadRequest("Search term cannot exceed 100 characters.");
+
+        var query = userManager.Users.AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -72,6 +74,9 @@ public class AdminController(
     string id,
     UpdateUserRoleDto dto)
     {
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
+            return BadRequest("Invalid user ID.");
+
         if (dto.Role is not ("Admin" or "User"))
             return BadRequest("Role must be Admin or User.");
 
@@ -134,6 +139,9 @@ public class AdminController(
     [HttpDelete("users/{id}")]
     public async Task<IActionResult> DeleteUser(string id)
     {
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
+            return BadRequest("Invalid user ID.");
+
         var currentUserId = userManager.GetUserId(User);
 
         // An administrator cannot delete their own account.
