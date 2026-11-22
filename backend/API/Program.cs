@@ -105,6 +105,7 @@ builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
 
 builder.Services.AddScoped<IRealtimeEventSender, SignalRRealtimeEventSender>();
 
