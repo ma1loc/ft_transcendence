@@ -8,6 +8,9 @@ public class AppUser : IdentityUser
 
     public string? LastName { get; set; }
 
+    // Retain historical relations while preventing a deleted account from signing in.
+    public bool IsDeleted { get; set; }
+
     public Address? Address { get; set; }
 
     public int? AvatarImageId { get; set; }

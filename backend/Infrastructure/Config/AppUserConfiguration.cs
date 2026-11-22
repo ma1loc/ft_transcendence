@@ -8,6 +8,9 @@ public class AppUserConfiguration : IEntityTypeConfiguration<AppUser>
 {
     public void Configure(EntityTypeBuilder<AppUser> builder)
     {
+        builder.Property(user => user.IsDeleted)
+            .HasDefaultValue(false);
+
         builder.HasOne(user => user.Avatar)
             .WithMany()
             .HasForeignKey(user => user.AvatarImageId)
