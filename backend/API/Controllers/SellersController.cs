@@ -11,8 +11,8 @@ public sealed class SellersController(
     UserManager<AppUser> userManager,
     StoreContext store) : BaseApiController
 {
-    // Public seller profiles are available only for users with listings.
-    // Do not expose registered buyers who have never listed a product.
+    // A user may view their own profile even before listing their first product.
+    // Zero-product profiles remain hidden from other visitors.
     [HttpGet("{id}")]
     public async Task<ActionResult<PublicSellerDto>> GetSeller(
         string id,
@@ -21,7 +21,8 @@ public sealed class SellersController(
         var productCount = await store.Products
             .CountAsync(p => p.OwnerId == id, cancellationToken);
 
-        if (productCount == 0)
+        var viewerId = userManager.GetUserId(User);
+        if (productCount == 0 && viewerId != id)
             return NotFound();
 
         var user = await userManager.FindByIdAsync(id);
