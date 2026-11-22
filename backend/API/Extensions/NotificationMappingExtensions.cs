@@ -11,10 +11,11 @@ public static class NotificationMappingExtensions
         return new NotificationDto
         {
             Id = notification.Id,
-            Type = notification.Type,
+            Type = notification.Type.ToString(),
             IsRead = notification.IsRead,
             CreatedAt = notification.CreatedAt,
-            ReferenceId = notification.ReferenceId
+            ReferenceId = notification.ReferenceId,
+            ReferenceName = notification.ReferenceName
         };
     }
 }
