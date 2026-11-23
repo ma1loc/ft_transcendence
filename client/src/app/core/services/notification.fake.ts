@@ -64,3 +64,23 @@ export function fakeGetNotifications(params: HttpParams) {
   };
   return of(page).pipe(delay(WAIT));
 }
+
+// PUT notifications/{id}/read: a new object, like a new answer from the API
+export function fakeMarkAsRead(id: number) {
+  notifications = notifications.map((notification) =>
+    notification.id === id ? { ...notification, isRead: true } : notification,
+  );
+  return of(undefined).pipe(delay(WAIT));
+}
+
+// PUT notifications/read: every notification is read
+export function fakeMarkAllAsRead() {
+  notifications = notifications.map((notification) => ({ ...notification, isRead: true }));
+  return of(undefined).pipe(delay(WAIT));
+}
+
+// DELETE notifications/{id}
+export function fakeDeleteNotification(id: number) {
+  notifications = notifications.filter((notification) => notification.id !== id);
+  return of(undefined).pipe(delay(WAIT));
+}
