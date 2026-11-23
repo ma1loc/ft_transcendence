@@ -4,6 +4,13 @@
     <p class="desc">{{"profile.desc" | transloco }}</p>
   </header>
   <div class="profile-avatar">
+    <input
+      #fileInput
+      type="file"
+      accept="image/png, image/jpeg"
+      hidden
+      (change)="onFileSelected(fileInput)"
+    />
     <div class="avatar-edit">
       <app-avatar size="lg"> </app-avatar>
       <button
@@ -11,6 +18,7 @@
         appIconButton
         type="button"
         class="avatar-badge"
+        (click)="fileInput.click()"
       >
         <app-icon name="add_a_photo" />
       </button>
@@ -19,8 +27,10 @@
       <div>{{"profile.photo" | transloco }}</div>
       <p class="upload-desc">{{"profile.photoHint" | transloco }}</p>
       <div class="buttons">
-        <button appButton="soft">{{"profile.uploadPhoto" | transloco }}</button>
-        <button class="avatar-rm" appButton="soft">
+        <button (click)="fileInput.click()" appButton="soft">
+          {{"profile.uploadPhoto" | transloco }}
+        </button>
+        <button class="avatar-rm" appButton="soft" [disabled]="true">
           {{"profile.removePhoto" | transloco }}
         </button>
       </div>
@@ -28,32 +38,51 @@
   </div>
 
   <div class="profile-details">
-    <form class="profile-form" [formGroup]="profileGroupForm">
+    <form
+      class="profile-form"
+      [formGroup]="profileGroupForm"
+      (ngSubmit)="onSave()"
+    >
       <div class="field">
         <label for="f-name">{{"profile.firstName" | transloco }}</label>
         <input appInput id="f-name" formControlName="firstName" />
+        @if (isInvalid("firstName")) {
+        <span role="alert" class="error-hint"
+          >{{ "profile.firstNameInvalid" | transloco }}</span
+        >
+        }
       </div>
 
       <div class="field">
         <label for="l-name">{{"profile.lastName" | transloco }}</label>
         <input appInput id="l-name" formControlName="lastName" />
+        @if (isInvalid("lastName")) {
+        <span role="alert" class="error-hint"
+          >{{ "profile.lastNameInvalid" | transloco }}</span
+        >
+        }
       </div>
 
-      <div class="field">
-        <label for="username">{{"profile.username" | transloco }}</label>
-        <input appInput id="username" formControlName="userName" />
-      </div>
-
-      <div class="field">
+      <div class="field email">
         <label for="email">{{"profile.email" | transloco }}</label>
         <input appInput id="email" type="email" formControlName="email" />
       </div>
 
       <div class="form-buttons">
-        <button appButton="soft" type="button">
+        <button
+          appButton="soft"
+          type="button"
+          [disabled]="profileGroupForm.pristine"
+          (click)="onCancel()"
+        >
           {{"profile.cancel" | transloco }}
         </button>
-        <button appButton="filled" type="submit">
+        <button
+          appButton="filled"
+          type="submit"
+          [loading]="isLoading()"
+          [disabled]="profileGroupForm.pristine"
+        >
           {{"profile.save" | transloco }}
         </button>
       </div>

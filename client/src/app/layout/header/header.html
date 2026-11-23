@@ -4,7 +4,8 @@
       <app-logo />
     </a>
 
-    <!-- 07 -->
+    <!-- 07 links, Home, shop, (Seller profile), (Admin dashbord), 
+     contact (no page yet, and it will change to About)  -->
     <nav class="nav-links" [attr.aria-label]="'nav.main' | transloco">
       <a class="nav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: true }">
@@ -15,6 +16,13 @@
         <app-icon name="storefront" />
         {{ "nav.shop" | transloco }}
       </a>
+      @if (currentUser.currentUser(); as user) {
+        <a class="nav-link" [routerLink]="['/sellers', user.id]" routerLinkActive="active"
+          ariaCurrentWhenActive="page">
+          <app-icon name="badge" />
+          {{ "nav.sellerProfile" | transloco }}
+        </a>
+      }
       <a class="nav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">
         <app-icon name="mail" />
         {{ "nav.contact" | transloco }}
@@ -22,6 +30,7 @@
     </nav>
 
     <div class="nav-actions">
+      <!-- dark/light mode, language -->
       <div class="nav-tools">
         <button appIconButton type="button" [attr.aria-label]="'nav.theme' | transloco" (click)="themeToggleService.setTheme(!themeToggleService.theme)">
           <app-icon [name]="themeToggleService.theme ? 'dark_mode' : 'light_mode'" />

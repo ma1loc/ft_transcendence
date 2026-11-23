@@ -5,6 +5,8 @@ using Core.Specifications;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Infrastructure.Services;
+using Core.Enums;
 
 namespace API.Controllers;
 
@@ -12,7 +14,8 @@ namespace API.Controllers;
 public class ApiKeysController(
     IApiKeyService apiKeyService,
     UserManager<AppUser> userManager,
-    IGenericRepository<ApiKey> repository) : BaseApiController
+    IGenericRepository<ApiKey> repository,
+    INotificationService notification) : BaseApiController
 {
     [HttpPost]
     public async Task<ActionResult> CreateApiKey(CreateApiKeyDto request)
@@ -39,7 +42,7 @@ public class ApiKeysController(
         repository.Add(entity);
         if (!await repository.SaveAllAsync())
             return BadRequest("Could not create API key.");
-
+        await notification.CreateNotificationAsync(appUser.Id, NotificationType.ApiKeyCreated, null);
         return CreatedAtAction(nameof(GetApiKey), new { id = entity.Id }, new
         {
             entity.Id,
@@ -78,7 +81,7 @@ public class ApiKeysController(
 
         if (!await repository.SaveAllAsync())
             return BadRequest("Could not revoke API key.");
-
+        await notification.CreateNotificationAsync(userId, NotificationType.ApiKeyRevoked, null);
         return NoContent();
     }
 

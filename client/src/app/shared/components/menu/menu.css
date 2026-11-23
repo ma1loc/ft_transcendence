@@ -21,3 +21,12 @@
 :host(.align-start) .panel {
   @apply inset-s-0 inset-e-auto;
 }
+
+/* A field of a form: the menu takes the whole width, and the panel too */
+:host(.align-full) {
+  @apply block;
+}
+
+:host(.align-full) .panel {
+  @apply inset-x-0 w-auto max-w-none;
+}

@@ -1,5 +1,6 @@
 using API.DTOs;
 using Core.Entities;
+using Core.Enums;
 
 namespace API.Extensions;
 
@@ -10,9 +11,10 @@ public static class NotificationMappingExtensions
         return new NotificationDto
         {
             Id = notification.Id,
-            Message = notification.Message,
+            Type = notification.Type,
             IsRead = notification.IsRead,
-            CreatedAt = notification.CreatedAt
+            CreatedAt = notification.CreatedAt,
+            ReferenceId = notification.ReferenceId
         };
     }
 }

@@ -29,7 +29,7 @@
 }
 
 .country-button {
-	@apply w-full;
+	@apply w-full justify-start;
 }
 
 .country-menu {

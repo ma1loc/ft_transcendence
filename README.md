@@ -375,9 +375,10 @@ The password stays out of `.env` and Git; `secrets/` is already ignored.
 
 Set `ADMIN_EMAIL` in `.env` to the owner's email address (the template uses
 `owner@example.com`). On startup, after creating the roles, the API creates an
-owner account with `EmailConfirmed` set to true and the `Admin` role if no Admin
-exists. Missing email or a missing, unreadable, or empty password file stops
-startup with a clear error. Once an Admin exists, seeding does nothing; changing
+owner account with `EmailConfirmed` set to true and the `User` and `Admin` roles
+if no active Admin exists. Deleted accounts do not count as active Admins.
+Missing email or a missing, unreadable, or empty password file stops
+startup with a clear error. Once an active Admin exists, seeding does nothing; changing
 the email or secret does not change that account's credentials.
 
 Log in with the email from `.env` and the password from

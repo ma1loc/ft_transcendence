@@ -65,6 +65,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<StoreContext>();
+// Apply soft-deletion restrictions to Identity's built-in password login.
+builder.Services.AddScoped<SignInManager<AppUser>, ActiveUserSignInManager>();
 
 // Keep the API working until Google credentials are configured.
 var googleId = builder.Configuration["Authentication:Google:ClientId"];
@@ -105,6 +107,12 @@ builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
+builder.Services.AddScoped<IOrderCheckoutService, OrderCheckoutService>();
+builder.Services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
+builder.Services.AddScoped<IOrderPaymentService, OrderPaymentService>();
+builder.Services.AddHostedService<StripeReconciliationWorker>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 builder.Services.AddScoped<IRealtimeEventSender, SignalRRealtimeEventSender>();
 
@@ -137,6 +145,8 @@ app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+// Reject existing cookies, Identity bearer tokens and API keys for deleted users.
+app.UseMiddleware<DeletedUserSessionMiddleware>();
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(imageStoragePath),
@@ -191,11 +201,7 @@ try
         }
     }
 
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-    await OwnerAdminSeed.SeedAsync(
-        userManager,
-        app.Configuration["ADMIN_EMAIL"],
-        app.Configuration["ADMIN_PASSWORD_FILE"]);
+    await AdminAccountSeeder.SeedAsync(scope.ServiceProvider, app.Configuration, app.Logger);
 }
 catch (Exception exception)
 {

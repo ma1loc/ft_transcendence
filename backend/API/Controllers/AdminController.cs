@@ -5,14 +5,15 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Infrastructure.Data;
+using Core.Interfaces;
+using Core.Enums;
 
 namespace API.Controllers;
 
 [Authorize(Roles = "Admin")]
 public class AdminController(
     UserManager<AppUser> userManager,
-    StoreContext store
+    INotificationService notification
 ) : BaseApiController
 {
     [HttpGet("users")]
@@ -21,8 +22,11 @@ public class AdminController(
         [FromQuery] int pageIndex = 1,
         [FromQuery] int pageSize = 10)
     {
-        if (pageIndex < 1 || pageSize < 1 || pageSize > 50)
+        if (pageIndex < 1 || pageIndex > 100_000 || pageSize < 1 || pageSize > 50)
             return BadRequest("Invalid pagination parameters.");
+
+        if (search is { Length: > 100 })
+            return BadRequest("Search term cannot exceed 100 characters.");
 
         var query = userManager.Users.AsNoTracking();
 
@@ -70,12 +74,15 @@ public class AdminController(
     string id,
     UpdateUserRoleDto dto)
     {
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
+            return BadRequest("Invalid user ID.");
+
         if (dto.Role is not ("Admin" or "User"))
             return BadRequest("Role must be Admin or User.");
 
         var user = await userManager.FindByIdAsync(id);
 
-        if (user is null)
+        if (user is null || user.IsDeleted)
             return NotFound("User not found.");
 
         if (user.Id == userManager.GetUserId(User))
@@ -88,7 +95,7 @@ public class AdminController(
         {
             var admins = await userManager.GetUsersInRoleAsync("Admin");
 
-            if (admins.Count <= 1)
+            if (admins.Count(u => !u.IsDeleted) <= 1)
                 return Conflict("Cannot remove the last administrator.");
         }
 
@@ -123,13 +130,18 @@ public class AdminController(
                 throw new InvalidOperationException(
                     "Role changed, but security stamp update failed.");
         }
-
+        
+        await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null);
+        
         return NoContent();
     }
 
     [HttpDelete("users/{id}")]
     public async Task<IActionResult> DeleteUser(string id)
     {
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
+            return BadRequest("Invalid user ID.");
+
         var currentUserId = userManager.GetUserId(User);
 
         // An administrator cannot delete their own account.
@@ -139,22 +151,16 @@ public class AdminController(
 
         var user = await userManager.FindByIdAsync(id);
 
-        if (user is null)
+        if (user is null || user.IsDeleted)
             return NotFound("User not found.");
 
         // Require demotion before deleting another administrator.
         if (await userManager.IsInRoleAsync(user, "Admin"))
             return Conflict("Demote this administrator before deletion.");
 
-        // Do not delete users who own marketplace listings.
-        if (await store.Products
-            .AnyAsync(p => p.OwnerId == user.Id))
-        {
-            return Conflict(
-                "This user owns products. Resolve product ownership before deletion.");
-        }
-
-        var result = await userManager.DeleteAsync(user);
+        // Soft deletion preserves avatar, orders, products and foreign keys.
+        user.IsDeleted = true;
+        var result = await userManager.UpdateAsync(user);
 
         if (!result.Succeeded)
         {
@@ -163,7 +169,12 @@ public class AdminController(
 
             return ValidationProblem();
         }
+        // Invalidate old cookies and refresh tokens as well as marking the user deleted.
+        var stampResult = await userManager.UpdateSecurityStampAsync(user);
+        if (!stampResult.Succeeded)
+            throw new InvalidOperationException("User was soft-deleted, but its security stamp could not be rotated.");
 
+        await notification.CreateNotificationAsync(user.Id, NotificationType.UserDeleted, null);
         return NoContent();
     }
 }
