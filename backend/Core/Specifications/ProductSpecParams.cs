@@ -40,6 +40,9 @@ public class ProductSpecParams
              .Select(x => x.Trim()))];
     }
 
+    // Optional seller profile filter. Null means products from all owners.
+    public string? OwnerId { get; set; }
+
     public string? Sort { get; set; }
 
     private string? _search;

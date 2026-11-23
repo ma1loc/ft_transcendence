@@ -5,8 +5,10 @@ namespace API.DTOs;
 
 public class CartUpdateDto
 {
+    [Required, MaxLength(50)]
     public List<CartItemUpdateDto> Items { get; set; } = [];
 
+    [Range(1, int.MaxValue)]
     public int? DeliveryMethodId { get; set; }
 }
 
