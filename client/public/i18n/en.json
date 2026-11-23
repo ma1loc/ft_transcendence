@@ -657,6 +657,7 @@
     "products": "Products"
   },
   "notifications": {
+    "bell": "Notifications, {{count}} unread",
     "types": {
       "ProductCreated": "Your new product “{{name}}” is in the shop",
       "ProductUpdated": "Your product “{{name}}” was updated",

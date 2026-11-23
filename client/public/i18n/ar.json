@@ -657,6 +657,7 @@
     "products": "المنتجات"
   },
   "notifications": {
+    "bell": "الإشعارات، {{count}} غير مقروءة",
     "types": {
       "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
       "ProductUpdated": "تم تحديث منتجك «{{name}}»",

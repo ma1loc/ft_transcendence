@@ -1,0 +1,7 @@
+<button
+  appIconButton
+  type="button"
+  [badge]="badge()"
+  [attr.aria-label]="'notifications.bell' | transloco: { count: unreadCount() }">
+  <app-icon name="notifications" />
+</button>
