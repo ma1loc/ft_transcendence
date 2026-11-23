@@ -3,6 +3,7 @@
 set -e
 
 PASSWORD_FILE="secrets/db_sa_password"
+ADMIN_PASSWORD_FILE="secrets/admin_password"
 CERT_FILE="secrets/certs/dev.crt"
 KEY_FILE="secrets/certs/dev.key"
 
@@ -26,6 +27,26 @@ if [ ! -s "$PASSWORD_FILE" ]; then
     echo "Generated SQL Server password"
 else
     echo "SQL Server password already exists"
+fi
+
+# Generate owner admin password if missing
+if [ ! -s "$ADMIN_PASSWORD_FILE" ]; then
+    RANDOM_PASSWORD="$(
+        printf '%s%s%s%s%s' \
+            "$(tr -dc 'A-Z' < /dev/urandom | head -c 1)" \
+            "$(tr -dc 'a-z' < /dev/urandom | head -c 1)" \
+            "$(tr -dc '0-9' < /dev/urandom | head -c 1)" \
+            "$(tr -dc '!@#$%^&*' < /dev/urandom | head -c 1)" \
+            "$(tr -dc 'A-Za-z0-9!@#$%^&*' < /dev/urandom | head -c 6)"
+    )"
+
+    printf '%s' "$RANDOM_PASSWORD" > "$ADMIN_PASSWORD_FILE"
+
+    chmod 644 "$ADMIN_PASSWORD_FILE"
+
+    echo "Generated owner admin password"
+else
+    echo "Owner admin password already exists"
 fi
 
 # Regenerate certificate if requested

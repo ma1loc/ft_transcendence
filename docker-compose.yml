@@ -143,7 +143,9 @@ services:
       DB_SERVER: ${DB_SERVER}
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password
       REDIS_CONNECTION: redis:6379
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
       Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
@@ -155,6 +157,7 @@ services:
       - db_sa_password
       - dp_certificate
       - dp_private_key
+      - admin_password
 
     volumes:
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
@@ -259,6 +262,8 @@ secrets:
     file: ./secrets/dataprotection/certificate.pem
   dp_private_key:
     file: ./secrets/dataprotection/private.pem
+  admin_password:
+    file: ./secrets/admin_password
 
 
 volumes:

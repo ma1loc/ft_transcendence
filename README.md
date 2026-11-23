@@ -366,6 +366,27 @@ The generated database password is stored in `secrets/db_sa_password`. Compose
 mounts it at `/run/secrets/db_sa_password` only into SQL Server, the migration
 job, and API. TLS files are mounted read-only into nginx.
 
+The owner admin password is generated in `secrets/admin_password` by
+`gen-secrets.sh` when the file is missing or empty. It has 10 characters:
+one uppercase letter, one lowercase letter, one digit, one symbol, and six
+random characters. Compose mounts it into the API at
+`/run/secrets/admin_password`, configured by `ADMIN_PASSWORD_FILE`.
+The password stays out of `.env` and Git; `secrets/` is already ignored.
+
+Set `ADMIN_EMAIL` in `.env` to the owner's email address (the template uses
+`owner@example.com`). On startup, after creating the roles, the API creates an
+owner account with `EmailConfirmed` set to true and the `Admin` role if no Admin
+exists. Missing email or a missing, unreadable, or empty password file stops
+startup with a clear error. Once an Admin exists, seeding does nothing; changing
+the email or secret does not change that account's credentials.
+
+Log in with the email from `.env` and the password from
+`secrets/admin_password`. `GET /api/account/user-info` returns the `Admin` role,
+and the account can access the protected `/api/admin/users` endpoint. The Angular
+admin page is not implemented yet. `make down` followed by `make up` keeps the same
+password. `make fclean` deletes it along with the other generated secrets;
+the next `make up` generates a new one.
+
 The current generator sets newly created password files and TLS private keys
 to mode `644`, which makes them readable by every local user. It reuses existing
 files without changing their permissions. Restricting this access while keeping

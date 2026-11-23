@@ -169,7 +169,7 @@ try
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
 
-    // Create roles if they do not exist , by default the roles are Admin, Seller and Buyer
+    // Create roles before seeding the owner admin account.
     var roleManager = scope.ServiceProvider
     .GetRequiredService<RoleManager<IdentityRole>>();
 
@@ -190,10 +190,16 @@ try
                 string.Join(", ", result.Errors.Select(e => e.Description)));
         }
     }
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+    await OwnerAdminSeed.SeedAsync(
+        userManager,
+        app.Configuration["ADMIN_EMAIL"],
+        app.Configuration["ADMIN_PASSWORD_FILE"]);
 }
 catch (Exception exception)
 {
-    app.Logger.LogCritical(exception, "Product database initialization failed");
+    app.Logger.LogCritical(exception, "Database and account initialization failed");
     throw;
 }
 
