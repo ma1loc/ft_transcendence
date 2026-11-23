@@ -670,6 +670,9 @@
   "notifications": {
     "bell": "الإشعارات، {{count}} غير مقروءة",
     "unread": "غير مقروء:",
+    "more": "إجراءات أخرى",
+    "markRead": "تعليم كمقروء",
+    "delete": "حذف",
     "types": {
       "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
       "ProductUpdated": "تم تحديث منتجك «{{name}}»",

@@ -5,10 +5,12 @@ import { languageService } from "../../../core/services/language.service";
 import { Notification } from "../../models/notification";
 import { timeAgo } from "../../utils/time-ago";
 import { Icon } from "../icon/icon";
+import { IconButton } from "../icon-button/icon-button";
+import { Menu } from "../menu/menu";
 
 @Component({
   selector: "app-notification-card",
-  imports: [RouterLink, TranslocoPipe, Icon],
+  imports: [RouterLink, TranslocoPipe, Icon, IconButton, Menu],
   templateUrl: "./notification-card.html",
   styleUrl: "./notification-card.css",
 })
@@ -17,8 +19,15 @@ export class NotificationCard {
 
   notification = input.required<Notification>();
 
+  // true in the bell: smaller text, the message on 2 lines at most
+  compact = input(false);
+
   // A click on the card's link (the bell closes its list)
   opened = output<void>();
+
+  // The rows of the ⋮ menu. The parent calls the API
+  markRead = output<void>();
+  remove = output<void>();
 
   // The icon of its kind: a product, an order, an API key, the account
   icon = computed(() => {

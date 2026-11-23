@@ -670,6 +670,9 @@
   "notifications": {
     "bell": "Notifications, {{count}} non lues",
     "unread": "Non lue :",
+    "more": "Plus d'actions",
+    "markRead": "Marquer comme lue",
+    "delete": "Supprimer",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",
