@@ -1,0 +1,18 @@
+<div class="notification-row" [class.unread]="!notification().isRead">
+  <div class="notification-main">
+    <span class="notification-type">
+      <app-icon [name]="icon()" />
+    </span>
+    <span class="notification-text">
+      @if (!notification().isRead) {
+        <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
+      }
+      <span class="notification-message">
+        {{ "notifications.types." + notification().type | transloco }}
+      </span>
+      <time class="notification-time" [attr.datetime]="notification().createdAt">
+        {{ time() }}
+      </time>
+    </span>
+  </div>
+</div>

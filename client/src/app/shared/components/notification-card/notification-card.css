@@ -1,0 +1,48 @@
+@reference "#styles";
+
+:host {
+  @apply block;
+}
+
+/* One notification = one card: a thin border, no shadow */
+.notification-row {
+  @apply relative flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1;
+}
+
+/* The type circle, then the text */
+.notification-main {
+  @apply flex min-h-12 min-w-0 flex-1 items-start gap-3 rounded-md px-3 py-2 text-start text-base;
+}
+
+/* One grey circle for every type: the icon says which */
+.notification-type {
+  --icon-size: 1.25rem;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-on-surface/8 text-on-surface/70;
+}
+
+/* min-w-0: a long text wraps inside the card */
+.notification-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.notification-message {
+  @apply wrap-anywhere;
+}
+
+.notification-time {
+  @apply text-sm text-muted;
+}
+
+/* Unread: a light primary tint and a 2px primary line on the start side.
+   The time is on-surface/70: text-muted is too light on the tint */
+.notification-row.unread {
+  @apply border-s-2 border-s-primary bg-primary/10;
+
+  .notification-message {
+    @apply font-medium;
+  }
+
+  .notification-time {
+    @apply text-on-surface/70;
+  }
+}

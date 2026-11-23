@@ -658,6 +658,7 @@
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",
+    "unread": "Non lue :",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",
