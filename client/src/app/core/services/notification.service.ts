@@ -1,6 +1,8 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
-import { inject, Service } from "@angular/core";
+import { effect, inject, Service, signal } from "@angular/core";
+import { tap } from "rxjs";
 import { environment } from "../../../environments/environment";
+import { AccountService } from "./account.service";
 import {
   fakeDeleteNotification,
   fakeGetNotifications,
@@ -12,6 +14,21 @@ import {
 export class NotificationService {
   private http = inject(HttpClient);
   private baseUrl = environment.ApiUrl;
+  private accountService = inject(AccountService);
+
+  // The number on the bell. 0 for a visitor
+  unreadCount = signal(0);
+
+  constructor() {
+    // Runs each time the user changes: app start, log in, log out
+    effect(() => {
+      if (this.accountService.currentUser()) {
+        this.loadUnreadCount();
+      } else {
+        this.unreadCount.set(0);
+      }
+    });
+  }
 
   // One page of the user's notifications, newest first.
   // pageIndex starts at 1, like the API
@@ -27,19 +44,33 @@ export class NotificationService {
     return fakeGetNotifications(params);
   }
 
+  // The count of a page of unread ones = the unread number
+  loadUnreadCount() {
+    this.getNotifications(1, 1, true).subscribe({
+      next: (page) => this.unreadCount.set(page.count),
+      error: () => this.unreadCount.set(0),
+    });
+  }
+
   markAsRead(id: number) {
     // The API: this.http.put(this.baseUrl + "notifications/" + id + "/read", {})
-    return fakeMarkAsRead(id);
+    return fakeMarkAsRead(id).pipe(
+      tap(() => this.loadUnreadCount()),
+    );
   }
 
   // Every notification of the user, on every page
   markAllAsRead() {
     // The API: this.http.put(this.baseUrl + "notifications/read", {})
-    return fakeMarkAllAsRead();
+    return fakeMarkAllAsRead().pipe(
+      tap(() => this.loadUnreadCount()),
+    );
   }
 
   deleteNotification(id: number) {
     // The API: this.http.delete(this.baseUrl + "notifications/" + id)
-    return fakeDeleteNotification(id);
+    return fakeDeleteNotification(id).pipe(
+      tap(() => this.loadUnreadCount()),
+    );
   }
 }
