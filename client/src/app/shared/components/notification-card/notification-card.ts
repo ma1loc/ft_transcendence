@@ -1,4 +1,5 @@
-import { Component, computed, inject, input } from "@angular/core";
+import { Component, computed, inject, input, output } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../../core/services/language.service";
 import { Notification } from "../../models/notification";
@@ -7,7 +8,7 @@ import { Icon } from "../icon/icon";
 
 @Component({
   selector: "app-notification-card",
-  imports: [TranslocoPipe, Icon],
+  imports: [RouterLink, TranslocoPipe, Icon],
   templateUrl: "./notification-card.html",
   styleUrl: "./notification-card.css",
 })
@@ -15,6 +16,9 @@ export class NotificationCard {
   private languageService = inject(languageService);
 
   notification = input.required<Notification>();
+
+  // A click on the card's link (the bell closes its list)
+  opened = output<void>();
 
   // The icon of its kind: a product, an order, an API key, the account
   icon = computed(() => {
@@ -36,4 +40,25 @@ export class NotificationCard {
     const createdAt = this.notification().createdAt;
     return timeAgo(createdAt, this.languageService.lang());
   });
+
+  // The page the card opens. null: no page (the item is gone, or no page yet)
+  link = computed(() => {
+    const notification = this.notification();
+    switch (notification.type) {
+      case "ProductCreated":
+      case "ProductUpdated":
+        return notification.referenceId ? "/shop/" + notification.referenceId : null;
+      case "ApiKeyCreated":
+      case "ApiKeyRevoked":
+        return "/account/settings/api-keys";
+      case "AccountCreated":
+      case "ProfileUpdated":
+      case "AvatarUpdated":
+      case "AvatarRemoved":
+        return "/account/settings/profile";
+      default:
+        return null;
+    }
+  });
+
 }

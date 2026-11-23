@@ -1,18 +1,37 @@
 <div class="notification-row" [class.unread]="!notification().isRead">
-  <div class="notification-main">
-    <span class="notification-type">
-      <app-icon [name]="icon()" />
-    </span>
-    <span class="notification-text">
-      @if (!notification().isRead) {
-        <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
-      }
-      <span class="notification-message">
-        {{ "notifications.types." + notification().type | transloco }}
+  @if (link(); as link) {
+    <a class="notification-main" [routerLink]="link" (click)="opened.emit()">
+      <span class="notification-type">
+        <app-icon [name]="icon()" />
       </span>
-      <time class="notification-time" [attr.datetime]="notification().createdAt">
-        {{ time() }}
-      </time>
-    </span>
-  </div>
+      <span class="notification-text">
+        @if (!notification().isRead) {
+          <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
+        }
+        <span class="notification-message">
+          {{ "notifications.types." + notification().type | transloco: { name: notification().referenceName } }}
+        </span>
+        <time class="notification-time" [attr.datetime]="notification().createdAt">
+          {{ time() }}
+        </time>
+      </span>
+    </a>
+  } @else {
+    <div class="notification-main">
+      <span class="notification-type">
+        <app-icon [name]="icon()" />
+      </span>
+      <span class="notification-text">
+        @if (!notification().isRead) {
+          <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
+        }
+        <span class="notification-message">
+          {{ "notifications.types." + notification().type | transloco: { name: notification().referenceName } }}
+        </span>
+        <time class="notification-time" [attr.datetime]="notification().createdAt">
+          {{ time() }}
+        </time>
+      </span>
+    </div>
+  }
 </div>

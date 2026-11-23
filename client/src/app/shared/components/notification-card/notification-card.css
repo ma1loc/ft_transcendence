@@ -9,9 +9,25 @@
   @apply relative flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1;
 }
 
+/* The keyboard ring goes around the whole card, like the product card */
+.notification-row:has(> a.notification-main:focus-visible) {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Hover anywhere on the card: the link's layer covers all of it */
+.notification-row:hover > a.notification-main {
+  @apply after:bg-on-surface/8;
+}
+
 /* The type circle, then the text */
 .notification-main {
   @apply flex min-h-12 min-w-0 flex-1 items-start gap-3 rounded-md px-3 py-2 text-start text-base;
+}
+
+/* The link covers the whole card with its layer (after): a click
+   anywhere on the card opens the page. A card with no page has no hover */
+a.notification-main {
+  @apply after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none;
 }
 
 /* One grey circle for every type: the icon says which */
