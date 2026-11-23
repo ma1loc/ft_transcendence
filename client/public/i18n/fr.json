@@ -655,5 +655,29 @@
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
     "editProfile": "Modifier le profil",
     "products": "Produits"
+  },
+  "notifications": {
+    "types": {
+      "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
+      "ProductUpdated": "Votre produit « {{name}} » a été modifié",
+      "ProductDeleted": "Votre produit « {{name}} » a été supprimé",
+      "ApiKeyCreated": "Une nouvelle clé API a été créée",
+      "ApiKeyRevoked": "Une clé API a été supprimée",
+      "AccountCreated": "Bienvenue ! Votre compte est prêt",
+      "ProfileUpdated": "Votre profil a été modifié",
+      "AddressSaved": "Votre adresse a été enregistrée",
+      "AvatarUpdated": "Votre photo de profil a été changée",
+      "AvatarRemoved": "Votre photo de profil a été retirée",
+      "RoleChanged": "Votre rôle a été changé",
+      "UserDeleted": "Un compte utilisateur a été supprimé",
+      "OrderPlaced": "Votre commande {{name}} a été passée",
+      "OrderPaid": "Votre commande {{name}} est payée",
+      "OrderReceived": "Vous avez une nouvelle commande : {{name}}",
+      "PaymentFailed": "Le paiement de votre commande {{name}} a échoué",
+      "OrderCancelled": "Votre commande {{name}} a été annulée",
+      "OrderShipped": "Votre commande {{name}} a été expédiée",
+      "OrderDelivered": "Votre commande {{name}} a été livrée",
+      "OrderRefunded": "Votre commande {{name}} a été remboursée"
+    }
   }
 }

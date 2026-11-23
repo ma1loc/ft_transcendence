@@ -655,5 +655,29 @@
     "emptyLead": "ما تبيعه يظهر هنا، للجميع.",
     "editProfile": "تعديل الملف الشخصي",
     "products": "المنتجات"
+  },
+  "notifications": {
+    "types": {
+      "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
+      "ProductUpdated": "تم تحديث منتجك «{{name}}»",
+      "ProductDeleted": "تم حذف منتجك «{{name}}»",
+      "ApiKeyCreated": "تم إنشاء مفتاح API جديد",
+      "ApiKeyRevoked": "تم حذف مفتاح API",
+      "AccountCreated": "مرحبًا! حسابك جاهز",
+      "ProfileUpdated": "تم تحديث ملفك الشخصي",
+      "AddressSaved": "تم حفظ عنوانك",
+      "AvatarUpdated": "تم تغيير صورة ملفك الشخصي",
+      "AvatarRemoved": "تمت إزالة صورة ملفك الشخصي",
+      "RoleChanged": "تم تغيير دورك",
+      "UserDeleted": "تم حذف حساب مستخدم",
+      "OrderPlaced": "تم تقديم طلبك {{name}}",
+      "OrderPaid": "تم دفع طلبك {{name}}",
+      "OrderReceived": "لديك طلب جديد: {{name}}",
+      "PaymentFailed": "فشل دفع طلبك {{name}}",
+      "OrderCancelled": "تم إلغاء طلبك {{name}}",
+      "OrderShipped": "تم شحن طلبك {{name}}",
+      "OrderDelivered": "تم توصيل طلبك {{name}}",
+      "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}"
+    }
   }
 }
