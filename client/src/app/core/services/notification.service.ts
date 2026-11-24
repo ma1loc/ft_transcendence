@@ -5,11 +5,6 @@ import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
 import { Notification } from "../../shared/models/notification";
 import { Pagination } from "../../shared/models/pagination";
-import {
-  fakeDeleteNotification,
-  fakeMarkAllAsRead,
-  fakeMarkAsRead,
-} from "./notification.fake";
 
 @Service()
 export class NotificationService {
@@ -52,25 +47,26 @@ export class NotificationService {
     });
   }
 
+  // The card becomes read; the bell's number loads again
   markAsRead(id: number) {
-    // The API: this.http.put(this.baseUrl + "notifications/" + id + "/read", {})
-    return fakeMarkAsRead(id).pipe(
-      tap(() => this.loadUnreadCount()),
-    );
+    const url = this.baseUrl + "notifications/" + id + "/read";
+    return this.http
+      .put(url, {})
+      .pipe(tap(() => this.loadUnreadCount()));
   }
 
   // Every notification of the user, on every page
   markAllAsRead() {
-    // The API: this.http.put(this.baseUrl + "notifications/read", {})
-    return fakeMarkAllAsRead().pipe(
-      tap(() => this.loadUnreadCount()),
-    );
+    const url = this.baseUrl + "notifications/read";
+    return this.http
+      .put(url, {})
+      .pipe(tap(() => this.loadUnreadCount()));
   }
 
   deleteNotification(id: number) {
-    // The API: this.http.delete(this.baseUrl + "notifications/" + id)
-    return fakeDeleteNotification(id).pipe(
-      tap(() => this.loadUnreadCount()),
-    );
+    const url = this.baseUrl + "notifications/" + id;
+    return this.http
+      .delete(url)
+      .pipe(tap(() => this.loadUnreadCount()));
   }
 }
