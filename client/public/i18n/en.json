@@ -670,7 +670,20 @@
       "yourTotal": "Your total",
       "status": "Status"
     },
-    "ship": "Ship"
+    "ship": "Ship",
+    "details": {
+      "paidOn": "Paid on {{date}}",
+      "itemsToShip": "Items to ship",
+      "buyerChose": "The buyer chose {{method}}",
+      "shipTo": "Ship to",
+      "yourPart": "Your part",
+      "youReceive": "You receive",
+      "markShipped": "Mark as shipped",
+      "cancelRefund": "Cancel and refund",
+      "cancelHint": "You can cancel only before it ships.",
+      "markDelivered": "Mark as delivered",
+      "deliveredHint": "Mark it once the buyer has received the package."
+    }
   },
   "sell": {
     "newTitle": "New product",

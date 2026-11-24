@@ -39,3 +39,19 @@ export type OrdersPage = {
   totalCount: number,
   items: Order[]
 }
+
+/*  TODO:
+  > SALES ENDPOINTS BACKEND
+  GET /api/orders/sales/{id}
+*/
+export type Sale = {
+  id: number,
+  orderId: number,
+  paidAt: string,
+  status: ChipStatus,
+  buyerName: string,
+  shippingAddress: Address,
+  deliveryMethodName: string,
+  items: OrderItem[],
+  subtotal: number
+}

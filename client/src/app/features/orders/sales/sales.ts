@@ -26,7 +26,7 @@ type SaleRow = {
   templateUrl: "./sales.html",
 })
 export class Sales {
-  selectedFilter = signal<toShip>("all");
+  selectedFilter = signal<toShip>("toShip");
 
   // TODO: fake data, Must be done on the back-end
   fakeData: SaleRow[] = [

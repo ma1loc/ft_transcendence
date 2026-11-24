@@ -1,0 +1,36 @@
+@reference "#styles";
+
+.sale-details-page {
+  @apply flex flex-col gap-8;
+}
+
+.orders-head {
+  @apply flex justify-between items-end;
+}
+
+.order-main {
+  @apply flex flex-col gap-6;
+}
+
+.summary-lines {
+  @apply flex flex-col gap-4;
+}
+
+.order-main > * {
+  @apply flex flex-col gap-4;
+}
+
+.order-layout {
+  @apply grid grid-cols-1 gap-4;
+  @variant lg {
+    @apply grid grid-cols-[3fr_1.5fr] gap-8;
+  }
+}
+
+.summary-head {
+  @apply flex flex-col gap-4;
+}
+
+.summary-card .hint {
+  @apply text-xs text-muted;
+}

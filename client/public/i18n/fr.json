@@ -670,7 +670,20 @@
       "yourTotal": "Votre total",
       "status": "Statut"
     },
-    "ship": "Expédier"
+    "ship": "Expédier",
+    "details": {
+      "paidOn": "Payée le {{date}}",
+      "itemsToShip": "Articles à expédier",
+      "buyerChose": "L'acheteur a choisi {{method}}",
+      "shipTo": "Expédier à",
+      "yourPart": "Votre part",
+      "youReceive": "Vous recevez",
+      "markShipped": "Marquer comme expédiée",
+      "cancelRefund": "Annuler et rembourser",
+      "cancelHint": "Vous pouvez annuler seulement avant l'expédition.",
+      "markDelivered": "Marquer comme livrée",
+      "deliveredHint": "Marquez-la une fois que l'acheteur a reçu le colis."
+    }
   },
   "sell": {
     "newTitle": "Nouveau produit",
