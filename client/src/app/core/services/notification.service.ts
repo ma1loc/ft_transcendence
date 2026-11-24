@@ -3,9 +3,10 @@ import { effect, inject, Service, signal } from "@angular/core";
 import { tap } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
+import { Notification } from "../../shared/models/notification";
+import { Pagination } from "../../shared/models/pagination";
 import {
   fakeDeleteNotification,
-  fakeGetNotifications,
   fakeMarkAllAsRead,
   fakeMarkAsRead,
 } from "./notification.fake";
@@ -40,8 +41,7 @@ export class NotificationService {
       params = params.append("unreadOnly", true);
     }
 
-    // The API: this.http.get<Pagination<Notification>>(this.baseUrl + "notifications", { params })
-    return fakeGetNotifications(params);
+    return this.http.get<Pagination<Notification>>(this.baseUrl + "notifications", { params });
   }
 
   // The count of a page of unread ones = the unread number
