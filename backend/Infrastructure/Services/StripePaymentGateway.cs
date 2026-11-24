@@ -53,6 +53,14 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
         return await ToStateAsync(intent, cancellationToken);
     }
 
+    public async Task<IntentState> CancelAsync(
+        string paymentIntentId, CancellationToken cancellationToken = default)
+    {
+        var intent = await new PaymentIntentService(Client())
+            .CancelAsync(paymentIntentId, cancellationToken: cancellationToken);
+        return await ToStateAsync(intent, cancellationToken);
+    }
+
     public async Task<RefundState> RefundFullAsync(
         int orderId, string paymentIntentId, CancellationToken cancellationToken = default)
     {
