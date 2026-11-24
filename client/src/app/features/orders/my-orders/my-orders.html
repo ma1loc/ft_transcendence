@@ -1,13 +1,15 @@
 <div class="my-order-page">
   <header class="order-header">
     <h1 class="title">{{ "orders.title" | transloco }}</h1>
-    <p class="lead">{{ "orders.lead" | transloco: { count: orders.length } }}</p>
+    <p class="lead">
+      {{ "orders.lead" | transloco: { count: orders().length } }}
+    </p>
   </header>
   <div class="filter-chips">
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'all'">
       <button type="button" (click)="selectedFilter.set('all')">
         {{ "orders.filters.all" | transloco }}
-        <span>6</span>
+        <span></span>
       </button>
     </div>
     <div
@@ -16,19 +18,19 @@
     >
       <button type="button" (click)="selectedFilter.set('inProgress')">
         {{ "orders.filters.inProgress" | transloco }}
-        <span>1</span>
+        <span></span>
       </button>
     </div>
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'delivered'">
       <button type="button" (click)="selectedFilter.set('delivered')">
         {{ "orders.filters.delivered" | transloco }}
-        <span>3</span>
+        <span></span>
       </button>
     </div>
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'cancelled'">
       <button type="button" (click)="selectedFilter.set('cancelled')">
         {{ "orders.filters.cancelled" | transloco }}
-        <span>4</span>
+        <span></span>
       </button>
     </div>
   </div>
@@ -37,22 +39,20 @@
     <li class="order-card">
       <div class="order-card-main">
         <div class="order-card-head">
-          <h3 class="order-number">{{ "orders.orderNumber" | transloco: { id: order.id } }}</h3>
-          <app-status-chip [status]="order.status"></app-status-chip>
+          <h3 class="order-number">
+            {{ "orders.orderNumber" | transloco: { id: order.id } }}
+          </h3>
+          <app-status-chip
+            [status]="order.status === 'Paid' ? order.sellerOrders[0].fulfillmentStatus : order.status"
+          >
+          </app-status-chip>
         </div>
-        <p class="order-desc">{{order.date | date}}</p>
+        <p class="order-desc">{{order.orderDate | date}}</p>
         <div class="order-items">
-          @for (item of order.photos.slice(0, 4); track $index;) {
-          <img class="thumb" alt="" [src]="item" />
-          } @if (order.photos.length > 4) {
-          <div class="thumb thumb-more">
-            @if ((order.photos.length - 4) > 9) {
-            <span>+9</span>
-            } @else {
-            <span>+{{order.photos.length - 4}}</span>
-            }
-          </div>
-          }
+          @for (seller of order.sellerOrders; track seller.id) { @for (item of
+          seller.items; track item.id) {
+          <img class="thumb" [alt]="item.productName" [src]="item.pictureUrl" />
+          } }
         </div>
       </div>
 
@@ -65,7 +65,11 @@
             {{ "orders.payAgain" | transloco }}
           </button>
           } @else{
-          <a class="order-link" [routerLink]="['/account/order-details', order.id]">{{ "orders.viewOrder" | transloco }}</a>
+          <a
+            class="order-link"
+            [routerLink]="['/account/order-details', order.id]"
+            >{{ "orders.viewOrder" | transloco }}</a
+          >
           }
         </span>
       </div>

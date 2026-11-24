@@ -640,7 +640,12 @@
     },
     "orderNumber": "Commande n°{{id}}",
     "payAgain": "Payer à nouveau",
-    "viewOrder": "Voir la commande"
+    "viewOrder": "Voir la commande",
+    "details": {
+      "placedOn": "Passée le {{date}}",
+      "items": "{{count}} articles",
+      "deliveryTo": "Livraison à"
+    }
   },
   "sales": {
     "title": "Ventes",

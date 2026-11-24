@@ -697,7 +697,12 @@
     },
     "orderNumber": "الطلب #{{id}}",
     "payAgain": "ادفع مجددًا",
-    "viewOrder": "عرض الطلب"
+    "viewOrder": "عرض الطلب",
+    "details": {
+      "placedOn": "تم الطلب في {{date}}",
+      "items": "{{count}} منتجات",
+      "deliveryTo": "التوصيل إلى"
+    }
   },
   "sales": {
     "title": "المبيعات",

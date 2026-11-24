@@ -640,7 +640,12 @@
     },
     "orderNumber": "Order #{{id}}",
     "payAgain": "Pay again",
-    "viewOrder": "View order"
+    "viewOrder": "View order",
+    "details": {
+      "placedOn": "Placed on {{date}}",
+      "items": "{{count}} items",
+      "deliveryTo": "Delivery to"
+    }
   },
   "sales": {
     "title": "Sales",

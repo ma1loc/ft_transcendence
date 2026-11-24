@@ -1,18 +1,19 @@
 <div class="order-details-page">
+  @if (myOrder(); as detail) {
   <header>
     <a class="back" appButton="text" routerLink="/account/my-orders">
       <app-icon name="arrow_back" />
-      My orders
+      {{ "orders.title" | transloco }}
     </a>
     <div>
-      <h1 class="title">Order # {{myOrder.id}}</h1>
-      <p class="lead">Placed on {{myOrder.date | date}}</p>
+      <h1 class="title">{{ "orders.orderNumber" | transloco: { id: detail.id } }}</h1>
+      <p class="lead">{{ "orders.details.placedOn" | transloco: { date: (detail.orderDate | date) } }}</p>
     </div>
   </header>
   <div class="order-layout">
     <div class="order-main">
       <ul class="package-list">
-        @for (order of myOrder.packages; track order) {
+        @for (order of detail.sellerOrders; track order.id) {
         <li class="package set-border">
           <div class="package-head">
             <div class="package-seller">
@@ -21,12 +22,12 @@
               </span>
               <div class="package-desc">
                 <h3>From {{order.sellerName}}</h3>
-                <span>{{order.city}} · {{order.items.length}} items</span>
+                <span>{{ "orders.details.items" | transloco: { count: order.items.length } }}</span>
               </div>
             </div>
-            <app-status-chip class="status" [status]="order.status" />
+            <app-status-chip class="status" [status]="order.fulfillmentStatus" />
           </div>
-          @if (stepOf(order.status) > 0) {
+          @if (stepOf(order.fulfillmentStatus) > 0) {
           <div class="timeline">
             <ol class="stepper">
               @for(step of timelineProgress; track step; let i = $index) {
@@ -34,23 +35,23 @@
                 <div class="step">
                   <span
                     class="timeline-step"
-                    [class.done]="i + 1 <= stepOf(order.status)"
-                    [class.current]="i + 1 === stepOf(order.status)"
+                    [class.done]="i + 1 <= stepOf(order.fulfillmentStatus)"
+                    [class.current]="i + 1 === stepOf(order.fulfillmentStatus)"
                   >
-                    @if (i + 1 < stepOf(order.status)){
+                    @if (i + 1 < stepOf(order.fulfillmentStatus)){
                     <app-icon name="full_circle" />
                     } @else {
                     <app-icon name="circle" />
                     }
                   </span>
-                  <span class="step-name" [class.step-info]="i + 1 <= stepOf(order.status)">
+                  <span class="step-name" [class.step-info]="i + 1 <= stepOf(order.fulfillmentStatus)">
                     {{ "timeline.steps." + step | transloco }}</span
                   >
                 </div>
                 @if (i < timelineProgress.length - 1) {
                 <span
                   class="step-line"
-                  [class.done]="i + 1 < stepOf(order.status)"
+                  [class.done]="i + 1 < stepOf(order.fulfillmentStatus)"
                 ></span>
                 }
               </li>
@@ -59,21 +60,21 @@
           </div>
           }
           <ul class="item-list">
-            @for (item of order.items; track item) {
+            @for (item of order.items; track item.id) {
             <li class="item-row">
               <div class="item-seller">
                 <div class="item-avatar">
-                  <img [alt]="item.name" [src]="item.photo" />
+                  <img [alt]="item.productName" [src]="item.pictureUrl" />
                 </div>
                 <span class="item-desc">
-                  <a>{{item.name}}</a>
+                  <a>{{item.productName}}</a>
                   <span class="item-qty">
                     {{item.quantity}} × {{item.unitPrice | currency }}
                   </span>
                 </span>
               </div>
               <span class="item-price">
-                {{itemsTotalPrice(item.quantity, item.unitPrice) | currency}}
+                {{item.lineTotal | currency}}
               </span>
             </li>
             @if (!$last) {
@@ -96,43 +97,40 @@
             <dt class="key">
               {{ "cart.items" | transloco: { count: itemsCounter() } }}
             </dt>
-            <dd>{{ myOrder.total - myOrder.deliveryPrice | currency }}</dd>
+            <dd>{{ detail.subtotal | currency }}</dd>
           </div>
           <div>
             <dt class="key">{{ "cart.delivery" | transloco }}</dt>
-            <dd>{{ myOrder.deliveryPrice| currency }}</dd>
+            <dd>{{ detail.deliveryFee | currency }}</dd>
           </div>
           <hr appSeparator />
           <div class="summary-total">
             <dt>{{ "cart.total" | transloco }}</dt>
-            <dd>{{ myOrder.total| currency }}</dd>
+            <dd>{{ detail.total | currency }}</dd>
           </div>
         </dl>
       </section>
       <section class="summary-card set-border">
-        <!-- payment into | delivery destination -->
-        <div class="info-block">
-          <app-icon class="icon" name="credit_card" />
-          <div class="">
-            <p class="info-label summary-title">Payment</p>
-            <p class="info-text">Visa •••• 4242 · 12/27</p>
-          </div>
-        </div>
         <div class="info-block">
           <app-icon class="icon" name="location_on" />
           <div class="">
-            <p class="info-label summary-title">Delivery to</p>
+            <p class="info-label summary-title">{{ "orders.details.deliveryTo" | transloco }}</p>
             <p class="info-text">
-              {{myOrder.address?.fullName}}
+              {{detail.shippingAddress.fullName}}
               <br />
-              {{myOrder.address?.line1}}
+              {{detail.shippingAddress.line1}}
               <br />
-              {{myOrder.address?.city}} {{myOrder.address?.postalCode}}, @if
-              (myOrder.address?.country === 'MA') { Morocco } @else { Algeria }
+              {{detail.shippingAddress.city}} {{detail.shippingAddress.postalCode}},
+              @switch (detail.shippingAddress.country) {
+                @case ("MA") { {{ "checkout.address.morocco" | transloco }} }
+                @case ("DZ") { {{ "checkout.address.algeria" | transloco }} }
+                @default { {{ detail.shippingAddress.country }} }
+              }
             </p>
           </div>
         </div>
       </section>
     </aside>
   </div>
+  }
 </div>

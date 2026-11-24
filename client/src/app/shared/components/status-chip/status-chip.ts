@@ -3,6 +3,7 @@ import { Icon } from "../icon/icon";
 import { TranslocoPipe } from "@jsverse/transloco";
 
 export type ChipStatus =
+  "Pending"
   | "PendingPayment"
   | "PaymentFailed"
   | "Processing"
@@ -12,6 +13,11 @@ export type ChipStatus =
   | "Refunded";
 
 const CHIPS = {
+  Pending: {
+    color: "active",
+    icon: "inventory",
+    label: "status.preparing",
+  },
   PendingPayment: {
     color: "waiting",
     icon: "schedule",
