@@ -3,7 +3,6 @@ using Core.Interfaces;
 using Core.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-
 namespace Infrastructure.Services;
 
 public class NotificationService : INotificationService
@@ -16,7 +15,7 @@ public class NotificationService : INotificationService
         this.eventSender = eventSender;
     }
 
-    public async Task CreateNotificationAsync(string userId, NotificationType type, int? referenceId)
+    public async Task CreateNotificationAsync(string userId, NotificationType type, int? referenceId, string? referenceName)
     {
         var notification = new Notification
         {
@@ -24,14 +23,27 @@ public class NotificationService : INotificationService
             Type = type,
             IsRead = false,
             CreatedAt = DateTime.UtcNow,
-            ReferenceId = referenceId
+            ReferenceId = referenceId,
+            ReferenceName = referenceName
         };
 
         _context.Notifications.Add(notification);
+
         await _context.SaveChangesAsync();
+
+        var Notif = new
+        {
+            notification.Id,
+            Type = notification.Type.ToString(),
+            notification.IsRead,
+            notification.CreatedAt,
+            notification.ReferenceId,
+            notification.ReferenceName
+        };
+
         await eventSender.SendToUserAsync(userId, 
                 "ReceivedNotification",
-                notification);
+                Notif);
     }
 
     public async Task<IReadOnlyList<Notification>> GetUserNotificationsAsync(string userId)
@@ -62,6 +74,18 @@ public class NotificationService : INotificationService
         await _context.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task MarkAllAsReadAsync(string userId)
+    {
+        var notifications = await _context.Notifications
+            .Where(n => n.UserId == userId && !n.IsRead)
+            .ToListAsync();
+
+        foreach (var notification in notifications)
+            notification.IsRead = true;
+
+        await _context.SaveChangesAsync();
     }
 
     public async Task<bool> DeleteNotificationAsync(int notificationId, string userId)
