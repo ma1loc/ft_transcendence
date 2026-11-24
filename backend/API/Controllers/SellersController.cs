@@ -11,8 +11,7 @@ public sealed class SellersController(
     UserManager<AppUser> userManager,
     StoreContext store) : BaseApiController
 {
-    // A user may view their own profile even before listing their first product.
-    // Zero-product profiles remain hidden from other visitors.
+    // Public seller profiles are visible even with no products; deleted users are hidden.
     [HttpGet("{id}")]
     public async Task<ActionResult<PublicSellerDto>> GetSeller(
         string id,
@@ -21,16 +20,12 @@ public sealed class SellersController(
         if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
             return BadRequest("Invalid seller ID.");
 
+        var user = await userManager.FindByIdAsync(id);
+        if (user is null || user.IsDeleted)
+            return NotFound();
+
         var productCount = await store.Products
             .CountAsync(p => p.OwnerId == id, cancellationToken);
-
-        var viewerId = userManager.GetUserId(User);
-        if (productCount == 0 && viewerId != id)
-            return NotFound();
-
-        var user = await userManager.FindByIdAsync(id);
-        if (user is null)
-            return NotFound();
 
         var displayName = $"{user.FirstName} {user.LastName}".Trim();
 
