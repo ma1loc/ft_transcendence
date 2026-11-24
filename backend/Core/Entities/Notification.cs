@@ -13,4 +13,6 @@ public class Notification : BaseEntity
 
     public AppUser User { get; set; } = null!;
     public int? ReferenceId { get; set; }
+
+    public string? ReferenceName { get; set; }
 }

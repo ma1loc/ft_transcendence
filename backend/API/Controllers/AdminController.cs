@@ -131,7 +131,7 @@ public class AdminController(
                     "Role changed, but security stamp update failed.");
         }
         
-        await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null);
+        await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null, null);
         
         return NoContent();
     }
@@ -174,7 +174,7 @@ public class AdminController(
         if (!stampResult.Succeeded)
             throw new InvalidOperationException("User was soft-deleted, but its security stamp could not be rotated.");
 
-        await notification.CreateNotificationAsync(user.Id, NotificationType.UserDeleted, null);
+        await notification.CreateNotificationAsync(currentUserId!, NotificationType.UserDeleted, null, null);
         return NoContent();
     }
 }
