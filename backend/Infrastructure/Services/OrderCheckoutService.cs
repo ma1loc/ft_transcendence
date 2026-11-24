@@ -1,4 +1,5 @@
 using Core.Entities;
+using Core.Enums;
 using Core.Interfaces;
 using Infrastructure.Data;
 using Microsoft.Data.SqlClient;
@@ -21,7 +22,7 @@ public sealed class OrderCheckoutService(
         CancellationToken cancellationToken = default)
     {
         if (checkoutId == Guid.Empty)
-            return new CheckoutResult(null, "Invalid checkout ID.");
+            return new CheckoutResult(null, "Invalid checkout ID.", CheckoutFailure.InvalidRequest);
 
         var existing = await FindAsync(buyerId, checkoutId, cancellationToken);
         if (existing is not null) return new CheckoutResult(existing, null);
@@ -29,19 +30,19 @@ public sealed class OrderCheckoutService(
         var cartKey = $"cart:user:{buyerId}";
         var cart = await carts.GetCartAsync(cartKey);
         if (cart is null || cart.Items is null || cart.Items.Count == 0)
-            return new CheckoutResult(null, "Cart is empty.");
+            return new CheckoutResult(null, "Cart is empty.", CheckoutFailure.InvalidRequest);
 
         if (cart.Items.Count > 50 ||
             cart.Items.Any(x => x is null || x.ProductId <= 0 || x.Quantity < 1 || x.Quantity > 99) ||
             cart.Items.Select(x => x.ProductId).Distinct().Count() != cart.Items.Count)
-            return new CheckoutResult(null, "Invalid cart items.");
+            return new CheckoutResult(null, "Invalid cart items.", CheckoutFailure.InvalidRequest);
 
         var delivery = cart.DeliveryMethodId is int deliveryId
             ? await context.DeliveryMethods.AsNoTracking()
                 .SingleOrDefaultAsync(x => x.Id == deliveryId, cancellationToken)
             : null;
         if (delivery is null || delivery.Price < 0)
-            return new CheckoutResult(null, "Invalid delivery method.");
+            return new CheckoutResult(null, "Invalid delivery method.", CheckoutFailure.InvalidRequest);
 
         var productIds = cart.Items.Select(x => x.ProductId).ToList();
         var products = await context.Products.AsNoTracking()
@@ -55,7 +56,7 @@ public sealed class OrderCheckoutService(
                 product.QuantityInStock < cartItem.Quantity ||
                 product.Price < 0 ||
                 string.IsNullOrWhiteSpace(product.OwnerId))
-                return new CheckoutResult(null, "A product is unavailable, out of stock or missing a seller.");
+                return new CheckoutResult(null, "A product is unavailable, out of stock or missing a seller.", CheckoutFailure.Conflict);
             sellerIds.Add(product.OwnerId);
         }
 
@@ -64,7 +65,7 @@ public sealed class OrderCheckoutService(
             .ToDictionaryAsync(u => u.Id, cancellationToken);
 
         if (sellers.Count != sellerIds.Count)
-            return new CheckoutResult(null, "A product seller is unavailable.");
+            return new CheckoutResult(null, "A product seller is unavailable.", CheckoutFailure.Conflict);
 
         var groups = cart.Items.GroupBy(item => products[item.ProductId].OwnerId!);
         var sellerOrders = new List<SellerOrder>();
@@ -112,7 +113,7 @@ public sealed class OrderCheckoutService(
         var total = checked(subtotal + delivery.Price);
         if (total <= 0m || total > 99999999m ||
             total * 100m != decimal.Truncate(total * 100m))
-            return new CheckoutResult(null, "Cart total is not payable.");
+            return new CheckoutResult(null, "Cart total is not payable.", CheckoutFailure.InvalidRequest);
 
         var order = new Order
         {
@@ -138,7 +139,7 @@ public sealed class OrderCheckoutService(
                     await transaction.RollbackAsync(cancellationToken);
                     var winner = await FindAsync(buyerId, checkoutId, cancellationToken);
                     if (winner is not null) return new CheckoutResult(winner, null);
-                    return new CheckoutResult(null, "A product is unavailable or out of stock.");
+                    return new CheckoutResult(null, "A product is unavailable or out of stock.", CheckoutFailure.Conflict);
                 }
             }
 

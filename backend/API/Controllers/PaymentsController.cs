@@ -36,6 +36,10 @@ public sealed class PaymentsController(
         {
             return Conflict(ex.Message);
         }
+        catch (StripeException ex) when (ex.StripeError?.Code == "amount_too_small")
+        {
+            return BadRequest("The order total is below the minimum card payment.");
+        }
         catch (StripeException)
         {
             // Never return Stripe internals or secret keys to a client.

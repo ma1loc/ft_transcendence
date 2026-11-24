@@ -20,7 +20,7 @@ Authorization: Bearer {{buyerToken}}
 GET {{host}}/api/orders/{{buyerOrderId}}
 Authorization: Bearer {{otherBuyerToken}}
 
-### 5. Bad pagination -> 400
+### 5. Bad pagination is clamped -> 200 (page 1, size 50)
 GET {{host}}/api/orders?pageIndex=0&pageSize=101
 Authorization: Bearer {{buyerToken}}
 

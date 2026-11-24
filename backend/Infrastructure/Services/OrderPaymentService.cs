@@ -45,6 +45,8 @@ public sealed class OrderPaymentService(
         order.PaymentIntentId = intent.Id;
         ApplyState(order, intent, eventType: null);
         await context.SaveChangesAsync(cancellationToken);
+        if (order.Status == OrderStatus.Cancelled)
+            throw new InvalidOperationException("This order cannot be paid.");
 
         if (string.IsNullOrWhiteSpace(intent.ClientSecret))
             throw new InvalidOperationException("Stripe did not return a client secret.");
@@ -87,20 +89,40 @@ public sealed class OrderPaymentService(
                 .SingleOrDefaultAsync(o => o.Id == metadataOrderId, cancellationToken);
         }
 
-        // Events that do not belong to this application are ignored and recorded
-        // once. Events for a not-yet-committed order must be retried by Stripe.
-        if (order is null && intent.OrderId.HasValue)
-            throw new InvalidOperationException(
-                $"Stripe event refers to an order that is not persisted yet.");
-        if (order is not null)
+        // Foreign/mismatched provider events cannot succeed on retry. Record
+        // their verified IDs and acknowledge, avoiding days of useless retries.
+        if (order is null)
         {
-            VerifyOwnershipAndAmount(order, intent);
-            if (order.PaymentIntentId is not null &&
-                !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
-                throw new InvalidOperationException("Order already has another PaymentIntent.");
+            logger.LogError(
+                "Ignoring verified Stripe event {EventId}: order {OrderId} was not found.",
+                eventId, intent.OrderId);
+        }
+        else
+        {
+            string? rejection = null;
+            try
+            {
+                VerifyOwnershipAndAmount(order, intent);
+                if (order.PaymentIntentId is not null &&
+                    !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
+                    rejection = "Order already references a different PaymentIntent.";
+            }
+            catch (InvalidOperationException ex)
+            {
+                rejection = ex.Message;
+            }
 
-            order.PaymentIntentId ??= intent.Id;
-            ApplyState(order, intent, eventType);
+            if (rejection is not null)
+            {
+                logger.LogError(
+                    "Ignoring verified Stripe event {EventId} for order {OrderId}: {Reason}",
+                    eventId, order.Id, rejection);
+            }
+            else
+            {
+                order.PaymentIntentId ??= intent.Id;
+                ApplyState(order, intent, eventType);
+            }
         }
 
         context.StripeProcessedEvents.Add(
