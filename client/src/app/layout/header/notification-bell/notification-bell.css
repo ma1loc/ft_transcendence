@@ -26,7 +26,30 @@
   @apply min-w-0 text-base font-medium wrap-anywhere;
 }
 
+/* A long translation wraps; a very long word breaks */
+.mark-all {
+  @apply wrap-anywhere;
+}
+
 /* One card per notification, 8px apart. p-1: room for the cards' focus ring */
 .notifications-list {
   @apply flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-contain p-1;
+}
+
+/* No notifications: an icon and two lines, no box, no button */
+.notifications-empty {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-2 px-4 py-8 text-center;
+
+  > app-icon {
+    @apply text-muted;
+  }
+}
+
+.notifications-empty-title {
+  @apply text-base font-medium;
+}
+
+.notifications-empty-lead {
+  @apply text-sm text-balance text-muted;
 }

@@ -674,6 +674,10 @@
     "markRead": "Marquer comme lue",
     "delete": "Supprimer",
     "title": "Notifications",
+    "deleteError": "Nous n'avons pas pu supprimer la notification. Réessayez.",
+    "markAllRead": "Tout marquer comme lu",
+    "empty": "Aucune notification pour l'instant",
+    "emptyLead": "Quand vous créez, modifiez ou supprimez un produit ou une commande, vous le voyez ici.",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",

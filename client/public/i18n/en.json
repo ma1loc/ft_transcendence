@@ -674,6 +674,10 @@
     "markRead": "Mark as read",
     "delete": "Delete",
     "title": "Notifications",
+    "deleteError": "We couldn't delete the notification. Try again.",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet",
+    "emptyLead": "When you create, change or delete a product or an order, you see it here.",
     "types": {
       "ProductCreated": "Your new product “{{name}}” is in the shop",
       "ProductUpdated": "Your product “{{name}}” was updated",
