@@ -19,6 +19,8 @@ public interface IStripePaymentGateway
         int orderId, string buyerId, long amountMinor, string currency,
         CancellationToken cancellationToken = default);
 
+    Task<IntentState> CancelAsync(string paymentIntentId, CancellationToken cancellationToken = default);
+
     Task<IntentState> RetrieveAsync(
         string paymentIntentId, CancellationToken cancellationToken = default);
 

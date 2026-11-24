@@ -17,6 +17,8 @@ public interface IOrderPaymentService
     Task<PaymentRefundResult?> RefundAsync(
         int orderId, CancellationToken cancellationToken = default);
 
+    Task<int> ExpireUnpaidAsync(CancellationToken cancellationToken = default);
+
     Task<ReconciliationResult> ReconcileAsync(
         int afterOrderId, CancellationToken cancellationToken = default);
 }
