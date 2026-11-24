@@ -61,7 +61,7 @@ public sealed class OrderCheckoutService(
         }
 
         var sellers = await context.Users.AsNoTracking()
-            .Where(u => sellerIds.Contains(u.Id))
+            .Where(u => sellerIds.Contains(u.Id) && !u.IsDeleted)
             .ToDictionaryAsync(u => u.Id, cancellationToken);
 
         if (sellers.Count != sellerIds.Count)

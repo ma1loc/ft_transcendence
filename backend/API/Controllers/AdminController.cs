@@ -1,4 +1,6 @@
 using API.DTOs;
+using API.Hubs;
+using Microsoft.AspNetCore.SignalR;
 using API.RequestHelpers;
 using Core.Entities;
 using Microsoft.AspNetCore.Authorization;
@@ -13,7 +15,10 @@ namespace API.Controllers;
 [Authorize(Roles = "Admin")]
 public class AdminController(
     UserManager<AppUser> userManager,
-    INotificationService notification
+    INotificationService notification,
+    ICacheService cache,
+    IHubContext<RealtimeHub> hubContext,
+    ILogger<AdminController> logger
 ) : BaseApiController
 {
     [HttpGet("users")]
@@ -28,7 +33,7 @@ public class AdminController(
         if (search is { Length: > 100 })
             return BadRequest("Search term cannot exceed 100 characters.");
 
-        var query = userManager.Users.AsNoTracking();
+        var query = userManager.Users.AsNoTracking().Where(u => !u.IsDeleted);
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -173,6 +178,21 @@ public class AdminController(
         var stampResult = await userManager.UpdateSecurityStampAsync(user);
         if (!stampResult.Succeeded)
             throw new InvalidOperationException("User was soft-deleted, but its security stamp could not be rotated.");
+
+        // A soft-deleted seller must disappear from cached public listings.
+        try { await cache.IncrementAsync("products:cache-version"); }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Product cache invalidation failed after deleting user {UserId}", id);
+        }
+
+        // Existing SignalR sockets do not run the HTTP session middleware again.
+        try { await hubContext.Clients.User(id).SendAsync(
+            "ForceLogout", cancellationToken: HttpContext.RequestAborted); }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not notify deleted user {UserId} to log out", id);
+        }
 
         await notification.CreateNotificationAsync(currentUserId!, NotificationType.UserDeleted, null, null);
         return NoContent();
