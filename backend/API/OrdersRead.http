@@ -30,3 +30,19 @@ Authorization: Bearer {{buyerToken}}
 
 # Also verify items still display historical names and prices if
 # their ProductId is NULL (product was deleted).
+
+### 7. Valid status filter -> 200 and filtered totalCount
+GET {{host}}/api/orders?status=inProgress&pageIndex=1&pageSize=20
+Authorization: Bearer {{buyerToken}}
+
+### 8. Count all of this buyer's orders, independent of pagination
+GET {{host}}/api/orders/counts
+Authorization: Bearer {{buyerToken}}
+
+### 9. Unknown status -> 400
+GET {{host}}/api/orders?status=unknown
+Authorization: Bearer {{buyerToken}}
+
+### 10. Other buyer counts remain isolated
+GET {{host}}/api/orders/counts
+Authorization: Bearer {{otherBuyerToken}}

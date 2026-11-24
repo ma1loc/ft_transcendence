@@ -3,6 +3,8 @@ using Core.Entities;
 namespace Core.Interfaces;
 
 // Read-only order queries. Checkout creation belongs to the separate ordering workflow.
+public sealed record BuyerOrderCounts(int All, int InProgress, int Delivered, int Cancelled);
+
 public interface IOrderQueryService
 {
     Task<Order?> GetByIdForBuyerAsync(
@@ -14,5 +16,9 @@ public interface IOrderQueryService
         string buyerId,
         int pageIndex,
         int pageSize,
+        string? status,
         CancellationToken cancellationToken = default);
+
+    Task<BuyerOrderCounts> GetCountsForBuyerAsync(
+        string buyerId, CancellationToken cancellationToken = default);
 }

@@ -68,6 +68,7 @@ public class OrdersController(
     public async Task<ActionResult<OrdersPageDto>> GetOrders(
         [FromQuery] int pageIndex = 1,
         [FromQuery] int pageSize = 20,
+        [FromQuery] string? status = null,
         CancellationToken cancellationToken = default)
     {
         var userId = userManager.GetUserId(User);
@@ -77,14 +78,27 @@ public class OrdersController(
         if (pageIndex < 1 || pageIndex > 100000 || pageSize < 1 || pageSize > 100)
             return BadRequest("pageIndex must be between 1 and 100000 and pageSize between 1 and 100.");
 
+        if (status is not null && status is not ("" or "all" or "inProgress" or "delivered" or "cancelled"))
+            return BadRequest("status must be all, inProgress, delivered or cancelled.");
+
         var result = await orders.GetForBuyerAsync(
-            userId, pageIndex, pageSize, cancellationToken);
+            userId, pageIndex, pageSize, status, cancellationToken);
 
         return Ok(new OrdersPageDto(
             pageIndex,
             pageSize,
             result.TotalCount,
             result.Orders.Select(OrderReadDto.FromEntity).ToList()));
+    }
+
+    [HttpGet("counts")]
+    public async Task<ActionResult<BuyerOrderCounts>> GetCounts(
+        CancellationToken cancellationToken)
+    {
+        var buyerId = userManager.GetUserId(User);
+        if (string.IsNullOrWhiteSpace(buyerId)) return Unauthorized();
+
+        return Ok(await orders.GetCountsForBuyerAsync(buyerId, cancellationToken));
     }
 
     [HttpGet("{id:int}")]
