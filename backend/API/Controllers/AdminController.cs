@@ -194,16 +194,14 @@ public class AdminController(
         if (pageIndex < 1 || pageIndex > 100_000 || pageSize < 1 || pageSize > 50)
             return BadRequest("Invalid pagination parameters.");
 
-        if (!string.IsNullOrWhiteSpace(status) &&
-            (!Enum.TryParse<OrderStatus>(status, true, out var parsedStatus) ||
-             !Enum.IsDefined(parsedStatus) ||
-             !string.Equals(parsedStatus.ToString(), status, StringComparison.OrdinalIgnoreCase)))
-            return BadRequest("Invalid order status.");
-
         var orders = store.Orders.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(status))
         {
-            Enum.TryParse<OrderStatus>(status, true, out var parsedStatus);
+            if (!Enum.TryParse<OrderStatus>(status, true, out var parsedStatus) ||
+                !Enum.IsDefined(parsedStatus) ||
+                !string.Equals(parsedStatus.ToString(), status, StringComparison.OrdinalIgnoreCase))
+                return BadRequest("Invalid order status.");
+
             orders = orders.Where(o => o.Status == parsedStatus);
         }
 
