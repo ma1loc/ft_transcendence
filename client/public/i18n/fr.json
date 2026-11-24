@@ -673,6 +673,7 @@
     "more": "Plus d'actions",
     "markRead": "Marquer comme lue",
     "delete": "Supprimer",
+    "title": "Notifications",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",

@@ -1,7 +1,27 @@
-<button
-  appIconButton
-  type="button"
-  [badge]="badge()"
-  [attr.aria-label]="'notifications.bell' | transloco: { count: unreadCount() }">
-  <app-icon name="notifications" />
-</button>
+<app-menu #bellMenu class="notifications-menu" [stayOpen]="true">
+  <button
+    appIconButton
+    menuTrigger
+    type="button"
+    [badge]="badge()"
+    [attr.aria-label]="'notifications.bell' | transloco: { count: unreadCount() }"
+    [attr.aria-expanded]="bellMenu.isOpen()"
+    (click)="onBellClick(bellMenu)">
+    <app-icon name="notifications" />
+  </button>
+
+  <section class="notifications-panel" [attr.aria-label]="'notifications.title' | transloco">
+    <div class="notifications-head">
+      <h2 class="notifications-title">{{ "notifications.title" | transloco }}</h2>
+    </div>
+    <hr appSeparator class="my-1" />
+
+    <ul class="notifications-list">
+      @for (notification of notifications(); track notification.id) {
+        <li>
+          <app-notification-card [notification]="notification" [compact]="true" />
+        </li>
+      }
+    </ul>
+  </section>
+</app-menu>
