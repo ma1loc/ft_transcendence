@@ -83,7 +83,7 @@ public class ProductService(
             throw;
         }
         await cache.ClearProductCacheAsync();
-        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id);
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id, product.Name);
         return product;
     }
 
@@ -135,7 +135,7 @@ public class ProductService(
         }
         await DeleteFilesAsync(removed);
         await cache.ClearProductCacheAsync();
-        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductUpdated, product.Id);
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductUpdated, product.Id, product.Name);
         return product;
     }
 
@@ -149,7 +149,7 @@ public class ProductService(
         await repository.SaveAllAsync();
         await DeleteFilesAsync(images);
         await cache.ClearProductCacheAsync();
-        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductDeleted, id);
+        await notification.CreateNotificationAsync(ownerId, NotificationType.ProductDeleted, null, product.Name);
     }
 
     public async Task<IReadOnlyList<string>> GetBrandsAsync(CancellationToken cancellationToken = default)

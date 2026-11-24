@@ -42,7 +42,7 @@ public class ApiKeysController(
         repository.Add(entity);
         if (!await repository.SaveAllAsync())
             return BadRequest("Could not create API key.");
-        await notification.CreateNotificationAsync(appUser.Id, NotificationType.ApiKeyCreated, null);
+        await notification.CreateNotificationAsync(appUser.Id, NotificationType.ApiKeyCreated, null, null);
         return CreatedAtAction(nameof(GetApiKey), new { id = entity.Id }, new
         {
             entity.Id,
@@ -81,7 +81,7 @@ public class ApiKeysController(
 
         if (!await repository.SaveAllAsync())
             return BadRequest("Could not revoke API key.");
-        await notification.CreateNotificationAsync(userId, NotificationType.ApiKeyRevoked, null);
+        await notification.CreateNotificationAsync(userId, NotificationType.ApiKeyRevoked, null, null);
         return NoContent();
     }
 
