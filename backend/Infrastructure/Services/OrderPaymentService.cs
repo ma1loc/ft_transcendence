@@ -53,7 +53,6 @@ public sealed class OrderPaymentService(
             var released = await ReleaseIfEndedAsync(order, before);
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
-            if (stockReleased) await InvalidateProductCacheAsync();
             if (released) await InvalidateProductCacheAsync();
         }
         if (order.Status == OrderStatus.Cancelled)
