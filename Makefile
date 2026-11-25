@@ -3,9 +3,19 @@ export DISASTER_BACKUP_DIR
 
 all: up
 
-up: secrets
-	docker volume create mssql-backups
+up: secrets infisical-auth backup-volume
+	docker compose run --rm --no-deps infisical-login
 	docker compose up -d --build
+
+infisical-auth:
+	docker volume create souqcraft-infisical-auth
+
+# Compose checks external volumes even when running only the login service.
+backup-volume:
+	docker volume create mssql-backups
+
+infisical-login: secrets infisical-auth backup-volume
+	docker compose run --rm --no-deps infisical-login login-force
 
 backup:
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
@@ -37,7 +47,6 @@ clean:
 
 fclean:
 	docker compose down -v --rmi local --remove-orphans
-	rm -rf secrets
 
 re: fclean all
 
@@ -47,4 +56,7 @@ env:
 secrets: env
 	./gen-secrets.sh
 
-.PHONY: all up down clean fclean re env secrets backup backup-logs restore ps disaster-backup disaster-restore
+stripe-config:
+	bash scripts/configure-stripe.sh
+
+.PHONY: all up down clean fclean re env secrets infisical-auth backup-volume infisical-login stripe-config backup backup-logs restore ps disaster-backup disaster-restore

@@ -10,7 +10,7 @@ if [[ ! -t 0 ]]; then
 fi
 
 config_dir="secrets/stripe"
-config_file="$config_dir/tet.envs"
+config_file="$config_dir/test.env"
 secret_key=""
 webhook_secret=""
 

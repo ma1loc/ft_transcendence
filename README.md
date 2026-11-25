@@ -27,8 +27,10 @@ curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
 ```
 
 `make up` copies `.env.example` to `.env` if `.env` is missing, generates missing
-secrets/certificates, and builds/starts the stack. It preserves existing `.env`
-values and existing secrets. Template defaults are HTTP `8081` and HTTPS `8443`;
+secrets/certificates, checks the Infisical login through Compose, and builds/starts
+the stack. On a new machine it prompts for browser sign-in. It preserves existing
+`.env` values and existing generated secrets. Template defaults are HTTP `8081`
+and HTTPS `8443`;
 use your configured ports if you changed `.env`.
 
 Open `https://localhost:8443` for the Angular shell. OpenSSL generates a
@@ -52,6 +54,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
 | `make env` | Copy `.env.example` to `.env` only when missing. |
 | `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make infisical-login` | Sign in or renew the Infisical session using a Compose container. |
+| `make stripe-config` | Enter Stripe test credentials privately for the API. |
 | `make backup` | Back up the configured database and remove expired backups. |
 | `make backup-logs` | Show output from the backup container. |
 | `make restore` | Restore the newest backup for the configured database. |
@@ -59,11 +63,71 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make disaster-restore` | Rebuild and restore from the newest portable archive. |
 | `make ps` | Show all Compose containers, including stopped services. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
-| `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
-| `make re` | Fully reset local data/secrets and start again. |
+| `make fclean` | Remove containers, data volumes, and local images; preserve secrets. |
+| `make re` | Reset local data and start again with the existing secrets. |
 
 `make fclean` and `make re` delete local database and Redis data.
 They preserve the external `mssql-backups` volume.
+The external `souqcraft-infisical-auth` volume also survives cleanup; fetched
+Google settings are recreated after `fclean`.
+
+## Google OAuth through Infisical
+
+Google OAuth settings live in the `souqCraft` Infisical project, Development
+environment (`dev`), under `/google-auth`. Create these three separate entries:
+
+```text
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+FRONTEND_AUTH_CALLBACK_URL
+```
+
+Use a development OAuth client and the plain callback value
+`https://localhost:8443/account/auth-callback`. Replace any exposed Google client
+secret in Google's console and update its Infisical entry.
+
+For Google OAuth, the shared `.env` contains only the Infisical project ID, domain,
+environment slug, and folder path. Defaults point to the existing `souqCraft` project on
+US Cloud; these identifiers are safe to commit. Update them when using a different
+project or environment. Do not put Google values, Infisical tokens, or account
+passwords in `.env` or Docker build arguments.
+
+Run `make` from an interactive terminal. The `infisical-login` Compose service
+checks the saved session and prompts for browser sign-in when needed. Select the
+organization containing `souqCraft`, then paste the browser token into the CLI
+prompt if the browser cannot reach the container. No host Infisical CLI is needed.
+To choose another account or renew access explicitly, run `make infisical-login`.
+
+Compose starts the `google-secrets` job, which fetches only the three named values
+using the pinned Infisical CLI image. It writes them to a Docker volume, publishes
+the complete set together, and exits. The API waits for that job to succeed and
+reads the files from `/run/secrets/google/current`. Only the API mounts this volume
+read-only; Google values are absent from its container environment and image.
+Missing, empty, or inaccessible settings stop startup without printing values.
+`Program.cs` calls `AddGoogleOAuthSecrets`; the file loading and configuration-key
+mapping live in `API/Extensions/GoogleOAuthConfigurationExtensions.cs`.
+
+Infisical login credentials use a separate external volume named
+`souqcraft-infisical-auth`. Only the two CLI services mount it. `make clean` and
+`make fclean` preserve the login. The volume contains sensitive credentials;
+anyone with Docker administrator access can access it. Deleting the host
+`secrets/` folder does not remove the Infisical copies or login. `fclean` removes
+the runtime Google volume; the next `make` recreates it.
+
+For direct Compose use, first prepare the existing local files with `make secrets`,
+create the external volumes (`souqcraft-infisical-auth` and `mssql-backups`), and
+run `docker compose run --rm --no-deps infisical-login`. Then run
+`docker compose up -d --build`. After changing values in Infisical, run `make`
+again so the fetch job runs, then `docker compose restart api` if the API was
+already running. The API reads Google settings when its process starts.
+
+## Stripe test setup
+
+Follow the [Stripe test setup guide](docs/services/STRIPE_TEST_SETUP.md) for
+private API credentials, local webhook forwarding, the frontend publishable
+key, and the payment/refund/reconciliation test checklist. Stripe credentials
+are loaded at runtime only into the API. This configuration does not deploy
+the payment PRs to production.
 
 ## Daily database backup
 
@@ -385,8 +449,8 @@ Log in with the email from `.env` and the password from
 `secrets/admin_password`. `GET /api/account/user-info` returns the `Admin` role,
 and the account can access the protected `/api/admin/users` endpoint. The Angular
 admin page is not implemented yet. `make down` followed by `make up` keeps the same
-password. `make fclean` deletes it along with the other generated secrets;
-the next `make up` generates a new one.
+password. `make fclean` also preserves credentials, including the Stripe keys;
+the next `make up` reuses them. Delete or rotate secrets explicitly when needed.
 
 The current generator sets newly created password files and TLS private keys
 to mode `644`, which makes them readable by every local user. It reuses existing

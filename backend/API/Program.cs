@@ -22,6 +22,8 @@ using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddGoogleOAuthSecrets();
+
 var certificate = X509Certificate2.CreateFromPemFile(
     "/run/secrets/dp_certificate",
     "/run/secrets/dp_private_key");

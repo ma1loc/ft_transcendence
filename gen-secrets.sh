@@ -117,3 +117,16 @@ fi
 
 # The API reads these mounted files; the parent directory protects them on the host.
 chmod 444 "$DP_CERT_FILE" "$DP_KEY_FILE"
+
+# Stripe issues these credentials; generate only an empty runtime configuration.
+# Preserve existing values across repeated setup and container rebuilds.
+(
+    umask 077
+    mkdir -p secrets/stripe
+    chmod 700 secrets/stripe
+    if [ ! -e secrets/stripe/test.env ]; then
+        printf 'Stripe__SecretKey=\nStripe__WebhookSecret=\n' > secrets/stripe/test.env
+        echo "Prepared Stripe test configuration; run make stripe-config to set credentials"
+    fi
+    chmod 600 secrets/stripe/test.env
+)

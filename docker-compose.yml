@@ -1,5 +1,36 @@
 services:
 
+  infisical-login:
+    image: infisical/cli:0.45.14
+    profiles: [tools]
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-google.sh"]
+    command: [login]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - ./scripts/infisical-google.sh:/usr/local/bin/infisical-google.sh:ro
+    restart: "no"
+
+  google-secrets:
+    image: infisical/cli:0.45.14
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-google.sh"]
+    command: [fetch]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_GOOGLE_PATH: ${INFISICAL_GOOGLE_PATH:-/google-auth}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - google-oauth-secrets:/output
+      - ./scripts/infisical-google.sh:/usr/local/bin/infisical-google.sh:ro
+    restart: "no"
+
   mssql:
     build:
       context: .
@@ -12,8 +43,6 @@ services:
       - .env
 
     environment:
-      # Override the shared .env credential for services that do not use Google OAuth.
-      GOOGLE_CLIENT_SECRET: ""
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
@@ -51,9 +80,6 @@ services:
 
     env_file:
       - .env
-
-    environment:
-      GOOGLE_CLIENT_SECRET: ""
 
     secrets:
       - db_sa_password
@@ -103,7 +129,6 @@ services:
 
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
-      GOOGLE_CLIENT_SECRET: ""
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:
@@ -137,6 +162,10 @@ services:
 
     container_name: api
 
+    # Runtime only: never share Stripe credentials with builds or other services.
+    env_file:
+      - ./secrets/stripe/test.env
+
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
       ASPNETCORE_HTTP_PORTS: ${API_PORT}
@@ -148,9 +177,7 @@ services:
       ADMIN_PASSWORD_FILE: /run/secrets/admin_password
       REDIS_CONNECTION: redis:6379
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
-      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
-      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
-      Frontend__AuthCallbackUrl: ${FRONTEND_AUTH_CALLBACK_URL:-https://localhost:8443/account/auth-callback}
+      GOOGLE_OAUTH_SECRETS_PATH: /run/secrets/google/current
       ImageStorage__Path: /app/uploads
 
     secrets:
@@ -160,6 +187,7 @@ services:
       - admin_password
 
     volumes:
+      - google-oauth-secrets:/run/secrets/google:ro
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
       - image-uploads:/app/uploads
 
@@ -172,6 +200,9 @@ services:
         ipv4_address: ${API_PROXY_IP:-172.30.0.3}
 
     depends_on:
+      google-secrets:
+        condition: service_completed_successfully
+
       ef-update:
         condition: service_completed_successfully
 
@@ -267,6 +298,12 @@ secrets:
 
 
 volumes:
+  # Login survives clean/fclean; only the CLI services receive this volume.
+  infisical-auth:
+    name: souqcraft-infisical-auth
+    external: true
+  # Runtime files are recreated from Infisical after fclean.
+  google-oauth-secrets:
   mssql-data:
   # External volumes survive even `docker compose down -v`.
   mssql-backups:
