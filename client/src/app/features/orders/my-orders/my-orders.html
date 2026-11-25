@@ -2,14 +2,14 @@
   <header class="order-header">
     <h1 class="title">{{ "orders.title" | transloco }}</h1>
     <p class="lead">
-      {{ "orders.lead" | transloco: { count: orders().length } }}
+      {{ "orders.lead" | transloco: { count: counts()?.all ?? 0} }}
     </p>
   </header>
   <div class="filter-chips">
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'all'">
       <button type="button" (click)="selectedFilter.set('all')">
         {{ "orders.filters.all" | transloco }}
-        <span></span>
+        <span>{{counts()?.all ?? 0}}</span>
       </button>
     </div>
     <div
@@ -18,24 +18,24 @@
     >
       <button type="button" (click)="selectedFilter.set('inProgress')">
         {{ "orders.filters.inProgress" | transloco }}
-        <span></span>
+        <span>{{counts()?.inProgress ?? 0}}</span>
       </button>
     </div>
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'delivered'">
       <button type="button" (click)="selectedFilter.set('delivered')">
         {{ "orders.filters.delivered" | transloco }}
-        <span></span>
+        <span>{{counts()?.delivered ?? 0}}</span>
       </button>
     </div>
     <div class="filter-chip" [class.onClick]="selectedFilter() === 'cancelled'">
       <button type="button" (click)="selectedFilter.set('cancelled')">
         {{ "orders.filters.cancelled" | transloco }}
-        <span></span>
+        <span>{{counts()?.cancelled ?? 0}}</span>
       </button>
     </div>
   </div>
   <ul class="order-list">
-    @for(order of filteredOrders(); track order.id) {
+    @for(order of orders(); track order.id) {
     <li class="order-card">
       <div class="order-card-main">
         <div class="order-card-head">

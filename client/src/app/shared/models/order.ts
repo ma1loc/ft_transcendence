@@ -33,11 +33,11 @@ export type Order = {
   sellerOrders: SellerOrder[]
 }
 
-export type OrdersPage = {
-  pageIndex: number,
-  pageSize: number,
-  totalCount: number,
-  items: Order[]
+export type OrderCounts = {
+  all: number,
+  inProgress: number,
+  delivered: number,
+  cancelled: number
 }
 
 /*  TODO:
