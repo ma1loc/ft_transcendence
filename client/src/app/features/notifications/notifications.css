@@ -1,0 +1,16 @@
+@reference "#styles";
+
+/* The head and the pages are as wide as the page; the list is in the middle */
+.notifications-page {
+  @apply flex w-full flex-col gap-6;
+}
+
+/* The title on the start side; the tabs and "Mark all as read" on the end side */
+.notifications-page-head {
+  @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3;
+}
+
+/* The shop title's size. A very long word breaks */
+.notifications-page-title {
+  @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
+}
