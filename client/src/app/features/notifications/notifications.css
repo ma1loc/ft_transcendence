@@ -14,3 +14,24 @@
 .notifications-page-title {
   @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
 }
+
+/* The list, then the pages */
+.notifications-results {
+  @apply flex flex-col gap-2;
+}
+
+/* The list: 768px at most, in the middle.
+   A card is read from its icon to its ⋮ without a long jump */
+.notifications-column {
+  @apply mx-auto w-full max-w-3xl;
+}
+
+/* One card per notification, 8px apart */
+.notifications-list {
+  @apply flex flex-col gap-2;
+}
+
+/* The shop's paginator, with no line above it: the cards' borders are the only lines */
+.notifications-pages {
+  @apply mt-4;
+}

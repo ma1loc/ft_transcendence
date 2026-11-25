@@ -2,4 +2,24 @@
   <div class="notifications-page-head">
     <h1 class="notifications-page-title">{{ "notifications.title" | transloco }}</h1>
   </div>
+
+  <div class="notifications-results">
+    <section class="notifications-column" [attr.aria-label]="'notifications.title' | transloco">
+      <ul class="notifications-list">
+        @for (notification of notifications(); track notification.id) {
+          <li>
+            <app-notification-card [notification]="notification" />
+          </li>
+        }
+      </ul>
+    </section>
+
+    <app-paginator
+      class="notifications-pages"
+      [length]="count()"
+      [pageIndex]="page() - 1"
+      [pageSize]="pageSize"
+      (pageIndexChange)="onPageChange($event)" />
+  </div>
+
 </div>
