@@ -60,9 +60,3 @@ public sealed record OrderReadDto(
                     )).ToList()
             )).ToList());
 }
-
-public sealed record OrdersPageDto(
-    int PageIndex,
-    int PageSize,
-    int TotalCount,
-    IReadOnlyList<OrderReadDto> Items);
