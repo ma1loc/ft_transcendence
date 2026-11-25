@@ -757,6 +757,8 @@
     "show": "عرض",
     "all": "الكل",
     "unreadOnly": "غير المقروءة",
+    "today": "اليوم",
+    "earlier": "أقدم",
     "types": {
       "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
       "ProductUpdated": "تم تحديث منتجك «{{name}}»",

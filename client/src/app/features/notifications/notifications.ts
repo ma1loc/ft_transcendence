@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
@@ -37,6 +37,16 @@ export class Notifications {
   // The cards of this page, and how many there are on all the pages of this tab
   notifications = signal<Notification[]>([]);
   count = signal(0);
+
+  // The cards of today, then the older ones
+  today = computed(() => {
+    const list = this.notifications();
+    return list.filter((notification) => isToday(notification.createdAt));
+  });
+  earlier = computed(() => {
+    const list = this.notifications();
+    return list.filter((notification) => !isToday(notification.createdAt));
+  });
 
   // The number on the All tab. null: not known yet
   allCount = signal<number | null>(null);
@@ -116,4 +126,11 @@ function readPage(value: string | null) {
     return page;
   }
   return 1;
+}
+
+// true when the date is today, in the user's time zone
+function isToday(isoDate: string) {
+  const date = new Date(isoDate);
+  const now = new Date();
+  return date.toDateString() === now.toDateString();
 }

@@ -757,6 +757,8 @@
     "show": "Afficher",
     "all": "Toutes",
     "unreadOnly": "Non lues",
+    "today": "Aujourd'hui",
+    "earlier": "Plus anciennes",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",

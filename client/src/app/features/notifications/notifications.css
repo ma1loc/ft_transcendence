@@ -50,6 +50,16 @@
   @apply mx-auto w-full max-w-3xl;
 }
 
+/* Today, then Earlier: 24px between the groups, 8px between the cards */
+.notifications-groups {
+  @apply flex flex-col gap-6;
+}
+
+/* Small and muted, like the shop's filter titles */
+.notifications-group-title {
+  @apply pb-2 text-sm font-bold text-muted wrap-anywhere;
+}
+
 /* One card per notification, 8px apart */
 .notifications-list {
   @apply flex flex-col gap-2;

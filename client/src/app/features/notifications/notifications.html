@@ -39,13 +39,33 @@
 
   <div class="notifications-results">
     <section class="notifications-column" [attr.aria-label]="'notifications.title' | transloco">
-      <ul class="notifications-list">
-        @for (notification of notifications(); track notification.id) {
-          <li>
-            <app-notification-card [notification]="notification" />
-          </li>
+      <div class="notifications-groups">
+        @if (today().length > 0) {
+          <div>
+            <h2 class="notifications-group-title">{{ "notifications.today" | transloco }}</h2>
+            <ul class="notifications-list">
+              @for (notification of today(); track notification.id) {
+                <li>
+                  <app-notification-card [notification]="notification" />
+                </li>
+              }
+            </ul>
+          </div>
         }
-      </ul>
+
+        @if (earlier().length > 0) {
+          <div>
+            <h2 class="notifications-group-title">{{ "notifications.earlier" | transloco }}</h2>
+            <ul class="notifications-list">
+              @for (notification of earlier(); track notification.id) {
+                <li>
+                  <app-notification-card [notification]="notification" />
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
     </section>
 
     <app-paginator
