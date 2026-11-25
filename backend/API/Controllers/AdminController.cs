@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Core.Interfaces;
 using Core.Enums;
+using Infrastructure.Data;
+using Stripe;
 
 namespace API.Controllers;
 
@@ -16,6 +18,9 @@ namespace API.Controllers;
 public class AdminController(
     UserManager<AppUser> userManager,
     INotificationService notification,
+    StoreContext store,
+    IOrderPaymentService payments,
+    IConfiguration configuration,
     ICacheService cache,
     IHubContext<RealtimeHub> hubContext,
     ILogger<AdminController> logger
@@ -197,4 +202,98 @@ public class AdminController(
         await notification.CreateNotificationAsync(currentUserId!, NotificationType.UserDeleted, null, null);
         return NoContent();
     }
+
+    // Buyers never see other buyers' orders; these endpoints are Admin-only.
+    [HttpGet("orders")]
+    public async Task<ActionResult<Pagination<AdminOrderListItemDto>>> GetOrders(
+        [FromQuery] string? status = null,
+        [FromQuery] int pageIndex = 1,
+        [FromQuery] int pageSize = 10,
+        CancellationToken cancellationToken = default)
+    {
+        if (pageIndex < 1 || pageIndex > 100_000 || pageSize < 1 || pageSize > 50)
+            return BadRequest("Invalid pagination parameters.");
+
+        var orders = store.Orders.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            if (!Enum.TryParse<OrderStatus>(status, true, out var parsedStatus) ||
+                !Enum.IsDefined(parsedStatus) ||
+                !string.Equals(parsedStatus.ToString(), status, StringComparison.OrdinalIgnoreCase))
+                return BadRequest("Invalid order status.");
+
+            orders = orders.Where(o => o.Status == parsedStatus);
+        }
+
+        var count = await orders.CountAsync(cancellationToken);
+        var page = await orders
+            .OrderByDescending(o => o.OrderDate)
+            .ThenByDescending(o => o.Id)
+            .Skip((pageIndex - 1) * pageSize)
+            .Take(pageSize)
+            .Select(o => new
+            {
+                o.Id, o.OrderDate, o.Total, o.Status,
+                BuyerEmail = o.Buyer.Email
+            })
+            .ToListAsync(cancellationToken);
+
+        return Ok(new Pagination<AdminOrderListItemDto>(
+            pageIndex, pageSize, count,
+            page.Select(o => new AdminOrderListItemDto(
+                o.Id, o.BuyerEmail, o.OrderDate, o.Total, o.Status.ToString())).ToList()));
+    }
+
+    [HttpGet("orders/{id:int}")]
+    public async Task<ActionResult<AdminOrderDetailsDto>> GetOrder(
+        int id, CancellationToken cancellationToken)
+    {
+        var order = await store.Orders.AsNoTracking()
+            .Where(o => o.Id == id)
+            .Include(o => o.Buyer)
+            .Include(o => o.SellerOrders)
+                .ThenInclude(so => so.OrderItems)
+            .AsSplitQuery()
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (order is null) return NotFound();
+        return Ok(new AdminOrderDetailsDto(
+            order.Buyer.Email, OrderReadDto.FromEntity(order)));
+    }
+
+    [HttpPost("orders/{id:int}/refund")]
+    public async Task<ActionResult<PaymentRefundResult>> RefundOrder(
+        int id, CancellationToken cancellationToken)
+    {
+        if (id <= 0) return BadRequest("Invalid order ID.");
+
+        var status = await store.Orders.AsNoTracking()
+            .Where(o => o.Id == id)
+            .Select(o => (OrderStatus?)o.Status)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (status is null) return NotFound();
+        if (status != OrderStatus.Paid)
+            return Conflict("Only paid orders can be refunded.");
+
+        if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
+            return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                "Payments are temporarily unavailable.");
+
+        try
+        {
+            var refund = await payments.RefundAsync(id, cancellationToken);
+            return refund is null ? NotFound() : Ok(refund);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(ex.Message);
+        }
+        catch (StripeException)
+        {
+            return StatusCode(StatusCodes.Status502BadGateway,
+                "Payment provider unavailable.");
+        }
+    }
+
 }
