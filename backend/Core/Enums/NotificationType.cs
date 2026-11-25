@@ -16,4 +16,10 @@ public enum NotificationType
     AvatarRemoved, // 11
     RoleChanged, // 12
     UserDeleted, // 13
+    OrderReceived,
+    PaymentFailed,
+    OrderCancelled,
+    OrderShipped,
+    OrderDelivered,
+    OrderRefunded
 }

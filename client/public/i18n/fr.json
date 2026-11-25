@@ -202,6 +202,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "Mes commandes",
+    "sales": "Ventes",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
@@ -608,6 +610,79 @@
         "country": "Saisissez votre pays.",
         "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
       }
+    }
+  },
+  "status": {
+    "waiting": "En attente de paiement",
+    "paymentFailed": "Paiement échoué",
+    "preparing": "En préparation",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "cancelled": "Annulée",
+    "refunded": "Remboursée"
+  },
+  "timeline": {
+    "steps": {
+      "Paid": "Payée",
+      "Preparing": "En préparation",
+      "Shipped": "Expédiée",
+      "Delivered": "Livrée"
+    }
+  },
+  "orders": {
+    "title": "Mes commandes",
+    "lead": "{{count}} commandes",
+    "filters": {
+      "all": "Toutes",
+      "inProgress": "En cours",
+      "delivered": "Livrées",
+      "cancelled": "Annulées"
+    },
+    "orderNumber": "Commande n°{{id}}",
+    "payAgain": "Payer à nouveau",
+    "viewOrder": "Voir la commande",
+    "details": {
+      "placedOn": "Passée le {{date}}",
+      "items": "{{count}} articles",
+      "deliveryTo": "Livraison à"
+    }
+  },
+  "sales": {
+    "title": "Ventes",
+    "lead": "Les commandes qui contiennent vos produits.",
+    "stats": {
+      "toShip": "À expédier",
+      "onTheWay": "En route",
+      "thisMonth": "Ce mois-ci"
+    },
+    "filters": {
+      "toShip": "À expédier",
+      "shipped": "Expédiées",
+      "delivered": "Livrées",
+      "cancelled": "Annulées",
+      "all": "Toutes"
+    },
+    "columns": {
+      "order": "Commande",
+      "date": "Date",
+      "buyer": "Acheteur",
+      "items": "Articles",
+      "yourTotal": "Votre total",
+      "status": "Statut"
+    },
+    "ship": "Expédier",
+    "details": {
+      "paidOn": "Payée le {{date}}",
+      "itemsToShip": "Articles à expédier",
+      "buyerChose": "L'acheteur a choisi {{method}}",
+      "shipTo": "Expédier à",
+      "yourPart": "Votre part",
+      "youReceive": "Vous recevez",
+      "markShipped": "Marquer comme expédiée",
+      "cancelRefund": "Annuler et rembourser",
+      "cancelHint": "Vous pouvez annuler seulement avant l'expédition.",
+      "markDelivered": "Marquer comme livrée",
+      "deliveredHint": "Marquez-la une fois que l'acheteur a reçu le colis."
     }
   },
   "sell": {

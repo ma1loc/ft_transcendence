@@ -1,0 +1,27 @@
+@reference "#styles";
+
+.status {
+  --icon-size: 1rem;
+  @apply flex w-fit px-2.5 h-7 justify-center items-center
+  rounded-2xl gap-2 text-xs font-medium whitespace-nowrap;
+}
+
+.active {
+  @apply bg-primary/10 text-primary;
+}
+
+.failed {
+  @apply bg-error/10 text-error;
+}
+
+.waiting {
+  @apply bg-muted/10;
+}
+
+.done {
+  @apply bg-success/10 text-success;
+}
+
+.closed {
+  @apply bg-muted/10 text-muted;
+}

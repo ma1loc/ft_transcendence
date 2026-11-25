@@ -1,0 +1,79 @@
+<div class="my-order-page">
+  <header class="order-header">
+    <h1 class="title">{{ "orders.title" | transloco }}</h1>
+    <p class="lead">
+      {{ "orders.lead" | transloco: { count: counts()?.all ?? 0} }}
+    </p>
+  </header>
+  <div class="filter-chips">
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'all'">
+      <button type="button" (click)="selectedFilter.set('all')">
+        {{ "orders.filters.all" | transloco }}
+        <span>{{counts()?.all ?? 0}}</span>
+      </button>
+    </div>
+    <div
+      class="filter-chip"
+      [class.onClick]="selectedFilter() === 'inProgress'"
+    >
+      <button type="button" (click)="selectedFilter.set('inProgress')">
+        {{ "orders.filters.inProgress" | transloco }}
+        <span>{{counts()?.inProgress ?? 0}}</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'delivered'">
+      <button type="button" (click)="selectedFilter.set('delivered')">
+        {{ "orders.filters.delivered" | transloco }}
+        <span>{{counts()?.delivered ?? 0}}</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'cancelled'">
+      <button type="button" (click)="selectedFilter.set('cancelled')">
+        {{ "orders.filters.cancelled" | transloco }}
+        <span>{{counts()?.cancelled ?? 0}}</span>
+      </button>
+    </div>
+  </div>
+  <ul class="order-list">
+    @for(order of orders(); track order.id) {
+    <li class="order-card">
+      <div class="order-card-main">
+        <div class="order-card-head">
+          <h3 class="order-number">
+            {{ "orders.orderNumber" | transloco: { id: order.id } }}
+          </h3>
+          <app-status-chip
+            [status]="order.status === 'Paid' ? order.sellerOrders[0].fulfillmentStatus : order.status"
+          >
+          </app-status-chip>
+        </div>
+        <p class="order-desc">{{order.orderDate | date}}</p>
+        <div class="order-items">
+          @for (seller of order.sellerOrders; track seller.id) { @for (item of
+          seller.items; track item.id) {
+          <img class="thumb" [alt]="item.productName" [src]="item.pictureUrl" />
+          } }
+        </div>
+      </div>
+
+      <div class="order-card-side">
+        <span class="order-total">{{order.total | currency}}</span>
+        <span class="order-action">
+          @if (order.status === "PaymentFailed") {
+          <button type="button" appButton="filled">
+            <app-icon name="credit_card" />
+            {{ "orders.payAgain" | transloco }}
+          </button>
+          } @else{
+          <a
+            class="order-link"
+            [routerLink]="['/account/order-details', order.id]"
+            >{{ "orders.viewOrder" | transloco }}</a
+          >
+          }
+        </span>
+      </div>
+    </li>
+    }
+  </ul>
+</div>

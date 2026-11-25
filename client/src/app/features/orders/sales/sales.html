@@ -1,0 +1,97 @@
+<div class="sales-page">
+  <header class="order-header">
+    <h1 class="title">{{ "sales.title" | transloco }}</h1>
+    <p class="lead">{{ "sales.lead" | transloco }}</p>
+  </header>
+
+  <div class="stat-tiles">
+    <div class="stat-tile">
+      <span class="stat-label">{{ "sales.stats.toShip" | transloco }}</span>
+      <span class="stat-value to-ship">2</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-label">{{ "sales.stats.onTheWay" | transloco }}</span>
+      <span class="stat-value">5</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-label">{{ "sales.stats.thisMonth" | transloco }}</span>
+      <span class="stat-value">$1,240</span>
+    </div>
+  </div>
+
+  <div class="filter-chips">
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'toShip'">
+      <button type="button" (click)="selectedFilter.set('toShip')">
+        {{ "sales.filters.toShip" | transloco }}
+        <span>2</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'shipped'">
+      <button type="button" (click)="selectedFilter.set('shipped')">
+        {{ "sales.filters.shipped" | transloco }}
+        <span>5</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'delivered'">
+      <button type="button" (click)="selectedFilter.set('delivered')">
+        {{ "sales.filters.delivered" | transloco }}
+        <span>31</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'cancelled'">
+      <button type="button" (click)="selectedFilter.set('cancelled')">
+        {{ "sales.filters.cancelled" | transloco }}
+        <span>1</span>
+      </button>
+    </div>
+    <div class="filter-chip" [class.onClick]="selectedFilter() === 'all'">
+      <button type="button" (click)="selectedFilter.set('all')">
+        {{ "sales.filters.all" | transloco }}
+        <span>39</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sales-list">
+    <div class="sales-row sales-row-head" aria-hidden="true">
+      <span>{{ "sales.columns.order" | transloco }}</span>
+      <span>{{ "sales.columns.date" | transloco }}</span>
+      <span>{{ "sales.columns.buyer" | transloco }}</span>
+      <span>{{ "sales.columns.items" | transloco }}</span>
+      <span>{{ "sales.columns.yourTotal" | transloco }}</span>
+      <span>{{ "sales.columns.status" | transloco }}</span>
+      <span class="actions"></span>
+    </div>
+    <hr appSeparator class="hidden-separator" />
+
+    @for (sale of filteredSales(); track sale.id) {
+    <div class="sales-row">
+      <a
+        class="order-link sales-number"
+        [routerLink]="['/account/sale-details', sale.id]"
+      >
+        #{{ sale.id }}
+      </a>
+      <span class="sales-muted sales-wide-only">{{ sale.date | date }}</span>
+      <span class="sales-buyer">{{ sale.buyerName }}</span>
+      <span class="sales-muted sales-wide-only">{{ sale.itemCount }}</span>
+      <span class="sales-total">{{ sale.total | currency }}</span>
+      <app-status-chip class="sales-status" [status]="sale.status" />
+      @if (sale.status === "Processing") {
+      <a
+        class="sales-action"
+        appButton="filled"
+        [routerLink]="['/account/sale-details', sale.id]"
+      >
+        <app-icon name="local_shipping" />
+        {{ "sales.ship" | transloco }}
+      </a>
+      } @else {
+      <span class="hidden xl:block"></span>
+      }
+    </div>
+    @if (!$last) {
+    <hr appSeparator />
+    } }
+  </div>
+</div>

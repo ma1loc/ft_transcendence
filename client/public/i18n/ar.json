@@ -202,6 +202,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "طلباتي",
+    "sales": "المبيعات",
     "profile": "ملفي الشخصي",
     "settings": "الإعدادات",
     "logout": "تسجيل الخروج",
@@ -666,5 +668,78 @@
     "emptyLead": "ما تبيعه يظهر هنا، للجميع.",
     "editProfile": "تعديل الملف الشخصي",
     "products": "المنتجات"
+  },
+  "status": {
+    "waiting": "في انتظار الدفع",
+    "paymentFailed": "فشل الدفع",
+    "preparing": "قيد التجهيز",
+    "shipped": "تم الشحن",
+    "delivered": "تم التسليم",
+    "cancelled": "ملغى",
+    "refunded": "تم الاسترداد"
+  },
+  "timeline": {
+    "steps": {
+      "Paid": "تم الدفع",
+      "Preparing": "قيد التحضير",
+      "Shipped": "تم الشحن",
+      "Delivered": "تم التسليم"
+    }
+  },
+  "orders": {
+    "title": "طلباتي",
+    "lead": "{{count}} طلبات",
+    "filters": {
+      "all": "الكل",
+      "inProgress": "قيد التنفيذ",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغاة"
+    },
+    "orderNumber": "الطلب #{{id}}",
+    "payAgain": "ادفع مجددًا",
+    "viewOrder": "عرض الطلب",
+    "details": {
+      "placedOn": "تم الطلب في {{date}}",
+      "items": "{{count}} منتجات",
+      "deliveryTo": "التوصيل إلى"
+    }
+  },
+  "sales": {
+    "title": "المبيعات",
+    "lead": "الطلبات التي تحتوي على منتجاتك.",
+    "stats": {
+      "toShip": "للشحن",
+      "onTheWay": "في الطريق",
+      "thisMonth": "هذا الشهر"
+    },
+    "filters": {
+      "toShip": "للشحن",
+      "shipped": "تم الشحن",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغاة",
+      "all": "الكل"
+    },
+    "columns": {
+      "order": "الطلب",
+      "date": "التاريخ",
+      "buyer": "المشتري",
+      "items": "المنتجات",
+      "yourTotal": "مجموعك",
+      "status": "الحالة"
+    },
+    "ship": "شحن",
+    "details": {
+      "paidOn": "تم الدفع في {{date}}",
+      "itemsToShip": "المنتجات للشحن",
+      "buyerChose": "اختار المشتري {{method}}",
+      "shipTo": "الشحن إلى",
+      "yourPart": "حصتك",
+      "youReceive": "ستحصل على",
+      "markShipped": "تحديد كمشحون",
+      "cancelRefund": "إلغاء واسترداد",
+      "cancelHint": "يمكنك الإلغاء فقط قبل الشحن.",
+      "markDelivered": "تحديد كمُسلَّم",
+      "deliveredHint": "حدّده بعد أن يستلم المشتري الطرد."
+    }
   }
 }

@@ -1,8 +1,9 @@
 using Core.Entities;
+using Core.Enums;
 
 namespace Core.Interfaces;
 
-public sealed record CheckoutResult(Order? Order, string? Failure, bool Created = false);
+public sealed record CheckoutResult(Order? Order, string? Failure, CheckoutFailure? FailureKind = null, bool Created = false);
 
 public interface IOrderCheckoutService
 {

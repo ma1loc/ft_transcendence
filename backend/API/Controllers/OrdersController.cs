@@ -1,4 +1,6 @@
 using API.DTOs;
+using API.RequestHelpers;
+using Core.Enums;
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -51,11 +53,9 @@ public class OrdersController(
         if (result.Order is null)
         {
             if (result.Failure is null) return Problem("Order creation failed.");
-            if (result.Failure.Contains("unavailable") ||
-                result.Failure.Contains("out of stock") ||
-                result.Failure.Contains("missing a seller"))
-                return Conflict(result.Failure);
-            return BadRequest(result.Failure);
+            return result.FailureKind == CheckoutFailure.Conflict
+                ? Conflict(result.Failure)
+                : BadRequest(result.Failure);
         }
 
         var dto = OrderReadDto.FromEntity(result.Order);
@@ -65,26 +65,38 @@ public class OrdersController(
     }
 
     [HttpGet]
-    public async Task<ActionResult<OrdersPageDto>> GetOrders(
+    public async Task<ActionResult<Pagination<OrderReadDto>>> GetOrders(
         [FromQuery] int pageIndex = 1,
         [FromQuery] int pageSize = 20,
+        [FromQuery] string? status = null,
         CancellationToken cancellationToken = default)
     {
         var userId = userManager.GetUserId(User);
         if (string.IsNullOrWhiteSpace(userId))
             return Unauthorized();
 
-        if (pageIndex < 1 || pageIndex > 100000 || pageSize < 1 || pageSize > 100)
-            return BadRequest("pageIndex must be between 1 and 100000 and pageSize between 1 and 100.");
+        pageIndex = Math.Clamp(pageIndex, 1, 100_000);
+        pageSize = Math.Clamp(pageSize, 1, 50);
+
+        if (status is not null && status is not ("" or "all" or "inProgress" or "delivered" or "cancelled"))
+            return BadRequest("status must be all, inProgress, delivered or cancelled.");
 
         var result = await orders.GetForBuyerAsync(
-            userId, pageIndex, pageSize, cancellationToken);
+            userId, pageIndex, pageSize, status, cancellationToken);
 
-        return Ok(new OrdersPageDto(
-            pageIndex,
-            pageSize,
-            result.TotalCount,
+        return Ok(new Pagination<OrderReadDto>(
+            pageIndex, pageSize, result.TotalCount,
             result.Orders.Select(OrderReadDto.FromEntity).ToList()));
+    }
+
+    [HttpGet("counts")]
+    public async Task<ActionResult<BuyerOrderCounts>> GetCounts(
+        CancellationToken cancellationToken)
+    {
+        var buyerId = userManager.GetUserId(User);
+        if (string.IsNullOrWhiteSpace(buyerId)) return Unauthorized();
+
+        return Ok(await orders.GetCountsForBuyerAsync(buyerId, cancellationToken));
     }
 
     [HttpGet("{id:int}")]
