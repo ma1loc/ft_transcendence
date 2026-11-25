@@ -1,0 +1,117 @@
+<div class="sale-details-page">
+  <header>
+    <a class="back" appButton="text" routerLink="/account/sales">
+      <app-icon name="arrow_back" />
+      {{ "sales.title" | transloco }}
+    </a>
+    <div class="orders-head">
+      <div>
+        <h1 class="title">
+          {{ "orders.orderNumber" | transloco: { id: sale.orderId } }}
+        </h1>
+        <p class="lead">
+          {{ "sales.details.paidOn" | transloco: { date: (sale.paidAt | date) }
+          }}
+        </p>
+      </div>
+      <app-status-chip [status]="sale.status" />
+    </div>
+  </header>
+  <div class="order-layout">
+    <div class="order-main">
+      <section class="set-border">
+        <h2 class="summary-title">
+          {{ "sales.details.itemsToShip" | transloco }}
+        </h2>
+        <ul class="item-list">
+          @for (item of sale.items; track item.id) {
+          <li class="item-row">
+            <div class="item-seller">
+              <div class="item-avatar">
+                <img [alt]="item.productName" [src]="item.pictureUrl" />
+              </div>
+              <span class="item-desc">
+                <a>{{item.productName}}</a>
+                <span class="item-qty">
+                  {{item.quantity}} × {{item.unitPrice | currency }}
+                </span>
+              </span>
+            </div>
+            <span class="item-price"> {{item.lineTotal | currency}} </span>
+          </li>
+          @if (!$last) {
+          <hr appSeparator />
+          } }
+        </ul>
+        <p>
+          {{ "sales.details.buyerChose" | transloco: { method:
+          sale.deliveryMethodName } }}
+        </p>
+      </section>
+      <section class="summary-card set-border">
+        <div class="info-block">
+          <app-icon class="icon" name="location_on" />
+          <div class="">
+            <p class="info-label summary-title">
+              {{ "sales.details.shipTo" | transloco }}
+            </p>
+            <p class="info-text">
+              {{sale.shippingAddress.fullName}}
+              <br />
+              {{sale.shippingAddress.line1}}
+              <br />
+              {{sale.shippingAddress.city}} {{sale.shippingAddress.postalCode}},
+              @switch (sale.shippingAddress.country) { @case ("MA") { {{
+              "checkout.address.morocco" | transloco }} } @case ("DZ") { {{
+              "checkout.address.algeria" | transloco }} } @default { {{
+              sale.shippingAddress.country }} } }
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <aside class="order-aside">
+      <section class="summary-card">
+        <div class="set-border summary-head">
+          <h2 class="summary-title">
+            {{ "sales.details.yourPart" | transloco }}
+          </h2>
+          <dl class="summary-lines">
+            <div>
+              <dt class="key">
+                {{ "cart.items" | transloco: { count: sale.items.length} }}
+              </dt>
+              <dd>{{ sale.subtotal | currency }}</dd>
+            </div>
+            <hr appSeparator />
+            <div class="summary-total">
+              <dt>{{ "sales.details.youReceive" | transloco }}</dt>
+              <dd>{{ sale.subtotal | currency }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        @if (sale.status === "Processing") {
+        <div class="set-border summary-card">
+          <button type="button" appButton="filled">
+            <app-icon name="local_shipping" />
+            {{ "sales.details.markShipped" | transloco }}
+          </button>
+          <button type="button" appButton="danger">
+            {{ "sales.details.cancelRefund" | transloco }}
+          </button>
+          <p class="hint">{{ "sales.details.cancelHint" | transloco }}</p>
+        </div>
+        }@else if (sale.status === "Shipped") {
+        <div class="set-border summary-card">
+          <button type="button" appButton="filled">
+            <app-icon name="check_circle" />
+            {{ "sales.details.markDelivered" | transloco }}
+          </button>
+          <p class="hint">{{ "sales.details.deliveredHint" | transloco }}</p>
+        </div>
+        }
+      </section>
+    </aside>
+  </div>
+</div>

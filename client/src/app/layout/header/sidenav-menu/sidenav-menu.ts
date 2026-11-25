@@ -13,6 +13,7 @@ import { SingleList } from "../../../shared/components/lists/single-list/single-
 import { SingleOption } from "../../../shared/components/lists/single-list/single-option";
 import { Logo } from "../../../shared/logo/logo";
 import { LogoutService } from "../../../core/services/logout.service";
+import { Separator } from "../../../shared/directives/separator";
 
 @Component({
   imports: [
@@ -25,7 +26,8 @@ import { LogoutService } from "../../../core/services/logout.service";
     SingleList,
     SingleOption,
     RouterLinkActive,
-    Logo
+    Logo,
+    Separator
 ],
   selector: "app-sidenav-menu",
   styleUrl: "./sidenav-menu.css",

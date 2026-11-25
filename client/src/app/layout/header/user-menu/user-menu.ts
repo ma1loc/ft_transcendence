@@ -38,5 +38,15 @@ export class UserMenu {
       icon: "key",
       label: "profileMenu.apiKeys",
     },
+    {
+      path: "/account/my-orders",
+      icon: "package",
+      label: "userMenu.myOrders",
+    },
+    {
+      path: "/account/sales",
+      icon: "sell",
+      label: "userMenu.sales",
+    },
   ];
 }
