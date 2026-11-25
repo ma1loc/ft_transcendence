@@ -1,0 +1,72 @@
+@reference "#styles";
+
+.order-details-page {
+  @apply flex flex-col gap-8;
+}
+
+.package {
+  @apply flex flex-col gap-8;
+}
+
+.package-list {
+  @apply flex flex-col gap-6;
+}
+
+.package-head {
+  @apply flex flex-row items-center justify-between;
+}
+
+.package-seller {
+  @apply flex items-center flex-row gap-4;
+}
+
+.package-desc h3 {
+  @apply font-medium;
+}
+
+.package-desc span {
+  @apply text-xs text-muted;
+}
+
+/* timeline */
+.stepper {
+  @apply grid grid-cols-4;
+}
+
+.step {
+  @apply flex flex-col justify-center items-center w-full gap-2;
+}
+
+.step-line.done {
+  @apply bg-primary;
+}
+
+.step-name {
+  @apply font-medium text-xs text-muted;
+}
+
+.timeline-step {
+  --icon-size: 1.5rem;
+  @apply relative z-10 flex items-center justify-center size-5 rounded-full
+   text-outline-variant bg-surface-container;
+}
+
+.done {
+  @apply text-primary;
+}
+
+.timeline-step.current {
+  @apply text-primary ring-4 ring-primary/25;
+}
+
+.step-item {
+  @apply relative;
+}
+
+.step-line {
+  @apply absolute h-0.5 w-full top-2.5 start-1/2 bg-outline-variant;
+}
+
+.step-info {
+  @apply text-on-surface font-medium;
+}

@@ -38,7 +38,3 @@
 .lang-menu {
   @apply block;
 }
-
-.divider {
-  @apply my-2 border-outline-variant;
-}

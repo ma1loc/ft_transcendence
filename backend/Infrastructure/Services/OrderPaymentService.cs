@@ -14,6 +14,8 @@ namespace Infrastructure.Services;
 public sealed class OrderPaymentService(
     StoreContext context,
     IStripePaymentGateway stripe,
+    IUnitOfWork unitOfWork,
+    ICacheService cache,
     ILogger<OrderPaymentService> logger) : IOrderPaymentService
 {
     public async Task<PaymentStartResult?> StartAsync(
@@ -42,9 +44,19 @@ public sealed class OrderPaymentService(
             !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
             throw new InvalidOperationException("An order cannot have two PaymentIntents.");
 
-        order.PaymentIntentId = intent.Id;
-        ApplyState(order, intent, eventType: null);
-        await context.SaveChangesAsync(cancellationToken);
+        await using (var transaction = await context.Database.BeginTransactionAsync(
+            IsolationLevel.Serializable, cancellationToken))
+        {
+            var before = order.Status;
+            order.PaymentIntentId = intent.Id;
+            ApplyState(order, intent, eventType: null);
+            var released = await ReleaseIfEndedAsync(order, before);
+            await context.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            if (released) await InvalidateProductCacheAsync();
+        }
+        if (order.Status == OrderStatus.Cancelled)
+            throw new InvalidOperationException("This order cannot be paid.");
 
         if (string.IsNullOrWhiteSpace(intent.ClientSecret))
             throw new InvalidOperationException("Stripe did not return a client secret.");
@@ -87,20 +99,43 @@ public sealed class OrderPaymentService(
                 .SingleOrDefaultAsync(o => o.Id == metadataOrderId, cancellationToken);
         }
 
-        // Events that do not belong to this application are ignored and recorded
-        // once. Events for a not-yet-committed order must be retried by Stripe.
-        if (order is null && intent.OrderId.HasValue)
-            throw new InvalidOperationException(
-                $"Stripe event refers to an order that is not persisted yet.");
-        if (order is not null)
+        var stockReleased = false;
+        // Foreign/mismatched provider events cannot succeed on retry. Record
+        // their verified IDs and acknowledge, avoiding days of useless retries.
+        if (order is null)
         {
-            VerifyOwnershipAndAmount(order, intent);
-            if (order.PaymentIntentId is not null &&
-                !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
-                throw new InvalidOperationException("Order already has another PaymentIntent.");
+            logger.LogError(
+                "Ignoring verified Stripe event {EventId}: order {OrderId} was not found.",
+                eventId, intent.OrderId);
+        }
+        else
+        {
+            string? rejection = null;
+            try
+            {
+                VerifyOwnershipAndAmount(order, intent);
+                if (order.PaymentIntentId is not null &&
+                    !string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal))
+                    rejection = "Order already references a different PaymentIntent.";
+            }
+            catch (InvalidOperationException ex)
+            {
+                rejection = ex.Message;
+            }
 
-            order.PaymentIntentId ??= intent.Id;
-            ApplyState(order, intent, eventType);
+            if (rejection is not null)
+            {
+                logger.LogError(
+                    "Ignoring verified Stripe event {EventId} for order {OrderId}: {Reason}",
+                    eventId, order.Id, rejection);
+            }
+            else
+            {
+                order.PaymentIntentId ??= intent.Id;
+                var before = order.Status;
+                ApplyState(order, intent, eventType);
+                stockReleased = await ReleaseIfEndedAsync(order, before);
+            }
         }
 
         context.StripeProcessedEvents.Add(
@@ -125,8 +160,7 @@ public sealed class OrderPaymentService(
     public async Task<PaymentRefundResult?> RefundAsync(
         int orderId, CancellationToken cancellationToken = default)
     {
-        var order = await context.Orders
-            .Include(o => o.SellerOrders)
+        var order = await context.Orders.Include(o => o.SellerOrders)
             .SingleOrDefaultAsync(o => o.Id == orderId, cancellationToken);
         if (order is null) return null;
 
@@ -137,36 +171,54 @@ public sealed class OrderPaymentService(
             string.IsNullOrWhiteSpace(order.PaymentIntentId))
             throw new InvalidOperationException("Only paid orders may be refunded.");
 
-        var intentBefore = await stripe.RetrieveAsync(order.PaymentIntentId, cancellationToken);
+        var intentBefore = await stripe.RetrieveAsync(
+            order.PaymentIntentId, cancellationToken);
         VerifyOwnershipAndAmount(order, intentBefore);
         if (intentBefore.Status != "succeeded")
             throw new InvalidOperationException("Stripe has not confirmed this payment.");
 
-        // A refund may have been issued directly in the Stripe dashboard.
-        // Do not attempt a second refund when Stripe confirms nothing remains.
         if (intentBefore.FullyRefunded)
         {
-            order.Status = OrderStatus.Refunded;
-            await context.SaveChangesAsync(cancellationToken);
+            await PersistFullRefundAsync(order.Id, cancellationToken);
             return new PaymentRefundResult("succeeded");
         }
 
         var refund = await stripe.RefundFullAsync(
             order.Id, order.PaymentIntentId, cancellationToken);
-
         if (refund.Status == "succeeded")
         {
             var verified = await stripe.RetrieveAsync(
                 order.PaymentIntentId, cancellationToken);
             VerifyOwnershipAndAmount(order, verified);
             if (verified.FullyRefunded)
-            {
-                order.Status = OrderStatus.Refunded;
-                await context.SaveChangesAsync(cancellationToken);
-            }
+                await PersistFullRefundAsync(order.Id, cancellationToken);
         }
-
         return new PaymentRefundResult(refund.Status);
+    }
+
+    private async Task PersistFullRefundAsync(int orderId, CancellationToken cancellationToken)
+    {
+        // One serializable transaction makes stock restoration repeat-safe even
+        // when a webhook and an admin refund race each other.
+        await using var transaction = await context.Database.BeginTransactionAsync(
+            IsolationLevel.Serializable, cancellationToken);
+        context.ChangeTracker.Clear();
+        var order = await context.Orders.Include(o => o.SellerOrders)
+            .SingleAsync(o => o.Id == orderId, cancellationToken);
+        var before = order.Status;
+        if (before == OrderStatus.Refunded)
+        {
+            await transaction.CommitAsync(cancellationToken);
+            return;
+        }
+        if (before != OrderStatus.Paid)
+            throw new InvalidOperationException("Only paid orders may be refunded.");
+
+        MarkRefunded(order);
+        var released = await ReleaseIfEndedAsync(order, before);
+        await context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        if (released) await InvalidateProductCacheAsync();
     }
 
     public async Task<ReconciliationResult> ReconcileAsync(
@@ -223,6 +275,7 @@ public sealed class OrderPaymentService(
                 var hadPendingFulfillment = order.SellerOrders.Any(
                     so => so.FulfillmentStatus == FulfillmentStatus.Pending);
                 ApplyState(order, intent, eventType: null);
+                var released = await ReleaseIfEndedAsync(order, before);
                 if (order.Status != before ||
                     (hadPendingFulfillment && order.SellerOrders.Any(
                         so => so.FulfillmentStatus == FulfillmentStatus.Processing)))
@@ -231,6 +284,7 @@ public sealed class OrderPaymentService(
                     reconciled++;
                 }
                 await transaction.CommitAsync(cancellationToken);
+                if (released) await InvalidateProductCacheAsync();
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -243,7 +297,123 @@ public sealed class OrderPaymentService(
             }
         }
 
-        return new ReconciliationResult(reconciled, ids[^1]);
+        return new ReconciliationResult(reconciled, ids.Count < 100 ? 0 : ids[^1]);
+    }
+
+
+    private static readonly TimeSpan PaymentTimeLimit = TimeSpan.FromHours(1);
+
+    private static bool HoldsStock(OrderStatus status) =>
+        status is not (OrderStatus.Cancelled or OrderStatus.Refunded);
+
+    private static void MarkRefunded(Order order)
+    {
+        order.Status = OrderStatus.Refunded;
+        foreach (var seller in order.SellerOrders)
+            if (seller.FulfillmentStatus is FulfillmentStatus.Pending or FulfillmentStatus.Processing)
+                seller.FulfillmentStatus = FulfillmentStatus.Cancelled;
+    }
+
+    private async Task<bool> ReleaseIfEndedAsync(Order order, OrderStatus before)
+    {
+        if (!HoldsStock(before) || HoldsStock(order.Status)) return false;
+
+        var items = await context.OrderItems.AsNoTracking()
+            .Where(i => i.SellerOrder.OrderId == order.Id && i.ProductId != null)
+            .Select(i => new { i.ProductId, i.Quantity })
+            .ToListAsync();
+
+        foreach (var item in items)
+            await unitOfWork.ReleaseStockAsync(item.ProductId!.Value, item.Quantity);
+        return items.Count != 0;
+    }
+
+    private async Task InvalidateProductCacheAsync()
+    {
+        try { await cache.IncrementAsync("products:cache-version"); }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not invalidate stock cache after order settlement");
+        }
+    }
+
+    public async Task<int> ExpireUnpaidAsync(CancellationToken cancellationToken = default)
+    {
+        var cutoff = DateTime.UtcNow - PaymentTimeLimit;
+        var ids = await context.Orders.AsNoTracking()
+            .Where(o => o.OrderDate < cutoff &&
+                (o.Status == OrderStatus.PendingPayment ||
+                 o.Status == OrderStatus.PaymentFailed))
+            .OrderBy(o => o.Id)
+            .Select(o => o.Id)
+            .Take(100)
+            .ToListAsync(cancellationToken);
+
+        var expired = 0;
+        foreach (var id in ids)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                // Provider calls are outside the database transaction.
+                var pending = await context.Orders.AsNoTracking()
+                    .Where(o => o.Id == id)
+                    .Select(o => new { o.PaymentIntentId, o.Status })
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (pending is null ||
+                    pending.Status is not (OrderStatus.PendingPayment or OrderStatus.PaymentFailed))
+                    continue;
+
+                IntentState? intent = null;
+                if (!string.IsNullOrWhiteSpace(pending.PaymentIntentId))
+                {
+                    intent = await stripe.RetrieveAsync(pending.PaymentIntentId, cancellationToken);
+                    if (intent.Status is "succeeded" or "processing") continue;
+                    if (intent.Status != "canceled")
+                        intent = await stripe.CancelAsync(pending.PaymentIntentId, cancellationToken);
+                }
+
+                await using var transaction = await context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable, cancellationToken);
+                var order = await context.Orders.Include(o => o.SellerOrders)
+                    .SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
+                if (order is null || order.OrderDate >= cutoff ||
+                    order.Status is not (OrderStatus.PendingPayment or OrderStatus.PaymentFailed) ||
+                    order.PaymentIntentId != pending.PaymentIntentId)
+                {
+                    await transaction.CommitAsync(cancellationToken);
+                    continue;
+                }
+
+                var before = order.Status;
+                if (intent is null)
+                    order.Status = OrderStatus.Cancelled;
+                else
+                {
+                    VerifyOwnershipAndAmount(order, intent);
+                    ApplyState(order, intent, null);
+                }
+
+                var released = await ReleaseIfEndedAsync(order, before);
+                if (order.Status != before)
+                {
+                    await context.SaveChangesAsync(cancellationToken);
+                    expired++;
+                }
+                await transaction.CommitAsync(cancellationToken);
+                if (released) await InvalidateProductCacheAsync();
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Failed to expire unpaid order {OrderId}", id);
+                context.ChangeTracker.Clear();
+            }
+        }
+        return expired;
     }
 
     private static long ValidateAmount(Order order)
@@ -281,7 +451,7 @@ public sealed class OrderPaymentService(
         {
             // Even if the "succeeded" event was missed and the DB still says
             // PendingPayment, a verified full refund is the terminal state.
-            order.Status = OrderStatus.Refunded;
+            MarkRefunded(order);
             return;
         }
 
@@ -304,7 +474,8 @@ public sealed class OrderPaymentService(
 
         if (intent.Status == "canceled")
             order.Status = OrderStatus.Cancelled;
-        else if (eventType == "payment_intent.payment_failed" &&
+        else if ((eventType == "payment_intent.payment_failed" ||
+                  (eventType is null && intent.Status == "requires_payment_method")) &&
                  order.Status == OrderStatus.PendingPayment)
             order.Status = OrderStatus.PaymentFailed;
     }
