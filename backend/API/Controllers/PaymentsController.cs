@@ -36,6 +36,10 @@ public sealed class PaymentsController(
         {
             return Conflict(ex.Message);
         }
+        catch (StripeException ex) when (ex.StripeError?.Code == "amount_too_small")
+        {
+            return BadRequest("The order total is below the minimum card payment.");
+        }
         catch (StripeException)
         {
             // Never return Stripe internals or secret keys to a client.
@@ -47,7 +51,7 @@ public sealed class PaymentsController(
     [Authorize(Roles = "Admin")]
     [HttpPost("{orderId:int}/refund")]
     public async Task<ActionResult<PaymentRefundResult>> Refund(
-        int orderId, CancellationToken cancellationToken)
+        [Range(1, int.MaxValue)] int orderId, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
             return StatusCode(StatusCodes.Status503ServiceUnavailable,

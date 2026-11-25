@@ -10,7 +10,8 @@ public class ProductSpecification : BaseSpecification<Product>
                 x.Name.ToLower().Contains(p.Search)) &&
             (!p.Brands.Any() || p.Brands.Contains(x.Brand)) &&
             (!p.Types.Any() || p.Types.Contains(x.Type)) &&
-            (string.IsNullOrEmpty(p.OwnerId) || x.OwnerId == p.OwnerId))
+            (string.IsNullOrEmpty(p.OwnerId) || x.OwnerId == p.OwnerId) &&
+            (x.Owner == null || !x.Owner.IsDeleted))
     {
         ApplyPaging(
             p.PageSize * (p.PageIndex - 1),

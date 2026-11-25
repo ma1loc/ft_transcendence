@@ -10,4 +10,5 @@ public class Pagination<T>(
     public int PageSize { get; set; } = pageSize;
     public int Count { get; set; } = count;
     public IReadOnlyList<T> Data { get; set; } = data;
+    public bool HasMore => PageIndex * PageSize < Count;
 }

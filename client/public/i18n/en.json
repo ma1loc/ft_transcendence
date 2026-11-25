@@ -202,6 +202,8 @@
     }
   },
   "userMenu": {
+    "myOrders": "My orders",
+    "sales": "Sales",
     "profile": "My profile",
     "settings": "Settings",
     "logout": "Log out",
@@ -608,6 +610,79 @@
         "country": "Enter your country.",
         "postalCode": "Enter a valid postal code (2 to 10 characters)."
       }
+    }
+  },
+  "status": {
+    "waiting": "Waiting for payment",
+    "paymentFailed": "Payment failed",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "refunded": "Refunded"
+  },
+  "timeline": {
+    "steps": {
+      "Paid": "Paid",
+      "Preparing": "Preparing",
+      "Shipped": "Shipped",
+      "Delivered": "Delivered"
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "lead": "{{count}} orders",
+    "filters": {
+      "all": "All",
+      "inProgress": "In progress",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "orderNumber": "Order #{{id}}",
+    "payAgain": "Pay again",
+    "viewOrder": "View order",
+    "details": {
+      "placedOn": "Placed on {{date}}",
+      "items": "{{count}} items",
+      "deliveryTo": "Delivery to"
+    }
+  },
+  "sales": {
+    "title": "Sales",
+    "lead": "The orders with your products in them.",
+    "stats": {
+      "toShip": "To ship",
+      "onTheWay": "On the way",
+      "thisMonth": "This month"
+    },
+    "filters": {
+      "toShip": "To ship",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "columns": {
+      "order": "Order",
+      "date": "Date",
+      "buyer": "Buyer",
+      "items": "Items",
+      "yourTotal": "Your total",
+      "status": "Status"
+    },
+    "ship": "Ship",
+    "details": {
+      "paidOn": "Paid on {{date}}",
+      "itemsToShip": "Items to ship",
+      "buyerChose": "The buyer chose {{method}}",
+      "shipTo": "Ship to",
+      "yourPart": "Your part",
+      "youReceive": "You receive",
+      "markShipped": "Mark as shipped",
+      "cancelRefund": "Cancel and refund",
+      "cancelHint": "You can cancel only before it ships.",
+      "markDelivered": "Mark as delivered",
+      "deliveredHint": "Mark it once the buyer has received the package."
     }
   },
   "sell": {
