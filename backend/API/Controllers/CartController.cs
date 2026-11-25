@@ -55,9 +55,6 @@ public class CartController(ICartService cartService, IGenericRepository<Product
         if (dto.Items.Any(x => x.ProductId <= 0 || x.Quantity < 1 || x.Quantity > 99))
             return BadRequest("Product IDs and quantities are invalid.");
 
-        if (dto.DeliveryMethodId is < 1)
-            return BadRequest("Invalid delivery method.");
-
         var items = new List<CartItem>();
 
         foreach (var requested in dto.Items)
@@ -67,9 +64,6 @@ public class CartController(ICartService cartService, IGenericRepository<Product
 
             if (product is null)
                 return BadRequest($"Product {requested.ProductId} not found");
-
-            if (product.Price < 0)
-                return BadRequest("Invalid product price.");
 
             if (requested.Quantity < 1 ||
                 requested.Quantity > product.QuantityInStock)

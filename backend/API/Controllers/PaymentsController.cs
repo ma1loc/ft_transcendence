@@ -51,7 +51,7 @@ public sealed class PaymentsController(
     [Authorize(Roles = "Admin")]
     [HttpPost("{orderId:int}/refund")]
     public async Task<ActionResult<PaymentRefundResult>> Refund(
-        int orderId, CancellationToken cancellationToken)
+        [Range(1, int.MaxValue)] int orderId, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
             return StatusCode(StatusCodes.Status503ServiceUnavailable,
