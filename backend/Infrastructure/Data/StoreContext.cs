@@ -19,7 +19,7 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     public DbSet<OrderItem> OrderItems { get; set; }
     public DbSet<StripeProcessedEvent> StripeProcessedEvents { get; set; }
     public DbSet<Notification> Notifications { get; set; }
-
+    public DbSet<ShopFollow> ShopFollows { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
