@@ -754,6 +754,9 @@
     "empty": "Aucune notification pour l'instant",
     "emptyLead": "Quand vous créez, modifiez ou supprimez un produit ou une commande, vous le voyez ici.",
     "seeAll": "Tout voir",
+    "show": "Afficher",
+    "all": "Toutes",
+    "unreadOnly": "Non lues",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",

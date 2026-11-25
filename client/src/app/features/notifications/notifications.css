@@ -15,6 +15,30 @@
   @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
 }
 
+/* Phones: on their own line under the title */
+.notifications-tools {
+  @apply flex min-h-11 min-w-0 flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between;
+}
+
+.notifications-tabs {
+  @apply flex min-w-0 gap-1;
+}
+
+/* The settings tab, in a row: 40px tall, the count after the word.
+   A long translation wraps, and the tab grows */
+.notifications-tab {
+  @apply min-h-10 px-3 py-1 wrap-anywhere;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* The settings tab's count: a small grey pill. The number never breaks */
+.tab-count {
+  @apply shrink-0 rounded-full bg-on-surface/8 px-2 text-xs tabular-nums wrap-normal;
+}
+
 /* The list, then the pages */
 .notifications-results {
   @apply flex flex-col gap-2;

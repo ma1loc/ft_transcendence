@@ -1,6 +1,40 @@
 <div class="notifications-page">
   <div class="notifications-page-head">
     <h1 class="notifications-page-title">{{ "notifications.title" | transloco }}</h1>
+    
+    <!-- No notifications at all: no tabs -->
+    @if (allCount() !== 0) {
+      <div class="notifications-tools">
+        <div class="notifications-tabs" role="tablist" [attr.aria-label]="'notifications.show' | transloco">
+          <button
+            appButton="text"
+            class="notifications-tab"
+            type="button"
+            role="tab"
+            [class.active]="!unreadOnly()"
+            [attr.aria-selected]="!unreadOnly()"
+            (click)="showAll()">
+            {{ "notifications.all" | transloco }}
+            @if (allCount()) {
+              <span class="tab-count">{{ allCount() }}</span>
+            }
+          </button>
+          <button
+            appButton="text"
+            class="notifications-tab"
+            type="button"
+            role="tab"
+            [class.active]="unreadOnly()"
+            [attr.aria-selected]="unreadOnly()"
+            (click)="showUnread()">
+            {{ "notifications.unreadOnly" | transloco }}
+            @if (unreadCount()) {
+              <span class="tab-count">{{ unreadCount() }}</span>
+            }
+          </button>
+        </div>
+      </div>
+    }
   </div>
 
   <div class="notifications-results">
