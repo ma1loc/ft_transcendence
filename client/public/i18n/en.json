@@ -786,5 +786,9 @@
       "OrderDelivered": "Your order {{name}} was delivered",
       "OrderRefunded": "Your order {{name}} was refunded"
     }
+  },
+  "realtime": {
+    "connectionLost": "The live connection is lost. Trying again...",
+    "connectionBack": "The live connection is back."
   }
 }

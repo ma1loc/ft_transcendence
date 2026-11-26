@@ -1,13 +1,20 @@
-import { effect, inject, Injectable } from "@angular/core";
+import { effect, inject, Injectable, signal } from "@angular/core";
+import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
+import { ToastService, toastTypes } from "./toast.service";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
   private accountService = inject(AccountService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
   private hubUrl = environment.hubUrl;
   private hubConnection?: HubConnection;
+
+  // The state of the live connection
+  connectionState = signal<"connected" | "reconnecting" | "disconnected">("disconnected");
 
   constructor() {
     // Runs each time the user changes: app start, log in, log out
@@ -31,10 +38,27 @@ export class SignalrService {
       .configureLogging(LogLevel.None)
       .build();
 
-    // A failed start (API down) is not an error of the page
+    // Lost: SignalR tries again by itself
+    this.hubConnection.onreconnecting(() => {
+      this.connectionState.set("reconnecting");
+      this.showToast("realtime.connectionLost", toastTypes.Warning);
+    });
+
+    // Back after a loss
+    this.hubConnection.onreconnected(() => {
+      this.connectionState.set("connected");
+      this.showToast("realtime.connectionBack", toastTypes.Success);
+    });
+
+    // Stopped (log out), or SignalR stopped trying
+    this.hubConnection.onclose(() => {
+      this.connectionState.set("disconnected");
+    });
+
     this.hubConnection
       .start()
-      .catch(() => {});
+      .then(() => this.connectionState.set("connected"))
+      .catch(() => this.connectionState.set("disconnected"));
   }
 
   // Closes the live connection (log out)
@@ -45,5 +69,10 @@ export class SignalrService {
       .stop()
       .catch(() => {});
     this.hubConnection = undefined;
+  }
+
+  private showToast(key: string, type: toastTypes) {
+    const text = this.transloco.translate(key);
+    this.toastService.exposeToastEvent(text, type);
   }
 }

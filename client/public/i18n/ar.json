@@ -786,5 +786,9 @@
       "OrderDelivered": "تم توصيل طلبك {{name}}",
       "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}"
     }
+  },
+  "realtime": {
+    "connectionLost": "انقطع الاتصال المباشر. جارٍ إعادة المحاولة...",
+    "connectionBack": "عاد الاتصال المباشر."
   }
 }
