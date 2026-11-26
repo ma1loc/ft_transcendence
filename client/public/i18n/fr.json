@@ -550,6 +550,8 @@
       "deliveryTo": "Livraison à",
       "delivery": "Livraison",
       "payment": "Paiement",
+      "byCard": "Par carte",
+      "itemsShipping": "{{count}} articles · Chaque colis est expédié séparément.",
       "change": "Modifier",
       "editCart": "Modifier le panier",
       "packages": "{{count}} colis",

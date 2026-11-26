@@ -70,10 +70,8 @@ export class AddressStep {
         Validators.maxLength(100),
       ],
     }),
-    // *Optional
     line2: new FormControl("", Validators.maxLength(100)),
     city: new FormControl("", { validators: [Validators.required] }),
-    // *Optional -> TODO: not ? on backend yet
     state: new FormControl("", { validators: [Validators.maxLength(50)] }),
     country: new FormControl("", {
       validators: [Validators.required, Validators.maxLength(25)],

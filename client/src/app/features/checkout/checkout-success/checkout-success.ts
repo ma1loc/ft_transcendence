@@ -21,10 +21,8 @@ export class CheckoutSuccess implements OnInit {
 
   order = signal<Order | null>(null);
 
-  // Stripe adds ?redirect_status=succeeded (or failed) when it sends the buyer back
   paid = signal(false);
 
-  // "Aicha, Karim": the sellers who now prepare a package
   sellers = computed(() =>
     (this.order()?.sellerOrders ?? []).map((seller) => seller.sellerName).join(", "),
   );

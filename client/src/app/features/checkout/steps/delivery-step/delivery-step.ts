@@ -29,6 +29,7 @@ export class DeliveryStep {
   alert = signal<boolean>(false);
   cartServ = inject(CartService);
 
+  // TODO: RM hardcoded delivery stat
   deliveryMethods: DeliveryMethod[] = [
     { id: 1, name: "Fastest", carrier: "UPS1", time: "1–2 days", price: 10 },
     {

@@ -550,6 +550,8 @@
       "deliveryTo": "Delivery to",
       "delivery": "Delivery",
       "payment": "Payment",
+      "byCard": "By card",
+      "itemsShipping": "{{count}} items · Each package ships on its own.",
       "change": "Change",
       "editCart": "Edit cart",
       "packages": "{{count}} packages",

@@ -537,6 +537,8 @@
       "deliveryTo": "التوصيل إلى",
       "delivery": "التوصيل",
       "payment": "الدفع",
+      "byCard": "بالبطاقة",
+      "itemsShipping": "{{count}} منتجات · يُشحن كل طرد على حدة.",
       "change": "تغيير",
       "editCart": "تعديل السلة",
       "packages": "{{count}} طرود",

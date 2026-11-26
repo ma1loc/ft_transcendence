@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, OnInit, output } from "@angular/core";
+import { Component, effect, inject, input, OnInit, output, signal } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
@@ -29,17 +29,14 @@ export class PaymentStep implements OnInit {
   checkoutId = input<string>("");
   address = input<Address | null>(null);
   elements?: StripeElements;
+  paying = signal<boolean>(false);
 
-  // TODO: what is it for, what is done????
-  // constructor() {
-  //   effect(() => {
-  //     const amount = Math.round(this.total() * 100);
-  //     if (amount > 0)
-  //       this.elements?.update({ amount });
-  //   })
-  // }
   constructor() {
-    // the amount follows the total
+    /*
+      if total change -> updating it into stripe elements too
+      ex: delivery method changes <---> total change too
+      (* 100) → Stripe counts in the smallest unit (cents), 12.00 → 1200
+    */
     effect(() => {
       const amount = Math.round(this.total() * 100);
       if (amount > 0) this.elements?.update({ amount });
@@ -52,7 +49,19 @@ export class PaymentStep implements OnInit {
     });
   }
 
-  // TODO: what is it for, what is done?????
+  /*
+    Executed right a way payment step is created.
+    waiting stripe loading it's elements group then config elements
+    - mode: show payment form now
+    - currency: type of currency stripe charging will based on
+    - appearance: theme
+    after configuring stripe element we create the final elements will
+    be showed up to the user on the payment checkout.
+
+    .mount("#payment-element"): is a stripe method that mount
+      stripe form object chape into HTML, by finding the element called
+      payment-element -> <div id="payment-element"></div>
+  */
   async ngOnInit() {
     const stripe = await this.stripeServ.stripe;
     this.elements = stripe!.elements({
@@ -62,10 +71,6 @@ export class PaymentStep implements OnInit {
     this.elements.create("payment", { wallets: { applePay: "never", googlePay: "never" } }).mount("#payment-element");
   }
 
-  /*  TODO:
-      what and how and why after the successfully paid prodect i see ths url like this:
-      - https://localhost:4200/checkout/success?orderId=22&payment_intent=pi_3UfkQ42QwJBJpzsx0EzitDhN&payment_intent_client_secret=pi_3UfkQ42QwJBJpzsx0EzitDhN_secret_DtV2Zs4CMCvUepsfm2LubsCpo&redirect_status=succeeded
-  */
   async pay() {
 
     const stripe = await this.stripeServ.stripe;
@@ -76,6 +81,15 @@ export class PaymentStep implements OnInit {
       return;
     }
 
+    this.paying.set(true);
+
+    /*
+      - elements: stripe elements used to charge client
+      - clientSecret: created by Stripe in startPayment; the browser sends it
+        with the card in confirmPayment so Stripe knows which payment to charge.
+      - action after payment
+      NOTE: return_url -> reload the page with a new page like clicking on a link
+    */
     this.orderServ.createOrder(this.checkoutId(), this.address()!).subscribe(
       {
         next: (order) => {
@@ -86,12 +100,21 @@ export class PaymentStep implements OnInit {
                 clientSecret: res.clientSecret,
                 confirmParams: { return_url: window.location.origin + "/checkout/success?orderId=" + order.id },
               });
-              if (payment.error) { this.failed.emit() }
+              if (payment.error) {
+                this.failed.emit()
+                this.paying.set(false);
+              }
             },
-            error: () => this.failed.emit()
+            error: () => {
+              this.failed.emit()
+              this.paying.set(false);
+            }
           })
         },
-        error: () => this.failed.emit()
+        error: () => {
+          this.failed.emit()
+          this.paying.set(false);
+        }
       }
     );
   }
