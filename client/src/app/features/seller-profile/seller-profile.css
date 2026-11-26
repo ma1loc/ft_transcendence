@@ -47,3 +47,8 @@
 .profile-products-title {
   @apply text-xl font-bold tracking-tight;
 }
+
+/* The shop's pages, under the cards: a line, then 24px */
+.profile-pages {
+  @apply border-t border-outline-variant pt-6;
+}

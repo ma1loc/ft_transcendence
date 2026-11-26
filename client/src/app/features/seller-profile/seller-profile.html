@@ -42,7 +42,23 @@
       />
     } @else {
       <section class="profile-products">
-        <h2 class="profile-products-title">{{ "sellerProfile.products" | transloco }}</h2>
+        <h2 class="profile-products-title">
+          {{ "sellerProfile.products" | transloco }}
+        </h2>
+        <ul class="shop-grid">
+          @for (product of products(); track product.id) {
+            <li>
+              <app-product-item [product]="product" />
+            </li>
+          }
+        </ul>
+        <app-paginator
+          class="profile-pages"
+          [length]="seller.productCount"
+          [pageIndex]="pageIndex()"
+          [pageSize]="pageSize"
+          (pageIndexChange)="onPageChange($event)"
+        />
       </section>
     }
   }

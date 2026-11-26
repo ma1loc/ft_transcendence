@@ -175,6 +175,21 @@
   @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
 }
 
+/* The product cards of the shop and of the seller page.
+   As many 200px columns as fit, 4 at most: 1 on phones, 2 at sm, 3 at md,
+   4 from lg. A column is never thinner than a quarter of the row minus the
+   3 gaps (4.5rem), so a 5th never fits. min(100%, …): a box under 200px
+   gets one full-width column */
+.shop-grid {
+  --product-columns: repeat(auto-fill, minmax(min(100%, max(12.5rem, (100% - 4.5rem) / 4)), 1fr));
+  @apply grid grid-cols-(--product-columns) gap-6;
+}
+
+/* A new page loads: the old cards stay, lighter, until it comes */
+.shop-grid[aria-busy="true"] app-product-item {
+  @apply opacity-60;
+}
+
 /* The bell's list (notification-bell): the panel of its menu is 384px wide.
    Phones: as wide as the header, 8px from each side */
 app-menu.notifications-menu > .panel {
