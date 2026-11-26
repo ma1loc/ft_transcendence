@@ -1,10 +1,11 @@
-import { Component, input, output, signal } from "@angular/core";
+import { Component, inject, input, output, signal } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
 import { CurrencyPipe } from "@angular/common";
 import { Alert } from "../../../../shared/components/alert/alert";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { CartService } from "../../../../core/services/cart.service";
 
 export type DeliveryMethod = {
   id: number;
@@ -26,6 +27,7 @@ export class DeliveryStep {
   deliveryMethod = output<DeliveryMethod>();
   selectedId = input<number | null>(null);
   alert = signal<boolean>(false);
+  cartServ = inject(CartService);
 
   deliveryMethods: DeliveryMethod[] = [
     { id: 1, name: "Fastest", carrier: "UPS1", time: "1–2 days", price: 10 },
@@ -51,7 +53,9 @@ export class DeliveryStep {
       this.alert.set(true);
       return;
     }
+    this.cartServ.setDeliveryMethod(this.selectedId()!).subscribe({
+      next: () => this.next.emit(3),
+    });
 
-    this.next.emit(3);
   }
 }

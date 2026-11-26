@@ -528,6 +528,16 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+        "success": {
+      "title": "Merci, {{name}} ! Votre commande est payée.",
+      "order": "Commande n°{{id}} · {{total}}",
+      "preparing": "Vos colis sont préparés par {{sellers}}. Vous recevez une notification à chaque expédition.",
+      "follow": "Suivez chaque colis dans Mes commandes.",
+      "viewOrder": "Voir la commande",
+      "continueShopping": "Continuer mes achats",
+      "failedTitle": "Votre paiement n'est pas passé.",
+      "failedLead": "Rien n'a été débité. Vous pouvez réessayer depuis Mes commandes."
+    },
     "title": "Commande",
     "steps": {
       "address": "Adresse",

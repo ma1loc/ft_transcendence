@@ -17,6 +17,7 @@ import { CurrencyPipe } from "@angular/common";
 export class ReviewStep {
   back = output<number>();
   goTo = output<number>();
+  pay = output<void>();
 
   address = input<Address | null>(null);
   delivery = input<DeliveryMethod | null>(null);

@@ -70,9 +70,10 @@
       <div class="review-main">
         <app-icon name="inventory" />
         <div class="review-body">
-          <span class="label-review">{{
-            "checkout.review.packages" | transloco: { count: count() }
-          }}</span>
+          <span class="label-review"
+            >{{ "checkout.review.packages" | transloco: { count: count() }
+            }}</span
+          >
           <!-- Hardcoded -->
           <span class="text-review"
             >Aicha: 1 item · Karim: 3 items. Each ships on its own.</span
@@ -92,7 +93,7 @@
       <app-icon name="arrow_back"></app-icon>
       {{ "checkout.review.back" | transloco }}
     </button>
-    <button appButton="filled" type="button">
+    <button appButton="filled" type="button" (click)="pay.emit()">
       <app-icon name="lock" />
       {{ "checkout.review.pay" | transloco }} {{total() | currency}}
     </button>

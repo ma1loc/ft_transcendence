@@ -528,6 +528,16 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+        "success": {
+      "title": "Thank you, {{name}}! Your order is paid.",
+      "order": "Order #{{id}} · {{total}}",
+      "preparing": "Your packages are being prepared by {{sellers}}. You get a notification when each one ships.",
+      "follow": "Follow each package in My orders.",
+      "viewOrder": "View order",
+      "continueShopping": "Continue shopping",
+      "failedTitle": "Your payment didn't go through.",
+      "failedLead": "Nothing was charged. You can try again from My orders."
+    },
     "title": "Checkout",
     "steps": {
       "address": "Address",

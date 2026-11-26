@@ -44,6 +44,7 @@ export class AddressStep {
   accountServ = inject(AccountService);
   toastServ = inject(ToastService);
   transloco = inject(TranslocoService);
+  address = output<Address>();
 
   constructor() {
     this.addressForm.valueChanges.subscribe(() => {
@@ -115,6 +116,7 @@ export class AddressStep {
 		},
       });
     }
+    this.address.emit(address);
     this.next.emit(2);
   }
 }

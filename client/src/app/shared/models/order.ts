@@ -55,3 +55,16 @@ export type Sale = {
   items: OrderItem[],
   subtotal: number
 }
+
+/*
+  back-end answer shape -> 'startPayment'
+  - paymentIntentId: every payment on stripe has an id
+    back-end used it to track the stat of the order
+    ex: 'pi_3UfjLH2QwJBJpzsx1'
+  - clientSecret: ticket stripe generated it for browser payment
+    ex: 'pi_3UfjLH2QwJBJpzsx1_secret_TJ3H'
+*/
+export type PaymentStart = {
+  paymentIntentId: string,
+  clientSecret: string
+}
