@@ -11,6 +11,8 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { CurrencyPipe } from "@angular/common";
 import { CartService } from "../../core/services/cart.service";
 import { AccountService } from "../../core/services/account.service";
+import { StripeService } from "../../core/services/stripe.service";
+import { Address } from "../../shared/models/user";
 
 @Component({
   imports: [
@@ -30,12 +32,19 @@ export class Checkout {
   checkoutSteps = signal<number>(1);
   cartServ = inject(CartService);
   accountServ = inject(AccountService);
+  stripeServ = inject(StripeService);
   clientDeliveryMethod = signal<DeliveryMethod | null>(null);
   steps = ["address", "delivery", "payment", "review"];
+  checkoutId = crypto.randomUUID();
+  /*
+    saving shipping address during checkout
+    with or without (save check-box)
+  */
+  shippingAddress = signal<Address | null>(null);
 
   constructor() {
     effect(() => {
-      this.checkoutSteps(); // run again every time the step changes
+      this.checkoutSteps();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
