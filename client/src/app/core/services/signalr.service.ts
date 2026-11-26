@@ -1,11 +1,24 @@
-import { Injectable } from "@angular/core";
+import { effect, inject, Injectable } from "@angular/core";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
 import { environment } from "../../../environments/environment";
+import { AccountService } from "./account.service";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
+  private accountService = inject(AccountService);
   private hubUrl = environment.hubUrl;
   private hubConnection?: HubConnection;
+
+  constructor() {
+    // Runs each time the user changes: app start, log in, log out
+    effect(() => {
+      if (this.accountService.currentUser()) {
+        this.createHubConnection();
+      } else {
+        this.stopHubConnection();
+      }
+    });
+  }
 
   // Opens the live connection to the API (login only: the hub needs the cookie)
   createHubConnection() {
