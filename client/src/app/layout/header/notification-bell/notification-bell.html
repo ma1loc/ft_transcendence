@@ -1,0 +1,53 @@
+<app-menu #bellMenu class="notifications-menu" [stayOpen]="true">
+  <button
+    appIconButton
+    menuTrigger
+    type="button"
+    [badge]="badge()"
+    [attr.aria-label]="'notifications.bell' | transloco: { count: unreadCount() }"
+    [attr.aria-expanded]="bellMenu.isOpen()"
+    (click)="onBellClick(bellMenu)">
+    <app-icon name="notifications" />
+  </button>
+
+  <section class="notifications-panel" [attr.aria-label]="'notifications.title' | transloco">
+    <div class="notifications-head">
+      <h2 class="notifications-title">{{ "notifications.title" | transloco }}</h2>
+      @if (unreadCount() > 0) {
+        <button
+          appButton="text"
+          class="mark-all"
+          type="button"
+          (click)="markAllAsRead()">
+          {{ "notifications.markAllRead" | transloco }}
+        </button>
+      }
+    </div>
+    <hr appSeparator class="my-1" />
+
+    @if (notifications().length > 0) {
+      <ul class="notifications-list">
+        @for (notification of notifications(); track notification.id) {
+          <li>
+            <app-notification-card
+              [notification]="notification"
+              [compact]="true"
+              (opened)="openCard(notification, bellMenu)"
+              (markRead)="markAsRead(notification.id)"
+              (remove)="deleteNotification(notification.id)" />
+          </li>
+        }
+      </ul>
+    } @else if (!loading()) {
+      <div class="notifications-empty">
+        <app-icon name="notifications" />
+        <p class="notifications-empty-title">
+          {{ "notifications.empty" | transloco }}
+        </p>
+        <p class="notifications-empty-lead">
+          {{ "notifications.emptyLead" | transloco }}
+        </p>
+      </div>
+    }
+  </section>
+</app-menu>

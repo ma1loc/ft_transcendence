@@ -174,3 +174,10 @@
 .skeleton {
   @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
 }
+
+/* The bell's list (notification-bell): the panel of its menu is 384px wide.
+   Phones: as wide as the header, 8px from each side */
+app-menu.notifications-menu > .panel {
+  @apply w-96 max-w-none;
+  @apply max-sm:inset-x-2 max-sm:w-auto;
+}

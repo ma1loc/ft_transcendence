@@ -150,10 +150,9 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 *24 of 33 items ⚑*
 
 **Modules — 5 pts**
-- ⚑ User interaction — chat, profiles, friends — Major, 2
+- ⚑ User interaction —  profiles, friends — Major, 2
 - ⚑ OAuth 2.0 — Minor, 1
 - ⚑ 3 languages (EN / FR / AR) — Minor, 1
-- ⚑ Coupons and promotions — Module of choice, Minor, 1
 
 **Also builds**
 - [x] Login form with validation
@@ -180,13 +179,6 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] ⚑ Delete product *(done by C)*
 - [x] ⚑ Seller profile page *(done by C: own page with "New product", header link)*
 - [x] Checkout stepper UI *(with B; 4 steps; address saved with `account/address`; no orders API yet)*
-- [ ] ⚑ Coupon entity
-- [ ] ⚑ Coupon rules
-- [ ] ⚑ Coupon redemption ledger
-- [ ] ⚑ Coupon CRUD UI for admin
-- [ ] ⚑ Coupon CRUD UI for sellers
-- [ ] ⚑ Coupon apply in the cart
-- [ ] ⚑ Coupon remove in the cart
 - [x] ⚑ Privacy Policy page
 - [x] ⚑ Terms of Service page
 
