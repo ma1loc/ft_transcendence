@@ -19,19 +19,33 @@ public sealed class SellersController(
     {
         if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
             return BadRequest("Invalid seller ID.");
-
-        var user = await userManager.FindByIdAsync(id);
+            
+        var user = await userManager.Users.Include(u => u.Avatar)
+            .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
         if (user is null || user.IsDeleted)
             return NotFound();
 
-        var productCount = await store.Products
-            .CountAsync(p => p.OwnerId == id, cancellationToken);
+       var productCount = await store.Products
+        .CountAsync(p => p.OwnerId == id, cancellationToken);
 
-        var displayName = $"{user.FirstName} {user.LastName}".Trim();
-
-        if (string.IsNullOrWhiteSpace(displayName))
-            displayName = "Seller";
-
-        return Ok(new PublicSellerDto(user.Id, displayName, productCount));
+        var followerCount = await store.ShopFollows
+            .CountAsync(f => f.SellerId == id, cancellationToken);
+    
+        var currentUserId = userManager.GetUserId(User);
+    
+        var isFollowing = !string.IsNullOrEmpty(currentUserId) &&
+            await store.ShopFollows.AnyAsync(f =>
+                f.FollowerId == currentUserId &&
+                f.SellerId == id, cancellationToken);
+    
+        var result = new PublicSellerDto(
+            user.Id,
+            user.FirstName + " " + user.LastName,
+            productCount,
+            followerCount,
+            isFollowing,
+            user.Avatar?.Url
+        );
+        return Ok(result);
     }
 }
