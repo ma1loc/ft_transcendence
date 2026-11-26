@@ -1,3 +1,4 @@
+namespace Core.Entities;
 public class ShopFollow : BaseEntity
 {
     public string FollowerId { get; set; } = "";
