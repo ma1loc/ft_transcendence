@@ -80,4 +80,14 @@ export class AccountService {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
   }
+
+  uploadAvatar(file: File) {
+    const form = new FormData();
+    form.append("Image", file)
+    return this.http.put<{url: string}>(this.BasedUrl + "account/avatar", form)
+  }
+
+  removeAvatar() {
+    return this.http.delete(this.BasedUrl + "account/avatar");
+  }
 }
