@@ -5,6 +5,7 @@ public enum SellerSaleChangeStatus
     Updated,
     NotFound,
     InvalidState,
+    ProviderUnavailable,
     RefundNotConfirmed
 }
 

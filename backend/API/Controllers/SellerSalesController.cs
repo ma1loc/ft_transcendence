@@ -20,7 +20,6 @@ public sealed class SellerSalesController(
     StoreContext context,
     UserManager<AppUser> userManager,
     ISellerSalesService sellerSales,
-    IConfiguration configuration,
     ILogger<SellerSalesController> logger) : ControllerBase
 {
     [HttpGet]
@@ -107,13 +106,15 @@ public sealed class SellerSalesController(
         var now = DateTime.UtcNow;
         var monthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
 
-        var toShip = await sales.CountAsync(
+        // A refunded order remains in the history but must not appear in the
+        // active fulfillment summary.
+        var activeSales = sales.Where(s => s.Order.Status == OrderStatus.Paid);
+        var toShip = await activeSales.CountAsync(
             s => s.FulfillmentStatus == FulfillmentStatus.Processing, cancellationToken);
-        var onTheWay = await sales.CountAsync(
+        var onTheWay = await activeSales.CountAsync(
             s => s.FulfillmentStatus == FulfillmentStatus.Shipped, cancellationToken);
-        var thisMonthRevenue = await sales
-            .Where(s => s.Order.Status == OrderStatus.Paid &&
-                s.Order.OrderDate >= monthStart &&
+        var thisMonthRevenue = await activeSales
+            .Where(s => s.Order.OrderDate >= monthStart &&
                 s.FulfillmentStatus != FulfillmentStatus.Cancelled)
             .SumAsync(s => (decimal?)s.Subtotal, cancellationToken) ?? 0m;
 
@@ -145,10 +146,6 @@ public sealed class SellerSalesController(
     public async Task<ActionResult<SellerSaleDetailsDto>> Cancel(
         int id, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
-            return StatusCode(StatusCodes.Status503ServiceUnavailable,
-                "Payments are temporarily unavailable.");
-
         try
         {
             return await ChangeAsync(id, sellerSales.CancelAsync, cancellationToken);
@@ -198,6 +195,9 @@ public sealed class SellerSalesController(
             return BadRequest(outcome.Message);
         if (outcome.Status == SellerSaleChangeStatus.RefundNotConfirmed)
             return Conflict(outcome.Message);
+        if (outcome.Status == SellerSaleChangeStatus.ProviderUnavailable)
+            return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                outcome.Message);
 
         var updated = await LoadSaleAsync(id, sellerId, cancellationToken);
         return updated is null ? NotFound() : Ok(updated);

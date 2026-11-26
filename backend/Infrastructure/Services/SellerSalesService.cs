@@ -15,6 +15,7 @@ public sealed class SellerSalesService(
     IStripePaymentGateway stripe,
     IUnitOfWork unitOfWork,
     ICacheService cache,
+    IConfiguration configuration,
     ILogger<SellerSalesService> logger) : ISellerSalesService
 {
     private static SellerSaleChangeResult NotFound() =>
@@ -112,6 +113,11 @@ public sealed class SellerSalesService(
                 sale.Subtotal < 0 ||
                 sale.Subtotal * 100m != decimal.Truncate(sale.Subtotal * 100m))
                 return Invalid("The sale amount is not valid for a refund.");
+
+            if (string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
+                return new SellerSaleChangeResult(
+                    SellerSaleChangeStatus.ProviderUnavailable,
+                    "Payments are temporarily unavailable.");
 
             var intent = await stripe.RetrieveAsync(order.PaymentIntentId, cancellationToken);
             if (intent.Status != "succeeded" || intent.FullyRefunded ||
