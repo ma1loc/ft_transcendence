@@ -20,7 +20,8 @@ public sealed class SellersController(
         if (string.IsNullOrWhiteSpace(id) || id.Length > 450)
             return BadRequest("Invalid seller ID.");
             
-        var user = await userManager.FindByIdAsync(id);
+        var user = await userManager.Users.Include(u => u.Avatar)
+            .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
         if (user is null || user.IsDeleted)
             return NotFound();
 
