@@ -24,6 +24,11 @@
   @apply flex min-w-0 gap-1;
 }
 
+/* A long translation wraps; a very long word breaks */
+.mark-all {
+  @apply wrap-anywhere;
+}
+
 /* The settings tab, in a row: 40px tall, the count after the word.
    A long translation wraps, and the tab grows */
 .notifications-tab {

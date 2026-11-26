@@ -33,6 +33,16 @@
             }
           </button>
         </div>
+
+        @if (unreadCount() > 0) {
+          <button
+            appButton="text"
+            class="mark-all"
+            type="button"
+            (click)="markAllAsRead()">
+            {{ "notifications.markAllRead" | transloco }}
+          </button>
+        }
       </div>
     }
   </div>
@@ -46,7 +56,11 @@
             <ul class="notifications-list">
               @for (notification of today(); track notification.id) {
                 <li>
-                  <app-notification-card [notification]="notification" />
+                  <app-notification-card
+                    [notification]="notification"
+                    (opened)="openCard(notification)"
+                    (markRead)="markAsRead(notification.id)"
+                    (remove)="deleteNotification(notification.id)" />
                 </li>
               }
             </ul>
@@ -59,7 +73,11 @@
             <ul class="notifications-list">
               @for (notification of earlier(); track notification.id) {
                 <li>
-                  <app-notification-card [notification]="notification" />
+                  <app-notification-card
+                    [notification]="notification"
+                    (opened)="openCard(notification)"
+                    (markRead)="markAsRead(notification.id)"
+                    (remove)="deleteNotification(notification.id)" />
                 </li>
               }
             </ul>

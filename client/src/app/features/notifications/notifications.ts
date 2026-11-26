@@ -1,9 +1,10 @@
 import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { NotificationService } from "../../core/services/notification.service";
+import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Button } from "../../shared/components/button/button";
 import { NotificationCard } from "../../shared/components/notification-card/notification-card";
 import { Paginator } from "../../shared/components/paginator/paginator";
@@ -23,6 +24,8 @@ export class Notifications {
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
   private notificationService = inject(NotificationService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
 
   pageSize = PAGE_SIZE;
 
@@ -102,6 +105,50 @@ export class Notifications {
 
   showUnread() {
     this.goTo(1, true);
+  }
+
+  // Every page, not only this one. The cards of this page become read
+  markAllAsRead() {
+    this.notificationService
+      .markAllAsRead()
+      .subscribe(() => {
+        this.notifications.update((list) =>
+          list.map((notification) => ({ ...notification, isRead: true })),
+        );
+      });
+  }
+
+  // The card becomes read and stays, also on the Unread tab
+  markAsRead(id: number) {
+    this.notificationService
+      .markAsRead(id)
+      .subscribe(() => {
+        this.notifications.update((list) =>
+          list.map((notification) =>
+            notification.id === id ? { ...notification, isRead: true } : notification,
+          ),
+        );
+      });
+  }
+
+  // A click on a card's link: an unread card becomes read
+  openCard(notification: Notification) {
+    if (!notification.isRead) {
+      this.markAsRead(notification.id);
+    }
+  }
+
+  // Load the page again: the next card moves up, the counts change
+  deleteNotification(id: number) {
+    this.notificationService
+      .deleteNotification(id)
+      .subscribe({
+        next: () => this.load(),
+        error: () => {
+          const message = this.transloco.translate("notifications.deleteError");
+          this.toastService.exposeToastEvent(message, toastTypes.Error);
+        },
+      });
   }
 
   // The paginator counts from 0, the address from 1
