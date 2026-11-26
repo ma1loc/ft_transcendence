@@ -319,7 +319,10 @@ public sealed class OrderPaymentService(
         if (!HoldsStock(before) || HoldsStock(order.Status)) return false;
 
         var items = await context.OrderItems.AsNoTracking()
-            .Where(i => i.SellerOrder.OrderId == order.Id && i.ProductId != null)
+            // Cancelled seller shares already had their stock returned by the seller refund.
+            // Check persisted status (before SaveChanges) to avoid double-restocking them.
+            .Where(i => i.SellerOrder.OrderId == order.Id && i.ProductId != null &&
+                i.SellerOrder.FulfillmentStatus != FulfillmentStatus.Cancelled)
             .Select(i => new { i.ProductId, i.Quantity })
             .ToListAsync();
 
