@@ -200,6 +200,13 @@ public class AdminController(
         }
 
         await notification.CreateNotificationAsync(currentUserId!, NotificationType.UserDeleted, null, null);
+
+        // delete all ShopFollow records where the user is either a follower or a seller
+        await store.ShopFollows
+        .Where(f => f.FollowerId == id || f.SellerId == id)
+        .ExecuteDeleteAsync();
+
+await store.SaveChangesAsync();
         return NoContent();
     }
 
