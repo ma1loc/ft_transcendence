@@ -3,11 +3,13 @@ import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
+import { NotificationService } from "./notification.service";
 import { ToastService, toastTypes } from "./toast.service";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
   private accountService = inject(AccountService);
+  private notificationService = inject(NotificationService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
   private hubUrl = environment.hubUrl;
@@ -37,6 +39,11 @@ export class SignalrService {
       .withAutomaticReconnect()
       .configureLogging(LogLevel.None)
       .build();
+
+    // A new notification for this user: the bell's number goes up
+    this.hubConnection.on("ReceivedNotification", () => {
+      this.notificationService.unreadCount.update((count) => count + 1);
+    });
 
     // Lost: SignalR tries again by itself
     this.hubConnection.onreconnecting(() => {
