@@ -1,4 +1,4 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output, signal } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
@@ -17,10 +17,12 @@ import { CurrencyPipe } from "@angular/common";
 export class ReviewStep {
   back = output<number>();
   goTo = output<number>();
+  pay = output<void>();
 
   address = input<Address | null>(null);
   delivery = input<DeliveryMethod | null>(null);
   total = input<number>(0);
   count = input<number>(0);
 
+  isLoading = input<boolean>(false);
 }

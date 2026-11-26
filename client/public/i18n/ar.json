@@ -515,6 +515,16 @@
     "stockChanged": "نفدت بعض المنتجات أو قلّ مخزونها. عدّلنا سلتك."
   },
   "checkout": {
+        "success": {
+      "title": "شكرًا يا {{name}}! تم دفع طلبك.",
+      "order": "الطلب #{{id}} · {{total}}",
+      "preparing": "يقوم {{sellers}} بتحضير طرودك. ستصلك إشعارات عند شحن كل طرد.",
+      "follow": "تابع كل طرد في طلباتي.",
+      "viewOrder": "عرض الطلب",
+      "continueShopping": "متابعة التسوق",
+      "failedTitle": "لم يتم الدفع.",
+      "failedLead": "لم يتم خصم أي مبلغ. يمكنك المحاولة مجددًا من طلباتي."
+    },
     "title": "إتمام الشراء",
     "steps": {
       "address": "العنوان",
@@ -527,6 +537,8 @@
       "deliveryTo": "التوصيل إلى",
       "delivery": "التوصيل",
       "payment": "الدفع",
+      "byCard": "بالبطاقة",
+      "itemsShipping": "{{count}} منتجات · يُشحن كل طرد على حدة.",
       "change": "تغيير",
       "editCart": "تعديل السلة",
       "packages": "{{count}} طرود",

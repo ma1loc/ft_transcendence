@@ -24,9 +24,10 @@
           [checked]="method.id === selectedId()"
         />
         <div class="delivery-body">
-          <span class="delivery-name">{{
-            "checkout.delivery.methods." + method.id + ".name" | transloco
-          }}</span>
+          <span class="delivery-name"
+            >{{ "checkout.delivery.methods." + method.id + ".name" | transloco
+            }}</span
+          >
           <span class="delivery-time"
             >@if (method.carrier) {{{ method.carrier }} ·} {{
             "checkout.delivery.methods." + method.id + ".time" | transloco
