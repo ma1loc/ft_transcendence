@@ -759,6 +759,11 @@
     "unreadOnly": "Unread",
     "today": "Today",
     "earlier": "Earlier",
+    "loading": "Loading the notifications",
+    "noUnread": "No unread notifications",
+    "noUnreadLead": "You have read them all.",
+    "showAll": "Show all",
+    "loadError": "We couldn't load the notifications",
     "types": {
       "ProductCreated": "Your new product “{{name}}” is in the shop",
       "ProductUpdated": "Your product “{{name}}” was updated",

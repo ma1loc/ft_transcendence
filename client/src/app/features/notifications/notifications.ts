@@ -6,6 +6,7 @@ import { Subscription } from "rxjs";
 import { NotificationService } from "../../core/services/notification.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Button } from "../../shared/components/button/button";
+import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { NotificationCard } from "../../shared/components/notification-card/notification-card";
 import { Paginator } from "../../shared/components/paginator/paginator";
 import { Notification } from "../../shared/models/notification";
@@ -15,7 +16,7 @@ const PAGE_SIZE = 10;
 
 @Component({
   selector: "app-notifications",
-  imports: [TranslocoPipe, Button, NotificationCard, Paginator],
+  imports: [TranslocoPipe, Button, EmptyState, NotificationCard, Paginator],
   templateUrl: "./notifications.html",
   styleUrl: "./notifications.css",
 })
@@ -54,6 +55,29 @@ export class Notifications {
   // The number on the All tab. null: not known yet
   allCount = signal<number | null>(null);
 
+  // true while a page loads; true when it did not load
+  loading = signal(false);
+  error = signal(false);
+
+  // The first load: grey cards. A new page: the old cards stay until it comes
+  showSkeleton = computed(() => this.loading() && this.notifications().length === 0);
+  skeletonCards = Array.from({ length: PAGE_SIZE }, (_, index) => index);
+
+  // Loaded, and no card to show
+  private loadedEmpty = computed(
+    () => !this.loading() && !this.error() && this.notifications().length === 0,
+  );
+
+  // No notifications at all
+  showNone = computed(
+    () => this.loadedEmpty() && (!this.unreadOnly() || this.allCount() === 0),
+  );
+
+  // The Unread tab, with none unread
+  showNoUnread = computed(
+    () => this.loadedEmpty() && this.unreadOnly() && this.allCount() !== 0,
+  );
+
   private request?: Subscription;
 
   constructor() {
@@ -70,19 +94,32 @@ export class Notifications {
   load() {
     // A new page stops the one that is still loading
     this.request?.unsubscribe();
+    this.loading.set(true);
+    this.error.set(false);
     this.request = this.notificationService
       .getNotifications(this.page(), PAGE_SIZE, this.unreadOnly())
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((result) => {
-        // A page after the last one (an old link): the last page.
-        // replaceUrl: Back does not come back to the wrong page
-        const lastPage = Math.max(1, Math.ceil(result.count / PAGE_SIZE));
-        if (this.page() > lastPage) {
-          this.goTo(lastPage, this.unreadOnly(), true);
-          return;
-        }
-        this.notifications.set(result.data);
-        this.count.set(result.count);
+      .subscribe({
+        next: (result) => {
+          // A page after the last one (an old link, the last card deleted): the last page.
+          // replaceUrl: Back does not come back to the wrong page.
+          // Still loading: the last page loads next
+          const lastPage = Math.max(1, Math.ceil(result.count / PAGE_SIZE));
+          if (this.page() > lastPage) {
+            this.goTo(lastPage, this.unreadOnly(), true);
+            return;
+          }
+          this.loading.set(false);
+          this.notifications.set(result.data);
+          this.count.set(result.count);
+        },
+        // Only the error box: no cards, no pages
+        error: () => {
+          this.loading.set(false);
+          this.error.set(true);
+          this.notifications.set([]);
+          this.count.set(0);
+        },
       });
     this.loadAllCount();
   }

@@ -70,6 +70,33 @@
   @apply flex flex-col gap-2;
 }
 
+/* A new page loads: the old cards stay, lighter, until it comes */
+.notifications-groups[aria-busy="true"] {
+  @apply opacity-60;
+}
+
+/* Loading: the box of a card, a grey circle and two grey lines.
+   Same size as a card: nothing jumps when the cards come */
+.skeleton-card {
+  @apply flex gap-3 rounded-lg border border-outline-variant bg-surface-container px-4 py-3;
+}
+
+.skeleton-circle {
+  @apply size-10 shrink-0 rounded-full;
+}
+
+.skeleton-lines {
+  @apply flex flex-1 flex-col gap-2 py-1;
+}
+
+.skeleton-message {
+  @apply h-4 w-3/4;
+}
+
+.skeleton-time {
+  @apply h-3 w-24;
+}
+
 /* The shop's paginator, with no line above it: the cards' borders are the only lines */
 .notifications-pages {
   @apply mt-4;

@@ -759,6 +759,11 @@
     "unreadOnly": "غير المقروءة",
     "today": "اليوم",
     "earlier": "أقدم",
+    "loading": "جارٍ تحميل الإشعارات",
+    "noUnread": "لا إشعارات غير مقروءة",
+    "noUnreadLead": "قرأتها كلها.",
+    "showAll": "عرض الكل",
+    "loadError": "تعذّر تحميل الإشعارات",
     "types": {
       "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
       "ProductUpdated": "تم تحديث منتجك «{{name}}»",

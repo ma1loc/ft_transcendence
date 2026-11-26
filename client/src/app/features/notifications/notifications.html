@@ -49,7 +49,48 @@
 
   <div class="notifications-results">
     <section class="notifications-column" [attr.aria-label]="'notifications.title' | transloco">
-      <div class="notifications-groups">
+      @if (error()) {
+        <div role="alert">
+          <app-empty-state
+            icon="wifi_off"
+            [message]="'notifications.loadError' | transloco"
+            [description]="'shop.loadErrorDesc' | transloco"
+            [actionText]="'shop.tryAgain' | transloco"
+            (action)="load()" />
+        </div>
+      }
+
+      @if (showSkeleton()) {
+        <ul class="notifications-list" aria-busy="true" [attr.aria-label]="'notifications.loading' | transloco">
+          @for (card of skeletonCards; track card) {
+            <li class="skeleton-card">
+              <span class="skeleton skeleton-circle"></span>
+              <span class="skeleton-lines">
+                <span class="skeleton skeleton-message"></span>
+                <span class="skeleton skeleton-time"></span>
+              </span>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (showNone()) {
+        <app-empty-state
+          icon="notifications"
+          [message]="'notifications.empty' | transloco"
+          [description]="'notifications.emptyLead' | transloco" />
+      }
+
+      @if (showNoUnread()) {
+        <app-empty-state
+          icon="done_all"
+          [message]="'notifications.noUnread' | transloco"
+          [description]="'notifications.noUnreadLead' | transloco"
+          [actionText]="'notifications.showAll' | transloco"
+          (action)="showAll()" />
+      }
+
+      <div class="notifications-groups" [attr.aria-busy]="loading()">
         @if (today().length > 0) {
           <div>
             <h2 class="notifications-group-title">{{ "notifications.today" | transloco }}</h2>
