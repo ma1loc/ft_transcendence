@@ -21,6 +21,7 @@
             <app-icon name="edit" />
             {{ "sellerProfile.editProfile" | transloco }}
           </a>
+          @if (seller.productCount > 0) {
             <a
               appButton="filled"
               routerLink="/products/new"
@@ -28,37 +29,68 @@
               <app-icon name="add" />
               {{ "sell.newTitle" | transloco }}
             </a>
+          }
         </div>
       }
     </section>
 
-    @if (isMine() && seller.productCount === 0) {
-      <app-empty-state
-        icon="inventory"
-        [message]="'sellerProfile.emptyTitle' | transloco"
-        [description]="'sellerProfile.emptyLead' | transloco"
-        [actionText]="'sell.newTitle' | transloco"
-        (action)="newProduct()"
-      />
+    @if (seller.productCount === 0) {
+      @if (isMine()) {
+        <app-empty-state
+          icon="inventory"
+          [message]="'sellerProfile.emptyTitle' | transloco"
+          [description]="'sellerProfile.emptyLead' | transloco"
+          [actionText]="'sell.newTitle' | transloco"
+          (action)="newProduct()"
+        />
+      } @else {
+        <app-empty-state
+          icon="inventory"
+          [message]="'sellerProfile.emptyTitle' | transloco"
+          [description]="'sellerProfile.visitorEmptyLead' | transloco"
+          [actionText]="'product.goToShop' | transloco"
+          (action)="goToShop()"
+        />
+      }
     } @else {
       <section class="profile-products">
         <h2 class="profile-products-title">
           {{ "sellerProfile.products" | transloco }}
         </h2>
-        <ul class="shop-grid">
-          @for (product of products(); track product.id) {
-            <li>
-              <app-product-item [product]="product" />
-            </li>
-          }
-        </ul>
-        <app-paginator
-          class="profile-pages"
-          [length]="seller.productCount"
-          [pageIndex]="pageIndex()"
-          [pageSize]="pageSize"
-          (pageIndexChange)="onPageChange($event)"
-        />
+        @if (showSkeleton()) {
+          <ul
+            class="shop-grid"
+            aria-busy="true"
+            [attr.aria-label]="'shop.loading' | transloco"
+          >
+            @for (card of skeletonCards; track card) {
+              <li class="skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-name"></div>
+                <div class="skeleton skeleton-price"></div>
+                <div class="skeleton skeleton-button"></div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <ul
+            class="shop-grid"
+            [attr.aria-busy]="loading()"
+          >
+            @for (product of products(); track product.id) {
+              <li>
+                <app-product-item [product]="product" />
+              </li>
+            }
+          </ul>
+          <app-paginator
+            class="profile-pages"
+            [length]="seller.productCount"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize"
+            (pageIndexChange)="onPageChange($event)"
+          />
+        }
       </section>
     }
   }

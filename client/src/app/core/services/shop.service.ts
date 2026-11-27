@@ -186,6 +186,8 @@ export class ShopService {
     });
   }
 
+  // A seller's public page, also with 0 products. The API answers 404 when
+  // the user does not exist. The seller page shows its own errors
   getSeller(id: string) {
     return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),

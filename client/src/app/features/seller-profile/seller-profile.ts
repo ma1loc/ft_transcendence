@@ -43,6 +43,13 @@ export class SellerProfile {
   pageIndex = signal(0);
   pageSize = SELLER_PAGE_SIZE;
 
+  // true while a page of products loads
+  loading = signal(false);
+
+  // Nothing to show while the first page loads: 6 grey cards instead
+  showSkeleton = computed(() => this.loading() && this.products().length === 0);
+  skeletonCards = [1, 2, 3, 4, 5, 6];
+
   private id = "";
   private request?: Subscription;
   private productsRequest?: Subscription;
@@ -81,13 +88,20 @@ export class SellerProfile {
   // The products of the page in pageIndex
   private loadProducts() {
     this.productsRequest?.unsubscribe();
+    this.loading.set(true);
 
     this.productsRequest = this.shopService
       .getSellerProducts(this.id, this.pageIndex())
       .subscribe({
-        next: (page) => this.products.set(page.data),
+        next: (page) => {
+          this.products.set(page.data);
+          this.loading.set(false);
+        },
         // The error interceptor already opens the error page
-        error: () => this.products.set([]),
+        error: () => {
+          this.products.set([]);
+          this.loading.set(false);
+        },
       });
   }
 
@@ -108,8 +122,13 @@ export class SellerProfile {
     window.scrollTo({ top: 0 });
   }
 
-  // The empty state's button: open the product form
+  // The empty state's button, on your own page: open the product form
   newProduct() {
     this.router.navigateByUrl("/products/new");
+  }
+
+  // The empty state's button, for a visitor: open the shop
+  goToShop() {
+    this.router.navigateByUrl("/shop");
   }
 }

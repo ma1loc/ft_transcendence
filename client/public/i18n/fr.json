@@ -751,6 +751,7 @@
     "productCount": "{{count}} produits",
     "emptyTitle": "Pas encore de produits",
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
+    "visitorEmptyLead": "Ce vendeur n'a encore rien à vendre.",
     "editProfile": "Modifier le profil",
     "products": "Produits"
   },

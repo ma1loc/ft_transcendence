@@ -678,6 +678,7 @@
     "productCount": "{{count}} منتج",
     "emptyTitle": "لا منتجات بعد",
     "emptyLead": "ما تبيعه يظهر هنا، للجميع.",
+    "visitorEmptyLead": "لم يعرض هذا البائع أي منتج للبيع بعد.",
     "editProfile": "تعديل الملف الشخصي",
     "products": "المنتجات"
   },

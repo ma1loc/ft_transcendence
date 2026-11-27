@@ -751,6 +751,7 @@
     "productCount": "{{count}} products",
     "emptyTitle": "No products yet",
     "emptyLead": "What you sell shows here, for everyone.",
+    "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
     "products": "Products"
   },
