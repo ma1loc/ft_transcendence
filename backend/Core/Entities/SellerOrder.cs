@@ -19,6 +19,11 @@ public class SellerOrder : BaseEntity
     public FulfillmentStatus FulfillmentStatus { get; set; }
         = FulfillmentStatus.Pending;
 
+    // UTC timestamps are set on the corresponding seller fulfillment transitions.
+    public DateTime? ShippedAt { get; set; }
+
+    public DateTime? DeliveredAt { get; set; }
+
     public ICollection<OrderItem> OrderItems { get; set; }
         = new List<OrderItem>();
 }

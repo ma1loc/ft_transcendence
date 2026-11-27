@@ -61,6 +61,35 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
         return await ToStateAsync(intent, cancellationToken);
     }
 
+    public async Task<RefundState> RefundSellerShareAsync(
+        int orderId, int sellerOrderId, string paymentIntentId, long amountMinor,
+        CancellationToken cancellationToken = default)
+    {
+        if (amountMinor <= 0)
+            throw new ArgumentOutOfRangeException(nameof(amountMinor));
+
+        var service = new RefundService(Client());
+        var refund = await service.CreateAsync(
+            new RefundCreateOptions
+            {
+                PaymentIntent = paymentIntentId,
+                Amount = amountMinor,
+                Reason = "requested_by_customer"
+            },
+            new RequestOptions
+            {
+                // A repeated HTTP request or SQL failure must not refund twice.
+                IdempotencyKey = $"souqcraft:order:{orderId}:seller:{sellerOrderId}:refund:v1"
+            }, cancellationToken);
+
+        // Stripe may replay the original 'pending' create response for this
+        // idempotency key, so retrieve the current status before settling stock.
+        if (refund.Status != "succeeded")
+            refund = await service.GetAsync(refund.Id, cancellationToken: cancellationToken);
+
+        return new RefundState(refund.Id, refund.Status);
+    }
+
     public async Task<RefundState> RefundFullAsync(
         int orderId, string paymentIntentId, CancellationToken cancellationToken = default)
     {
