@@ -7,6 +7,7 @@ import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { ShopService } from "../../../core/services/shop.service";
 import { Product } from "../../../shared/models/product";
+import { Seller } from "../../../shared/models/seller";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
@@ -82,9 +83,12 @@ export class ProductDetails {
   // true while the cart is saved: the button waits
   saving = signal(false);
 
+  // The seller of the product. null while it loads, and when it did not load
+  seller = signal<Seller | null>(null);
 
   private id = 0;
   private request?: Subscription;
+  private sellerRequest?: Subscription;
 
   constructor() {
     // The id in the address. A new id (Back, a link to another product) loads again
@@ -93,14 +97,19 @@ export class ProductDetails {
       this.load();
     });
 
-    // Leaving the page stops a request that is still running
-    inject(DestroyRef).onDestroy(() => this.request?.unsubscribe());
+    // Leaving the page stops the requests that are still running
+    inject(DestroyRef).onDestroy(() => {
+      this.request?.unsubscribe();
+      this.sellerRequest?.unsubscribe();
+    });
   }
 
   // Also the "Try again" button
   load() {
     this.request?.unsubscribe();
+    this.sellerRequest?.unsubscribe();
     this.product.set(null);
+    this.seller.set(null);
     this.shown.set(0);
 
     // /shop/abc, /shop/0, /shop/1.5: no such product, no request
@@ -114,6 +123,7 @@ export class ProductDetails {
       next: (product) => {
         this.product.set(product);
         this.state.set("ready");
+        this.loadSeller(product.ownerId);
       },
       // The page shows the error, not the console
       error: (error: HttpErrorResponse) => {
@@ -122,6 +132,20 @@ export class ProductDetails {
     });
   }
 
+  // The seller box. A product with no owner has no box
+  private loadSeller(ownerId: string | null) {
+    if (!ownerId) {
+      return;
+    }
+
+    this.sellerRequest = this.shopService
+      .getSeller(ownerId)
+      .subscribe({
+        next: (seller) => this.seller.set(seller),
+        // The box stays hidden
+        error: () => this.seller.set(null),
+      });
+  }
 
   addToCart(product: Product) {
     const wasInCart = this.inCart() > 0;
