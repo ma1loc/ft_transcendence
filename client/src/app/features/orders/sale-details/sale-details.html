@@ -1,4 +1,5 @@
 <div class="sale-details-page">
+  @if (sale(); as sale){
   <header>
     <a class="back" appButton="text" routerLink="/account/sales">
       <app-icon name="arrow_back" />
@@ -24,7 +25,7 @@
           {{ "sales.details.itemsToShip" | transloco }}
         </h2>
         <ul class="item-list">
-          @for (item of sale.items; track item.id) {
+          @for (item of sale.items; track $index) {
           <li class="item-row">
             <div class="item-seller">
               <div class="item-avatar">
@@ -43,10 +44,13 @@
           <hr appSeparator />
           } }
         </ul>
-        <p>
+        <!-- TODO: Setup delivery method based on the end-point -->
+        <p class="delivery-method">
+          <app-icon name="local_shipping"></app-icon>
           {{ "sales.details.buyerChose" | transloco: { method:
           sale.deliveryMethodName } }}
         </p>
+        <!--  -->
       </section>
       <section class="summary-card set-border">
         <div class="info-block">
@@ -93,18 +97,18 @@
 
         @if (sale.status === "Processing") {
         <div class="set-border summary-card">
-          <button type="button" appButton="filled">
+          <button type="button" appButton="filled" (click)="onShip(sale.id)">
             <app-icon name="local_shipping" />
             {{ "sales.details.markShipped" | transloco }}
           </button>
-          <button type="button" appButton="danger">
+          <button type="button" appButton="danger" (click)="onCancel(sale.id)">
             {{ "sales.details.cancelRefund" | transloco }}
           </button>
           <p class="hint">{{ "sales.details.cancelHint" | transloco }}</p>
         </div>
         }@else if (sale.status === "Shipped") {
         <div class="set-border summary-card">
-          <button type="button" appButton="filled">
+          <button type="button" appButton="filled" (click)="onDeliver(sale.id)">
             <app-icon name="check_circle" />
             {{ "sales.details.markDelivered" | transloco }}
           </button>
@@ -114,4 +118,5 @@
       </section>
     </aside>
   </div>
+  }
 </div>

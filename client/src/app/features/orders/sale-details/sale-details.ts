@@ -1,56 +1,142 @@
-import { Component } from "@angular/core";
-import { Sale } from "../../../shared/models/order";
+import { Component, inject, signal } from "@angular/core";
 import { Icon } from "../../../shared/components/icon/icon";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { Button } from "../../../shared/components/button/button";
 import { Separator } from "../../../shared/directives/separator";
 import { StatusChip } from "../../../shared/components/status-chip/status-chip";
+import { SaleService } from "../../../core/services/sale.service";
+import { Sale } from "../../../shared/models/order";
+import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { DialogRequest, DialogType } from "../../../shared/models/confirmation-dialog.model";
+import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
 
 @Component({
-  imports: [Icon, TranslocoPipe, CurrencyPipe, DatePipe, RouterLink, Button, Separator, StatusChip],
+  imports: [
+    Icon,
+    TranslocoPipe,
+    CurrencyPipe,
+    DatePipe,
+    RouterLink,
+    Button,
+    Separator,
+    StatusChip
+  ],
   selector: "app-sale-details",
   styleUrls: ["../style.css", "./sale-details.css"],
   templateUrl: "./sale-details.html",
 })
 export class SaleDetails {
-  // TODO: fake data, replace with GET /api/orders/sales/{id} when it exists.
-  sale: Sale = {
-    id: 17,
-    orderId: 1042,
-    paidAt: "2026-10-30T14:12:00Z",
-    status: "Processing",
-    buyerName: "Sara Benali",
-    shippingAddress: {
-      fullName: "Sara Benali",
-      line1: "12 Rue Ibn Battouta",
-      city: "Casablanca",
-      state: "Casablanca-Settat",
-      postalCode: "20250",
-      country: "MA",
-    },
-    deliveryMethodName: "UPS2",
-    items: [
-      {
-        id: 1,
-        productId: 12,
-        productName: "Apple AirPods Max",
-        pictureUrl: "/images/products/mobile-accessories-apple-airpods-max-silver.webp",
-        unitPrice: 79,
-        quantity: 1,
-        lineTotal: 79,
+  saleServ = inject(SaleService);
+  sale = signal<Sale | null>(null);
+  toastServ = inject(ToastService);
+  translocoServ = inject(TranslocoService);
+  route = inject(ActivatedRoute);
+  confirmationDialogServ = inject(ConfirmationDialogService);
+
+  ngOnInit() {
+    const id = Number(this.route.snapshot.paramMap.get("id"));
+    this.saleServ.getSale(id).subscribe({
+      next: (res) => {
+        this.sale.set(res);
       },
-      {
-        id: 2,
-        productId: 34,
-        productName: "Leather bag",
-        pictureUrl: "/images/products/womens-bags-heshe-women-s-leather-bag.webp",
-        unitPrice: 18,
-        quantity: 2,
-        lineTotal: 36,
-      },
-    ],
-    subtotal: 115,
-  };
+      error: () => {
+        this.toastServ.exposeToastEvent(
+          this.translocoServ.translate("sales.details.loadFailed"),
+          toastTypes.Error
+        )
+      }
+    })
+  }
+
+  onShip(id: number) {
+    const dialogReq: DialogRequest = {
+      title: this.translocoServ.translate("sales.details.shipConfirm.title"),
+      message: this.translocoServ.translate("sales.details.shipConfirm.message"),
+      iconName: "local_shipping",
+      confirmButtonLabel: this.translocoServ.translate("sales.details.shipConfirm.confirm"),
+      cancelButtonLabel: this.translocoServ.translate("sales.details.shipConfirm.cancel"),
+      type: DialogType.normal
+    }
+    this.confirmationDialogServ.open(dialogReq, (answer) => {
+      if (answer) {
+        this.saleServ.ship(id).subscribe({
+          next: (res) => {
+            this.sale.set(res);
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.shippedToast"),
+              toastTypes.Success
+            )
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.actionFailed"),
+              toastTypes.Error
+            )
+          }
+        })
+      }
+    });
+  }
+
+  onDeliver(id: number) {
+    const dialogReq: DialogRequest = {
+      title: this.translocoServ.translate("sales.details.deliverConfirm.title"),
+      message: this.translocoServ.translate("sales.details.deliverConfirm.message"),
+      iconName: "check_circle",
+      confirmButtonLabel: this.translocoServ.translate("sales.details.deliverConfirm.confirm"),
+      cancelButtonLabel: this.translocoServ.translate("sales.details.deliverConfirm.cancel"),
+      type: DialogType.normal
+    }
+    this.confirmationDialogServ.open(dialogReq, (answer) => {
+      if (answer) {
+        this.saleServ.deliver(id).subscribe({
+          next: (res) => {
+            this.sale.set(res);
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.deliveredToast"),
+              toastTypes.Success
+            )
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.actionFailed"),
+              toastTypes.Error
+            )
+          }
+        })
+      }
+    });
+  }
+
+  onCancel(id: number) {
+    const dialogReq: DialogRequest = {
+      title: this.translocoServ.translate("sales.details.cancelConfirm.title"),
+      message: this.translocoServ.translate("sales.details.cancelConfirm.message"),
+      iconName: "cancel",
+      confirmButtonLabel: this.translocoServ.translate("sales.details.cancelConfirm.confirm"),
+      cancelButtonLabel: this.translocoServ.translate("sales.details.cancelConfirm.cancel"),
+      type: DialogType.danger
+    }
+    this.confirmationDialogServ.open(dialogReq, (answer) => {
+      if (answer) {
+        this.saleServ.cancel(id).subscribe({
+          next: (res) => {
+            this.sale.set(res);
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.cancelledToast"),
+              toastTypes.Success
+            )
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("sales.details.actionFailed"),
+              toastTypes.Error
+            )
+          }
+        })
+      }
+    });
+  }
 }

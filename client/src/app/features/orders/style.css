@@ -41,7 +41,7 @@
 }
 
 .set-border {
-  @apply border border-muted/40 rounded-lg bg-surface-container p-4;
+  @apply border border-muted/40 rounded-lg bg-surface-container p-6;
 }
 
 header {
@@ -138,4 +138,13 @@ header {
 
 .info-text {
   @apply text-sm text-muted;
+}
+
+.delivery-method {
+  --icon-size: 1.2rem;
+  @apply bg-muted/10 flex flex-row gap-2 py-2 px-3 rounded-md;
+}
+
+.delivery-method app-icon {
+  @apply text-muted;
 }

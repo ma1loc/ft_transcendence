@@ -40,10 +40,38 @@ export type OrderCounts = {
   cancelled: number
 }
 
-/*  TODO:
-  > SALES ENDPOINTS BACKEND
-  GET /api/orders/sales/{id}
-*/
+export type SellerSaleCounts = {
+  processing: number,
+  shipped: number,
+  delivered: number,
+  cancelled: number,
+  all: number,
+}
+
+export type SellerSaleList = {
+  id: number,
+  orderId: number,
+  createdAt: string,
+  buyerName: string,
+  itemCount: number,
+  subtotal: number,
+  status: ChipStatus,
+}
+
+export type SellerSalePage = {
+  page: number,
+  pageSize: number,
+  totalCount: number,
+  counts: SellerSaleCounts,
+  items: SellerSaleList[],
+}
+
+export type SellerSaleSummary = {
+  toShip: number,
+  onTheWay: number,
+  thisMonthRevenue: number,
+}
+
 export type Sale = {
   id: number,
   orderId: number,
@@ -51,9 +79,11 @@ export type Sale = {
   status: ChipStatus,
   buyerName: string,
   shippingAddress: Address,
-  deliveryMethodName: string,
+  deliveryMethodName: string | null,
   items: OrderItem[],
-  subtotal: number
+  subtotal: number,
+  shippedAt: string | null,
+  deliveredAt: string | null,
 }
 
 /*

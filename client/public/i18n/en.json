@@ -528,7 +528,7 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
-        "success": {
+    "success": {
       "title": "Thank you, {{name}}! Your order is paid.",
       "order": "Order #{{id}} · {{total}}",
       "preparing": "Your packages are being prepared by {{sellers}}. You get a notification when each one ships.",
@@ -683,6 +683,10 @@
       "status": "Status"
     },
     "ship": "Ship",
+    "loadFailed": "Couldn't load your sales. Please try again.",
+    "summaryFailed": "Couldn't load your sales summary.",
+    "emptyTitle": "No sales here yet",
+    "emptyLead": "When a buyer orders your products, the sale shows here.",
     "details": {
       "paidOn": "Paid on {{date}}",
       "itemsToShip": "Items to ship",
@@ -694,7 +698,30 @@
       "cancelRefund": "Cancel and refund",
       "cancelHint": "You can cancel only before it ships.",
       "markDelivered": "Mark as delivered",
-      "deliveredHint": "Mark it once the buyer has received the package."
+      "deliveredHint": "Mark it once the buyer has received the package.",
+      "loadFailed": "Couldn't load this sale.",
+      "actionFailed": "Something went wrong. Please try again.",
+      "shippedToast": "Marked as shipped.",
+      "deliveredToast": "Marked as delivered.",
+      "cancelledToast": "Sale cancelled. The buyer is refunded.",
+      "shipConfirm": {
+        "title": "Mark as shipped?",
+        "message": "Do it once the package is handed to the delivery service. The buyer will see it's on the way.",
+        "confirm": "Mark as shipped",
+        "cancel": "Not yet"
+      },
+      "deliverConfirm": {
+        "title": "Mark as delivered?",
+        "message": "Do it once the buyer has received the package.",
+        "confirm": "Mark as delivered",
+        "cancel": "Not yet"
+      },
+      "cancelConfirm": {
+        "title": "Cancel this sale?",
+        "message": "The buyer gets a refund for your items, and they go back in stock. You can't undo this.",
+        "confirm": "Cancel and refund",
+        "cancel": "Keep the sale"
+      }
     }
   },
   "sell": {
