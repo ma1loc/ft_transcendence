@@ -5,16 +5,19 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
-import { ShopService } from "../../core/services/shop.service";
+import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
 import { Seller } from "../../shared/models/seller";
+import { Product } from "../../shared/models/product";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Button } from "../../shared/components/button/button";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Icon } from "../../shared/components/icon/icon";
+import { Paginator } from "../../shared/components/paginator/paginator";
+import { ProductItem } from "../shop/product-item/product-item";
 
 @Component({
   selector: "app-seller-profile",
-  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon],
+  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon, Paginator, ProductItem],
   templateUrl: "./seller-profile.html",
   styleUrl: "./seller-profile.css",
 })
@@ -33,7 +36,23 @@ export class SellerProfile {
     return !!user && this.seller()?.id === user.id;
   });
 
+  // The products of the page that is shown
+  products = signal<Product[]>([]);
+
+  // The page that is shown, from 0
+  pageIndex = signal(0);
+  pageSize = SELLER_PAGE_SIZE;
+
+  // true while a page of products loads
+  loading = signal(false);
+
+  // Nothing to show while the first page loads: 6 grey cards instead
+  showSkeleton = computed(() => this.loading() && this.products().length === 0);
+  skeletonCards = [1, 2, 3, 4, 5, 6];
+
+  private id = "";
   private request?: Subscription;
+  private productsRequest?: Subscription;
 
   constructor() {
     // The id in the address. A new id (the header link) loads again
@@ -41,42 +60,75 @@ export class SellerProfile {
       this.load(params.get("id") ?? "");
     });
 
-    // Leaving the page stops a request that is still running
-    inject(DestroyRef).onDestroy(() => this.request?.unsubscribe());
-  }
-
-  private load(id: string) {
-    this.request?.unsubscribe();
-    this.seller.set(null);
-
-    this.request = this.shopService.getSeller(id).subscribe({
-      next: (seller) => this.seller.set(seller),
-      error: (error: HttpErrorResponse) => this.showError(id, error),
+    // Leaving the page stops the requests that are still running
+    inject(DestroyRef).onDestroy(() => {
+      this.request?.unsubscribe();
+      this.productsRequest?.unsubscribe();
     });
   }
 
-  private showError(id: string, error: HttpErrorResponse) {
-    if (error.status !== 404) {
-      this.router.navigateByUrl("/server-error");
-      return;
-    }
+  private load(id: string) {
+    this.id = id;
+    this.request?.unsubscribe();
+    this.seller.set(null);
+    this.products.set([]);
+    this.pageIndex.set(0);
 
-    // 404 on your own id: you have no products yet. Your page, with 0 products
-    const user = this.accountService.currentUser();
-    if (user && user.id === id) {
-      this.seller.set({
-        id: user.id,
-        displayName: user.firstName + " " + user.lastName,
-        productCount: 0,
+    this.request = this.shopService
+      .getSeller(id)
+      .subscribe({
+        next: (seller) => {
+          this.seller.set(seller);
+          this.loadProducts();
+        },
+        error: (error: HttpErrorResponse) => this.showError(error),
       });
-      return;
-    }
-
-    this.router.navigateByUrl("/not-found");
   }
 
-  // The empty state's button: open the product form
+  // The products of the page in pageIndex
+  private loadProducts() {
+    this.productsRequest?.unsubscribe();
+    this.loading.set(true);
+
+    this.productsRequest = this.shopService
+      .getSellerProducts(this.id, this.pageIndex())
+      .subscribe({
+        next: (page) => {
+          this.products.set(page.data);
+          this.loading.set(false);
+        },
+        // The error interceptor already opens the error page
+        error: () => {
+          this.products.set([]);
+          this.loading.set(false);
+        },
+      });
+  }
+
+  // 404: no such user. Any other error: the server error page
+  private showError(error: HttpErrorResponse) {
+    if (error.status === 404) {
+      this.router.navigateByUrl("/not-found");
+      return;
+    }
+
+    this.router.navigateByUrl("/server-error");
+  }
+
+  // The paginator: load the new page, and go back to the top
+  onPageChange(pageIndex: number) {
+    this.pageIndex.set(pageIndex);
+    this.loadProducts();
+    window.scrollTo({ top: 0 });
+  }
+
+  // The empty state's button, on your own page: open the product form
   newProduct() {
     this.router.navigateByUrl("/products/new");
+  }
+
+  // The empty state's button, for a visitor: open the shop
+  goToShop() {
+    this.router.navigateByUrl("/shop");
   }
 }

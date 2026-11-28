@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { NotificationService } from "../../../core/services/notification.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
@@ -12,7 +13,7 @@ import { Notification } from "../../../shared/models/notification";
 
 @Component({
   selector: "app-notification-bell",
-  imports: [TranslocoPipe, Button, Icon, IconButton, Menu, NotificationCard, Separator],
+  imports: [RouterLink, TranslocoPipe, Button, Icon, IconButton, Menu, NotificationCard, Separator],
   templateUrl: "./notification-bell.html",
   styleUrl: "./notification-bell.css",
 })

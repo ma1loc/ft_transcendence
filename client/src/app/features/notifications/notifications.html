@@ -1,0 +1,138 @@
+<div class="notifications-page">
+  <div class="notifications-page-head">
+    <h1 class="notifications-page-title">{{ "notifications.title" | transloco }}</h1>
+    
+    <!-- No notifications at all: no tabs -->
+    @if (allCount() !== 0) {
+      <div class="notifications-tools">
+        <div class="notifications-tabs" role="tablist" [attr.aria-label]="'notifications.show' | transloco">
+          <button
+            appButton="text"
+            class="notifications-tab"
+            type="button"
+            role="tab"
+            [class.active]="!unreadOnly()"
+            [attr.aria-selected]="!unreadOnly()"
+            (click)="showAll()">
+            {{ "notifications.all" | transloco }}
+            @if (allCount()) {
+              <span class="tab-count">{{ allCount() }}</span>
+            }
+          </button>
+          <button
+            appButton="text"
+            class="notifications-tab"
+            type="button"
+            role="tab"
+            [class.active]="unreadOnly()"
+            [attr.aria-selected]="unreadOnly()"
+            (click)="showUnread()">
+            {{ "notifications.unreadOnly" | transloco }}
+            @if (unreadCount()) {
+              <span class="tab-count">{{ unreadCount() }}</span>
+            }
+          </button>
+        </div>
+
+        @if (unreadCount() > 0) {
+          <button
+            appButton="text"
+            class="mark-all"
+            type="button"
+            (click)="markAllAsRead()">
+            {{ "notifications.markAllRead" | transloco }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="notifications-results">
+    <section class="notifications-column" [attr.aria-label]="'notifications.title' | transloco">
+      @if (error()) {
+        <div role="alert">
+          <app-empty-state
+            icon="wifi_off"
+            [message]="'notifications.loadError' | transloco"
+            [description]="'shop.loadErrorDesc' | transloco"
+            [actionText]="'shop.tryAgain' | transloco"
+            (action)="load()" />
+        </div>
+      }
+
+      @if (showSkeleton()) {
+        <ul class="notifications-list" aria-busy="true" [attr.aria-label]="'notifications.loading' | transloco">
+          @for (card of skeletonCards; track card) {
+            <li class="skeleton-card">
+              <span class="skeleton skeleton-circle"></span>
+              <span class="skeleton-lines">
+                <span class="skeleton skeleton-message"></span>
+                <span class="skeleton skeleton-time"></span>
+              </span>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (showNone()) {
+        <app-empty-state
+          icon="notifications"
+          [message]="'notifications.empty' | transloco"
+          [description]="'notifications.emptyLead' | transloco" />
+      }
+
+      @if (showNoUnread()) {
+        <app-empty-state
+          icon="done_all"
+          [message]="'notifications.noUnread' | transloco"
+          [description]="'notifications.noUnreadLead' | transloco"
+          [actionText]="'notifications.showAll' | transloco"
+          (action)="showAll()" />
+      }
+
+      <div class="notifications-groups" [attr.aria-busy]="loading()">
+        @if (today().length > 0) {
+          <div>
+            <h2 class="notifications-group-title">{{ "notifications.today" | transloco }}</h2>
+            <ul class="notifications-list">
+              @for (notification of today(); track notification.id) {
+                <li>
+                  <app-notification-card
+                    [notification]="notification"
+                    (opened)="openCard(notification)"
+                    (markRead)="markAsRead(notification.id)"
+                    (remove)="deleteNotification(notification.id)" />
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (earlier().length > 0) {
+          <div>
+            <h2 class="notifications-group-title">{{ "notifications.earlier" | transloco }}</h2>
+            <ul class="notifications-list">
+              @for (notification of earlier(); track notification.id) {
+                <li>
+                  <app-notification-card
+                    [notification]="notification"
+                    (opened)="openCard(notification)"
+                    (markRead)="markAsRead(notification.id)"
+                    (remove)="deleteNotification(notification.id)" />
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+
+    <app-paginator
+      class="notifications-pages"
+      [length]="count()"
+      [pageIndex]="page() - 1"
+      [pageSize]="pageSize"
+      (pageIndexChange)="onPageChange($event)" />
+  </div>
+
+</div>

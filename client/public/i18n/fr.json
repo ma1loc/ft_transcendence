@@ -751,6 +751,7 @@
     "productCount": "{{count}} produits",
     "emptyTitle": "Pas encore de produits",
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
+    "visitorEmptyLead": "Ce vendeur n'a encore rien à vendre.",
     "editProfile": "Modifier le profil",
     "products": "Produits"
   },
@@ -765,6 +766,17 @@
     "markAllRead": "Tout marquer comme lu",
     "empty": "Aucune notification pour l'instant",
     "emptyLead": "Quand vous créez, modifiez ou supprimez un produit ou une commande, vous le voyez ici.",
+    "seeAll": "Tout voir",
+    "show": "Afficher",
+    "all": "Toutes",
+    "unreadOnly": "Non lues",
+    "today": "Aujourd'hui",
+    "earlier": "Plus anciennes",
+    "loading": "Chargement des notifications",
+    "noUnread": "Aucune notification non lue",
+    "noUnreadLead": "Vous les avez toutes lues.",
+    "showAll": "Tout afficher",
+    "loadError": "Impossible de charger les notifications",
     "types": {
       "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
       "ProductUpdated": "Votre produit « {{name}} » a été modifié",
@@ -787,5 +799,9 @@
       "OrderDelivered": "Votre commande {{name}} a été livrée",
       "OrderRefunded": "Votre commande {{name}} a été remboursée"
     }
+  },
+  "realtime": {
+    "connectionLost": "La connexion en direct est perdue. Nouvel essai...",
+    "connectionBack": "La connexion en direct est revenue."
   }
 }

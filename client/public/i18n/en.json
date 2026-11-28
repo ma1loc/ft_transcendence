@@ -751,6 +751,7 @@
     "productCount": "{{count}} products",
     "emptyTitle": "No products yet",
     "emptyLead": "What you sell shows here, for everyone.",
+    "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
     "products": "Products"
   },
@@ -765,6 +766,17 @@
     "markAllRead": "Mark all as read",
     "empty": "No notifications yet",
     "emptyLead": "When you create, change or delete a product or an order, you see it here.",
+    "seeAll": "See all",
+    "show": "Show",
+    "all": "All",
+    "unreadOnly": "Unread",
+    "today": "Today",
+    "earlier": "Earlier",
+    "loading": "Loading the notifications",
+    "noUnread": "No unread notifications",
+    "noUnreadLead": "You have read them all.",
+    "showAll": "Show all",
+    "loadError": "We couldn't load the notifications",
     "types": {
       "ProductCreated": "Your new product “{{name}}” is in the shop",
       "ProductUpdated": "Your product “{{name}}” was updated",
@@ -787,5 +799,9 @@
       "OrderDelivered": "Your order {{name}} was delivered",
       "OrderRefunded": "Your order {{name}} was refunded"
     }
+  },
+  "realtime": {
+    "connectionLost": "The live connection is lost. Trying again...",
+    "connectionBack": "The live connection is back."
   }
 }

@@ -14,6 +14,9 @@ import { Seller } from "../../shared/models/seller";
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
 const HOME_PAGE_SIZE = 50;
 
+// The products on one page of a seller's profile
+export const SELLER_PAGE_SIZE = 12;
+
 @Injectable({
 	providedIn: 'root'
 })
@@ -183,12 +186,22 @@ export class ShopService {
     });
   }
 
-  // A seller's public page. The API answers 404 when the seller has no
-  // products, or does not exist. The seller page shows its own errors
+  // A seller's public page, also with 0 products. The API answers 404 when
+  // the user does not exist. The seller page shows its own errors
   getSeller(id: string) {
     return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
+  }
+
+  // One page of a seller's products. pageIndex starts at 0, the API's at 1
+  getSellerProducts(ownerId: string, pageIndex: number) {
+    const params = {
+      ownerId: ownerId,
+      pageSize: SELLER_PAGE_SIZE,
+      pageIndex: pageIndex + 1,
+    };
+    return this.http.get<Pagination<Product>>(this.baseUrl + "products", { params });
   }
 
   // One page of 50 products (the API's pageIndex starts at 1)

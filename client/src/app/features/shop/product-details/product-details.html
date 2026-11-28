@@ -122,6 +122,23 @@
         }
       </div>
       }
+
+      @if (seller(); as seller) {
+        <div class="seller-box">
+          <div class="seller-box-body">
+            <a
+              class="seller-box-name"
+              dir="auto"
+              [routerLink]="['/sellers', seller.id]"
+            >
+              {{ seller.displayName }}
+            </a>
+            <span class="seller-box-meta">
+              {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+            </span>
+          </div>
+        </div>
+      }
     </div>
   </div>
 

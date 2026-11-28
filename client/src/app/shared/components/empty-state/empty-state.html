@@ -3,4 +3,8 @@
 @if (description()) {
   <p class="empty-lead">{{ description() }}</p>
 }
-<button appButton="filled" type="button" (click)="onAction()">{{ actionText() }}</button>
+@if (actionText()) {
+  <button appButton="filled" type="button" (click)="onAction()">
+    {{ actionText() }}
+  </button>
+}

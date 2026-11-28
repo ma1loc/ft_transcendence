@@ -678,6 +678,7 @@
     "productCount": "{{count}} منتج",
     "emptyTitle": "لا منتجات بعد",
     "emptyLead": "ما تبيعه يظهر هنا، للجميع.",
+    "visitorEmptyLead": "لم يعرض هذا البائع أي منتج للبيع بعد.",
     "editProfile": "تعديل الملف الشخصي",
     "products": "المنتجات"
   },
@@ -765,6 +766,17 @@
     "markAllRead": "تعليم الكل كمقروء",
     "empty": "لا إشعارات بعد",
     "emptyLead": "عندما تنشئ منتجًا أو طلبًا أو تغيّره أو تحذفه، تراه هنا.",
+    "seeAll": "عرض الكل",
+    "show": "عرض",
+    "all": "الكل",
+    "unreadOnly": "غير المقروءة",
+    "today": "اليوم",
+    "earlier": "أقدم",
+    "loading": "جارٍ تحميل الإشعارات",
+    "noUnread": "لا إشعارات غير مقروءة",
+    "noUnreadLead": "قرأتها كلها.",
+    "showAll": "عرض الكل",
+    "loadError": "تعذّر تحميل الإشعارات",
     "types": {
       "ProductCreated": "منتجك الجديد «{{name}}» في المتجر",
       "ProductUpdated": "تم تحديث منتجك «{{name}}»",
@@ -787,5 +799,9 @@
       "OrderDelivered": "تم توصيل طلبك {{name}}",
       "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}"
     }
+  },
+  "realtime": {
+    "connectionLost": "انقطع الاتصال المباشر. جارٍ إعادة المحاولة...",
+    "connectionBack": "عاد الاتصال المباشر."
   }
 }
