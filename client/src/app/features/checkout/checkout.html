@@ -34,7 +34,10 @@
   <div class="checkout-layout">
     <section class="step-card">
       @switch(checkoutSteps()) { @case (1) {
-      <app-address-step (next)="checkoutSteps.set(2)" />
+      <app-address-step
+        (address)="shippingAddress.set($event)"
+        (next)="checkoutSteps.set(2)"
+      />
       } @case (2) {
       <app-delivery-step
         (next)="checkoutSteps.set(3)"
@@ -42,21 +45,33 @@
         [selectedId]="clientDeliveryMethod()?.id ?? null"
         (deliveryMethod)="clientDeliveryMethod.set($event)"
       />
-      } @case (3) {
-      <app-payment-step
-        (next)="checkoutSteps.set(4)"
-        (back)="checkoutSteps.set(2)"
-      />
       } @case(4) {
       <app-review-step
-        [address]="accountServ.currentUser()?.address ?? null"
+        [address]="shippingAddress()"
         [delivery]="clientDeliveryMethod()"
         [count]="cartServ.count()"
         [total]="total()"
         (goTo)="checkoutSteps.set($event)"
         (back)="checkoutSteps.set(3)"
+        (pay)="payment.pay()"
+        [isLoading]="payment.paying()"
       />
       } }
+      <!--
+        app-payment-step is outside the switch case, to keep the data
+        between the payment form item and pay on the step 4.
+        #payment: template var that reference app-payment-step component
+      -->
+      <app-payment-step
+        #payment
+        [hidden]="checkoutSteps() !== 3"
+        [checkoutId]="checkoutId"
+        [address]="shippingAddress()"
+        [total]="total()"
+        (next)="checkoutSteps.set(4)"
+        (back)="checkoutSteps.set(2)"
+        (failed)="checkoutSteps.set(3)"
+      />
     </section>
 
     <section class="summary-card">

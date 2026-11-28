@@ -16,7 +16,8 @@ public class AccountController(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
     IAvatarService avatarService,
-    INotificationService notification
+    INotificationService notification,
+    IRealtimeEventSender realtime
 ) : BaseApiController
 {
 
@@ -65,6 +66,7 @@ public class AccountController(
             return ValidationProblem();
         }
         await notification.CreateNotificationAsync(user.Id, NotificationType.AccountCreated, null, null);
+        await realtime.SendToGroupAsync("Admins", "UsersChanged", new { id = user.Id });
         return Ok();
     }
 
@@ -117,6 +119,7 @@ public class AccountController(
         var image = await avatarService.UpdateAsync(
             userManager.GetUserId(User), upload, cancellationToken);
         await notification.CreateNotificationAsync(user.Id, NotificationType.AvatarUpdated, null, null);
+        await realtime.SendToGroupAsync("seller-" + user.Id, "SellerUpdated", new { id = user.Id });
 
         return Ok(image);
     }
@@ -130,6 +133,7 @@ public class AccountController(
             return Unauthorized();
         await avatarService.RemoveAsync(user, cancellationToken);
         await notification.CreateNotificationAsync(user, NotificationType.AvatarRemoved, null, null);
+        await realtime.SendToGroupAsync("seller-" + user, "SellerUpdated", new { id = user });
         return NoContent();
     }
 
@@ -205,6 +209,8 @@ public class AccountController(
             return ValidationProblem();
         }
         await notification.CreateNotificationAsync(user.Id, NotificationType.ProfileUpdated, null, null);
+        await realtime.SendToGroupAsync("seller-" + user.Id, "SellerUpdated", new { id = user.Id });
+        await realtime.SendToGroupAsync("Admins", "UsersChanged", new { id = user.Id });
         return NoContent();
     }
 }

@@ -21,4 +21,14 @@ public class SignalRRealtimeEventSender(
                 [payload],
                 cancellationToken);
     }
+
+    public Task SendToAllAsync(
+        string eventName, object payload,
+        CancellationToken cancellationToken = default) =>
+        hubContext.Clients.All.SendCoreAsync(eventName, [payload], cancellationToken);
+
+    public Task SendToGroupAsync(
+        string groupName, string eventName, object payload,
+        CancellationToken cancellationToken = default) =>
+        hubContext.Clients.Group(groupName).SendCoreAsync(eventName, [payload], cancellationToken);
 }

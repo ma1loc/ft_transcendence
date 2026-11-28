@@ -17,7 +17,8 @@ public class ProductService(
     IGenericRepository<Image> imageRepository,
     IImageService imageService,
     ICacheService cache,
-    INotificationService notification) : IProductService
+    INotificationService notification,
+    IRealtimeEventSender events) : IProductService
 {    
     public async Task<Pagination<Product>> GetProductsAsync(ProductSpecParams parameters,
         CancellationToken cancellationToken = default)
@@ -83,6 +84,7 @@ public class ProductService(
             throw;
         }
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductCreated", new { id = product.Id, ownerId = product.OwnerId }, cancellationToken);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id, product.Name);
         return product;
     }
@@ -135,6 +137,7 @@ public class ProductService(
         }
         await DeleteFilesAsync(removed);
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductUpdated", new { id = product.Id, ownerId = product.OwnerId }, cancellationToken);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductUpdated, product.Id, product.Name);
         return product;
     }
@@ -149,6 +152,7 @@ public class ProductService(
         await repository.SaveAllAsync();
         await DeleteFilesAsync(images);
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductDeleted", new { id = product.Id, ownerId = product.OwnerId }, cancellationToken);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductDeleted, null, product.Name);
     }
 

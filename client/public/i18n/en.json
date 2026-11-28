@@ -528,6 +528,16 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+        "success": {
+      "title": "Thank you, {{name}}! Your order is paid.",
+      "order": "Order #{{id}} · {{total}}",
+      "preparing": "Your packages are being prepared by {{sellers}}. You get a notification when each one ships.",
+      "follow": "Follow each package in My orders.",
+      "viewOrder": "View order",
+      "continueShopping": "Continue shopping",
+      "failedTitle": "Your payment didn't go through.",
+      "failedLead": "Nothing was charged. You can try again from My orders."
+    },
     "title": "Checkout",
     "steps": {
       "address": "Address",
@@ -540,6 +550,8 @@
       "deliveryTo": "Delivery to",
       "delivery": "Delivery",
       "payment": "Payment",
+      "byCard": "By card",
+      "itemsShipping": "{{count}} items · Each package ships on its own.",
       "change": "Change",
       "editCart": "Edit cart",
       "packages": "{{count}} packages",
@@ -741,5 +753,39 @@
     "emptyLead": "What you sell shows here, for everyone.",
     "editProfile": "Edit profile",
     "products": "Products"
+  },
+  "notifications": {
+    "bell": "Notifications, {{count}} unread",
+    "unread": "Unread:",
+    "more": "More actions",
+    "markRead": "Mark as read",
+    "delete": "Delete",
+    "title": "Notifications",
+    "deleteError": "We couldn't delete the notification. Try again.",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet",
+    "emptyLead": "When you create, change or delete a product or an order, you see it here.",
+    "types": {
+      "ProductCreated": "Your new product “{{name}}” is in the shop",
+      "ProductUpdated": "Your product “{{name}}” was updated",
+      "ProductDeleted": "Your product “{{name}}” was deleted",
+      "ApiKeyCreated": "A new API key was created",
+      "ApiKeyRevoked": "An API key was deleted",
+      "AccountCreated": "Welcome! Your account is ready",
+      "ProfileUpdated": "Your profile was updated",
+      "AddressSaved": "Your address was saved",
+      "AvatarUpdated": "Your profile photo was changed",
+      "AvatarRemoved": "Your profile photo was removed",
+      "RoleChanged": "Your role was changed",
+      "UserDeleted": "A user account was deleted",
+      "OrderPlaced": "Your order {{name}} was placed",
+      "OrderPaid": "Your order {{name}} is paid",
+      "OrderReceived": "You have a new order: {{name}}",
+      "PaymentFailed": "The payment for your order {{name}} failed",
+      "OrderCancelled": "Your order {{name}} was cancelled",
+      "OrderShipped": "Your order {{name}} was shipped",
+      "OrderDelivered": "Your order {{name}} was delivered",
+      "OrderRefunded": "Your order {{name}} was refunded"
+    }
   }
 }

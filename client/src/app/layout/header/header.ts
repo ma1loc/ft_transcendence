@@ -19,6 +19,7 @@ import { SingleOption } from "../../shared/components/lists/single-list/single-o
 import { SingleList } from "../../shared/components/lists/single-list/single-list";
 import { Logo } from "../../shared/logo/logo";
 import { BusyService } from "../../core/services/busy.service";
+import { NotificationBell } from "./notification-bell/notification-bell";
 
 @Component({
   imports: [
@@ -34,7 +35,8 @@ import { BusyService } from "../../core/services/busy.service";
     SingleOption,
     SingleList,
     Logo,
-    RouterLinkActive
+    RouterLinkActive,
+    NotificationBell
 ],
 
   selector: "app-header",

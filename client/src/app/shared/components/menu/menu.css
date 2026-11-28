@@ -30,3 +30,8 @@
 :host(.align-full) .panel {
   @apply inset-x-0 w-auto max-w-none;
 }
+
+/* The panel is placed by menu.ts (top and inset-inline-end) */
+:host(.fixed-panel) .panel {
+  @apply fixed inset-s-auto mt-0;
+}

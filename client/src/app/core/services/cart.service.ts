@@ -181,6 +181,16 @@ export class CartService {
     );
   }
 
+  /*
+    Saves the delivery method the buyer chose on the server cart.
+    createOrder reads it from there (without it: "Invalid delivery method").
+    The items are sent again because POST /api/cart replaces the whole cart.
+    ex: subtotal: 7.00, deliveryFee: 5.00, total: 12.00 is what Stripe charged.
+  */
+  setDeliveryMethod(deliveryMethodId: number) {
+    const body = { items: this.cart()?.items ?? [], deliveryMethodId };
+    return this.http.post<Cart>(this.baseUrl + "cart", body).pipe(tap((cart) => this.cart.set(cart)));
+  }
 
   // Saves the visitor's cart in the signal and in the browser
   private setLocalItems(items: LocalCartItem[]) {

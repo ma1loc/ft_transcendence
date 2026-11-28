@@ -1,17 +1,121 @@
-import { Component, output } from "@angular/core";
+import { Component, effect, inject, input, OnInit, output, signal } from "@angular/core";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
-import { InputField } from "../../../../shared/directives/input";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { OrderService } from "../../../../core/services/order.service";
+import { AccountService } from "../../../../core/services/account.service";
+import { StripeElements } from "@stripe/stripe-js";
+import { StripeService } from "../../../../core/services/stripe.service";
+import { Address } from "../../../../shared/models/user";
+import { ThemeToggleService } from "../../../../core/services/theme-toggle.service";
 
 @Component({
-  imports: [Icon, Button, Separator, InputField, TranslocoPipe],
+  imports: [Icon, Button, Separator, TranslocoPipe],
   selector: "app-payment-step",
   styleUrls: ["../style.css", "./payment-step.css"],
   templateUrl: "./payment-step.html",
 })
-export class PaymentStep {
+export class PaymentStep implements OnInit {
+  orderServ = inject(OrderService);
+  accountServ = inject(AccountService);
+  stripeServ = inject(StripeService);
+  themeServ = inject(ThemeToggleService);
+
   next = output<number>();
   back = output<number>();
+  failed = output<void>();
+  total = input<number>(0);
+  checkoutId = input<string>("");
+  address = input<Address | null>(null);
+  elements?: StripeElements;
+  paying = signal<boolean>(false);
+
+  constructor() {
+    /*
+      if total change -> updating it into stripe elements too
+      ex: delivery method changes <---> total change too
+      (* 100) → Stripe counts in the smallest unit (cents), 12.00 → 1200
+    */
+    effect(() => {
+      const amount = Math.round(this.total() * 100);
+      if (amount > 0) this.elements?.update({ amount });
+    });
+
+    // the Stripe form follows the light/dark theme
+    effect(() => {
+      const theme = this.themeServ.themeToggle() ? "night" : "stripe";
+      this.elements?.update({ appearance: { theme } });
+    });
+  }
+
+  /*
+    Executed right a way payment step is created.
+    waiting stripe loading it's elements group then config elements
+    - mode: show payment form now
+    - currency: type of currency stripe charging will based on
+    - appearance: theme
+    after configuring stripe element we create the final elements will
+    be showed up to the user on the payment checkout.
+
+    .mount("#payment-element"): is a stripe method that mount
+      stripe form object chape into HTML, by finding the element called
+      payment-element -> <div id="payment-element"></div>
+  */
+  async ngOnInit() {
+    const stripe = await this.stripeServ.stripe;
+    this.elements = stripe!.elements({
+      mode: "payment", amount: Math.round(this.total() * 100) || 100,
+      currency: "mad", appearance: { theme: this.themeServ.theme ? "night" : "stripe" }
+    });
+    this.elements.create("payment", { wallets: { applePay: "never", googlePay: "never" } }).mount("#payment-element");
+  }
+
+  async pay() {
+
+    const stripe = await this.stripeServ.stripe;
+    const result = await this.elements?.submit();
+
+    if (result?.error) {
+      this.failed.emit();
+      return;
+    }
+
+    this.paying.set(true);
+
+    /*
+      - elements: stripe elements used to charge client
+      - clientSecret: created by Stripe in startPayment; the browser sends it
+        with the card in confirmPayment so Stripe knows which payment to charge.
+      - action after payment
+      NOTE: return_url -> reload the page with a new page like clicking on a link
+    */
+    this.orderServ.createOrder(this.checkoutId(), this.address()!).subscribe(
+      {
+        next: (order) => {
+          this.orderServ.startPayment(order.id).subscribe({
+            next: async (res) => {
+              const payment = await stripe!.confirmPayment({
+                elements: this.elements!,
+                clientSecret: res.clientSecret,
+                confirmParams: { return_url: window.location.origin + "/checkout/success?orderId=" + order.id },
+              });
+              if (payment.error) {
+                this.failed.emit()
+                this.paying.set(false);
+              }
+            },
+            error: () => {
+              this.failed.emit()
+              this.paying.set(false);
+            }
+          })
+        },
+        error: () => {
+          this.failed.emit()
+          this.paying.set(false);
+        }
+      }
+    );
+  }
 }

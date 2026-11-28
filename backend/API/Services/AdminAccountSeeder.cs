@@ -50,7 +50,9 @@ public static class AdminAccountSeeder
         {
             UserName = email,
             Email = email,
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            FirstName = "SouqCraft",
+            LastName = "Admin"
         };
         var created = await users.CreateAsync(user, password);
         if (!created.Succeeded)

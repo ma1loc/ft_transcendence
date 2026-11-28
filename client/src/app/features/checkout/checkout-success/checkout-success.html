@@ -1,0 +1,60 @@
+<div class="success">
+  @if (paid()) {
+  <div class="success-art">
+    <app-icon name="check_circle" />
+  </div>
+  <div class="success-text">
+    <h1 class="success-title">
+      {{ "checkout.success.title" | transloco: { name:
+      accountServ.currentUser()?.firstName } }}
+    </h1>
+    <p class="success-lead">
+      {{ "checkout.success.order" | transloco: { id: order()?.id, total:
+      (order()?.total | currency) } }}
+    </p>
+  </div>
+
+  <ol class="next-steps">
+    <li>
+      <app-icon class="icon" name="local_shipping" />
+      <span
+        >{{ "checkout.success.preparing" | transloco: { sellers: sellers() }
+        }}</span
+      >
+    </li>
+    <li>
+      <app-icon class="icon" name="package" />
+      <span>{{ "checkout.success.follow" | transloco }}</span>
+    </li>
+  </ol>
+
+  <div class="success-actions">
+    <a
+      appButton="filled"
+      [routerLink]="['/account/order-details', order()?.id]"
+    >
+      <app-icon name="receipt" />
+      {{ "checkout.success.viewOrder" | transloco }}
+    </a>
+    <a appButton="outlined" routerLink="/shop">
+      <app-icon name="storefront" />
+      {{ "checkout.success.continueShopping" | transloco }}
+    </a>
+  </div>
+  } @else {
+  <div class="success-art failed">
+    <app-icon name="error" />
+  </div>
+  <div class="success-text">
+    <h1 class="success-title">
+      {{ "checkout.success.failedTitle" | transloco }}
+    </h1>
+    <p class="success-lead">{{ "checkout.success.failedLead" | transloco }}</p>
+  </div>
+  <div class="success-actions">
+    <a appButton="filled" routerLink="/account/my-orders">
+      {{ "userMenu.myOrders" | transloco }}
+    </a>
+  </div>
+  }
+</div>

@@ -528,6 +528,16 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
+        "success": {
+      "title": "Merci, {{name}} ! Votre commande est payée.",
+      "order": "Commande n°{{id}} · {{total}}",
+      "preparing": "Vos colis sont préparés par {{sellers}}. Vous recevez une notification à chaque expédition.",
+      "follow": "Suivez chaque colis dans Mes commandes.",
+      "viewOrder": "Voir la commande",
+      "continueShopping": "Continuer mes achats",
+      "failedTitle": "Votre paiement n'est pas passé.",
+      "failedLead": "Rien n'a été débité. Vous pouvez réessayer depuis Mes commandes."
+    },
     "title": "Commande",
     "steps": {
       "address": "Adresse",
@@ -540,6 +550,8 @@
       "deliveryTo": "Livraison à",
       "delivery": "Livraison",
       "payment": "Paiement",
+      "byCard": "Par carte",
+      "itemsShipping": "{{count}} articles · Chaque colis est expédié séparément.",
       "change": "Modifier",
       "editCart": "Modifier le panier",
       "packages": "{{count}} colis",
@@ -741,5 +753,39 @@
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
     "editProfile": "Modifier le profil",
     "products": "Produits"
+  },
+  "notifications": {
+    "bell": "Notifications, {{count}} non lues",
+    "unread": "Non lue :",
+    "more": "Plus d'actions",
+    "markRead": "Marquer comme lue",
+    "delete": "Supprimer",
+    "title": "Notifications",
+    "deleteError": "Nous n'avons pas pu supprimer la notification. Réessayez.",
+    "markAllRead": "Tout marquer comme lu",
+    "empty": "Aucune notification pour l'instant",
+    "emptyLead": "Quand vous créez, modifiez ou supprimez un produit ou une commande, vous le voyez ici.",
+    "types": {
+      "ProductCreated": "Votre nouveau produit « {{name}} » est dans la boutique",
+      "ProductUpdated": "Votre produit « {{name}} » a été modifié",
+      "ProductDeleted": "Votre produit « {{name}} » a été supprimé",
+      "ApiKeyCreated": "Une nouvelle clé API a été créée",
+      "ApiKeyRevoked": "Une clé API a été supprimée",
+      "AccountCreated": "Bienvenue ! Votre compte est prêt",
+      "ProfileUpdated": "Votre profil a été modifié",
+      "AddressSaved": "Votre adresse a été enregistrée",
+      "AvatarUpdated": "Votre photo de profil a été changée",
+      "AvatarRemoved": "Votre photo de profil a été retirée",
+      "RoleChanged": "Votre rôle a été changé",
+      "UserDeleted": "Un compte utilisateur a été supprimé",
+      "OrderPlaced": "Votre commande {{name}} a été passée",
+      "OrderPaid": "Votre commande {{name}} est payée",
+      "OrderReceived": "Vous avez une nouvelle commande : {{name}}",
+      "PaymentFailed": "Le paiement de votre commande {{name}} a échoué",
+      "OrderCancelled": "Votre commande {{name}} a été annulée",
+      "OrderShipped": "Votre commande {{name}} a été expédiée",
+      "OrderDelivered": "Votre commande {{name}} a été livrée",
+      "OrderRefunded": "Votre commande {{name}} a été remboursée"
+    }
   }
 }

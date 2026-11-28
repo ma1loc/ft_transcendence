@@ -18,6 +18,9 @@ public class OrderQueryService(StoreContext context) : IOrderQueryService
             .Where(o => o.Id == orderId && o.BuyerId == buyerId)
             .Include(o => o.SellerOrders)
                 .ThenInclude(so => so.OrderItems)
+            .Include(o => o.SellerOrders)
+                .ThenInclude(so => so.Seller)
+                    .ThenInclude(seller => seller.Avatar)
             .AsSplitQuery()
             .SingleOrDefaultAsync(cancellationToken);
     }
