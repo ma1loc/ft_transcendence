@@ -16,6 +16,7 @@ public sealed class SellerSalesService(
     IStripePaymentGateway stripe,
     IUnitOfWork unitOfWork,
     ICacheService cache,
+    IRealtimeEventSender events,
     IConfiguration configuration,
     ILogger<SellerSalesService> logger) : ISellerSalesService
 {
@@ -72,6 +73,7 @@ public sealed class SellerSalesService(
 
         await context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        await NotifyOrderAsync(sale.Order.BuyerId, sale.OrderId);
         return Updated();
     }
 
@@ -80,6 +82,9 @@ public sealed class SellerSalesService(
     {
         var orderId = await FindOwnedOrderIdAsync(sellerOrderId, sellerId, cancellationToken);
         if (orderId is null) return NotFound();
+
+        var releasedProducts = new List<int>();
+        string? changedBuyerId = null;
 
         await using (var transaction = await context.Database.BeginTransactionAsync(
             IsolationLevel.Serializable, cancellationToken))
@@ -146,6 +151,7 @@ public sealed class SellerSalesService(
                 .OrderBy(item => item.ProductId))
             {
                 await unitOfWork.ReleaseStockAsync(item.ProductId!.Value, item.Quantity);
+                releasedProducts.Add(item.ProductId.Value);
             }
 
             // The delivery fee is separate from seller subtotals. A fully
@@ -155,6 +161,7 @@ public sealed class SellerSalesService(
 
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+            changedBuyerId = order.BuyerId;
         }
 
         try { await cache.IncrementAsync("products:cache-version"); }
@@ -164,7 +171,30 @@ public sealed class SellerSalesService(
                 sellerOrderId);
         }
 
+        foreach (var productId in releasedProducts.Distinct())
+            await NotifyStockAsync(productId, sellerId);
+        if (changedBuyerId is not null)
+            await NotifyOrderAsync(changedBuyerId, orderId.Value);
+
         return Updated();
+    }
+
+    private async Task NotifyStockAsync(int productId, string sellerId)
+    {
+        try { await events.SendToAllAsync("ProductUpdated", new { id = productId, ownerId = sellerId }); }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not publish restocked product {ProductId}", productId);
+        }
+    }
+
+    private async Task NotifyOrderAsync(string buyerId, int orderId)
+    {
+        try { await events.SendToUserAsync(buyerId, "OrderUpdated", new { id = orderId }); }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not publish changed order {OrderId}", orderId);
+        }
     }
 
     private Task<int?> FindOwnedOrderIdAsync(

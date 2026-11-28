@@ -22,6 +22,7 @@ public class AdminController(
     IOrderPaymentService payments,
     IConfiguration configuration,
     ICacheService cache,
+    IRealtimeEventSender realtime,
     IHubContext<RealtimeHub> hubContext,
     ILogger<AdminController> logger
 ) : BaseApiController
@@ -142,7 +143,18 @@ public class AdminController(
         }
         
         await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null, null);
-        
+        if (roleResult is not null)
+        {
+            // Demoted admins must stop receiving sensitive broadcasts on open sockets.
+            if (dto.Role == "User" && isAdmin)
+            {
+                foreach (var connectionId in RealtimeHub.GetAdminConnections(user.Id))
+                    await hubContext.Groups.RemoveFromGroupAsync(connectionId, "Admins");
+            }
+            await realtime.SendToUserAsync(user.Id, "RoleChanged", new { id = user.Id });
+            await realtime.SendToGroupAsync("Admins", "UsersChanged", new { id = user.Id });
+        }
+
         return NoContent();
     }
 
@@ -207,6 +219,8 @@ public class AdminController(
         .ExecuteDeleteAsync();
 
 await store.SaveChangesAsync();
+        await realtime.SendToAllAsync("SellerDeleted", new { id });
+        await realtime.SendToGroupAsync("Admins", "UsersChanged", new { id });
         return NoContent();
     }
 
