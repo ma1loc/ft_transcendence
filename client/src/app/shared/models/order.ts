@@ -1,6 +1,14 @@
 import { ChipStatus } from "../components/status-chip/status-chip"
 import { Address } from "./user"
 
+export type DeliveryMethod = {
+  id: number;
+  shortName: string;
+  description: string;
+  deliveryTime: string;
+  price: number;
+};
+
 export type OrderItem = {
   id: number,
   productId: number | null,

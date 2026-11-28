@@ -99,12 +99,13 @@
             <hr appSeparator />
             } }
           </ul>
-          <!-- TODO: Setup delivery method based on the end-point -->
+          @if (deliveryMethod(); as method) {
           <p class="delivery-method">
             <app-icon name="local_shipping"></app-icon>
-            {{ "sales.details.buyerChose" | transloco}}
+            {{method.shortName}} ·
+            {{"checkout.delivery.methods." + method.id + ".time" | transloco}}
           </p>
-          <!--  -->
+          }
         </li>
         }
       </ul>

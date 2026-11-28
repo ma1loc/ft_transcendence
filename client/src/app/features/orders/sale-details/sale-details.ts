@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, computed, inject, signal } from "@angular/core";
 import { Icon } from "../../../shared/components/icon/icon";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { CurrencyPipe, DatePipe } from "@angular/common";
@@ -7,7 +7,8 @@ import { Button } from "../../../shared/components/button/button";
 import { Separator } from "../../../shared/directives/separator";
 import { StatusChip } from "../../../shared/components/status-chip/status-chip";
 import { SaleService } from "../../../core/services/sale.service";
-import { Sale } from "../../../shared/models/order";
+import { DeliveryMethod, Sale } from "../../../shared/models/order";
+import { DeliveryService } from "../../../core/services/delivery.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { DialogRequest, DialogType } from "../../../shared/models/confirmation-dialog.model";
 import { ConfirmationDialogService } from "../../../core/services/confirmation-dialog.service";
@@ -34,8 +35,23 @@ export class SaleDetails {
   translocoServ = inject(TranslocoService);
   route = inject(ActivatedRoute);
   confirmationDialogServ = inject(ConfirmationDialogService);
+  deliveryServ = inject(DeliveryService);
+  deliveryMethods = signal<DeliveryMethod[]>([]);
+
+  // The sale only gives the method's name (UPS2), so find the full method by name
+  deliveryMethod = computed(() => {
+    return this.deliveryMethods().find((method) => {
+      return method.shortName === this.sale()?.deliveryMethodName;
+    });
+  });
 
   ngOnInit() {
+    this.deliveryServ.getDeliveryMethods().subscribe({
+      next: (res) => {
+        this.deliveryMethods.set(res);
+      },
+    });
+
     const id = Number(this.route.snapshot.paramMap.get("id"));
     this.saleServ.getSale(id).subscribe({
       next: (res) => {
