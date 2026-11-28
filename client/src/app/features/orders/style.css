@@ -148,3 +148,7 @@ header {
 .delivery-method app-icon {
   @apply text-muted;
 }
+
+.item-avatar img {
+  @apply object-cover rounded-lg h-full w-full
+}

@@ -10,9 +10,12 @@
 
 .order-card {
   @apply grid border p-4 border-muted/40 rounded-2xl gap-4
- bg-surface-container;
+ bg-surface-container relative;
   @variant sm {
     @apply grid-cols-[1fr_auto] items-center;
+  }
+  @variant hover {
+    @apply border border-primary/50;
   }
 }
 
@@ -61,5 +64,5 @@
 }
 
 .order-link {
-  @apply text-sm text-primary hover:underline underline-offset-2;
+  @apply text-sm font-medium text-primary after:absolute after:inset-0;
 }

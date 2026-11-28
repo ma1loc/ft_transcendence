@@ -81,7 +81,13 @@
                   <img [alt]="item.productName" [src]="item.pictureUrl" />
                 </div>
                 <span class="item-desc">
+                  @if (item.productId) {
+                  <a [routerLink]="['/shop', item.productId]"
+                    >{{item.productName}}</a
+                  >
+                  } @else {
                   <a>{{item.productName}}</a>
+                  }
                   <span class="item-qty">
                     {{item.quantity}} × {{item.unitPrice | currency }}
                   </span>
