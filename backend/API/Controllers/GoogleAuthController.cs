@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
+using Core.Interfaces;
 
 namespace API.Controllers;
 
@@ -13,7 +14,8 @@ namespace API.Controllers;
 public sealed class GoogleAuthController(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
-    IConfiguration configuration) : ControllerBase
+    IConfiguration configuration,
+    IRealtimeEventSender realtime) : ControllerBase
 {
     [HttpGet("login")]
     public IActionResult Login()
@@ -123,6 +125,7 @@ public sealed class GoogleAuthController(
 
         await signInManager.SignInAsync(user, isPersistent: false);
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+        await realtime.SendToGroupAsync("Admins", "UsersChanged", new { id = user.Id });
         return Redirect(QueryHelpers.AddQueryString(FrontendCallbackUrl(), "status", "success"));
     }
 
