@@ -128,6 +128,7 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
 
         return new IntentState(
             intent.Id, intent.Status, intent.Amount, intent.Currency,
-            orderId, buyerId, fullyRefunded, intent.ClientSecret);
+            orderId, buyerId, fullyRefunded, intent.ClientSecret,
+            intent.LastPaymentError is not null);
     }
 }
