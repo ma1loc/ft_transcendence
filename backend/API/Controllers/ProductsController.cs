@@ -12,7 +12,8 @@ namespace API.Controllers;
 
 public class ProductsController(
     IProductService productService,
-    UserManager<AppUser> userManager) : BaseApiController
+    UserManager<AppUser> userManager,
+    IProductImportExportService importExportService) : BaseApiController
 {
     [HttpGet]
     public async Task<ActionResult<Pagination<Product>>> GetProducts(
@@ -48,6 +49,64 @@ public class ProductsController(
     {
         await productService.DeleteAsync(id, userManager.GetUserId(User), cancellationToken);
         return NoContent();
+    }
+
+    [Authorize]
+    [HttpGet("export")]
+    public async Task<IActionResult> ExportProducts(
+        CancellationToken cancellationToken)
+    {
+        var userId = userManager.GetUserId(User);
+
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+
+        var zipStream = await importExportService.ExportAsync(
+            userId,
+            cancellationToken);
+
+        return File(
+            zipStream,
+            "application/zip",
+            "products-export.zip");
+    }
+
+    [Authorize]
+    [HttpPost("import")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(100 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 100 * 1024 * 1024)]
+    public async Task<IActionResult> ImportProducts(
+        [FromForm] ProductImportFileDto request,
+        CancellationToken cancellationToken)
+    {
+        if (request.File == null || request.File.Length == 0)
+            return BadRequest("A ZIP file is required.");
+
+        if (!request.File.FileName.EndsWith(
+            ".zip",
+            StringComparison.OrdinalIgnoreCase))
+        {
+            return BadRequest("Only ZIP files are accepted.");
+        }
+
+        var userId = userManager.GetUserId(User);
+
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+
+        await using var stream = request.File.OpenReadStream();
+
+        var importedCount = await importExportService.ImportAsync(
+            stream,
+            userId,
+            cancellationToken);
+
+        return Ok(new
+        {
+            message = "Products imported successfully.",
+            importedCount
+        });
     }
 
     [HttpGet("brands")]

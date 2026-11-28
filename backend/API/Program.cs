@@ -92,6 +92,7 @@ builder.Services.AddSingleton<IImageService>(services => new ImageService(
     services.GetRequiredService<IOptions<ImageUploadOptions>>(),
     services.GetRequiredService<ILogger<ImageService>>()));
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IProductImportExportService, ProductImportExportService>();
 builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
