@@ -38,9 +38,12 @@ public sealed class SellersController(
                 f.FollowerId == currentUserId &&
                 f.SellerId == id, cancellationToken);
     
+        var displayName = $"{user.FirstName} {user.LastName}".Trim();
+        if (displayName.Length == 0) displayName = "Seller";
+
         var result = new PublicSellerDto(
             user.Id,
-            user.FirstName + " " + user.LastName,
+            displayName,
             productCount,
             followerCount,
             isFollowing,
