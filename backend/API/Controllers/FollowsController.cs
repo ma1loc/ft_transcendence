@@ -1,4 +1,5 @@
 using API.DTOs;
+using Core.Interfaces;
 using API.RequestHelpers;
 using Core.Specifications;
 using System.Security.Claims;
@@ -14,7 +15,8 @@ namespace API.Controllers;
 [Authorize]
 public class FollowsController(
     StoreContext store,
-    UserManager<AppUser> userManager) : BaseApiController
+    UserManager<AppUser> userManager,
+    IRealtimeEventSender realtime) : BaseApiController
 {
 
     // The shops this user follows. Project only safe public profile fields.
@@ -123,6 +125,7 @@ public class FollowsController(
 
         store.ShopFollows.Add(follow);
         await store.SaveChangesAsync();
+        await realtime.SendToGroupAsync("seller-" + sellerId, "SellerUpdated", new { id = sellerId });
 
         return NoContent();
     }
@@ -142,6 +145,7 @@ public class FollowsController(
 
         store.ShopFollows.Remove(follow);
         await store.SaveChangesAsync();
+        await realtime.SendToGroupAsync("seller-" + sellerId, "SellerUpdated", new { id = sellerId });
 
         return NoContent();
     }
