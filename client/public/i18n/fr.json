@@ -657,7 +657,9 @@
       "placedOn": "Passée le {{date}}",
       "items": "{{count}} articles",
       "deliveryTo": "Livraison à"
-    }
+    },
+    "emptyTitle": "Aucune commande pour le moment",
+    "emptyLead": "Quand vous achetez quelque chose, votre commande s'affiche ici."
   },
   "sales": {
     "title": "Ventes",

@@ -34,6 +34,8 @@
       </button>
     </div>
   </div>
+  @if (orders().length) {
+
   <ul class="order-list">
     @for(order of orders(); track order.id) {
     <li class="order-card">
@@ -76,4 +78,11 @@
     </li>
     }
   </ul>
+  } @else {
+  <app-empty-state
+    icon="shopping_bag"
+    [message]="'orders.emptyTitle' | transloco"
+    [description]="'orders.emptyLead' | transloco"
+  />
+  }
 </div>
