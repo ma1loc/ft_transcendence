@@ -9,7 +9,8 @@ public sealed record IntentState(
     int? OrderId,
     string? BuyerId,
     bool FullyRefunded,
-    string? ClientSecret);
+    string? ClientSecret,
+    bool PaymentFailed);
 
 public sealed record RefundState(string Id, string Status);
 

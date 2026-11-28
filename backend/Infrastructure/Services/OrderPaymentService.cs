@@ -145,6 +145,7 @@ public sealed class OrderPaymentService(
         {
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+            if (stockReleased) await InvalidateProductCacheAsync();
         }
         catch (DbUpdateException ex) when (IsUniqueViolation(ex))
         {
@@ -478,7 +479,7 @@ public sealed class OrderPaymentService(
         if (intent.Status == "canceled")
             order.Status = OrderStatus.Cancelled;
         else if ((eventType == "payment_intent.payment_failed" ||
-                  (eventType is null && intent.Status == "requires_payment_method")) &&
+                  (eventType is null && intent.PaymentFailed)) &&
                  order.Status == OrderStatus.PendingPayment)
             order.Status = OrderStatus.PaymentFailed;
     }
