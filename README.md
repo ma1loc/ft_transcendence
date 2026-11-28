@@ -15,7 +15,7 @@ and business screens remain planned.
 
 ## Start on a school machine
 
-Requirements: Docker with Compose access, Make, and OpenSSL. Startup requires no
+Requirements: Docker with Compose access, Make, Bash, jq, OpenSSL, and flock. Startup requires no
 sudo, mkcert installation, system trust-store changes, or host Node installation.
 
 From the repository root:
@@ -26,21 +26,23 @@ docker compose ps -a
 curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
 ```
 
-`make up` copies `.env.example` to `.env` if `.env` is missing, generates missing
-secrets/certificates, checks the Infisical login through Compose, and builds/starts
-the stack. On a new machine it prompts for browser sign-in. It preserves existing
-`.env` values and existing generated secrets. Template defaults are HTTP `8081`
+`make up` copies `.env.example` to `.env` if missing, checks the Infisical login,
+syncs infrastructure secrets from Infisical, and builds/starts the stack.
+The Bash script reads the stored values into the root `secrets/` directory.
+Missing or invalid remote entries stop startup. On a new machine it prompts
+for browser sign-in. Existing `.env` values are preserved. Template defaults are HTTP `8081`
 and HTTPS `8443`;
 use your configured ports if you changed `.env`.
 
-Open `https://localhost:8443` for the Angular shell. OpenSSL generates a
-self-signed development certificate for `localhost` and `127.0.0.1`.
+Open `https://localhost:8443` for the Angular shell. The HTTPS certificate and
+private key are fetched from Infisical `/TLS-certificate`.
 Accept the local certificate in the browser when prompted. The curl example
 explicitly trusts the generated certificate without modifying system trust.
-Existing certificates are reused; replace them explicitly with:
+To fetch the stored certificates without starting
+the stack, run:
 
 ```sh
-./gen-secrets.sh --regenerate-certs
+make secrets
 ```
 
 The API listens inside Compose on port `8080`; it is reached from the host
@@ -53,9 +55,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | --- | --- |
 | `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
 | `make env` | Copy `.env.example` to `.env` only when missing. |
-| `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make secrets` | Sign in and fetch infrastructure secrets into the local `secrets/` directory. |
 | `make infisical-login` | Sign in or renew the Infisical session using a Compose container. |
-| `make stripe-config` | Enter Stripe test credentials privately for the API. |
 | `make backup` | Back up the configured database and remove expired backups. |
 | `make backup-logs` | Show output from the backup container. |
 | `make restore` | Restore the newest backup for the configured database. |
@@ -66,10 +67,30 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make fclean` | Remove containers, data volumes, and local images; preserve secrets. |
 | `make re` | Reset local data and start again with the existing secrets. |
 
+See [the script guide](scripts/README.md) for each script's purpose and caller.
+
 `make fclean` and `make re` delete local database and Redis data.
 They preserve the external `mssql-backups` volume.
 The external `souqcraft-infisical-auth` volume also survives cleanup; fetched
 Google settings are recreated after `fclean`.
+
+## Infrastructure secrets through Infisical
+
+`make secrets` and `make up` read the existing `souqCraft` project, `dev`
+environment. Passwords come from `/passwords` (`DB_SA_PASSWORD`, `ADMIN_PASSWORD`),
+TLS files from `/TLS-certificate` (`dev.crt`, `dev.key`), and Data Protection
+files from `/dataprotection-certificate` (`certificate.pem`, `private.pem`).
+Override the folder identifiers with `INFISICAL_PASSWORDS_PATH`,
+`INFISICAL_TLS_PATH`, and `INFISICAL_DP_PATH` in `.env`. The current login only
+needs read access. The Bash fetcher never creates or updates Infisical entries
+and never generates replacement passwords or certificates.
+
+Runtime files remain in ignored `secrets/` for the existing Compose mounts.
+The API receives passwords and Data Protection files, nginx receives HTTPS
+files, and database jobs receive only the database password. The entire set is
+fetched and certificate pairs validated before local runtime files are updated.
+Missing/empty entries and connection/access failures stop startup and preserve
+existing files. See the [infrastructure secret guide](docs/INFISICAL_INFRASTRUCTURE_SECRETS.md).
 
 ## Google OAuth through Infisical
 
@@ -108,8 +129,8 @@ Missing, empty, or inaccessible settings stop startup without printing values.
 mapping live in `API/Extensions/GoogleOAuthConfigurationExtensions.cs`.
 
 Infisical login credentials use a separate external volume named
-`souqcraft-infisical-auth`. Only the two CLI services mount it. `make clean` and
-`make fclean` preserve the login. The volume contains sensitive credentials;
+`souqcraft-infisical-auth`. Only CLI login and fetch services mount it.
+`make clean` and `make fclean` preserve the login. The volume contains sensitive credentials;
 anyone with Docker administrator access can access it. Deleting the host
 `secrets/` folder does not remove the Infisical copies or login. `fclean` removes
 the runtime Google volume; the next `make` recreates it.
@@ -124,10 +145,15 @@ already running. The API reads Google settings when its process starts.
 ## Stripe test setup
 
 Follow the [Stripe test setup guide](docs/services/STRIPE_TEST_SETUP.md) for
-private API credentials, local webhook forwarding, the frontend publishable
+private API credentials, public HTTPS webhook setup, the frontend publishable
 key, and the payment/refund/reconciliation test checklist. Stripe credentials
-are loaded at runtime only into the API. This configuration does not deploy
-the payment PRs to production.
+are fetched from Infisical `/stripe` into a separate Docker volume mounted
+read-only by the API. Set `STRIPE_ENABLED=true` in `.env` only after provisioning
+both `Stripe__SecretKey` and `Stripe__WebhookSecret` in the configured environment.
+The default is `false`, so the app can start before Stripe is ready. The existing
+Infisical login is reused. Only test
+API keys are accepted by this file-loading path. This configuration does not
+deploy the payment PRs to production.
 
 ## Daily database backup
 
@@ -288,7 +314,6 @@ ft_transcendence/
 ├── .github/workflows/       # Build validation and Discord PR notifications
 ├── docker-compose.yml
 ├── Makefile
-├── gen-secrets.sh
 └── .env.example
 ```
 
@@ -426,14 +451,13 @@ docker compose logs -f api
 `.env` copy before Compose starts. `.env` provides database settings, the API
 environment/internal port, and the public HTTP/HTTPS ports.
 
-The generated database password is stored in `secrets/db_sa_password`. Compose
+The fetched database password is stored in `secrets/db_sa_password`. Compose
 mounts it at `/run/secrets/db_sa_password` only into SQL Server, the migration
 job, and API. TLS files are mounted read-only into nginx.
 
-The owner admin password is generated in `secrets/admin_password` by
-`gen-secrets.sh` when the file is missing or empty. It has 10 characters:
-one uppercase letter, one lowercase letter, one digit, one symbol, and six
-random characters. Compose mounts it into the API at
+The owner admin password is fetched from Infisical `ADMIN_PASSWORD` into
+`secrets/admin_password`. It must already exist in Infisical `/passwords`.
+Compose mounts it into the API at
 `/run/secrets/admin_password`, configured by `ADMIN_PASSWORD_FILE`.
 The password stays out of `.env` and Git; `secrets/` is already ignored.
 
@@ -492,8 +516,9 @@ docker compose up -d --build
 ```
 
 This grants access to those users without changing the password. It does not
-remove any existing permissions for other users. Running `make secrets` alone
-does not repair an existing file's permissions.
+remove any existing permissions for other users. The current `make secrets`
+also repairs managed file permissions to `444`, with local directories restricted
+to `700`; direct file mounts remain readable by the container users.
 
 ## Build and verification
 

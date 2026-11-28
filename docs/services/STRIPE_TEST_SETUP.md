@@ -1,232 +1,249 @@
-# Stripe test configuration
+# Stripe test setup with Infisical
 
-This guide covers the DevOps configuration for Stripe test payments. The current
-checkout already contains the PaymentIntent, webhook, refund, reconciliation,
-and webhook-receipt migration code. These changes do not merge PRs #83–#87,
-apply database migrations, restart the application stack, or deploy production.
-Review and test the payment code and migrations before deployment.
+The checkout contains PaymentIntent, webhook, refund, reconciliation, and
+webhook-receipt migration code. Review the payment PRs, compile the backend,
+and review/test migrations before enabling payments on a test stack.
+This configuration does not merge PRs or deploy production.
 
-## 1. Private backend settings
+## 1. Provision the credentials
 
-| Value | Destination | Commit it? |
+Use the existing `souqCraft` Infisical project, Development (`dev`) environment,
+folder `/stripe`. Use the same Stripe test account/sandbox for all three keys:
+
+| Setting | Destination | Visibility |
 | --- | --- | --- |
-| Test API secret (`sk_test_...`) | `secrets/stripe/test.env`: `Stripe__SecretKey` | No |
-| Webhook signing secret (`whsec_...`) | Same file: `Stripe__WebhookSecret` | No |
-| Test publishable key (`pk_test_...`) | `stripePublicKey` in both Angular environment files | Yes; public |
+| `Stripe__SecretKey` (`sk_test_...`) | Infisical `/stripe` | Backend only |
+| `Stripe__WebhookSecret` (`whsec_...`) | Infisical `/stripe` | Backend only |
+| `stripePublicKey` (`pk_test_...`) | Both Angular environment files | Public browser configuration |
 
-Use the same Stripe test account/sandbox for all three. The supplied test secret
-has been saved locally; the webhook secret is still blank because no public
-webhook destination has been configured. Do not invent a signing secret or use
-the API secret in its place. Replace the test API secret shared in chat through
-the Stripe Dashboard, then update the private file locally.
+Project/domain/environment come from the existing `INFISICAL_*` settings in
+`.env`. Enter backend secrets directly in Infisical's UI, not in chat, Git,
+Docker build arguments, or `.env`. Grant the existing Infisical user read access
+to `/stripe`. No Stripe account password or broad account access is needed.
 
-Compose loads this file only into `api` at container creation. ASP.NET Core maps
-`Stripe__SecretKey` and `Stripe__WebhookSecret` to `Stripe:SecretKey` and
-`Stripe:WebhookSecret`, which the existing backend reads. Other services,
-including the database, backup container, EF job, frontend, and nginx, do not
-receive Stripe credentials.
+The signing secret belongs to the specific public test event destination.
+It is separate from the API key; another endpoint's secret will not work.
+See [Stripe API keys](https://docs.stripe.com/keys) and
+[signature verification](https://docs.stripe.com/webhooks/signature).
 
-`gen-secrets.sh` creates blank settings on a fresh clone, with directory/file
-permissions `700`/`600`, and preserves existing credentials. Git ignores
-`secrets/`; Docker build contexts exclude secrets and local environment files.
-No Stripe secrets are added to appsettings, Dockerfile ENV/ARG, frontend code,
-shared `.env`, or CI. Runtime environment values remain visible to administrators
-with Docker access; protect access to the host and Docker daemon.
+After provisioning both entries, add these non-secret settings to `.env`:
 
-When both values are available, use:
-
-```sh
-make stripe-config
+```dotenv
+STRIPE_ENABLED=true
+INFISICAL_STRIPE_PATH=/stripe
 ```
 
-The helper hides input, retains a saved value on Enter, rejects live API keys
-and malformed signing secrets, and replaces the file atomically only when both
-values validate. The filename typo `tet.envs` has been corrected to `test.env`.
-Until a webhook destination exists, edit only `Stripe__SecretKey` in the private
-file with your editor if you need to replace the API key, leaving
-`Stripe__WebhookSecret=` blank. Do not paste secret values into chat or shell
-commands, or move this file to a public directory.
+The default is disabled so a fresh clone can start before Stripe is ready.
 
-Blank API credentials keep payment creation unavailable and disable
-reconciliation. With a valid API key but a blank webhook secret, payment API
-calls and reconciliation are available, while the webhook returns `503`.
+## 2. How loading works
 
-## 2. Browser testing on localhost, without Stripe CLI
+1. `make` checks the saved Infisical login, prompting if login is needed.
+2. Compose runs `stripe-secrets` using the pinned CLI image and the existing
+   `souqcraft-infisical-auth` login volume.
+3. When enabled, it fetches only `Stripe__SecretKey` and `Stripe__WebhookSecret`.
+   Missing/inaccessible entries, malformed values, and live API keys fail the
+   job without printing values. Prefix checks do not verify credentials with
+   Stripe or prove they belong to the same account.
+4. The complete pair is published together in the `stripe-secrets` Docker
+   volume. Failed fetching keeps the previous generation and blocks dependent
+   API startup. An already running API keeps its in-memory settings.
+5. The API mounts this volume read-only at `/run/secrets/stripe` and reads
+   `current/Stripe__SecretKey` and `current/Stripe__WebhookSecret` at process
+   startup. `AddStripeSecrets()` maps these to `Stripe:SecretKey` and
+   `Stripe:WebhookSecret` for the existing payment code.
 
-The current website address is `https://localhost:8443`. The browser can contact
-Stripe using the test publishable key, and the API can make outbound Stripe
-requests using the test secret. Stripe cannot send direct webhook requests to
-localhost: from Stripe's servers, localhost does not identify your computer.
-No Stripe CLI is required to make a payment through the website.
+With `STRIPE_ENABLED=false`, the job publishes two empty files without contacting
+Infisical. The API then disables reconciliation and returns `503` for payment
+creation and webhook handling, while the rest of the application remains usable.
 
-However, the current Angular checkout is still a mock: `payment-step.html`
-contains ordinary card inputs, `PaymentStep` only emits navigation events, and
-the review Pay button has no payment handler. Updating the publishable key
-configures the account for the frontend teammate; it does not implement payment
-collection. The existing `@stripe/stripe-js` dependency is already installed.
+The API does not receive the Infisical login volume. The database, EF job,
+frontend, and nginx do not receive Stripe secrets. Values are absent from the
+API container environment and images. Docker administrators can access volume
+contents; protect host and Docker access. Settings are loaded at startup, not
+continuously.
 
-The frontend integration still needs to:
+The old ignored `secrets/stripe/test.env` is no longer read or generated.
+Existing copies remain untouched; remove them yourself after confirming the
+migration. Git and Docker ignore rules still exclude local secret files.
 
-1. Create an application order with `POST /api/orders` as the signed-in buyer.
-2. Call `POST /api/payments/{orderId}/intent`; use the returned `clientSecret`.
-   The server determines amount/currency and uses its own idempotency key.
-3. Load Stripe.js with `environment.stripePublicKey` and mount Stripe's Payment
-   Element. Replace the mock card inputs with Stripe-managed fields.
-4. Confirm the payment through Stripe.js with a return URL on this website.
-5. Read `GET /api/orders/{orderId}` for authoritative payment status. A browser
-   redirect alone must not mark an order Paid.
+## 3. Public HTTPS webhook
 
-The API key never belongs in this flow. Do not send card numbers to this API.
-Frontend integration is separate from this DevOps change and remains pending.
-See [Stripe's payment integration guide](https://docs.stripe.com/payments/payment-element).
+Nginx already forwards HTTPS `POST /api/stripewebhooks` to the backend with:
 
-Without webhook delivery, the existing reconciliation worker polls Stripe every
-15 minutes when the API key is configured. It scans up to 100 eligible recent
-orders per pass, so a larger backlog can take multiple intervals. It can recover
-missed payment/refund state; it does not test webhook delivery, signatures, event
-receipts, or duplicate-event handling.
+- The original request body, path/query, and `Stripe-Signature` header.
+- HTTPS forwarded scheme and sanitized forwarded client IP headers.
+- No WebSocket upgrade headers on this route.
+- A 64 KiB body limit matching the controller and a separate request allowance.
 
-## 3. HTTPS webhook forwarding
+The controller verifies the signature against the raw body before processing.
+On an isolated public test server with trusted TLS, register the exact URL
+`https://YOUR-TEST-DOMAIN/api/stripewebhooks` as a Stripe test event destination.
+Choose snapshot events (the controller expects `data.object`), use no redirects,
+and select these five events:
 
-Nginx now has an exact route for `POST /api/stripewebhooks` that:
-
-- Proxies to `http://api:8080` without rewriting the path, query, body, or
-  `Stripe-Signature` value.
-- Sets the forwarded scheme to HTTPS and replaces incoming forwarded IP headers.
-- Omits WebSocket upgrade headers on webhook requests.
-- Enforces POST and a 64 KiB request limit matching the controller.
-- Uses a separate allowance of 20 requests/second, burst 100.
-
-The ASP.NET per-client policy exempts POSTs to this path so webhook bursts do
-not consume the ordinary client allowance. Nginx still bounds callback traffic;
-the API port is internal. Signature validation and deduplication remain in the
-existing backend. Other routes retain their limits. An upstream error remains
-an error so Stripe can retry instead of receiving a false acknowledgement.
-
-## 4. Public webhook setup later, using only the Dashboard
-
-A public HTTPS test server (or a temporary public HTTPS tunnel to localhost)
-is required for direct webhook delivery. Buying a domain is one option; a domain
-alone without a reachable server does not make localhost reachable. No tunnel,
-DNS, account endpoint, or hosting has been configured by this change.
-
-When the reviewed code is ready on an isolated public test server:
-
-1. Install a publicly trusted TLS certificate. The generated self-signed
-   localhost certificate is for local use only. Adapt the server's certificate
-   mount to provide the files nginx expects at `/etc/nginx/certs/dev.crt` and
-   `/etc/nginx/certs/dev.key`, or update those paths for the server's TLS setup.
-2. In the correct Stripe sandbox/test account, open Workbench > Webhooks and
-   add an event destination for
-   `https://YOUR-TEST-DOMAIN/api/stripewebhooks`. Use the exact HTTPS URL without
-   redirects. Choose snapshot events, and confirm the API version with the
-   backend owner.
-3. Select these five events:
-   - `payment_intent.succeeded`
-   - `payment_intent.payment_failed`
-   - `payment_intent.canceled`
-   - `charge.refunded`
-   - `refund.updated`
-4. Reveal that destination's `whsec_...` signing secret and save it privately
-   using `make stripe-config` on the test host. This is separate from the API
-   secret and belongs to this specific destination.
-5. Load the updated runtime configuration by recreating the test API container
-   as described below, then make a test payment through the website.
-6. Inspect event deliveries in Stripe and verify the corresponding order state
-   in the application/database. Retry a delivery from the Dashboard to test
-   deduplication.
-
-See [Stripe's webhook setup documentation](https://docs.stripe.com/webhooks).
-Registering a Payment Link or a Dashboard-only payment does not test this
-application's order and PaymentIntent flow.
-
-## 5. Load changes into a reviewed local/test stack
-
-These commands are instructions to run after code/migration review. They were
-not run against the existing application containers as part of this change.
-
-```sh
-make up
+```text
+payment_intent.succeeded
+payment_intent.payment_failed
+payment_intent.canceled
+charge.refunded
+refund.updated
 ```
 
-This builds the images and starts the local stack. It also runs the existing
-`ef-update` migration job before the API starts. Use only a disposable test
-database until payment migrations and schema integration have been verified.
-The `StripeProcessedEvents` table must be present for webhook receipt tracking.
+Save that destination's `whsec_...` signing secret in Infisical. Confirm the
+event API version with the backend owner. A domain alone is insufficient: it
+must reach the test server, with trusted TLS configured for nginx. The local
+self-signed certificate is only for localhost; Stripe cannot deliver directly
+to this computer's localhost address.
+See [Stripe webhook setup](https://docs.stripe.com/webhooks).
 
-For credential changes only on an already built test stack:
+## 4. Load and verify a reviewed test stack
+
+After reviewing code and migrations, use `make` on the local/test stack. It
+builds images and runs the existing `ef-update` job before API startup. Use a
+disposable test database until schema integration is verified. Webhook receipt
+tracking requires the `StripeProcessedEvents` table.
+
+To refresh credentials only on an already built stack:
 
 ```sh
-docker compose up -d --no-deps --force-recreate api
+docker compose run --rm --no-deps stripe-secrets
+# Run only if fetching succeeded:
+docker compose restart api
 ```
 
-Restarting a container does not reload its environment file. This command does
-not rebuild backend code or apply migrations. Angular environment changes
-require rebuilding the client assets; nginx route changes require rebuilding
-and recreating nginx. `make up` handles all three in the reviewed local stack.
-An Angular production build still uses test keys here; it is not a production
-payment deployment.
+Code changes require an API rebuild; Angular configuration changes require a
+client rebuild. Existing containers keep their old settings until updated.
 
-## 6. Test checklist
+Verify without displaying secret values:
 
-After the frontend integration and migration review, use the website in test
-mode and compare the Stripe Dashboard with application order state:
+```sh
+docker compose ps -a stripe-secrets
+docker compose logs stripe-secrets
+docker exec api sh -c 'for key in Stripe__SecretKey Stripe__WebhookSecret; do if [ -s "/run/secrets/stripe/current/$key" ]; then echo "$key: present"; else echo "$key: empty or missing"; exit 1; fi; done'
+```
 
-| Scenario | Action and expected result |
+When enabled, expect `Exited (0)` and `Stripe test settings prepared from
+Infisical.` Disabled mode also exits successfully but logs that Stripe is
+disabled and publishes empty files. File presence is not a payment test.
+
+`make clean` preserves runtime volumes; `make fclean` removes them. The next
+startup recreates settings from Infisical. Both preserve the external login
+volume. Build-only CI needs no payment credentials and does not fetch secrets
+or run payments. Disaster archives may still contain old local secrets and
+must be treated as sensitive.
+
+## 5. Frontend and payment tests
+
+Both Angular environments already contain a `pk_test_...` publishable key.
+Confirm it belongs to the same test account as the Infisical API key. Never
+place `sk_test_...` or `whsec_...` in frontend code.
+
+The checkout payment UI is still a mock. The frontend teammate must replace
+ordinary card inputs with Stripe Elements, create an application order, call
+`POST /api/payments/{orderId}/intent`, and confirm with Stripe.js using the
+returned PaymentIntent `clientSecret`. That per-payment value differs from
+the backend API key. Read order status from the backend; a browser return alone
+must not mark an order Paid. Never send raw card details to this API.
+
+After frontend integration, reviewed migrations, and webhook setup, test in
+Stripe test mode and compare provider state with application order state:
+
+| Scenario | Expected result |
 | --- | --- |
-| PaymentIntent | Create an order and start payment twice before it is paid; both requests refer to the same PaymentIntent. |
-| Success | Pay using `4242 4242 4242 4242`, a future expiry, and any three-digit CVC; verify Stripe succeeds and the order becomes Paid. |
-| Decline | Use `4000 0000 0000 9995` for insufficient funds; verify failure in Stripe and PaymentFailed locally after webhook/reconciliation. |
-| Cancellation | Cancel an unconfirmed test intent in the Dashboard; verify `payment_intent.canceled` and Cancelled state through the webhook. |
-| Refund | As Admin, call `POST /api/payments/{orderId}/refund` for a paid test order; inspect refund events and Refunded state. Repeat to verify no second refund. |
-| Refund update | Inspect the actual `refund.updated` event when emitted for the test refund, its delivery, and the resulting state; a pending refund must not be treated as complete. |
-| Webhook auth | On a configured endpoint, missing/invalid signatures must return `400`; valid events must be verified before handling. |
-| Retry | Resend the same application's event from Stripe; processing is idempotent, with one stored receipt for that event ID. |
-| Reconciliation | Withhold delivery on an isolated test destination, complete a payment/refund, and verify order convergence after the worker scans it. |
+| Intent creation/retry | Repeated requests for one unpaid order refer to the same intent. |
+| Successful payment | Stripe succeeds and the application order becomes Paid. |
+| Failed payment | A test decline produces the corresponding failure state. |
+| Cancellation | An unconfirmed intent's cancellation updates the order through the webhook. |
+| Full refund | Admin `POST /api/payments/{orderId}/refund` produces a refund and Refunded state; retry creates no second refund. |
+| Refund update | `refund.updated` updates state correctly; pending is not complete. |
+| Webhook signature | Missing/invalid signatures return `400` on a configured endpoint. |
+| Duplicate delivery | Resending the same event has one stored receipt and no duplicate effects. |
+| Reconciliation | Withhold delivery on an isolated test destination; the worker eventually converges order/payment state. |
 
+Reconciliation runs every 15 minutes with an API key and scans up to 100 eligible
+orders per pass. It does not verify webhook delivery or signatures. Generic
+provider fixtures without application order metadata do not prove this flow.
 Use [Stripe's current test-card reference](https://docs.stripe.com/testing).
-Success and decline tests must use separate orders. Generic provider fixtures
-without application order metadata do not prove order/payment integration.
-Webhook tests remain pending while only localhost is available. The frontend
-has no refund UI yet; use the authenticated Admin API or test Dashboard for that
-part. Do not use production credentials or deploy payment changes to production.
 
-## 7. Persistence and CI
+Provider calls, migration integration, browser payments, and production
+deployment are separate from configuration verification.
 
-Git push/merge does not remove an ignored secret file. New clones, teammates,
-and servers must provision their own credentials. `make down`, `make clean`,
-`make fclean`, and `make re` now preserve `secrets/`; `fclean` and `re` still
-remove local application data volumes. Rotate or delete credentials explicitly.
+## 6. Configuration validation
 
-Disaster archives include `secrets/` and must be treated as sensitive. Keep a
-secure copy outside the checkout or provision from a secret manager: Stripe
-credentials cannot be regenerated by `gen-secrets.sh`.
+The Infisical migration was checked with a backend Release build (zero warnings
+or errors), Compose validation and mount/dependency assertions, shell syntax
+checks, and isolated API configuration checks for loading, disabled overrides,
+and rejection of missing, partial, or malformed credentials.
 
-The existing build-only CI generates blank Stripe settings, validates Compose,
-and builds images without payment credentials. It does not deploy, run Stripe
-transactions, or establish migration/database integration correctness.
+Run the fetch-job checks without credentials or Docker:
 
-## 8. Validation for this change
+```sh
+bash scripts/test-infisical-stripe.sh
+```
 
-- Backend Release build: passed with zero warnings/errors.
-- Angular production build in a temporary Docker build image: passed with one
-  existing CommonJS optimization warning for `qrcode`.
-- Compose and shell syntax validation: passed. Resolved configuration confirmed
-  only the API receives Stripe settings, no supplied secret appears in tracked
-  files or build settings, and permissions/ignore rules protect the local file.
-- Isolated credential-helper checks: blank setup, hidden input, Enter retention,
-  rejection of live keys and malformed signing secrets without overwriting,
-  `700`/`600` permissions, and preservation during repeated setup all passed.
-- A temporary nginx container with a synthetic upstream preserved a raw UTF-8
-  body, signature and path/query over HTTPS, replaced forwarded headers, omitted
-  upgrade headers, preserved upstream rejection, rejected non-POST methods and
-  oversized bodies, and retained the HTTP-to-HTTPS redirect.
-- A temporary ASP.NET harness using the actual API rate policy confirmed webhook
-  POST bursts remain accepted after the ordinary allowance is exhausted, while
-  other methods and routes still receive `429`.
+These checks use a fake CLI to cover enabled and disabled modes, named-key
+fetching, file permissions, live-key rejection, error redaction, and retention
+of the previous generation on failure. They do not contact Infisical or Stripe.
+Real Stripe retrieval and end-to-end payments remain pending credential
+provisioning, public endpoint details, frontend integration, and payment tests.
 
-No Stripe API calls, real test payments, migrations, or production deployments
-were performed. The existing local application containers were left running
-with their previous images/configuration. Website payment tests still need the
-frontend integration; direct webhook tests additionally need a public HTTPS
-address and its signing secret.
+## 7. Verified status on 2026-11-25
+
+The DevOps wiring exists, but the full Stripe task is not complete or verified
+through a real test payment. The following checks were read-only, except for
+isolated disposable Bash test fixtures:
+
+| Check | Observed result | What this proves |
+| --- | --- | --- |
+| Bash fetcher tests | Passed | Fake-CLI configuration behavior; does not test Stripe's API |
+| Resolved Compose configuration | `STRIPE_ENABLED=false` | Stripe is currently disabled |
+| Infisical `/stripe`, `dev` | Both `Stripe__SecretKey` and `Stripe__WebhookSecret` missing | Credentials are not provisioned at the expected location |
+| Running `stripe-secrets` job | Exited successfully with a disabled-mode message | Exit code zero does not mean secrets were fetched |
+| API-mounted Stripe files | Both files empty | The running API has no Stripe settings in the expected files |
+| HTTPS POST with no signature | `503` | nginx reaches the controller, which rejects unconfigured webhooks; signature/body preservation is not established by this request |
+| Running SQL Server schema | `StripeProcessedEvents` table present | Receipt storage exists; this does not verify deduplication or all migration behavior |
+| Angular checkout | Mock card step; Pay button has no payment handler | Website payment confirmation remains unimplemented |
+| Automated .NET payment tests | No test project found | PaymentIntent, refund, receipt, and reconciliation behavior has no automated business-test evidence in this checkout |
+
+No Stripe API calls, test charges/refunds, signed event deliveries, or production
+deployments were performed during this audit. Application configuration was not
+enabled or changed.
+
+## 8. How to finish the tests
+
+1. Create the test event destination for the reviewed public HTTPS test server
+   and select the five events listed above. For localhost, use a Stripe CLI
+   listener instead; it supplies its own signing secret. Save the test API key
+   and the correct destination/listener secret directly in Infisical `/stripe`.
+   Confirm the Angular publishable key belongs to that same test account.
+2. Review the payment PRs and schema changes, compile the backend, and use an
+   isolated test database. Add `STRIPE_ENABLED=true` to `.env`, then build/start
+   the reviewed test stack and verify successful retrieval and nonempty API
+   files. An already running API must load the new settings at process startup.
+3. Add a .NET payment test project, for example `backend/PaymentTests/`.
+   Use a fake `IStripePaymentGateway` for deterministic service tests and an
+   isolated SQL Server database for transaction/unique-receipt behavior. Do
+   not rely on an in-memory database to establish SQL transaction correctness.
+4. Test the API/controller boundary: buyer ownership, unauthenticated access,
+   admin-only refunds, missing/invalid signatures, a signed body changed after
+   signing, duplicate event delivery, and each supported event type. Verify
+   application order state and receipt count, not only HTTP success codes.
+5. Test service state transitions and reconciliation directly with controlled
+   gateway responses. Also verify the running background worker on the test
+   stack: withhold an event, complete a test payment/refund, and observe state
+   convergence after its scheduled scan. This requires configured credentials.
+6. Implement Angular Stripe Elements and its Pay handler as described above.
+   Run separate test orders for success, decline, cancellation, and refund.
+   Retry PaymentIntent creation and event delivery to verify idempotency, and
+   compare Stripe test-mode state with this application's orders and receipts.
+
+Backend/provider tests can start before the frontend is complete, using Stripe
+test PaymentMethods with application-created intents. Website end-to-end tests
+require the real frontend integration. Generic `stripe trigger` fixtures alone
+do not demonstrate this application's order/payment flow.
+
+Keep deterministic offline tests in normal CI. Run tests that access Stripe
+only as a separate test/sandbox suite using securely supplied credentials and
+an isolated database. Never put backend credentials in test source files or
+frontend bundles. Record each scenario's expected result, actual order state,
+event receipt, and pass/fail status before calling payment testing complete.

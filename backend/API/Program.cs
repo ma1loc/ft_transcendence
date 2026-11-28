@@ -23,6 +23,7 @@ using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddGoogleOAuthSecrets();
+builder.Configuration.AddStripeSecrets();
 
 var certificate = X509Certificate2.CreateFromPemFile(
     "/run/secrets/dp_certificate",

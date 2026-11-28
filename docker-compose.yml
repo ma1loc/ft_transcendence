@@ -1,5 +1,22 @@
 services:
 
+  infisical-core:
+    image: infisical/cli:0.45.14
+    profiles: [tools]
+    user: "0:0"
+    entrypoint: ["infisical"]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_PASSWORDS_PATH: ${INFISICAL_PASSWORDS_PATH:-/passwords}
+      INFISICAL_TLS_PATH: ${INFISICAL_TLS_PATH:-/TLS-certificate}
+      INFISICAL_DP_PATH: ${INFISICAL_DP_PATH:-/dataprotection-certificate}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+    restart: "no"
+
   infisical-login:
     image: infisical/cli:0.45.14
     profiles: [tools]
@@ -29,6 +46,23 @@ services:
       - infisical-auth:/root
       - google-oauth-secrets:/output
       - ./scripts/infisical-google.sh:/usr/local/bin/infisical-google.sh:ro
+    restart: "no"
+
+  stripe-secrets:
+    image: infisical/cli:0.45.14
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-stripe.sh"]
+    environment:
+      STRIPE_ENABLED: ${STRIPE_ENABLED:-false}
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_STRIPE_PATH: ${INFISICAL_STRIPE_PATH:-/stripe}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - stripe-secrets:/output
+      - ./scripts/infisical-stripe.sh:/usr/local/bin/infisical-stripe.sh:ro
     restart: "no"
 
   mssql:
@@ -162,10 +196,6 @@ services:
 
     container_name: api
 
-    # Runtime only: never share Stripe credentials with builds or other services.
-    env_file:
-      - ./secrets/stripe/test.env
-
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
       ASPNETCORE_HTTP_PORTS: ${API_PORT}
@@ -178,6 +208,7 @@ services:
       REDIS_CONNECTION: redis:6379
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
       GOOGLE_OAUTH_SECRETS_PATH: /run/secrets/google/current
+      STRIPE_SECRETS_PATH: /run/secrets/stripe/current
       ImageStorage__Path: /app/uploads
 
     secrets:
@@ -188,6 +219,7 @@ services:
 
     volumes:
       - google-oauth-secrets:/run/secrets/google:ro
+      - stripe-secrets:/run/secrets/stripe:ro
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
       - image-uploads:/app/uploads
 
@@ -201,6 +233,9 @@ services:
 
     depends_on:
       google-secrets:
+        condition: service_completed_successfully
+
+      stripe-secrets:
         condition: service_completed_successfully
 
       ef-update:
@@ -304,6 +339,7 @@ volumes:
     external: true
   # Runtime files are recreated from Infisical after fclean.
   google-oauth-secrets:
+  stripe-secrets:
   mssql-data:
   # External volumes survive even `docker compose down -v`.
   mssql-backups:

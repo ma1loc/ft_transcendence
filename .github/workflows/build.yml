@@ -88,10 +88,15 @@ jobs:
           git fetch origin main
           git merge --no-edit --no-ff origin/main
 
+      - name: Validate secret provisioning without credentials
+        run: |
+          bash scripts/test-infisical-core-secrets.sh
+          bash scripts/test-infisical-stripe.sh
+
       - name: Prepare disposable deployment configuration
         run: |
           cp .env.example .env
-          bash ./gen-secrets.sh
+          bash scripts/prepare-ci-secrets.sh
 
       - name: Validate Compose configuration
         run: docker compose config --quiet

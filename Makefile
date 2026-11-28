@@ -3,8 +3,7 @@ export DISASTER_BACKUP_DIR
 
 all: up
 
-up: secrets infisical-auth backup-volume
-	docker compose run --rm --no-deps infisical-login
+up: secrets
 	docker compose up -d --build
 
 infisical-auth:
@@ -14,7 +13,7 @@ infisical-auth:
 backup-volume:
 	docker volume create mssql-backups
 
-infisical-login: secrets infisical-auth backup-volume
+infisical-login: env infisical-auth backup-volume
 	docker compose run --rm --no-deps infisical-login login-force
 
 backup:
@@ -53,10 +52,8 @@ re: fclean all
 env:
 	@test -f .env || cp .env.example .env
 
-secrets: env
-	./gen-secrets.sh
+secrets: env infisical-auth backup-volume
+	docker compose run --rm --no-deps infisical-login
+	bash scripts/infisical-core-secrets.sh
 
-stripe-config:
-	bash scripts/configure-stripe.sh
-
-.PHONY: all up down clean fclean re env secrets infisical-auth backup-volume infisical-login stripe-config backup backup-logs restore ps disaster-backup disaster-restore
+.PHONY: all up down clean fclean re env secrets infisical-auth backup-volume infisical-login backup backup-logs restore ps disaster-backup disaster-restore
