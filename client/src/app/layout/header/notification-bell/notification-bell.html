@@ -38,6 +38,19 @@
           </li>
         }
       </ul>
+
+      <!-- Never scrolls away. Only when there is at least one -->
+      <div class="notifications-foot">
+        <hr appSeparator class="my-1" />
+        <a
+          class="notifications-see-all"
+          routerLink="/notifications"
+          (click)="bellMenu.close()">
+          {{ "notifications.seeAll" | transloco }}
+          <app-icon class="flip-rtl" name="arrow_forward" />
+        </a>
+      </div>
+      
     } @else if (!loading()) {
       <div class="notifications-empty">
         <app-icon name="notifications" />

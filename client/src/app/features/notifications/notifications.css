@@ -1,0 +1,103 @@
+@reference "#styles";
+
+/* The head and the pages are as wide as the page; the list is in the middle */
+.notifications-page {
+  @apply flex w-full flex-col gap-6;
+}
+
+/* The title on the start side; the tabs and "Mark all as read" on the end side */
+.notifications-page-head {
+  @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3;
+}
+
+/* The shop title's size. A very long word breaks */
+.notifications-page-title {
+  @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
+}
+
+/* Phones: on their own line under the title */
+.notifications-tools {
+  @apply flex min-h-11 min-w-0 flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between;
+}
+
+.notifications-tabs {
+  @apply flex min-w-0 gap-1;
+}
+
+/* A long translation wraps; a very long word breaks */
+.mark-all {
+  @apply wrap-anywhere;
+}
+
+/* The settings tab, in a row: 40px tall, the count after the word.
+   A long translation wraps, and the tab grows */
+.notifications-tab {
+  @apply min-h-10 px-3 py-1 wrap-anywhere;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* The settings tab's count: a small grey pill. The number never breaks */
+.tab-count {
+  @apply shrink-0 rounded-full bg-on-surface/8 px-2 text-xs tabular-nums wrap-normal;
+}
+
+/* The list, then the pages */
+.notifications-results {
+  @apply flex flex-col gap-2;
+}
+
+/* The list: 768px at most, in the middle.
+   A card is read from its icon to its ⋮ without a long jump */
+.notifications-column {
+  @apply mx-auto w-full max-w-3xl;
+}
+
+/* Today, then Earlier: 24px between the groups, 8px between the cards */
+.notifications-groups {
+  @apply flex flex-col gap-6;
+}
+
+/* Small and muted, like the shop's filter titles */
+.notifications-group-title {
+  @apply pb-2 text-sm font-bold text-muted wrap-anywhere;
+}
+
+/* One card per notification, 8px apart */
+.notifications-list {
+  @apply flex flex-col gap-2;
+}
+
+/* A new page loads: the old cards stay, lighter, until it comes */
+.notifications-groups[aria-busy="true"] {
+  @apply opacity-60;
+}
+
+/* Loading: the box of a card, a grey circle and two grey lines.
+   Same size as a card: nothing jumps when the cards come */
+.skeleton-card {
+  @apply flex gap-3 rounded-lg border border-outline-variant bg-surface-container px-4 py-3;
+}
+
+.skeleton-circle {
+  @apply size-10 shrink-0 rounded-full;
+}
+
+.skeleton-lines {
+  @apply flex flex-1 flex-col gap-2 py-1;
+}
+
+.skeleton-message {
+  @apply h-4 w-3/4;
+}
+
+.skeleton-time {
+  @apply h-3 w-24;
+}
+
+/* The shop's paginator, with no line above it: the cards' borders are the only lines */
+.notifications-pages {
+  @apply mt-4;
+}
