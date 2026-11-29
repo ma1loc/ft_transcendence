@@ -140,18 +140,18 @@ public class RealtimeHub(UserManager<AppUser> userManager) : Hub
             return;
 
         if (pages.Count >= MaxSellerPages)
-            throw new HubException("Too many seller pages .");
+            throw new HubException("Too many seller pages.");
 
         pages.Add(id);
 
         try
         {
-            await Groups.AddToGroupAsync(Context.ConnectionId, "seller-" + sellerId);
+            await Groups.AddToGroupAsync(Context.ConnectionId, "seller-" + id);
         }
         catch
         {
             pages.Remove(id);
-            throw ;
+            throw;
         }
     }
 
@@ -159,7 +159,7 @@ public class RealtimeHub(UserManager<AppUser> userManager) : Hub
     {
         var id = ValidateSellerId(sellerId);
         var pages = SellerPages();
-        await Groups.RemoveFromGroupAsync(Context.ConnectionId, "seller-" + sellerId);
+        await Groups.RemoveFromGroupAsync(Context.ConnectionId, "seller-" + id);
         pages.Remove(id);
     }
 
