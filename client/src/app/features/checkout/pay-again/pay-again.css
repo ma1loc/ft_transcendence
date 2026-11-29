@@ -1,0 +1,6 @@
+@reference "#styles";
+
+/* the line under the title: why the buyer is here */
+.lead {
+  @apply mt-1 text-muted;
+}

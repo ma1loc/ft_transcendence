@@ -61,8 +61,13 @@
       <div class="order-card-side">
         <span class="order-total">{{order.total | currency}}</span>
         <span class="order-action">
-          @if (order.status === "PaymentFailed") {
-          <button type="button" appButton="filled">
+          @if (order.status === "PaymentFailed" || order.status ===
+          "PendingPayment") {
+          <button
+            type="button"
+            appButton="filled"
+            [routerLink]="['/checkout/pay-again', order.id]"
+          >
             <app-icon name="credit_card" />
             {{ "orders.payAgain" | transloco }}
           </button>

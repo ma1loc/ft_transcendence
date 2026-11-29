@@ -632,6 +632,12 @@
         "country": "Saisissez votre pays.",
         "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
       }
+    },
+    "payAgain": {
+      "cannotPay": "Cette commande ne peut plus être payée. Elle est peut-être déjà payée, ou elle a expiré.",
+      "declined": "Votre paiement n'a pas abouti. Essayez une autre carte.",
+      "title": "Payer la commande n°{{id}}",
+      "lead": "Votre dernier paiement n'a pas abouti. Réessayez avec une autre carte."
     }
   },
   "status": {
