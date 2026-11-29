@@ -6,11 +6,9 @@ type AvatarSize = "sm" | "md" | "lg";
 @Component({
   selector: "app-avatar",
   styleUrl: "./avatar.css",
-  template: "{{ avatarService.getUserAvatar }}",
+  templateUrl: "./avatar.html",
   host: {
     "aria-hidden": "true",
-    "[class.md]": "size() === 'md'",
-    "[class.lg]": "size() === 'lg'",
   },
 })
 export class Avatar {
