@@ -2,12 +2,22 @@
   class="user-avatar"
   [class.md]="size() === 'md'"
   [class.lg]="size() === 'lg'"
-  [class.has-photo]="avatarService.getAvatarUrl"
+  [class.has-photo]="name()? url() : avatarService.getAvatarUrl"
 >
-  @if (avatarService.getAvatarUrl) {
-    <img alt="" [src]="avatarService.getAvatarUrl">
+  @if (name()) {
+    @if (url()) {
+      <img alt="" [src]="url()">
+    }
+    @else {
+      {{nameInitials()}}
+    }
   }
   @else {
-    {{ avatarService.getUserAvatar }}
+    @if (avatarService.getAvatarUrl) {
+      <img alt="" [src]="avatarService.getAvatarUrl">
+    }
+    @else {
+      {{ avatarService.getUserAvatar }}
+    }
   }
 </div>
