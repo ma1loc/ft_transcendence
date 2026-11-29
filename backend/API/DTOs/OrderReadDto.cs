@@ -17,7 +17,8 @@ public sealed record SellerOrderReadDto(
     string SellerName,
     string FulfillmentStatus,
     decimal Subtotal,
-    IReadOnlyList<OrderItemReadDto> Items);
+    IReadOnlyList<OrderItemReadDto> Items,
+    string? SellerAvatarUrl);
 
 public sealed record OrderReadDto(
     int Id,
@@ -57,6 +58,7 @@ public sealed record OrderReadDto(
                         item.UnitPrice,
                         item.Quantity,
                         item.UnitPrice * item.Quantity
-                    )).ToList()
+                    )).ToList(),
+                so.Seller?.Avatar?.Url
             )).ToList());
 }

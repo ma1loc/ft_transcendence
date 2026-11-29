@@ -36,7 +36,7 @@
           >
           @if (delivery(); as method) {
           <span class="text-review">
-            @if (method.carrier) { {{ method.carrier }} · } {{ method.time }} ·
+            @if (method.shortName) { {{ method.shortName }} · } {{ method.deliveryTime }} ·
             @if (method.price > 0) { {{ method.price | currency }} } @else { {{
             "checkout.delivery.free" | transloco }} }
           </span>

@@ -9,7 +9,8 @@ public sealed record IntentState(
     int? OrderId,
     string? BuyerId,
     bool FullyRefunded,
-    string? ClientSecret);
+    string? ClientSecret,
+    bool PaymentFailed);
 
 public sealed record RefundState(string Id, string Status);
 
@@ -23,6 +24,11 @@ public interface IStripePaymentGateway
 
     Task<IntentState> RetrieveAsync(
         string paymentIntentId, CancellationToken cancellationToken = default);
+
+    // Refund only a seller's share, using a stable idempotency key per sale.
+    Task<RefundState> RefundSellerShareAsync(
+        int orderId, int sellerOrderId, string paymentIntentId, long amountMinor,
+        CancellationToken cancellationToken = default);
 
     Task<RefundState> RefundFullAsync(
         int orderId, string paymentIntentId,

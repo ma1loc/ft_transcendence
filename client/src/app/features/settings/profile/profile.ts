@@ -18,6 +18,7 @@ import {
   DialogType,
 } from "../../../shared/models/confirmation-dialog.model";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { AvatarService } from "../../../core/services/avatar.service";
 @Component({
   imports: [
     TranslocoPipe,
@@ -37,6 +38,7 @@ export class Profile {
   ConfirmationDialogServ = inject(ConfirmationDialogService);
   translocoServ = inject(TranslocoService);
   toastServ = inject(ToastService);
+  avatarServ = inject(AvatarService);
   isLoading = signal<boolean>(false);
 
   profileGroupForm = new FormGroup({
@@ -116,6 +118,26 @@ export class Profile {
       );
       return;
     }
+
+    this.accountServ.uploadAvatar(file).subscribe(
+      {
+        next: (res) => {
+          const user = this.accountServ.currentUser();
+          if (user)
+            this.accountServ.currentUser.set({ ...user, avatar: { url: res.url } });
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("profile.photoSaved"),
+            toastTypes.Success,
+          )
+        },
+        error: () => {
+          this.toastServ.exposeToastEvent(
+            this.translocoServ.translate("profile.photoSaveFailed"),
+            toastTypes.Error,
+          )
+        }
+      }
+    )
   }
 
   onSave() {
@@ -146,5 +168,35 @@ export class Profile {
           );
         },
       });
+  }
+
+  onRemoveAvatar() {
+    const dialogReq: DialogRequest = {
+      title: this.translocoServ.translate("profile.removeConfirmation.title"),
+      message: this.translocoServ.translate("profile.removeConfirmation.message"),
+      iconName: "delete",
+      confirmButtonLabel: this.translocoServ.translate("profile.removeConfirmation.confirm"),
+      cancelButtonLabel: this.translocoServ.translate("profile.removeConfirmation.cancel"),
+      type: DialogType.danger
+    }
+    this.ConfirmationDialogServ.open(dialogReq, (answer) => {
+      if (answer) {
+        this.accountServ.removeAvatar().subscribe({
+          next: () => {
+            const user = this.accountServ.currentUser();
+            if (user)
+              this.accountServ.currentUser.set({ ...user, avatar: null })
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("profile.photoRemoved"),
+              toastTypes.Success)
+          },
+          error: () => {
+            this.toastServ.exposeToastEvent(
+              this.translocoServ.translate("profile.photoRemoveFailed"),
+              toastTypes.Error)
+          }
+        })
+      }
+    });
   }
 }
