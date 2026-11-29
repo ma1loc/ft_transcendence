@@ -25,7 +25,8 @@ export type SellerOrder = {
   sellerName: string,
   fulfillmentStatus: ChipStatus,
   subtotal: number,
-  items: OrderItem[]
+  items: OrderItem[],
+  sellerAvatarUrl: string | null
 }
 
 export type Order = {

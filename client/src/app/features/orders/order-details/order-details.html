@@ -23,7 +23,10 @@
           <div class="package-head">
             <div class="package-seller">
               <span class="package-avatar">
-                <app-avatar />
+                <app-avatar
+                  [url]="order.sellerAvatarUrl"
+                  [name]="order.sellerName"
+                />
               </span>
               <div class="package-desc">
                 <h3>From {{order.sellerName}}</h3>
@@ -102,8 +105,8 @@
           @if (deliveryMethod(); as method) {
           <p class="delivery-method">
             <app-icon name="local_shipping"></app-icon>
-            {{method.shortName}} ·
-            {{"checkout.delivery.methods." + method.id + ".time" | transloco}}
+            {{method.shortName}} · {{"checkout.delivery.methods." + method.id +
+            ".time" | transloco}}
           </p>
           }
         </li>
