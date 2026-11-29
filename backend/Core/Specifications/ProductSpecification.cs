@@ -10,6 +10,7 @@ public class ProductSpecification : BaseSpecification<Product>
                 x.Name.ToLower().Contains(p.Search)) &&
             (!p.Brands.Any() || p.Brands.Contains(x.Brand)) &&
             (!p.Types.Any() || p.Types.Contains(x.Type)) &&
+            (p.NumericIds.Count == 0 || p.NumericIds.Contains(x.Id)) &&
             (string.IsNullOrEmpty(p.OwnerId) || x.OwnerId == p.OwnerId) &&
             (x.Owner == null || !x.Owner.IsDeleted))
     {

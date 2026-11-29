@@ -8,7 +8,6 @@ using Core.Models;
 using Core.Specifications;
 using API.Extensions;
 using API.RequestHelpers;
-using Infrastructure.Services;
 
 namespace API.Services;
 
@@ -17,7 +16,8 @@ public class ProductService(
     IGenericRepository<Image> imageRepository,
     IImageService imageService,
     ICacheService cache,
-    INotificationService notification) : IProductService
+    INotificationService notification,
+    IRealtimeEventSender events) : IProductService
 {    
     public async Task<Pagination<Product>> GetProductsAsync(ProductSpecParams parameters,
         CancellationToken cancellationToken = default)
@@ -83,6 +83,7 @@ public class ProductService(
             throw;
         }
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductCreated", new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id, product.Name);
         return product;
     }
@@ -135,11 +136,13 @@ public class ProductService(
         }
         await DeleteFilesAsync(removed);
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductUpdated", new { id = product.Id, ownerId = product.OwnerId },CancellationToken.None);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductUpdated, product.Id, product.Name);
         return product;
     }
 
-    public async Task DeleteAsync(int id, string? userId, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(int id, string? userId,
+        CancellationToken cancellationToken = default)
     {
         var ownerId = RequireUser(userId);
         var product = await FindProductAsync(id);
@@ -149,6 +152,7 @@ public class ProductService(
         await repository.SaveAllAsync();
         await DeleteFilesAsync(images);
         await cache.ClearProductCacheAsync();
+        await events.SendToAllAsync("ProductDeleted", new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductDeleted, null, product.Name);
     }
 

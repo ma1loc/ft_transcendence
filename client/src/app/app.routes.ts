@@ -162,6 +162,21 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
 
-  // Last: any address the routes above don't know
+  {
+    path: "checkout/success",
+    loadComponent: () =>
+      import("./features/checkout/checkout-success/checkout-success").then(
+        (m) => m.CheckoutSuccess,
+      ),
+    canActivate: [authGuard],
+  },
+
+  {
+    path: "checkout/pay-again/:id",
+    loadComponent: () =>
+      import("./features/checkout/pay-again/pay-again").then((m) => m.PayAgain),
+    canActivate: [authGuard],
+  },
+
   { path: "**", redirectTo: "not-found", pathMatch: "full" },
 ];

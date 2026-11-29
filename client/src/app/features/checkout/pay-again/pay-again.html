@@ -1,0 +1,56 @@
+<div class="checkout-page">
+<header>
+  <h1 class="title">
+    {{ "checkout.payAgain.title" | transloco: { id: order()?.id ?? "" } }}
+  </h1>
+  <p class="lead">{{ "checkout.payAgain.lead" | transloco }}</p>
+</header>
+<div class="checkout-layout">
+  <div class="step-card">
+    <h2 class="card-title">{{ "checkout.payment.title" | transloco }}</h2>
+    <div class="payment-form">
+      <!-- Stripe elements -->
+      <div id="payment-element"></div>
+      <div class="security-hint">
+        <p>
+          <app-icon name="lock"></app-icon>
+          <span> {{ "checkout.payment.securityHint" | transloco }} </span>
+        </p>
+      </div>
+      <hr appSeparator />
+      <div class="step-actions">
+        <button
+          appButton="filled"
+          [loading]="isLoading()"
+          type="button"
+          (click)="payAgain()"
+        >
+          <app-icon name="lock" />
+          {{ "checkout.review.pay" | transloco }} {{order()?.total| currency}}
+        </button>
+      </div>
+    </div>
+  </div>
+  <section class="summary-card">
+    <h2 class="summary-title">{{ "cart.summary" | transloco }}</h2>
+
+    <dl class="summary-lines">
+      <div>
+        <dt>{{ "cart.items" | transloco: { count: quantity() } }}</dt>
+        <dd>{{ order()?.subtotal| currency }}</dd>
+      </div>
+      <div>
+        <dt>{{ "cart.delivery" | transloco }}</dt>
+        <dd>
+          @if (order()?.deliveryFee) { {{ order()?.deliveryFee | currency }} }
+          @else { {{ "checkout.delivery.free" | transloco }} }
+        </dd>
+      </div>
+      <div class="summary-total">
+        <dt>{{ "cart.total" | transloco }}</dt>
+        <dd>{{ order()?.total| currency }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+</div>

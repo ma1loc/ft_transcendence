@@ -92,6 +92,7 @@ builder.Services.AddSingleton<IImageService>(services => new ImageService(
     services.GetRequiredService<IOptions<ImageUploadOptions>>(),
     services.GetRequiredService<ILogger<ImageService>>()));
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IProductImportExportService, ProductImportExportService>();
 builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
@@ -108,6 +109,7 @@ builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
+builder.Services.AddScoped<ISellerSalesService, SellerSalesService>();
 builder.Services.AddScoped<IOrderCheckoutService, OrderCheckoutService>();
 builder.Services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
 builder.Services.AddScoped<IOrderPaymentService, OrderPaymentService>();
@@ -166,8 +168,8 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
-app.MapHub<RealtimeHub>("/api/hubs/realtime").RequireAuthorization();
-
+app.MapHub<RealtimeHub>("/api/hubs/realtime")
+    .RequireRateLimiting(RateLimitingExtensions.HubPolicy);
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 identityGroup.MapIdentityApi<AppUser>();

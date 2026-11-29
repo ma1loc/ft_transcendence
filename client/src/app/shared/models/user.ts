@@ -4,6 +4,7 @@ export type User = {
   lastName: string;
   email: string;
   address: Address | null;
+  avatar: { url: string } | null;
 };
 
 export type Address = {

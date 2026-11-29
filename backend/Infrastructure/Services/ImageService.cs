@@ -110,4 +110,49 @@ public sealed class ImageService(
             return (".webp", "image/webp");
         throw new ValidationException("Only JPEG, PNG, GIF and WebP images are supported.");
     }
+
+
+    public Task<Stream> OpenReadAsync(
+        Image image,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (string.IsNullOrWhiteSpace(image.StorageKey))
+        {
+            throw new InvalidOperationException(
+                $"Image '{image.OriginalName}' is not a managed uploaded file. " +
+                "It cannot be included in the ZIP export.");
+        }
+
+        var key = image.StorageKey;
+
+        if (key != Path.GetFileName(key) ||
+            key.Contains('\\') ||
+            !Guid.TryParseExact(
+                Path.GetFileNameWithoutExtension(key), "N", out _) ||
+            Path.GetExtension(key) is not (".jpg" or ".png" or ".gif" or ".webp"))
+        {
+            throw new InvalidOperationException("Invalid image storage key.");
+        }
+
+        var path = Path.Combine(storagePath, key);
+
+        if (!File.Exists(path))
+        {
+            throw new FileNotFoundException(
+                $"The stored image '{key}' does not exist.");
+        }
+
+        Stream stream = new FileStream(
+            path,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read,
+            81920,
+            useAsync: true);
+
+        return Task.FromResult(stream);
+    }
+
 }
