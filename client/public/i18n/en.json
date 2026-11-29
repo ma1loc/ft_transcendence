@@ -622,6 +622,12 @@
         "country": "Enter your country.",
         "postalCode": "Enter a valid postal code (2 to 10 characters)."
       }
+    },
+    "payAgain": {
+      "cannotPay": "This order can't be paid anymore. It may be paid already, or it expired.",
+      "declined": "Your payment didn't go through. Try another card.",
+      "title": "Pay for order #{{id}}",
+      "lead": "Your last payment didn't go through. Try again with another card."
     }
   },
   "status": {

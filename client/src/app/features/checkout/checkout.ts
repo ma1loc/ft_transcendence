@@ -11,6 +11,7 @@ import { StripeService } from "../../core/services/stripe.service";
 import { Address } from "../../shared/models/user";
 import { DeliveryMethod } from "../../shared/models/order";
 import { DeliveryStep } from "./steps/delivery-step/delivery-step";
+import { Router } from "@angular/router";
 
 @Component({
   imports: [
@@ -39,11 +40,22 @@ export class Checkout {
     with or without (save check-box)
   */
   shippingAddress = signal<Address | null>(null);
+  private router = inject(Router);
+  private checkedCart = false;
 
   constructor() {
     effect(() => {
       this.checkoutSteps();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    effect(() => {
+      const cart = this.cartServ.cart();
+      if (this.checkedCart || cart === null) return;
+      this.checkedCart = true;
+      if (cart.items.length === 0) {
+        this.router.navigate(["/cart"], { replaceUrl: true });
+      }
     });
   }
 
