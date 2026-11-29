@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Core.Specifications;
 
 public class ProductSpecParams
@@ -39,6 +41,25 @@ public class ProductSpecParams
             t.Split(',', StringSplitOptions.RemoveEmptyEntries)
              .Select(x => x.Trim()))];
     }
+
+    // Accept repeated or comma-separated query values such as ?ids=1,2,999999.
+    // Ignore invalid numeric values instead of rejecting the whole request.
+    private List<int> _ids = [];
+
+    public List<string> Ids
+    {
+        get => _ids.Select(id => id.ToString()).ToList();
+        set => _ids = (value ?? [])
+            .SelectMany(raw => (raw ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries))
+            .Select(raw => int.TryParse(raw.Trim(), out var id) ? (int?)id : null)
+            .Where(id => id.HasValue)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToList();
+    }
+
+    [JsonIgnore]
+    public IReadOnlyList<int> NumericIds => _ids;
 
     // Optional seller profile filter. Null means products from all owners.
     public string? OwnerId { get; set; }
