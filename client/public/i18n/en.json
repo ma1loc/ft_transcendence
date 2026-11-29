@@ -245,6 +245,16 @@
     },
     "invalidPhotoType": "Only JPG or PNG images are allowed.",
     "photoTooLarge": "The image is too large. Max size is 2 MB.",
+    "photoSaved": "Your photo has been updated.",
+    "photoSaveFailed": "Couldn't upload your photo. Please try again.",
+    "photoRemoved": "Your photo has been removed.",
+    "photoRemoveFailed": "Couldn't remove your photo. Please try again.",
+    "removeConfirmation": {
+      "title": "Remove your photo?",
+      "message": "Your initials will show instead.",
+      "confirm": "Remove",
+      "cancel": "Keep photo"
+    },
     "saved": "Your profile has been updated.",
     "saveFailed": "Couldn't update your profile. Please try again."
   },

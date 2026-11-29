@@ -90,4 +90,10 @@
     [description]="'orders.emptyLead' | transloco"
   />
   }
+  <app-paginator
+    [length]="totalOrders()"
+    [pageIndex]="page()"
+    [pageSize]="pageSize()"
+    (pageIndexChange)="page.set($event)"
+  ></app-paginator>
 </div>
