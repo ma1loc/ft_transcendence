@@ -1,0 +1,13 @@
+<div
+  class="user-avatar"
+  [class.md]="size() === 'md'"
+  [class.lg]="size() === 'lg'"
+  [class.has-photo]="avatarService.getAvatarUrl"
+>
+  @if (avatarService.getAvatarUrl) {
+    <img alt="" [src]="avatarService.getAvatarUrl">
+  }
+  @else {
+    {{ avatarService.getUserAvatar }}
+  }
+</div>

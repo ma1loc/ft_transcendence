@@ -8,6 +8,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { OrderService } from "../../../core/services/order.service";
 import { Order, OrderCounts } from "../../../shared/models/order";
 import { EmptyState } from "../../../shared/components/empty-state/empty-state";
+import { Paginator } from "../../../shared/components/paginator/paginator";
 
 type FilterTypes = "all" | "inProgress" | "delivered" | "cancelled";
 
@@ -20,8 +21,10 @@ type FilterTypes = "all" | "inProgress" | "delivered" | "cancelled";
     Button,
     Icon,
     TranslocoPipe,
-    EmptyState
+    EmptyState,
+    Paginator
   ],
+   
   selector: "app-my-orders",
   styleUrls: ["../style.css", "./my-orders.css"],
   templateUrl: "./my-orders.html",
@@ -31,12 +34,16 @@ export class MyOrders {
   orderServ = inject(OrderService);
   orders = signal<Order[]>([]);
   counts = signal<OrderCounts | null>(null);
+  page = signal<number>(0);
+  pageSize = signal<number>(10);
+  totalOrders = signal<number>(0);
 
   constructor() {
     effect(() => {
-      this.orderServ.getOrders(1, 20, this.selectedFilter()).subscribe({
+      this.orderServ.getOrders(this.page() + 1, this.pageSize(), this.selectedFilter()).subscribe({
         next: (res) => {
           this.orders.set(res.data);
+          this.totalOrders.set(res.count);
         }
       })
     })

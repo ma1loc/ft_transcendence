@@ -62,7 +62,7 @@
 
 .avatar-badge {
   --icon-size: 1rem;
-  @apply absolute bottom-0 end-0 bg-surface-container size-9
+  @apply absolute bottom-0 inset-e-0 bg-surface-container size-9
   border border-outline-variant shadow-md;
 }
 
