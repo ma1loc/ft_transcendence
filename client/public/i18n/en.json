@@ -753,7 +753,8 @@
     "emptyLead": "What you sell shows here, for everyone.",
     "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
-    "products": "Products"
+    "products": "Products",
+    "followers": "{{count}} followers"
   },
   "notifications": {
     "bell": "Notifications, {{count}} unread",

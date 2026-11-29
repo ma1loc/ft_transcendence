@@ -20,8 +20,10 @@
   @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
 }
 
+/* The facts in a row: "24 products · 128 followers".
+   gap-x-1.5: the space around the dot. A small screen wraps them */
 .profile-meta {
-  @apply text-sm text-muted;
+  @apply flex flex-wrap gap-x-1.5 text-sm text-muted;
 }
 
 /* Your buttons. On a phone: a full row under the name */

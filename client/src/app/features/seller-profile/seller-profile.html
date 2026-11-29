@@ -9,7 +9,15 @@
           {{ seller.displayName }}
         </h1>
         <p class="profile-meta">
-          {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+          <span>
+            {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+          </span>
+          <span aria-hidden="true">
+            ·
+          </span>
+          <span>
+            {{ "sellerProfile.followers" | transloco: { count: seller.followerCount } }}
+          </span>
         </p>
       </div>
       @if (isMine()) {
