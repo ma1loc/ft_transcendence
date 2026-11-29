@@ -7,6 +7,7 @@ import { Icon } from "../../../shared/components/icon/icon";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { OrderService } from "../../../core/services/order.service";
 import { Order, OrderCounts } from "../../../shared/models/order";
+import { EmptyState } from "../../../shared/components/empty-state/empty-state";
 import { Paginator } from "../../../shared/components/paginator/paginator";
 
 type FilterTypes = "all" | "inProgress" | "delivered" | "cancelled";
@@ -20,8 +21,10 @@ type FilterTypes = "all" | "inProgress" | "delivered" | "cancelled";
     Button,
     Icon,
     TranslocoPipe,
+    EmptyState,
     Paginator
-],
+  ],
+   
   selector: "app-my-orders",
   styleUrls: ["../style.css", "./my-orders.css"],
   templateUrl: "./my-orders.html",

@@ -13,8 +13,7 @@ export class EmptyState {
   icon = input.required<string>();
   message = input.required<string>();
   description = input("");
-  // No text: no button
-  actionText = input("");
+  actionText = input<string | null>(null);
 
   // The parent says what the button does
   action = output<void>();

@@ -4,7 +4,5 @@
   <p class="empty-lead">{{ description() }}</p>
 }
 @if (actionText()) {
-  <button appButton="filled" type="button" (click)="onAction()">
-    {{ actionText() }}
-  </button>
+  <button appButton="filled" type="button" (click)="onAction()">{{ actionText() }}</button>
 }

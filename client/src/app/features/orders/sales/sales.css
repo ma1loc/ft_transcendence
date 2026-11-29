@@ -36,23 +36,23 @@
 }
 
 .sales-row {
-  @apply py-3 px-4 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1;
+  @apply py-3 px-4 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 relative;
   @variant xl {
-    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr_2fr] items-center;
+    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr] items-center;
   }
+  @variant hover {
+    @apply bg-muted/20;
+  }
+}
+
+.sales-number {
+  @apply after:absolute after:inset-0;
 }
 
 .sales-row-head {
-  @apply hidden text-muted;
+  @apply hidden text-muted hover:bg-transparent;
   @variant xl {
-    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr_2fr];
-  }
-}
-
-.sales-action {
-  @apply w-fit col-span-2 justify-self-start;
-  @variant xl {
-    @apply col-span-1 justify-self-end;
+    @apply grid grid-cols-[2fr_2fr_3fr_1fr_2fr_2fr];
   }
 }
 
@@ -64,13 +64,13 @@
 }
 
 .sales-total {
-  @apply tabular-nums text-base font-medium justify-self-end;
+  @apply tabular-nums text-base font-medium;
 }
 
 .sales-status {
   @apply justify-self-end;
   @variant max-xl {
-	@apply row-start-1 col-start-2
+    @apply row-start-1 col-start-2;
   }
   @variant xl {
     @apply justify-self-start;
