@@ -6,11 +6,9 @@ type AvatarSize = "sm" | "md" | "lg";
 @Component({
   selector: "app-avatar",
   styleUrl: "./avatar.css",
-  template: "{{ initials() }}",
+  templateUrl: "./avatar.html",
   host: {
     "aria-hidden": "true",
-    "[class.md]": "size() === 'md'",
-    "[class.lg]": "size() === 'lg'",
   },
 })
 export class Avatar {
@@ -19,20 +17,16 @@ export class Avatar {
   // <app-avatar />           -> "sm"
   // <app-avatar size="lg" /> -> "lg"
   size = input<AvatarSize>("sm");
+  url = input<string | null>(null);
+  name = input<string | null>(null);
 
-  // Another person's name: "Aicha Benali" -> "AB".
-  // Empty: the initials of the user who is logged in
-  name = input("");
-
-  initials = computed(() => {
-    const name = this.name().trim();
-    if (name === "") {
-      return this.avatarService.getUserAvatar;
-    }
-
-    const words = name.split(" ").filter((word) => word !== "");
-    const first = words[0].charAt(0);
-    const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
-    return (first + last).toUpperCase();
-  });
+  nameInitials = computed(() =>
+    (this.name() ?? "")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word.charAt(0))
+      .join("")
+      .toUpperCase(),
+  );
 }

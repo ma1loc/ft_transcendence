@@ -6,8 +6,13 @@
       {{ "orders.title" | transloco }}
     </a>
     <div>
-      <h1 class="title">{{ "orders.orderNumber" | transloco: { id: detail.id } }}</h1>
-      <p class="lead">{{ "orders.details.placedOn" | transloco: { date: (detail.orderDate | date) } }}</p>
+      <h1 class="title">
+        {{ "orders.orderNumber" | transloco: { id: detail.id } }}
+      </h1>
+      <p class="lead">
+        {{ "orders.details.placedOn" | transloco: { date: (detail.orderDate |
+        date) } }}
+      </p>
     </div>
   </header>
   <div class="order-layout">
@@ -18,14 +23,26 @@
           <div class="package-head">
             <div class="package-seller">
               <span class="package-avatar">
-                <app-avatar />
+                <app-avatar
+                  [url]="order.sellerAvatarUrl"
+                  [name]="order.sellerName"
+                />
               </span>
               <div class="package-desc">
-                <h3>From {{order.sellerName}}</h3>
-                <span>{{ "orders.details.items" | transloco: { count: order.items.length } }}</span>
+                <h3>
+                  {{ "orders.details.from" | transloco: { name: order.sellerName
+                  } }}
+                </h3>
+                <span
+                  >{{ "orders.details.items" | transloco: { count:
+                  order.items.length } }}</span
+                >
               </div>
             </div>
-            <app-status-chip class="status" [status]="order.fulfillmentStatus" />
+            <app-status-chip
+              class="status"
+              [status]="order.fulfillmentStatus"
+            />
           </div>
           @if (stepOf(order.fulfillmentStatus) > 0) {
           <div class="timeline">
@@ -44,7 +61,10 @@
                     <app-icon name="circle" />
                     }
                   </span>
-                  <span class="step-name" [class.step-info]="i + 1 <= stepOf(order.fulfillmentStatus)">
+                  <span
+                    class="step-name"
+                    [class.step-info]="i + 1 <= stepOf(order.fulfillmentStatus)"
+                  >
                     {{ "timeline.steps." + step | transloco }}</span
                   >
                 </div>
@@ -67,21 +87,31 @@
                   <img [alt]="item.productName" [src]="item.pictureUrl" />
                 </div>
                 <span class="item-desc">
+                  @if (item.productId) {
+                  <a [routerLink]="['/shop', item.productId]"
+                    >{{item.productName}}</a
+                  >
+                  } @else {
                   <a>{{item.productName}}</a>
+                  }
                   <span class="item-qty">
                     {{item.quantity}} × {{item.unitPrice | currency }}
                   </span>
                 </span>
               </div>
-              <span class="item-price">
-                {{item.lineTotal | currency}}
-              </span>
+              <span class="item-price"> {{item.lineTotal | currency}} </span>
             </li>
             @if (!$last) {
             <hr appSeparator />
             } }
           </ul>
-          <!-- TODO: Delivery method skip for later on-->
+          @if (deliveryMethod(); as method) {
+          <p class="delivery-method">
+            <app-icon name="local_shipping"></app-icon>
+            {{method.shortName}} · {{"checkout.delivery.methods." + method.id +
+            ".time" | transloco}}
+          </p>
+          }
         </li>
         }
       </ul>
@@ -114,18 +144,20 @@
         <div class="info-block">
           <app-icon class="icon" name="location_on" />
           <div class="">
-            <p class="info-label summary-title">{{ "orders.details.deliveryTo" | transloco }}</p>
+            <p class="info-label summary-title">
+              {{ "orders.details.deliveryTo" | transloco }}
+            </p>
             <p class="info-text">
               {{detail.shippingAddress.fullName}}
               <br />
               {{detail.shippingAddress.line1}}
               <br />
-              {{detail.shippingAddress.city}} {{detail.shippingAddress.postalCode}},
-              @switch (detail.shippingAddress.country) {
-                @case ("MA") { {{ "checkout.address.morocco" | transloco }} }
-                @case ("DZ") { {{ "checkout.address.algeria" | transloco }} }
-                @default { {{ detail.shippingAddress.country }} }
-              }
+              {{detail.shippingAddress.city}}
+              {{detail.shippingAddress.postalCode}}, @switch
+              (detail.shippingAddress.country) { @case ("MA") { {{
+              "checkout.address.morocco" | transloco }} } @case ("DZ") { {{
+              "checkout.address.algeria" | transloco }} } @default { {{
+              detail.shippingAddress.country }} } }
             </p>
           </div>
         </div>

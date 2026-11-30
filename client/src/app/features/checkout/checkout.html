@@ -85,13 +85,13 @@
         <div>
           <dt>
             {{ "cart.delivery" | transloco }} @if
-            (clientDeliveryMethod()?.carrier) { · {{
-            clientDeliveryMethod()?.carrier }} }
+            (clientDeliveryMethod()?.shortName) { · {{
+            clientDeliveryMethod()?.shortName }} }
           </dt>
           @if (clientDeliveryMethod(); as method) {
           <dd>
-            @if (method.price > 0) { {{ method.price | currency }} } @else {
-            Free }
+            @if (method.price > 0) { {{ method.price | currency }} } @else { {{
+            "checkout.delivery.free" | transloco }} }
           </dd>
           } @else {
           <dd class="summary-later">{{ "cart.atCheckout" | transloco }}</dd>

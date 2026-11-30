@@ -1,7 +1,0 @@
-@API_HostAddress = https://localhost:8443
-
-GET {{API_HostAddress}}/health
-Accept: text/plain
-
-###
-# Product endpoints are not implemented yet (course sections 01 and 02).

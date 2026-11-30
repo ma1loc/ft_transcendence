@@ -30,4 +30,8 @@ export class AvatarService {
 
     return (firstNameChar + " " + lastNameChar).toUpperCase();
   }
+
+  get getAvatarUrl() {
+    return this.currentUser.currentUser()?.avatar?.url ?? null;
+  }
 }

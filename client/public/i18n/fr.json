@@ -245,6 +245,16 @@
     },
     "invalidPhotoType": "Seules les images JPG ou PNG sont acceptées.",
     "photoTooLarge": "L'image est trop lourde. Taille max : 2 Mo.",
+    "photoSaved": "Votre photo a été mise à jour.",
+    "photoSaveFailed": "Impossible d'envoyer votre photo. Veuillez réessayer.",
+    "photoRemoved": "Votre photo a été supprimée.",
+    "photoRemoveFailed": "Impossible de supprimer votre photo. Veuillez réessayer.",
+    "removeConfirmation": {
+      "title": "Supprimer votre photo ?",
+      "message": "Vos initiales s'afficheront à la place.",
+      "confirm": "Supprimer",
+      "cancel": "Garder la photo"
+    },
     "saved": "Votre profil a été mis à jour.",
     "saveFailed": "Impossible de mettre à jour votre profil. Veuillez réessayer."
   },
@@ -528,7 +538,7 @@
     "forbidden": "Vous ne pouvez pas faire cela avec votre compte."
   },
   "checkout": {
-        "success": {
+    "success": {
       "title": "Merci, {{name}} ! Votre commande est payée.",
       "order": "Commande n°{{id}} · {{total}}",
       "preparing": "Vos colis sont préparés par {{sellers}}. Vous recevez une notification à chaque expédition.",
@@ -622,6 +632,12 @@
         "country": "Saisissez votre pays.",
         "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
       }
+    },
+    "payAgain": {
+      "cannotPay": "Cette commande ne peut plus être payée. Elle est peut-être déjà payée, ou elle a expiré.",
+      "declined": "Votre paiement n'a pas abouti. Essayez une autre carte.",
+      "title": "Payer la commande n°{{id}}",
+      "lead": "Votre dernier paiement n'a pas abouti. Réessayez avec une autre carte."
     }
   },
   "status": {
@@ -656,8 +672,11 @@
     "details": {
       "placedOn": "Passée le {{date}}",
       "items": "{{count}} articles",
-      "deliveryTo": "Livraison à"
-    }
+      "deliveryTo": "Livraison à",
+      "from": "De {{name}}"
+    },
+    "emptyTitle": "Aucune commande pour le moment",
+    "emptyLead": "Quand vous achetez quelque chose, votre commande s'affiche ici."
   },
   "sales": {
     "title": "Ventes",
@@ -683,6 +702,10 @@
       "status": "Statut"
     },
     "ship": "Expédier",
+    "loadFailed": "Impossible de charger vos ventes. Veuillez réessayer.",
+    "summaryFailed": "Impossible de charger le résumé de vos ventes.",
+    "emptyTitle": "Aucune vente pour le moment",
+    "emptyLead": "Quand un acheteur commande vos produits, la vente s'affiche ici.",
     "details": {
       "paidOn": "Payée le {{date}}",
       "itemsToShip": "Articles à expédier",
@@ -694,7 +717,30 @@
       "cancelRefund": "Annuler et rembourser",
       "cancelHint": "Vous pouvez annuler seulement avant l'expédition.",
       "markDelivered": "Marquer comme livrée",
-      "deliveredHint": "Marquez-la une fois que l'acheteur a reçu le colis."
+      "deliveredHint": "Marquez-la une fois que l'acheteur a reçu le colis.",
+      "loadFailed": "Impossible de charger cette vente.",
+      "actionFailed": "Une erreur s'est produite. Veuillez réessayer.",
+      "shippedToast": "Marquée comme expédiée.",
+      "deliveredToast": "Marquée comme livrée.",
+      "cancelledToast": "Vente annulée. L'acheteur est remboursé.",
+      "shipConfirm": {
+        "title": "Marquer comme expédiée ?",
+        "message": "Faites-le une fois le colis remis au service de livraison. L'acheteur verra qu'il est en route.",
+        "confirm": "Marquer comme expédiée",
+        "cancel": "Pas encore"
+      },
+      "deliverConfirm": {
+        "title": "Marquer comme livrée ?",
+        "message": "Faites-le une fois que l'acheteur a reçu le colis.",
+        "confirm": "Marquer comme livrée",
+        "cancel": "Pas encore"
+      },
+      "cancelConfirm": {
+        "title": "Annuler cette vente ?",
+        "message": "L'acheteur est remboursé pour vos articles, et ils reviennent en stock. Cette action est définitive.",
+        "confirm": "Annuler et rembourser",
+        "cancel": "Garder la vente"
+      }
     }
   },
   "sell": {

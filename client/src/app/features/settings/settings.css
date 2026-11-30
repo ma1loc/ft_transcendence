@@ -40,7 +40,8 @@
 
 .settings-content {
   @variant md {
-    @apply w-full border border-outline/30 rounded-2xl p-8;
+    @apply w-full border border-outline/30 rounded-2xl p-8
+    bg-surface-container;
   }
 }
 
