@@ -858,7 +858,8 @@
       "OrderCancelled": "Votre commande {{name}} a été annulée",
       "OrderShipped": "Votre commande {{name}} a été expédiée",
       "OrderDelivered": "Votre commande {{name}} a été livrée",
-      "OrderRefunded": "Votre commande {{name}} a été remboursée"
+      "OrderRefunded": "Votre commande {{name}} a été remboursée",
+      "NewProduct": "Nouveau produit « {{name}} »"
     }
   },
   "realtime": {

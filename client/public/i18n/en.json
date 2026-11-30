@@ -858,7 +858,8 @@
       "OrderCancelled": "Your order {{name}} was cancelled",
       "OrderShipped": "Your order {{name}} was shipped",
       "OrderDelivered": "Your order {{name}} was delivered",
-      "OrderRefunded": "Your order {{name}} was refunded"
+      "OrderRefunded": "Your order {{name}} was refunded",
+      "NewProduct": "New product “{{name}}”"
     }
   },
   "realtime": {

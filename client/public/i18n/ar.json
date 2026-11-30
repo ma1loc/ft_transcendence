@@ -858,7 +858,8 @@
       "OrderCancelled": "تم إلغاء طلبك {{name}}",
       "OrderShipped": "تم شحن طلبك {{name}}",
       "OrderDelivered": "تم توصيل طلبك {{name}}",
-      "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}"
+      "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}",
+      "NewProduct": "منتج جديد «{{name}}»"
     }
   },
   "realtime": {
