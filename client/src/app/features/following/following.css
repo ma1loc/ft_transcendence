@@ -15,6 +15,20 @@
   @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
 }
 
+/* The two tabs, on the end side. Phones: under the title */
+.following-tabs {
+  @apply flex min-w-0 gap-1;
+}
+
+/* The settings tab, in a row: 40px tall. A long translation wraps */
+.following-tab {
+  @apply min-h-10 px-3 py-1 wrap-anywhere;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
 /* The list and its empty state: 768px at most, in the middle */
 .following-column {
   @apply mx-auto w-full max-w-3xl;

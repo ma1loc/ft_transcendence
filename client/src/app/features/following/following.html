@@ -3,44 +3,104 @@
     <h1 class="following-title">
       {{ "following.title" | transloco }}
     </h1>
+
+    <div
+      class="following-tabs"
+      role="tablist"
+      [attr.aria-label]="'notifications.show' | transloco"
+    >
+      <button
+        appButton="text"
+        class="following-tab"
+        type="button"
+        role="tab"
+        [class.active]="!showFollowers()"
+        [attr.aria-selected]="!showFollowers()"
+        (click)="showFollowingTab()"
+      >
+        {{ "following.title" | transloco }}
+      </button>
+      <button
+        appButton="text"
+        class="following-tab"
+        type="button"
+        role="tab"
+        [class.active]="showFollowers()"
+        [attr.aria-selected]="showFollowers()"
+        (click)="showFollowersTab()"
+      >
+        {{ "following.followers" | transloco }}
+      </button>
+    </div>
   </div>
 
   <section class="following-column">
-    @if (!loading() && shops().length === 0) {
-      <app-empty-state
-        icon="storefront"
-        [message]="'following.empty' | transloco"
-        [description]="'following.emptyLead' | transloco"
-        [actionText]="'product.goToShop' | transloco"
-        (action)="goToShop()"
-      />
-    }
-
-    <ul class="follow-list">
-      @for (shop of shops(); track shop.sellerId) {
-        <li class="follow-row">
-          <a
-            class="follow-main"
-            [routerLink]="['/sellers', shop.sellerId]"
-          >
-            <app-avatar [name]="shop.displayName" />
-            <span
-              class="follow-name"
-              dir="auto"
-            >
-              {{ shop.displayName }}
-            </span>
-          </a>
-          <button
-            appButton
-            type="button"
-            [disabled]="busy()"
-            (click)="unfollow(shop.sellerId)"
-          >
-            {{ "following.unfollow" | transloco }}
-          </button>
-        </li>
+    @if (showFollowers()) {
+      @if (!loading() && followers().length === 0) {
+        <app-empty-state
+          icon="group"
+          [message]="'following.followersEmpty' | transloco"
+          [description]="'following.followersEmptyLead' | transloco"
+          [actionText]="'following.openMyPage' | transloco"
+          (action)="openMyPage()"
+        />
       }
-    </ul>
+
+      <ul class="follow-list">
+        @for (follower of followers(); track follower.id) {
+          <li class="follow-row">
+            <a
+              class="follow-main"
+              [routerLink]="['/sellers', follower.id]"
+            >
+              <app-avatar [name]="follower.displayName" />
+              <span
+                class="follow-name"
+                dir="auto"
+              >
+                {{ follower.displayName }}
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      @if (!loading() && shops().length === 0) {
+        <app-empty-state
+          icon="storefront"
+          [message]="'following.empty' | transloco"
+          [description]="'following.emptyLead' | transloco"
+          [actionText]="'product.goToShop' | transloco"
+          (action)="goToShop()"
+        />
+      }
+
+      <ul class="follow-list">
+        @for (shop of shops(); track shop.sellerId) {
+          <li class="follow-row">
+            <a
+              class="follow-main"
+              [routerLink]="['/sellers', shop.sellerId]"
+            >
+              <app-avatar [name]="shop.displayName" />
+              <span
+                class="follow-name"
+                dir="auto"
+              >
+                {{ shop.displayName }}
+              </span>
+            </a>
+            <button
+              appButton
+              type="button"
+              [disabled]="busy()"
+              (click)="unfollow(shop.sellerId)"
+            >
+              {{ "following.unfollow" | transloco }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
   </section>
 </div>

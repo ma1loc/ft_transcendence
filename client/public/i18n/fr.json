@@ -809,7 +809,11 @@
     "title": "Abonnements",
     "empty": "Vous ne suivez encore aucune boutique",
     "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici.",
-    "unfollow": "Ne plus suivre"
+    "unfollow": "Ne plus suivre",
+    "followers": "Abonnés",
+    "followersEmpty": "Pas encore d'abonnés",
+    "followersEmptyLead": "Quand quelqu'un suit votre boutique, il s'affiche ici.",
+    "openMyPage": "Ouvrir votre page vendeur"
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",

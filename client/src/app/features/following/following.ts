@@ -1,8 +1,11 @@
 import { Component, inject, signal } from "@angular/core";
-import { Router, RouterLink } from "@angular/router";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { AccountService } from "../../core/services/account.service";
 import { FollowsService } from "../../core/services/follows.service";
 import { FollowedShop } from "../../shared/models/followed-shop";
+import { Follower } from "../../shared/models/follower";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Button } from "../../shared/components/button/button";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
@@ -15,10 +18,18 @@ import { EmptyState } from "../../shared/components/empty-state/empty-state";
 })
 export class Following {
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private accountService = inject(AccountService);
   private followsService = inject(FollowsService);
 
   // The shops I follow, newest first
   shops = signal<FollowedShop[]>([]);
+
+  // The users who follow my shop, newest first
+  followers = signal<Follower[]>([]);
+
+  // From the address: /following?show=followers
+  showFollowers = signal(false);
 
   // true while the list loads: no empty state yet
   loading = signal(true);
@@ -27,7 +38,17 @@ export class Following {
   busy = signal(false);
 
   constructor() {
-    this.loadShops();
+    // The address is the tab: a click on a tab, Back, a reload
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((query) => {
+        this.showFollowers.set(query.get("show") === "followers");
+        if (this.showFollowers()) {
+          this.loadFollowers();
+        } else {
+          this.loadShops();
+        }
+      });
   }
 
   loadShops() {
@@ -45,6 +66,29 @@ export class Following {
       });
   }
 
+  loadFollowers() {
+    this.loading.set(true);
+
+    this.followsService
+      .getFollowers()
+      .subscribe({
+        next: (page) => {
+          this.followers.set(page.data);
+          this.loading.set(false);
+        },
+        error: () => this.loading.set(false),
+      });
+  }
+
+  // The tabs: the Following tab is left out of the address (null)
+  showFollowingTab() {
+    this.router.navigate(["/following"]);
+  }
+
+  showFollowersTab() {
+    this.router.navigate(["/following"], { queryParams: { show: "followers" } });
+  }
+
   // Unfollow, then load the list again: the row is gone
   unfollow(sellerId: string) {
     this.busy.set(true);
@@ -60,8 +104,16 @@ export class Following {
       });
   }
 
-  // The empty state's button
+  // The empty state's button, on the Following tab
   goToShop() {
     this.router.navigateByUrl("/shop");
+  }
+
+  // The empty state's button, on the Followers tab: my own seller page
+  openMyPage() {
+    const user = this.accountService.currentUser();
+    if (user) {
+      this.router.navigate(["/sellers", user.id]);
+    }
   }
 }
