@@ -26,7 +26,7 @@ docker compose ps -a
 curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
 ```
 
-`make up` copies `.env.example` to `.env` if missing, checks the Infisical login,
+`make up` copies `.env.development.example` to `.env` if missing, checks the Infisical login,
 syncs infrastructure secrets from Infisical, and builds/starts the stack.
 The Bash script reads the stored values into the root `secrets/` directory.
 Missing or invalid remote entries stop startup. On a new machine it prompts
@@ -54,7 +54,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | Command | Purpose |
 | --- | --- |
 | `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
-| `make env` | Copy `.env.example` to `.env` only when missing. |
+| `make env` | Copy `.env.development.example` to `.env` only when missing. |
+| `make dev` / `make prod` | Replace `.env` with the matching template, fetch secrets, build and start the stack. `development` / `production` are equivalent commands. |
 | `make secrets` | Sign in and fetch infrastructure secrets into the local `secrets/` directory. |
 | `make infisical-login` | Sign in or renew the Infisical session using a Compose container. |
 | `make backup` | Back up the configured database and remove expired backups. |
@@ -65,6 +66,7 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 | `make ps` | Show all Compose containers, including stopped services. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, and local images; preserve secrets. |
+| `make prune` | Delete all containers, unused images, removable networks, build cache, and unused named/anonymous volumes across the current Docker daemon, including other projects. |
 | `make re` | Reset local data and start again with the existing secrets. |
 
 See [the script guide](scripts/README.md) for each script's purpose and caller.
@@ -73,6 +75,12 @@ See [the script guide](scripts/README.md) for each script's purpose and caller.
 They preserve the external `mssql-backups` volume.
 The external `souqcraft-infisical-auth` volume also survives cleanup; fetched
 Google settings are recreated after `fclean`.
+
+`make prune` also deletes `.env` and the external backup and Infisical login volumes.
+It removes running containers first, so their volumes and images become unused.
+Docker's built-in networks remain. Other repository files, local `secrets/`,
+and remote Infisical secrets remain. After pruning, use `make infisical-login`
+before starting the app again.
 
 ## Infrastructure secrets through Infisical
 

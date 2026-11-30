@@ -95,7 +95,7 @@ jobs:
 
       - name: Prepare disposable deployment configuration
         run: |
-          cp .env.example .env
+          cp .env.development.example .env
           bash scripts/prepare-ci-secrets.sh
 
       - name: Validate Compose configuration

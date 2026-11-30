@@ -35,6 +35,37 @@ starting the API. `make secrets` alone does not run those two fetch jobs.
 The default project is `souqCraft`, environment `dev`. Folder names and entry
 names are case-sensitive:
 
+Use `make dev` locally or `make prod` on the Azure VM to configure and start
+the whole stack:
+
+| Command | `INFISICAL_ENVIRONMENT` | `API_ENVIRONMENT` |
+| --- | --- | --- |
+| `make dev` / `make development` | `dev` | `Development` |
+| `make prod` / `make production` | `prod` | `Production` |
+
+These commands replace `.env` with `.env.development.example` or
+`.env.production.example` respectively, including any existing custom settings.
+Update the appropriate template's non-secret settings before running them.
+The production template uses ports
+80/443; development uses 8081/8443. Both use `/TLS-certificate` in their
+respective Infisical environments.
+After copying, they run the existing `make up` flow to fetch secrets, build
+the images, and start the stack in the background.
+Volumes are preserved. Use one environment command at a time.
+Exported shell variables or Compose `--env-file` options can override `.env`.
+Port and folder settings remain machine-specific: normally use HTTP/HTTPS
+`8081`/`8443` locally and `80`/`443` on Azure. Provision the configured folders
+in both Infisical environments before fetching secrets.
+
+Both explicit templates contain configuration only; keep secret values in Infisical.
+
+Keep dev and prod databases and Data Protection key rings separate. Selecting
+another environment does not isolate or replace Docker volumes. In particular,
+a fetched SQL password must match the existing database password, and the Data
+Protection certificate must still decrypt the existing key ring. Do not switch
+an existing installation between unrelated secret sets without planning that
+transition.
+
 | Infisical location | Runtime location | Use in the app |
 | --- | --- | --- |
 | `/passwords`: `DB_SA_PASSWORD` | Root `secrets/db_sa_password`; mounted as `/run/secrets/db_sa_password` | SQL Server startup, API/database connections, migrations, backups, and restores |
