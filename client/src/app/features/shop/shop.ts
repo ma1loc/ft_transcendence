@@ -17,6 +17,7 @@ import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PAGE_SIZES } from '../../shared/models/shop-params';
 import { fromQueryParams } from '../../shared/utils/shop-query-params';
+import { SignalrService } from '../../core/services/signalr.service';
 
 @Component({
   imports: [
@@ -50,6 +51,7 @@ export class Shop implements OnInit {
   languageService = inject(languageService);
 
   shopService = inject(ShopService);
+  private signalrService = inject(SignalrService);
 
   // The text in the search field. It starts as the applied search and goes
   // back to it after every change (a chip, "Clear search and filters")
@@ -91,6 +93,31 @@ export class Shop implements OnInit {
       this.shopService.shopParams.set(params);
       this.shopService.getProducts(params);
     });
+
+    // A product of this page changed: the page loads again
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        const products = this.shopService.productList();
+        const onPage = products.some((product) => product.id === event.id);
+        if (onPage) {
+          this.shopService.getProducts(this.shopService.shopParams());
+        }
+      });
+
+    // A new or deleted product can change the list, the brands and the types
+    this.signalrService.productCreated
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reloadAll());
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reloadAll());
+  }
+
+  private reloadAll() {
+    this.shopService.getProducts(this.shopService.shopParams());
+    this.shopService.getBrands();
+    this.shopService.getTypes();
   }
 
   ngOnInit(): void {
