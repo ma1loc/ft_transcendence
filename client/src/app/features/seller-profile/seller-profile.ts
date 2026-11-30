@@ -116,6 +116,11 @@ export class SellerProfile {
     this.signalrService.productDeleted
       .pipe(takeUntilDestroyed())
       .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+
+    // Back after a lost connection: the page may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.load(this.id()));
   }
 
   private loadIfThisSeller(sellerId: string | null) {

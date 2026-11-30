@@ -119,6 +119,11 @@ export class Shop implements OnInit {
       .subscribe(() => {
         this.shopService.getProducts(this.shopService.shopParams());
       });
+
+    // The product list and filter options may have changed while disconnected
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reloadAll());
   }
 
   private reloadAll() {

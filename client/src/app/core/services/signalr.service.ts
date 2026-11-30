@@ -24,6 +24,11 @@ export class SignalrService {
   // The state of the live connection
   connectionState = signal<"connected" | "reconnecting" | "disconnected">("disconnected");
 
+  // The connection is back after a loss. The events sent while it was lost
+  // never came: pages load their data again
+  private reconnectedSubject = new Subject<void>();
+  reconnected = this.reconnectedSubject.asObservable();
+
   // A product was created, changed or deleted. Pages subscribe to them
   private productCreatedSubject = new Subject<ProductEvent>();
   productCreated = this.productCreatedSubject.asObservable();
@@ -132,6 +137,7 @@ export class SignalrService {
     this.hubConnection.onreconnected(() => {
       this.connectionState.set("connected");
       this.notificationService.loadUnreadCount();
+      this.reconnectedSubject.next();
       this.showToast("realtime.connectionBack", toastTypes.Success);
     });
 

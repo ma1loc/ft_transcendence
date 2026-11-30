@@ -117,6 +117,11 @@ export class ProductDetails {
         }
       });
 
+    // Back after a lost connection: the product may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.load());
+
     // Leaving the page stops the requests that are still running
     inject(DestroyRef).onDestroy(() => {
       this.request?.unsubscribe();
