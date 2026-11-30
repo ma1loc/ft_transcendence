@@ -204,6 +204,7 @@
   "userMenu": {
     "myOrders": "My orders",
     "sales": "Sales",
+    "following": "Following",
     "profile": "My profile",
     "settings": "Settings",
     "logout": "Log out",

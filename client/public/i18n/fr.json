@@ -204,6 +204,7 @@
   "userMenu": {
     "myOrders": "Mes commandes",
     "sales": "Ventes",
+    "following": "Abonnements",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
