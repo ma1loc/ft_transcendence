@@ -683,7 +683,8 @@
     "products": "المنتجات",
     "followers": "{{count}} متابِعًا",
     "follow": "متابعة",
-    "following": "تتم المتابعة"
+    "following": "تتم المتابعة",
+    "online": "متصل الآن"
   },
   "status": {
     "waiting": "في انتظار الدفع",

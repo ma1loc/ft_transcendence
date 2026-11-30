@@ -756,7 +756,8 @@
     "products": "Produits",
     "followers": "{{count}} abonnés",
     "follow": "Suivre",
-    "following": "Abonné"
+    "following": "Abonné",
+    "online": "En ligne"
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",

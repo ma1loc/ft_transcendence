@@ -6,6 +6,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { FollowsService } from "../../core/services/follows.service";
+import { SignalrService } from "../../core/services/signalr.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
 import { Seller } from "../../shared/models/seller";
 import { Product } from "../../shared/models/product";
@@ -28,6 +29,7 @@ export class SellerProfile {
   private shopService = inject(ShopService);
   private accountService = inject(AccountService);
   private followsService = inject(FollowsService);
+  private signalrService = inject(SignalrService);
 
   // null while it loads
   seller = signal<Seller | null>(null);
@@ -36,6 +38,12 @@ export class SellerProfile {
   isMine = computed(() => {
     const user = this.accountService.currentUser();
     return !!user && this.seller()?.id === user.id;
+  });
+
+  // true while the seller is online (the hub's list of online ids)
+  isOnline = computed(() => {
+    const seller = this.seller();
+    return !!seller && this.signalrService.onlineUserIds().includes(seller.id);
   });
 
   // The products of the page that is shown

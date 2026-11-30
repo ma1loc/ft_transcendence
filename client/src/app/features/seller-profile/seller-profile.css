@@ -10,6 +10,21 @@
   @apply flex flex-wrap items-center gap-x-5 gap-y-4;
 }
 
+/* The avatar, and the online dot on its bottom end corner */
+.profile-avatar {
+  @apply relative shrink-0;
+}
+
+/* 14px, green, with a ring in the page color, on the circle's edge */
+.online-dot {
+  @apply absolute inset-e-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-surface bg-success;
+}
+
+/* "Online": green, like the dot */
+.online {
+  @apply text-success;
+}
+
 /* min-w-0: a long name can shrink the text, not push the page */
 .profile-head-text {
   @apply flex min-w-0 flex-1 flex-col gap-1;

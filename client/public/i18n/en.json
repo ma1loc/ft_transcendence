@@ -756,7 +756,8 @@
     "products": "Products",
     "followers": "{{count}} followers",
     "follow": "Follow",
-    "following": "Following"
+    "following": "Following",
+    "online": "Online"
   },
   "notifications": {
     "bell": "Notifications, {{count}} unread",
