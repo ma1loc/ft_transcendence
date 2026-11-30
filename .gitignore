@@ -81,5 +81,5 @@ request.http
 
 
 .claude
-agents/plugins/ft-transcendence/
+.agents/
 tests/docker-compose.override.yml
