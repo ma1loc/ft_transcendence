@@ -1,6 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { environment } from "../../../environments/environment";
+import { FollowedShop } from "../../shared/models/followed-shop";
+import { Pagination } from "../../shared/models/pagination";
 
 @Service()
 export class FollowsService {
@@ -15,5 +17,11 @@ export class FollowsService {
   // Stop following a seller's shop. The API answers 204
   unfollow(sellerId: string) {
     return this.http.delete(this.baseUrl + "follows/" + sellerId);
+  }
+
+  // The shops I follow, newest first. 50 = the most the API sends in one page
+  getFollowedShops() {
+    const params = { pageSize: 50 };
+    return this.http.get<Pagination<FollowedShop>>(this.baseUrl + "follows", { params });
   }
 }
