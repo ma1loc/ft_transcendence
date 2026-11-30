@@ -85,6 +85,18 @@ export class Cart {
     this.signalrService.productDeleted
       .pipe(takeUntilDestroyed())
       .subscribe((event) => this.reloadProduct(event.id));
+
+    // Back after a lost connection: every product of the cart loads again
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reloadAll());
+  }
+
+  private reloadAll() {
+    const items = this.cartService.items();
+    const ids = items.map((item) => item.productId);
+    this.products.set([]);
+    this.loadProducts(ids);
   }
 
   // Loads one product of the cart again. checkStock then fixes the cart:

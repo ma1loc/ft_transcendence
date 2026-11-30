@@ -53,6 +53,11 @@ export class OrderDetails {
         }
       });
 
+    // Back after a lost connection: the status may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.loadOrder());
+
     this.deliveryServ.getDeliveryMethods().subscribe(
       {
         next: (res) => { this.deliveryMethods.set(res); }
