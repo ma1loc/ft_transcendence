@@ -1,11 +1,13 @@
 import { effect, inject, Injectable, signal } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
+import { Subject } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
 import { LogoutService } from "./logout.service";
 import { NotificationService } from "./notification.service";
 import { ToastService, toastTypes } from "./toast.service";
+import { ProductEvent } from "../../shared/models/product";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
@@ -19,6 +21,14 @@ export class SignalrService {
 
   // The state of the live connection
   connectionState = signal<"connected" | "reconnecting" | "disconnected">("disconnected");
+
+  // A product was created, changed or deleted. Pages subscribe to them
+  private productCreatedSubject = new Subject<ProductEvent>();
+  productCreated = this.productCreatedSubject.asObservable();
+  private productUpdatedSubject = new Subject<ProductEvent>();
+  productUpdated = this.productUpdatedSubject.asObservable();
+  private productDeletedSubject = new Subject<ProductEvent>();
+  productDeleted = this.productDeletedSubject.asObservable();
 
   // The ids of the users who are online now. Empty for a visitor
   onlineUserIds = signal<string[]>([]);
@@ -68,6 +78,17 @@ export class SignalrService {
     // Another user goes offline: remove their id
     this.hubConnection.on("UserIsOffline", (id: string) => {
       this.onlineUserIds.update((ids) => ids.filter((onlineId) => onlineId !== id));
+    });
+
+    // Product events, for everyone on the site
+    this.hubConnection.on("ProductCreated", (event: ProductEvent) => {
+      this.productCreatedSubject.next(event);
+    });
+    this.hubConnection.on("ProductUpdated", (event: ProductEvent) => {
+      this.productUpdatedSubject.next(event);
+    });
+    this.hubConnection.on("ProductDeleted", (event: ProductEvent) => {
+      this.productDeletedSubject.next(event);
     });
 
     // An admin deleted this user: log out at once
