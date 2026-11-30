@@ -9,6 +9,7 @@ import { NotificationService } from "./notification.service";
 import { ToastService, toastTypes } from "./toast.service";
 import { ProductEvent } from "../../shared/models/product";
 import { SellerEvent } from "../../shared/models/seller";
+import { OrderEvent } from "../../shared/models/order";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
@@ -36,6 +37,10 @@ export class SignalrService {
   sellerUpdated = this.sellerUpdatedSubject.asObservable();
   private sellerDeletedSubject = new Subject<SellerEvent>();
   sellerDeleted = this.sellerDeletedSubject.asObservable();
+
+  // One of your orders changed: paid, shipped, cancelled...
+  private orderUpdatedSubject = new Subject<OrderEvent>();
+  orderUpdated = this.orderUpdatedSubject.asObservable();
 
   // The ids of the users who are online now. Empty for a visitor
   onlineUserIds = signal<string[]>([]);
@@ -104,6 +109,11 @@ export class SignalrService {
     });
     this.hubConnection.on("SellerDeleted", (event: SellerEvent) => {
       this.sellerDeletedSubject.next(event);
+    });
+
+    // Order events, only for the buyer
+    this.hubConnection.on("OrderUpdated", (event: OrderEvent) => {
+      this.orderUpdatedSubject.next(event);
     });
 
     // An admin deleted this user: log out at once
