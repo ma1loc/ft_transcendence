@@ -115,11 +115,15 @@ services:
     env_file:
       - .env
 
+    environment:
+      BACKUP_STATUS_FILE: /var/opt/mssql/status/last-success
+
     secrets:
       - db_sa_password
 
     volumes:
       - mssql-backups:/var/opt/mssql/backup
+      - backup-status:/var/opt/mssql/status
 
     networks:
       - backend
@@ -209,6 +213,7 @@ services:
       ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
       GOOGLE_OAUTH_SECRETS_PATH: /run/secrets/google/current
       STRIPE_SECRETS_PATH: /run/secrets/stripe/current
+      BackupStatus__MaxAgeHours: ${BACKUP_STATUS_MAX_AGE_HOURS:-26}
       ImageStorage__Path: /app/uploads
 
     secrets:
@@ -222,6 +227,7 @@ services:
       - stripe-secrets:/run/secrets/stripe:ro
       - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
       - image-uploads:/app/uploads
+      - backup-status:/run/backup-status:ro
 
     expose:
       - "8080"
@@ -349,3 +355,4 @@ volumes:
   angular-assets:
   api-dataprotection:
   image-uploads:
+  backup-status:

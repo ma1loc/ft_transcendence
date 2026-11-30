@@ -103,6 +103,26 @@ passwords does not change existing SQL Server or admin-account passwords.
 Already running services may require restart/recreation or reload to use
 updated runtime files.
 
+## Service status and backup freshness
+
+`GET /health` remains the dependency readiness probe for SQL Server and Redis.
+`GET /health/status` also reports API reachability, the check time, and backup
+freshness. Backup completion metadata is written atomically after successful
+SQLCMD execution to the `backup-status` volume; the API mounts only that metadata
+volume read-only, not the backup volume. The default freshness window is 26 hours
+(`BACKUP_STATUS_MAX_AGE_HOURS`) for the daily schedule. A missing or invalid marker
+means no successful backup can be confirmed; a stale, future-dated, or unreadable
+marker also degrades the public status response. These conditions do not change
+the `/health` readiness result. Existing backups have no marker until the first
+successful backup with the updated script. Recording completion does not replace
+a restore test.
+
+Run `bash scripts/test-health-status.sh` to exercise status HTTP codes, dependency
+failures, backup freshness, metadata publication, privacy, and readiness isolation
+using temporary files and fake dependencies. It requires .NET 10 and Python 3;
+it never connects to a real database or modifies Docker resources. CI runs it
+after the backend build.
+
 ## What `secrets/.sync.lock` does
 
 This is an empty coordination file, not a secret. The infrastructure fetcher

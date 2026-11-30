@@ -38,13 +38,13 @@ restore:
 ps:
 	docker compose ps -a
 
-down:
+down: env
 	docker compose down
 
-clean:
+clean: env
 	docker compose down
 
-fclean:
+fclean: env
 	docker compose down -v --rmi local --remove-orphans
 
 # DESTRUCTIVE: applies to the current Docker daemon, across all projects.

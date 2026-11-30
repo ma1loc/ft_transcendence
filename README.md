@@ -359,10 +359,49 @@ and OpenAPI. `AddControllers()` registers controller services, and
 `MapControllers()` maps actions declared in controller classes.
 `Controllers/ProductsController.cs` exists but currently declares no actions.
 
-`RedisHealthCheck.cs` verifies Redis connectivity. The available infrastructure
-endpoint is `GET /health`; `/openapi/v1.json` is also mapped inside the API when
-it runs in Development. nginx currently proxies `/api/` and `/health`, but does
-not proxy the OpenAPI path. The template environment is Production.
+`GET /health` checks SQL Server and Redis and retains its plain-text response.
+`GET /health/status` adds backup freshness and returns a minimal JSON summary:
+
+```json
+{
+  "status": "healthy",
+  "checkedAt": "2026-11-30T12:00:00Z",
+  "services": {
+    "api": "healthy",
+    "sqlserver": "healthy",
+    "redis": "healthy",
+    "backups": "healthy"
+  },
+  "backups": {
+    "lastSuccessfulAt": "2026-11-30T04:00:00Z",
+    "maxAgeHours": 26,
+    "state": "recent"
+  }
+}
+```
+
+The status endpoint returns HTTP 200 when healthy and HTTP 503 when degraded
+or unhealthy. It disables response caching and omits exceptions, connection
+strings, and internal diagnostic details. Nginx proxies both health endpoints;
+the JSON route uses the existing gateway rate limit. If the API or gateway is
+unreachable, consumers must display an unavailable or unknown state rather than
+reuse a previous healthy result. This endpoint supplies data for a future Angular
+status page; it does not enumerate Docker containers or verify external providers.
+
+The `api` field means the process handled this request; it remains healthy even
+when a dependency fails. If no response arrives, clients must mark API availability
+as unknown or unavailable themselves.
+
+The backup job atomically records a UTC timestamp only after SQL Server reports
+successful backup completion. It writes to a dedicated `backup-status` volume;
+the API mounts this volume read-only and cannot access the `.bak` files. A missing,
+invalid, unreadable, future-dated, or stale marker degrades `/health/status` to
+HTTP 503. Before the first backup after upgrading, the state is `missing` and
+`lastSuccessfulAt` is null. The default threshold is 26 hours for the daily
+schedule; adjust `BACKUP_STATUS_MAX_AGE_HOURS` if the schedule changes.
+`/health` continues to check only SQL Server and Redis, so an overdue backup does
+not mark the API container unhealthy. A recent marker confirms recorded backup
+completion, not that a backup can be restored; restoration needs a separate test.
 
 `backend/API/API.http` contains the current health request. Its URL assumes the
 template HTTPS port; the curl command above supplies explicit certificate trust.
