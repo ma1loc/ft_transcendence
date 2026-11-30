@@ -672,7 +672,8 @@
     "details": {
       "placedOn": "Passée le {{date}}",
       "items": "{{count}} articles",
-      "deliveryTo": "Livraison à"
+      "deliveryTo": "Livraison à",
+      "from": "De {{name}}"
     },
     "emptyTitle": "Aucune commande pour le moment",
     "emptyLead": "Quand vous achetez quelque chose, votre commande s'affiche ici."

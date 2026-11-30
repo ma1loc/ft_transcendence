@@ -672,7 +672,8 @@
     "details": {
       "placedOn": "Placed on {{date}}",
       "items": "{{count}} items",
-      "deliveryTo": "Delivery to"
+      "deliveryTo": "Delivery to",
+      "from": "From {{name}}"
     },
     "emptyTitle": "No orders here yet",
     "emptyLead": "When you buy something, your order shows here."

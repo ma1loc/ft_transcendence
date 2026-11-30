@@ -730,7 +730,8 @@
     "details": {
       "placedOn": "تم الطلب في {{date}}",
       "items": "{{count}} منتجات",
-      "deliveryTo": "التوصيل إلى"
+      "deliveryTo": "التوصيل إلى",
+      "from": "من {{name}}"
     },
     "emptyTitle": "لا توجد طلبات بعد",
     "emptyLead": "عندما تشتري شيئًا، يظهر طلبك هنا."
