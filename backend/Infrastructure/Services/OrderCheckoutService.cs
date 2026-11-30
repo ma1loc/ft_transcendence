@@ -169,7 +169,7 @@ public sealed class OrderCheckoutService(
         // clients to refresh only the product ids present in this checkout.
         foreach (var product in products.Values.OrderBy(p => p.Id))
             await events.SendToAllAsync("ProductUpdated",
-                new { id = product.Id, ownerId = product.OwnerId }, cancellationToken);
+                new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
 
         try
         {

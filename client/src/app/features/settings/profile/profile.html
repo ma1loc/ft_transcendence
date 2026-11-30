@@ -30,7 +30,12 @@
         <button (click)="fileInput.click()" appButton="soft">
           {{"profile.uploadPhoto" | transloco }}
         </button>
-        <button class="avatar-rm" appButton="soft" [disabled]="true">
+        <button
+          class="avatar-rm"
+          appButton="soft"
+          [disabled]="!avatarServ.getAvatarUrl"
+          (click)="onRemoveAvatar()"
+        >
           {{"profile.removePhoto" | transloco }}
         </button>
       </div>

@@ -47,6 +47,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: "notifications",
+    loadComponent: () =>
+      import("./features/notifications/notifications").then((m) => m.Notifications),
+    canActivate: [authGuard],
+  },
+  {
     path: "account/login",
     loadComponent: () =>
       import("./features/account/login/login").then((m) => m.LoginComponent),
@@ -162,6 +168,13 @@ export const routes: Routes = [
       import("./features/checkout/checkout-success/checkout-success").then(
         (m) => m.CheckoutSuccess,
       ),
+    canActivate: [authGuard],
+  },
+
+  {
+    path: "checkout/pay-again/:id",
+    loadComponent: () =>
+      import("./features/checkout/pay-again/pay-again").then((m) => m.PayAgain),
     canActivate: [authGuard],
   },
 

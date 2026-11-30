@@ -5,8 +5,8 @@ import { Separator } from "../../../../shared/directives/separator";
 import { RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Address } from "../../../../shared/models/user";
-import { DeliveryMethod } from "../delivery-step/delivery-step";
 import { CurrencyPipe } from "@angular/common";
+import { DeliveryMethod } from "../../../../shared/models/order";
 
 @Component({
   imports: [Icon, Button, Separator, RouterLink, TranslocoPipe, CurrencyPipe],

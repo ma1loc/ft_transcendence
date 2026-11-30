@@ -34,6 +34,8 @@
       </button>
     </div>
   </div>
+  @if (orders().length) {
+
   <ul class="order-list">
     @for(order of orders(); track order.id) {
     <li class="order-card">
@@ -59,8 +61,13 @@
       <div class="order-card-side">
         <span class="order-total">{{order.total | currency}}</span>
         <span class="order-action">
-          @if (order.status === "PaymentFailed") {
-          <button type="button" appButton="filled">
+          @if (order.status === "PaymentFailed" || order.status ===
+          "PendingPayment") {
+          <button
+            type="button"
+            appButton="filled"
+            [routerLink]="['/checkout/pay-again', order.id]"
+          >
             <app-icon name="credit_card" />
             {{ "orders.payAgain" | transloco }}
           </button>
@@ -76,4 +83,17 @@
     </li>
     }
   </ul>
+  } @else {
+  <app-empty-state
+    icon="shopping_bag"
+    [message]="'orders.emptyTitle' | transloco"
+    [description]="'orders.emptyLead' | transloco"
+  />
+  }
+  <app-paginator
+    [length]="totalOrders()"
+    [pageIndex]="page()"
+    [pageSize]="pageSize()"
+    (pageIndexChange)="page.set($event)"
+  ></app-paginator>
 </div>

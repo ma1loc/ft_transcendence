@@ -2,18 +2,21 @@ import { Component, effect, inject, input, OnInit, output, signal } from "@angul
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { OrderService } from "../../../../core/services/order.service";
 import { AccountService } from "../../../../core/services/account.service";
 import { StripeElements } from "@stripe/stripe-js";
 import { StripeService } from "../../../../core/services/stripe.service";
 import { Address } from "../../../../shared/models/user";
 import { ThemeToggleService } from "../../../../core/services/theme-toggle.service";
+import { CartService } from "../../../../core/services/cart.service";
+import { Router } from "@angular/router";
+import { ToastService, toastTypes } from "../../../../core/services/toast.service";
 
 @Component({
   imports: [Icon, Button, Separator, TranslocoPipe],
   selector: "app-payment-step",
-  styleUrls: ["../style.css", "./payment-step.css"],
+  styleUrl: "../style.css",
   templateUrl: "./payment-step.html",
 })
 export class PaymentStep implements OnInit {
@@ -30,6 +33,10 @@ export class PaymentStep implements OnInit {
   address = input<Address | null>(null);
   elements?: StripeElements;
   paying = signal<boolean>(false);
+  cartServ = inject(CartService);
+  router = inject(Router);
+  toastServ = inject(ToastService);
+  translocoServ = inject(TranslocoService);
 
   constructor() {
     /*
@@ -93,6 +100,7 @@ export class PaymentStep implements OnInit {
     this.orderServ.createOrder(this.checkoutId(), this.address()!).subscribe(
       {
         next: (order) => {
+          this.cartServ.cart.update((cart) => cart ? { ...cart, items: [] } : cart);
           this.orderServ.startPayment(order.id).subscribe({
             next: async (res) => {
               const payment = await stripe!.confirmPayment({
@@ -101,8 +109,12 @@ export class PaymentStep implements OnInit {
                 confirmParams: { return_url: window.location.origin + "/checkout/success?orderId=" + order.id },
               });
               if (payment.error) {
-                this.failed.emit()
                 this.paying.set(false);
+                this.toastServ.exposeToastEvent(
+                  this.translocoServ.translate("checkout.payAgain.declined"),
+                  toastTypes.Error,
+                );
+                this.router.navigate(["/checkout/pay-again", order.id]);
               }
             },
             error: () => {

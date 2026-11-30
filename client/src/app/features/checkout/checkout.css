@@ -68,7 +68,7 @@
 .summary-card {
   @apply flex h-fit flex-col gap-4 rounded-lg border
    border-outline-variant bg-surface-container p-4 sm:p-6
-   sticky self-start top-25;
+   sticky self-start top-20;
 }
 
 .summary-title {

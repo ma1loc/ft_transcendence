@@ -171,8 +171,8 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
-app.MapHub<RealtimeHub>("/api/hubs/realtime");
-
+app.MapHub<RealtimeHub>("/api/hubs/realtime")
+    .RequireRateLimiting(RateLimitingExtensions.HubPolicy);
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 identityGroup.MapIdentityApi<AppUser>();
