@@ -53,7 +53,7 @@
               class="follow-main"
               [routerLink]="['/sellers', follower.id]"
             >
-              <app-avatar [name]="follower.displayName" />
+              <app-avatar [name]="follower.displayName" [avatarUrl]="follower.avatarUrl" />
               <span
                 class="follow-name"
                 dir="auto"
@@ -82,7 +82,7 @@
               class="follow-main"
               [routerLink]="['/sellers', shop.sellerId]"
             >
-              <app-avatar [name]="shop.displayName" />
+              <app-avatar [name]="shop.displayName" [avatarUrl]="shop.avatarUrl" />
               <span
                 class="follow-name"
                 dir="auto"
