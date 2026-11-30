@@ -38,6 +38,11 @@
   &:hover > a {
     @apply after:bg-on-surface/8;
   }
+
+  /* Unfollow sits above the link's layer: a click on it never opens the page */
+  & > button {
+    @apply relative me-1 shrink-0;
+  }
 }
 
 /* The avatar and the name. A list row: min-h-12, text-base.

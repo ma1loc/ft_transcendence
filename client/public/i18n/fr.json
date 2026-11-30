@@ -808,7 +808,8 @@
   "following": {
     "title": "Abonnements",
     "empty": "Vous ne suivez encore aucune boutique",
-    "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici."
+    "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici.",
+    "unfollow": "Ne plus suivre"
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",

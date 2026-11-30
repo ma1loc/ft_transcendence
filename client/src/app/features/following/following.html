@@ -31,6 +31,14 @@
               {{ shop.displayName }}
             </span>
           </a>
+          <button
+            appButton
+            type="button"
+            [disabled]="busy()"
+            (click)="unfollow(shop.sellerId)"
+          >
+            {{ "following.unfollow" | transloco }}
+          </button>
         </li>
       }
     </ul>

@@ -808,7 +808,8 @@
   "following": {
     "title": "Following",
     "empty": "You follow no shops yet",
-    "emptyLead": "Follow a seller from their page, and their shop shows here."
+    "emptyLead": "Follow a seller from their page, and their shop shows here.",
+    "unfollow": "Unfollow"
   },
   "notifications": {
     "bell": "Notifications, {{count}} unread",
