@@ -1,9 +1,10 @@
 <div class="seller-profile">
   @if (seller(); as seller) {
     <section class="profile-head">
-      @if (isMine()) {
-        <app-avatar size="md" />
-      }
+      <app-avatar
+        size="md"
+        [name]="seller.displayName"
+      />
       <div class="profile-head-text">
         <h1 class="profile-name">
           {{ seller.displayName }}
