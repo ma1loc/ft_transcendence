@@ -1,0 +1,38 @@
+<div class="following-page">
+  <div class="following-head">
+    <h1 class="following-title">
+      {{ "following.title" | transloco }}
+    </h1>
+  </div>
+
+  <section class="following-column">
+    @if (!loading() && shops().length === 0) {
+      <app-empty-state
+        icon="storefront"
+        [message]="'following.empty' | transloco"
+        [description]="'following.emptyLead' | transloco"
+        [actionText]="'product.goToShop' | transloco"
+        (action)="goToShop()"
+      />
+    }
+
+    <ul class="follow-list">
+      @for (shop of shops(); track shop.sellerId) {
+        <li class="follow-row">
+          <a
+            class="follow-main"
+            [routerLink]="['/sellers', shop.sellerId]"
+          >
+            <app-avatar [name]="shop.displayName" />
+            <span
+              class="follow-name"
+              dir="auto"
+            >
+              {{ shop.displayName }}
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

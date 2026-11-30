@@ -805,6 +805,11 @@
     "following": "Abonné",
     "online": "En ligne"
   },
+  "following": {
+    "title": "Abonnements",
+    "empty": "Vous ne suivez encore aucune boutique",
+    "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici."
+  },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",
     "unread": "Non lue :",

@@ -805,6 +805,11 @@
     "following": "Following",
     "online": "Online"
   },
+  "following": {
+    "title": "Following",
+    "empty": "You follow no shops yet",
+    "emptyLead": "Follow a seller from their page, and their shop shows here."
+  },
   "notifications": {
     "bell": "Notifications, {{count}} unread",
     "unread": "Unread:",
