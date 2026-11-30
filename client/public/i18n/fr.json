@@ -754,7 +754,9 @@
     "visitorEmptyLead": "Ce vendeur n'a encore rien à vendre.",
     "editProfile": "Modifier le profil",
     "products": "Produits",
-    "followers": "{{count}} abonnés"
+    "followers": "{{count}} abonnés",
+    "follow": "Suivre",
+    "following": "Abonné"
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",

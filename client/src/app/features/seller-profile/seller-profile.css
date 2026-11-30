@@ -40,6 +40,11 @@
   }
 }
 
+/* Follow or Following: one width for both words, so the head does not jump */
+.follow-btn {
+  @apply sm:min-w-36;
+}
+
 /* The products part: the title, then the cards */
 .profile-products {
   @apply flex flex-col gap-6;

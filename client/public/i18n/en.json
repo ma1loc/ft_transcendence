@@ -754,7 +754,9 @@
     "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
     "products": "Products",
-    "followers": "{{count}} followers"
+    "followers": "{{count}} followers",
+    "follow": "Follow",
+    "following": "Following"
   },
   "notifications": {
     "bell": "Notifications, {{count}} unread",

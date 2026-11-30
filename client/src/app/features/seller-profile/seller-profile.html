@@ -39,6 +39,22 @@
             </a>
           }
         </div>
+      } @else {
+        <div class="profile-actions">
+          <button
+            appButton
+            class="follow-btn"
+            type="button"
+          >
+            @if (seller.isFollowing) {
+              <app-icon name="check" />
+              {{ "sellerProfile.following" | transloco }}
+            } @else {
+              <app-icon name="add" />
+              {{ "sellerProfile.follow" | transloco }}
+            }
+          </button>
+        </div>
       }
     </section>
 
