@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
+import { FollowsService } from "../../core/services/follows.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
 import { Seller } from "../../shared/models/seller";
 import { Product } from "../../shared/models/product";
@@ -26,6 +27,7 @@ export class SellerProfile {
   private route = inject(ActivatedRoute);
   private shopService = inject(ShopService);
   private accountService = inject(AccountService);
+  private followsService = inject(FollowsService);
 
   // null while it loads
   seller = signal<Seller | null>(null);
@@ -49,6 +51,9 @@ export class SellerProfile {
   // Nothing to show while the first page loads: 6 grey cards instead
   showSkeleton = computed(() => this.loading() && this.products().length === 0);
   skeletonCards = [1, 2, 3, 4, 5, 6];
+
+  // true while Follow or Following waits for the API
+  followBusy = signal(false);
 
   private id = "";
   private request?: Subscription;
@@ -120,6 +125,39 @@ export class SellerProfile {
     this.pageIndex.set(pageIndex);
     this.loadProducts();
     window.scrollTo({ top: 0 });
+  }
+
+  // Follow or Following: the request, then the new state
+  toggleFollow(seller: Seller) {
+    this.followBusy.set(true);
+
+    if (seller.isFollowing) {
+      this.followsService
+        .unfollow(seller.id)
+        .subscribe({
+          next: () => this.showFollowing(seller, false),
+          // The button keeps its old state; the user can click again
+          error: () => this.followBusy.set(false),
+        });
+    } else {
+      this.followsService
+        .follow(seller.id)
+        .subscribe({
+          next: () => this.showFollowing(seller, true),
+          error: () => this.followBusy.set(false),
+        });
+    }
+  }
+
+  // The new state, and the count up or down by 1
+  private showFollowing(seller: Seller, isFollowing: boolean) {
+    const change = isFollowing ? 1 : -1;
+    this.seller.set({
+      ...seller,
+      isFollowing: isFollowing,
+      followerCount: seller.followerCount + change,
+    });
+    this.followBusy.set(false);
   }
 
   // The empty state's button, on your own page: open the product form

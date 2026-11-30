@@ -45,6 +45,8 @@
             appButton
             class="follow-btn"
             type="button"
+            [disabled]="followBusy()"
+            (click)="toggleFollow(seller)"
           >
             @if (seller.isFollowing) {
               <app-icon name="check" />
