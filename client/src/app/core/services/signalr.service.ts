@@ -8,6 +8,7 @@ import { LogoutService } from "./logout.service";
 import { NotificationService } from "./notification.service";
 import { ToastService, toastTypes } from "./toast.service";
 import { ProductEvent } from "../../shared/models/product";
+import { SellerEvent } from "../../shared/models/seller";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
@@ -29,6 +30,12 @@ export class SignalrService {
   productUpdated = this.productUpdatedSubject.asObservable();
   private productDeletedSubject = new Subject<ProductEvent>();
   productDeleted = this.productDeletedSubject.asObservable();
+
+  // A seller changed (only for a tab on their page) or was deleted (for everyone)
+  private sellerUpdatedSubject = new Subject<SellerEvent>();
+  sellerUpdated = this.sellerUpdatedSubject.asObservable();
+  private sellerDeletedSubject = new Subject<SellerEvent>();
+  sellerDeleted = this.sellerDeletedSubject.asObservable();
 
   // The ids of the users who are online now. Empty for a visitor
   onlineUserIds = signal<string[]>([]);
@@ -91,6 +98,14 @@ export class SignalrService {
       this.productDeletedSubject.next(event);
     });
 
+    // Seller events
+    this.hubConnection.on("SellerUpdated", (event: SellerEvent) => {
+      this.sellerUpdatedSubject.next(event);
+    });
+    this.hubConnection.on("SellerDeleted", (event: SellerEvent) => {
+      this.sellerDeletedSubject.next(event);
+    });
+
     // An admin deleted this user: log out at once
     this.hubConnection.on("ForceLogout", () => {
       this.logoutService.logout();
@@ -130,6 +145,24 @@ export class SignalrService {
       .catch(() => {});
     this.hubConnection = undefined;
     this.onlineUserIds.set([]);
+  }
+
+  // The hub sends this seller's events to this tab (the group "seller-" + id)
+  joinSellerPage(sellerId: string) {
+    this.hubConnection
+      ?.invoke("JoinSellerPage", sellerId)
+      .catch(() =>
+        this.showToast("realtime.sellerGroupFailed", toastTypes.Error),
+      );
+  }
+
+  // The hub stops sending this seller's events to this tab
+  leaveSellerPage(sellerId: string) {
+    this.hubConnection
+      ?.invoke("LeaveSellerPage", sellerId)
+      .catch(() =>
+        this.showToast("realtime.sellerGroupFailed", toastTypes.Error),
+      );
   }
 
   private showToast(key: string, type: toastTypes) {

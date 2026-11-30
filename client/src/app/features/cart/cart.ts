@@ -1,11 +1,13 @@
 import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { catchError, concatMap, from, of, throwError, toArray } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { CartService } from "../../core/services/cart.service";
 import { ShopService } from "../../core/services/shop.service";
+import { SignalrService } from "../../core/services/signalr.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Alert } from "../../shared/components/alert/alert";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
@@ -28,6 +30,7 @@ export class Cart {
   private shopService = inject(ShopService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
+  private signalrService = inject(SignalrService);
   cartService = inject(CartService);
 
   // The products of the cart, from the API: name, price, photo, stock
@@ -74,6 +77,27 @@ export class Cart {
       const request = this.loadProducts(missing);
       onCleanup(() => request.unsubscribe());
     });
+
+    // A product of the cart changed (stock, price) or was deleted
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.reloadProduct(event.id));
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.reloadProduct(event.id));
+  }
+
+  // Loads one product of the cart again. checkStock then fixes the cart:
+  // less stock lowers the quantity, a deleted product (404) leaves the cart
+  private reloadProduct(id: number) {
+    const items = this.cartService.items();
+    const inCart = items.some((item) => item.productId === id);
+    if (!inCart) {
+      return;
+    }
+
+    this.products.update((list) => list.filter((product) => product.id !== id));
+    this.loadProducts([id]);
   }
 
   // One request per product, one after the other (nginx refuses a burst of more than ~10).

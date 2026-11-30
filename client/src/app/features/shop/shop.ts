@@ -112,6 +112,13 @@ export class Shop implements OnInit {
     this.signalrService.productDeleted
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.reloadAll());
+
+    // A deleted seller's products leave the shop
+    this.signalrService.sellerDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
+        this.shopService.getProducts(this.shopService.shopParams());
+      });
   }
 
   private reloadAll() {
