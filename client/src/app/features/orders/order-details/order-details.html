@@ -29,7 +29,10 @@
                 />
               </span>
               <div class="package-desc">
-                <h3>From {{order.sellerName}}</h3>
+                <h3>
+                  {{ "orders.details.from" | transloco: { name: order.sellerName
+                  } }}
+                </h3>
                 <span
                   >{{ "orders.details.items" | transloco: { count:
                   order.items.length } }}</span
