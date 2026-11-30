@@ -3,6 +3,7 @@ import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
+import { LogoutService } from "./logout.service";
 import { NotificationService } from "./notification.service";
 import { ToastService, toastTypes } from "./toast.service";
 
@@ -12,6 +13,7 @@ export class SignalrService {
   private notificationService = inject(NotificationService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
+  private logoutService = inject(LogoutService);
   private hubUrl = environment.hubUrl;
   private hubConnection?: HubConnection;
 
@@ -68,15 +70,22 @@ export class SignalrService {
       this.onlineUserIds.update((ids) => ids.filter((onlineId) => onlineId !== id));
     });
 
+    // An admin deleted this user: log out at once
+    this.hubConnection.on("ForceLogout", () => {
+      this.logoutService.logout();
+    });
+
     // Lost: SignalR tries again by itself
     this.hubConnection.onreconnecting(() => {
       this.connectionState.set("reconnecting");
       this.showToast("realtime.connectionLost", toastTypes.Warning);
     });
 
-    // Back after a loss
+    // Back after a loss. The notifications sent while it was lost never
+    // came: the bell loads its number again
     this.hubConnection.onreconnected(() => {
       this.connectionState.set("connected");
+      this.notificationService.loadUnreadCount();
       this.showToast("realtime.connectionBack", toastTypes.Success);
     });
 
