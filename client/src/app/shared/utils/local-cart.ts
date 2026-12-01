@@ -7,24 +7,24 @@ const CART_KEY = "cart";
 export const MAX_ITEMS = 50;
 const MAX_QUANTITY = 99;
 
-// The visitor's cart saved in the browser. Bad JSON, a bad line,
-// or the same product twice: an empty cart
+// The visitor's cart saved in the browser
 export function readLocalCart(): LocalCartItem[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(CART_KEY) ?? "[]");
     if (!Array.isArray(saved) || saved.length > MAX_ITEMS || !saved.every(isCartLine)) {
-      return [];
+      throw new Error("Invalid local cart data");
     }
     const ids = new Set(saved.map((item) => item.productId));
     if (ids.size !== saved.length) {
-      return [];
+      throw new Error("Duplicate local cart items");
     }
     return saved.map((item) => ({
       productId: item.productId,
       quantity: item.quantity,
     }));
-  } catch {
-    return [];
+  } catch (error) {
+    localStorage.removeItem(CART_KEY);
+    throw error;
   }
 }
 

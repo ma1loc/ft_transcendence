@@ -30,7 +30,7 @@ export class CartService {
   private transloco = inject(TranslocoService);
 
   // A visitor's cart, saved in the browser
-  localItems = signal<LocalCartItem[]>(readLocalCart());
+  localItems = signal<LocalCartItem[]>(this.readLocalItems());
 
   // The lines of the cart ([] if none, or not loaded yet):
   // the server cart for a user, the browser cart for a visitor
@@ -183,6 +183,18 @@ export class CartService {
     return this.http
       .post<Cart>(this.baseUrl + "cart", body)
       .pipe(tap((cart) => this.cart.set(cart)));
+  }
+
+  private readLocalItems(): LocalCartItem[] {
+    try {
+      return readLocalCart();
+    } catch {
+      this.toastService.exposeToastEvent(
+        this.transloco.translate("product.cartReadError"),
+        toastTypes.Error,
+      );
+      return [];
+    }
   }
 
   // Saves the visitor's cart in the signal and in the browser
