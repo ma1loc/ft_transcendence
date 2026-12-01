@@ -120,7 +120,9 @@
     "inCart": "Vous en avez {{count}} dans votre panier",
     "cartUpdated": "Panier mis à jour",
     "cartFull": "Votre panier est plein : 50 produits au maximum.",
-    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard."
+    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard.",
+    "cartNotSaved": "Votre navigateur n'a pas pu enregistrer votre panier. Vos dernières modifications seront perdues quand vous rechargerez la page.",
+    "cartReadError": "Nous n'avons pas pu lire votre panier enregistré ; il peut donc apparaître vide."
   },
   "qtyStepper": {
     "quantity": "Quantité",
