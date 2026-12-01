@@ -212,7 +212,8 @@
       "message": "Are you sure you want to log out?",
       "cancel": "Cancel",
       "confirm": "Log out"
-    }
+    },
+    "admin": "Admin"
   },
   "profileMenu": {
     "profile": "Profile",
@@ -647,7 +648,8 @@
     "shipped": "Shipped",
     "delivered": "Delivered",
     "cancelled": "Cancelled",
-    "refunded": "Refunded"
+    "refunded": "Refunded",
+    "paid": "Paid"
   },
   "timeline": {
     "steps": {
@@ -848,5 +850,70 @@
   "realtime": {
     "connectionLost": "The live connection is lost. Trying again...",
     "connectionBack": "The live connection is back."
+  },
+  "admin": {
+    "title": "Admin",
+    "tabs": {
+      "users": "Users",
+      "orders": "Orders"
+    },
+    "roles": {
+      "Admin": "Admin",
+      "User": "User"
+    },
+    "users": {
+      "count": "{{count}} users",
+      "searchLabel": "Search by name or email",
+      "you": "You",
+      "columns": {
+        "user": "User",
+        "email": "Email",
+        "role": "Role"
+      },
+      "deleteLabel": "Delete {{name}}",
+      "cancel": "Cancel",
+      "roleConfirm": {
+        "title": "Change the role?",
+        "toAdmin": "{{name}} will become an admin and can manage users and orders.",
+        "toUser": "{{name}} will lose admin access.",
+        "confirm": "Change role"
+      },
+      "deleteConfirm": {
+        "title": "Delete this user?",
+        "message": "{{name}}'s account will be deleted. This can't be undone.",
+        "confirm": "Delete"
+      },
+      "roleChanged": "{{name}}'s role was changed.",
+      "deleted": "{{name}} was deleted.",
+      "loadFailed": "Couldn't load the users.",
+      "actionFailed": "Something went wrong. Try again.",
+      "lastAdmin": "The last admin can't be changed to User.",
+      "demoteFirst": "Change this admin to User before deleting.",
+      "emptyTitle": "No users found",
+      "emptyLead": "Try another name or email."
+    },
+    "orders": {
+      "count": "{{count}} orders",
+      "status": "Status",
+      "all": "All",
+      "columns": {
+        "number": "No.",
+        "buyer": "Buyer email",
+        "date": "Date",
+        "total": "Total",
+        "status": "Status"
+      },
+      "refundLabel": "Refund order #{{id}}",
+      "refundConfirm": {
+        "title": "Refund this order?",
+        "message": "Order #{{id}} will be refunded in full to the buyer. This can't be undone.",
+        "confirm": "Refund"
+      },
+      "refunded": "Order #{{id}} was refunded.",
+      "cannotRefund": "Only paid orders can be refunded.",
+      "loadFailed": "Couldn't load the orders.",
+      "emptyTitle": "No orders here",
+      "emptyLead": "No order has this status yet."
+    }
   }
 }

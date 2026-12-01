@@ -5,6 +5,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
 export type ChipStatus =
   "Pending"
   | "PendingPayment"
+  | "Paid"
   | "PaymentFailed"
   | "Processing"
   | "Shipped"
@@ -23,6 +24,7 @@ const CHIPS = {
     icon: "schedule",
     label: "status.waiting",
   },
+  Paid: { color: "done", icon: "credit_card", label: "status.paid" },
   PaymentFailed: {
     color: "failed",
     icon: "error",

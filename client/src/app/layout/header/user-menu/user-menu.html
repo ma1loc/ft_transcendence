@@ -20,6 +20,15 @@
 
   <hr appSeparator class="my-1" />
 
+  @if (accountService.currentUser()?.roles?.includes("Admin")) {
+  <a class="menu-row" routerLink="/admin">
+    <app-icon class="menu-icon" name="security" />
+    {{ "userMenu.admin" | transloco }}
+  </a>
+
+  <hr appSeparator class="my-1" />
+  }
+
   <button
     class="menu-row danger"
     type="button"
