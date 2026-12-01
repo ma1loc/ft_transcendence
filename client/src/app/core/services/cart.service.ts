@@ -96,23 +96,17 @@ export class CartService {
       this.setLocalItems(items);
       return of(items);
     }
-
-    const current = this.cart();
-    const cart$ = current ? of(current) : this.http.get<Cart>(this.baseUrl + "cart");
-
-    return cart$.pipe(
-      map((cart) => ({
-        items: withQuantity(cart.items, productId, quantity),
-        deliveryMethodId: cart.deliveryMethodId,
-      })),
-      switchMap((body) =>
-        body.items.length > MAX_ITEMS
-          ? throwError(() => CART_FULL)
-          : this.http.post<Cart>(this.baseUrl + "cart", body),
-      ),
-      tap((cart) => this.cart.set(cart)),
-      map((cart) => cart.items),
-    );
+    return this.readCart()
+      .pipe(
+        switchMap((cart) => {
+          const items = withQuantity(cart.items, productId, quantity);
+          if (items.length > MAX_ITEMS) {
+            return throwError(() => CART_FULL);
+          }
+          return this.save(items, cart.deliveryMethodId);
+        }),
+        map((cart) => cart.items),
+      );
   }
 
   // After log in: the visitor's cart goes into the user's cart, in one POST.
@@ -131,13 +125,10 @@ export class CartService {
             })),
           ),
         ),
-        switchMap((body) => this.http.post<Cart>(this.baseUrl + "cart", body)),
+        switchMap((body) => this.save(body.items, body.deliveryMethodId)),
       )
       .subscribe({
-        next: (cart) => {
-          this.cart.set(cart);
-          this.setLocalItems([]);
-        },
+        next: () => this.setLocalItems([]),
         error: () => {
           this.toastService.exposeToastEvent(
             this.transloco.translate("product.mergeError"),
@@ -173,11 +164,11 @@ export class CartService {
       return of(items);
     }
 
-    const body = { items, deliveryMethodId: this.cart()?.deliveryMethodId ?? null };
-    return this.http.post<Cart>(this.baseUrl + "cart", body).pipe(
-      tap((cart) => this.cart.set(cart)),
-      map((cart) => cart.items),
-    );
+    const deliveryMethodId = this.cart()?.deliveryMethodId ?? null;
+    return this.save(items, deliveryMethodId)
+      .pipe(
+        map((cart) => cart.items),
+      );
   }
 
   /*
@@ -187,8 +178,25 @@ export class CartService {
     ex: subtotal: 7.00, deliveryFee: 5.00, total: 12.00 is what Stripe charged.
   */
   setDeliveryMethod(deliveryMethodId: number) {
-    const body = { items: this.cart()?.items ?? [], deliveryMethodId };
-    return this.http.post<Cart>(this.baseUrl + "cart", body).pipe(tap((cart) => this.cart.set(cart)));
+    return this.readCart()
+      .pipe(
+        switchMap((cart) => this.save(cart.items, deliveryMethodId)),
+      );
+  }
+
+  // The user's cart: from the signal, or from the API when it is not loaded yet
+  private readCart(): Observable<Cart> {
+    const current = this.cart();
+    return current ? of(current) : this.http.get<Cart>(this.baseUrl + "cart");
+  }
+
+  // The POST of the user's cart. It replaces the whole cart on the server,
+  // and the answer goes into the cart signal
+  private save(items: LocalCartItem[], deliveryMethodId: number | null) {
+    const body = { items, deliveryMethodId };
+    return this.http
+      .post<Cart>(this.baseUrl + "cart", body)
+      .pipe(tap((cart) => this.cart.set(cart)));
   }
 
   // Saves the visitor's cart in the signal and in the browser
