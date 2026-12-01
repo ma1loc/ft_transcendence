@@ -799,7 +799,11 @@
     "emptyLead": "What you sell shows here, for everyone.",
     "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
-    "products": "Products"
+    "products": "Products",
+    "followers": "{{count}} followers",
+    "follow": "Follow",
+    "following": "Following",
+    "online": "Online"
   },
   "notifications": {
     "bell": "Notifications, {{count}} unread",

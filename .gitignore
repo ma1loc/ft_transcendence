@@ -81,4 +81,5 @@ request.http
 
 
 .claude
+.agents/
 tests/docker-compose.override.yml

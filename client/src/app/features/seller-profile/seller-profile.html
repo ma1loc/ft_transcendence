@@ -1,15 +1,40 @@
 <div class="seller-profile">
   @if (seller(); as seller) {
     <section class="profile-head">
-      @if (isMine()) {
-        <app-avatar size="md" />
-      }
+      <div class="profile-avatar">
+        <app-avatar
+          size="md"
+          [name]="seller.displayName"
+        />
+        @if (isOnline()) {
+          <span
+            class="online-dot"
+            aria-hidden="true"
+          ></span>
+        }
+      </div>
       <div class="profile-head-text">
         <h1 class="profile-name">
           {{ seller.displayName }}
         </h1>
         <p class="profile-meta">
-          {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+          <span>
+            {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+          </span>
+          <span aria-hidden="true">
+            ·
+          </span>
+          <span>
+            {{ "sellerProfile.followers" | transloco: { count: seller.followerCount } }}
+          </span>
+          @if (isOnline()) {
+            <span aria-hidden="true">
+              ·
+            </span>
+            <span class="online">
+              {{ "sellerProfile.online" | transloco }}
+            </span>
+          }
         </p>
       </div>
       @if (isMine()) {
@@ -30,6 +55,24 @@
               {{ "sell.newTitle" | transloco }}
             </a>
           }
+        </div>
+      } @else {
+        <div class="profile-actions">
+          <button
+            appButton
+            class="follow-btn"
+            type="button"
+            [disabled]="followBusy()"
+            (click)="toggleFollow(seller)"
+          >
+            @if (seller.isFollowing) {
+              <app-icon name="check" />
+              {{ "sellerProfile.following" | transloco }}
+            } @else {
+              <app-icon name="add" />
+              {{ "sellerProfile.follow" | transloco }}
+            }
+          </button>
         </div>
       }
     </section>

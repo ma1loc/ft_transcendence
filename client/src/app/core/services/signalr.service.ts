@@ -18,6 +18,9 @@ export class SignalrService {
   // The state of the live connection
   connectionState = signal<"connected" | "reconnecting" | "disconnected">("disconnected");
 
+  // The ids of the users who are online now. Empty for a visitor
+  onlineUserIds = signal<string[]>([]);
+
   constructor() {
     // Runs each time the user changes: app start, log in, log out
     effect(() => {
@@ -43,6 +46,26 @@ export class SignalrService {
     // A new notification for this user: the bell's number goes up
     this.hubConnection.on("ReceivedNotification", () => {
       this.notificationService.unreadCount.update((count) => count + 1);
+    });
+
+    // Sent once on each connect: every user who is online now
+    this.hubConnection.on("OnlineUsers", (ids: string[]) => {
+      this.onlineUserIds.set(ids);
+    });
+
+    // Another user comes online: add their id
+    this.hubConnection.on("UserIsOnline", (id: string) => {
+      this.onlineUserIds.update((ids) => {
+        if (ids.includes(id)) {
+          return ids;
+        }
+        return [...ids, id];
+      });
+    });
+
+    // Another user goes offline: remove their id
+    this.hubConnection.on("UserIsOffline", (id: string) => {
+      this.onlineUserIds.update((ids) => ids.filter((onlineId) => onlineId !== id));
     });
 
     // Lost: SignalR tries again by itself
@@ -76,6 +99,7 @@ export class SignalrService {
       .stop()
       .catch(() => {});
     this.hubConnection = undefined;
+    this.onlineUserIds.set([]);
   }
 
   private showToast(key: string, type: toastTypes) {

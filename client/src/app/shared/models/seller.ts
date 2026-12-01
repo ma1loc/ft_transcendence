@@ -3,4 +3,6 @@ export type Seller = {
   id: string;
   displayName: string;
   productCount: number;
+  followerCount: number;
+  isFollowing: boolean;
 };

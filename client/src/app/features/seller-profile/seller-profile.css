@@ -10,6 +10,21 @@
   @apply flex flex-wrap items-center gap-x-5 gap-y-4;
 }
 
+/* The avatar, and the online dot on its bottom end corner */
+.profile-avatar {
+  @apply relative shrink-0;
+}
+
+/* 14px, green, with a ring in the page color, on the circle's edge */
+.online-dot {
+  @apply absolute inset-e-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-surface bg-success;
+}
+
+/* "Online": green, like the dot */
+.online {
+  @apply text-success;
+}
+
 /* min-w-0: a long name can shrink the text, not push the page */
 .profile-head-text {
   @apply flex min-w-0 flex-1 flex-col gap-1;
@@ -20,8 +35,10 @@
   @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
 }
 
+/* The facts in a row: "24 products · 128 followers".
+   gap-x-1.5: the space around the dot. A small screen wraps them */
 .profile-meta {
-  @apply text-sm text-muted;
+  @apply flex flex-wrap gap-x-1.5 text-sm text-muted;
 }
 
 /* Your buttons. On a phone: a full row under the name */
@@ -36,6 +53,11 @@
   & > a {
     @apply max-sm:flex-1;
   }
+}
+
+/* Follow or Following: one width for both words, so the head does not jump */
+.follow-btn {
+  @apply sm:min-w-36;
 }
 
 /* The products part: the title, then the cards */

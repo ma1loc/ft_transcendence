@@ -696,7 +696,11 @@
     "emptyLead": "ما تبيعه يظهر هنا، للجميع.",
     "visitorEmptyLead": "لم يعرض هذا البائع أي منتج للبيع بعد.",
     "editProfile": "تعديل الملف الشخصي",
-    "products": "المنتجات"
+    "products": "المنتجات",
+    "followers": "{{count}} متابِعًا",
+    "follow": "متابعة",
+    "following": "تتم المتابعة",
+    "online": "متصل الآن"
   },
   "status": {
     "waiting": "في انتظار الدفع",
