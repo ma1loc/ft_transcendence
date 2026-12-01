@@ -111,7 +111,6 @@ public sealed class ImageService(
         throw new ValidationException("Only JPEG, PNG, GIF and WebP images are supported.");
     }
 
-
     public Task<Stream> OpenReadAsync(
         Image image,
         CancellationToken cancellationToken = default)
