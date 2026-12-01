@@ -56,4 +56,4 @@ env:
 secrets: env
 	./gen-secrets.sh
 
-.PHONY: all up down clean fclean re env secrets backup backup-logs restore ps disaster-backup disaster-restore
+.PHONY: all up api client start down clean fclean re env secrets backup backup-logs restore ps disaster-backup disaster-restore
