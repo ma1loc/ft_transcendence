@@ -43,6 +43,8 @@ export class CartService {
 
   // true once a user was here: a user that goes away is a log out
   private hadUser = false;
+  private cartLoadRetry = signal(0);
+  cartLoadError = signal(false);
 
   constructor() {
     // Runs each time the user changes: log in, app start, log out.
@@ -55,6 +57,7 @@ export class CartService {
         return;
       }
       this.hadUser = true;
+      this.cartLoadRetry();
 
       // untracked: a change of the local cart does not run this again
       const local = untracked(this.localItems);
@@ -72,11 +75,21 @@ export class CartService {
 
   // Login required: call it only when there is a current user
   loadCart() {
+    this.cartLoadError.set(false);
     return this.http.get<Cart>(this.baseUrl + "cart").subscribe({
-      next: (cart) => this.cart.set(cart),
-      // The page works without it: it just doesn't say what is in the cart
-      error: () => this.cart.set(null),
+      next: (cart) => {
+        this.cart.set(cart);
+        this.cartLoadError.set(false);
+      },
+      error: () => {
+        this.cart.set(null);
+        this.cartLoadError.set(true);
+      },
     });
+  }
+
+  retryLoadCart() {
+    this.cartLoadRetry.update((attempt) => attempt + 1);
   }
 
   // How many of this product are in the cart (0 if none)

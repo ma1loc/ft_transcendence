@@ -164,6 +164,10 @@ export class Cart {
 
   // "Try again": the effect runs again and loads what is missing
   retry() {
+    if (this.cartService.cartLoadError()) {
+      this.cartService.retryLoadCart();
+      return;
+    }
     this.error.set(false);
   }
 
