@@ -204,6 +204,7 @@
   "userMenu": {
     "myOrders": "My orders",
     "sales": "Sales",
+    "following": "Following",
     "profile": "My profile",
     "settings": "Settings",
     "logout": "Log out",
@@ -805,6 +806,16 @@
     "following": "Following",
     "online": "Online"
   },
+  "following": {
+    "title": "Following",
+    "empty": "You follow no shops yet",
+    "emptyLead": "Follow a seller from their page, and their shop shows here.",
+    "unfollow": "Unfollow",
+    "followers": "Followers",
+    "followersEmpty": "No followers yet",
+    "followersEmptyLead": "When someone follows your shop, they show here.",
+    "openMyPage": "Open your seller page"
+  },
   "notifications": {
     "bell": "Notifications, {{count}} unread",
     "unread": "Unread:",
@@ -847,7 +858,8 @@
       "OrderCancelled": "Your order {{name}} was cancelled",
       "OrderShipped": "Your order {{name}} was shipped",
       "OrderDelivered": "Your order {{name}} was delivered",
-      "OrderRefunded": "Your order {{name}} was refunded"
+      "OrderRefunded": "Your order {{name}} was refunded",
+      "NewProduct": "New product “{{name}}”"
     }
   },
   "realtime": {

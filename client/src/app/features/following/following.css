@@ -1,0 +1,72 @@
+@reference "#styles";
+
+/* The head as wide as the page; the list in the middle */
+.following-page {
+  @apply flex w-full flex-col gap-6;
+}
+
+/* The title on the start side. Phones: what follows it goes under it */
+.following-head {
+  @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3;
+}
+
+/* The shop title's size. A very long word breaks */
+.following-title {
+  @apply min-w-0 text-3xl font-bold tracking-tight wrap-anywhere;
+}
+
+/* The two tabs, on the end side. Phones: under the title */
+.following-tabs {
+  @apply flex min-w-0 gap-1;
+}
+
+/* The settings tab, in a row: 40px tall. A long translation wraps */
+.following-tab {
+  @apply min-h-10 px-3 py-1 wrap-anywhere;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* The list and its empty state: 768px at most, in the middle */
+.following-column {
+  @apply mx-auto w-full max-w-3xl;
+}
+
+/* One card per shop, 8px apart */
+.follow-list {
+  @apply flex flex-col gap-2;
+}
+
+/* The card: border, surface-container, no shadow.
+   The whole card opens the seller page (the link's layer covers it) */
+.follow-row {
+  @apply relative flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1;
+
+  &:has(> a:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Hover anywhere on the card: the link's layer gets the tint */
+  &:hover > a {
+    @apply after:bg-on-surface/8;
+  }
+
+  /* Unfollow sits above the link's layer: a click on it never opens the page */
+  & > button {
+    @apply relative me-1 shrink-0;
+  }
+}
+
+/* The avatar and the name. A list row: min-h-12, text-base.
+   after: the layer that covers the whole card */
+.follow-main {
+  @apply flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-3 py-2 text-base;
+  @apply after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none;
+}
+
+/* The name is data: never translated. A long name ends with "…" */
+.follow-name {
+  @apply min-w-0 truncate font-medium;
+}

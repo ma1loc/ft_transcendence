@@ -204,6 +204,7 @@
   "userMenu": {
     "myOrders": "Mes commandes",
     "sales": "Ventes",
+    "following": "Abonnements",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
@@ -805,6 +806,16 @@
     "following": "Abonné",
     "online": "En ligne"
   },
+  "following": {
+    "title": "Abonnements",
+    "empty": "Vous ne suivez encore aucune boutique",
+    "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici.",
+    "unfollow": "Ne plus suivre",
+    "followers": "Abonnés",
+    "followersEmpty": "Pas encore d'abonnés",
+    "followersEmptyLead": "Quand quelqu'un suit votre boutique, il s'affiche ici.",
+    "openMyPage": "Ouvrir votre page vendeur"
+  },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",
     "unread": "Non lue :",
@@ -847,7 +858,8 @@
       "OrderCancelled": "Votre commande {{name}} a été annulée",
       "OrderShipped": "Votre commande {{name}} a été expédiée",
       "OrderDelivered": "Votre commande {{name}} a été livrée",
-      "OrderRefunded": "Votre commande {{name}} a été remboursée"
+      "OrderRefunded": "Votre commande {{name}} a été remboursée",
+      "NewProduct": "Nouveau produit « {{name}} »"
     }
   },
   "realtime": {

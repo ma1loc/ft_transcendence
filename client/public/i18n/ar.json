@@ -204,6 +204,7 @@
   "userMenu": {
     "myOrders": "طلباتي",
     "sales": "المبيعات",
+    "following": "أتابعهم",
     "profile": "ملفي الشخصي",
     "settings": "الإعدادات",
     "logout": "تسجيل الخروج",
@@ -702,6 +703,16 @@
     "following": "تتم المتابعة",
     "online": "متصل الآن"
   },
+  "following": {
+    "title": "أتابعهم",
+    "empty": "لا تتابع أي متجر بعد",
+    "emptyLead": "تابع بائعًا من صفحته، ويظهر متجره هنا.",
+    "unfollow": "إلغاء المتابعة",
+    "followers": "المتابِعون",
+    "followersEmpty": "لا متابِعين بعد",
+    "followersEmptyLead": "عندما يتابع أحدٌ متجرك، يظهر هنا.",
+    "openMyPage": "افتح صفحتك كبائع"
+  },
   "status": {
     "waiting": "في انتظار الدفع",
     "paymentFailed": "فشل الدفع",
@@ -847,7 +858,8 @@
       "OrderCancelled": "تم إلغاء طلبك {{name}}",
       "OrderShipped": "تم شحن طلبك {{name}}",
       "OrderDelivered": "تم توصيل طلبك {{name}}",
-      "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}"
+      "OrderRefunded": "تم استرداد مبلغ طلبك {{name}}",
+      "NewProduct": "منتج جديد «{{name}}»"
     }
   },
   "realtime": {

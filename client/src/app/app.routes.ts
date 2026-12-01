@@ -53,6 +53,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: "following",
+    loadComponent: () =>
+      import("./features/following/following").then((m) => m.Following),
+    canActivate: [authGuard],
+  },
+  {
     path: "account/login",
     loadComponent: () =>
       import("./features/account/login/login").then((m) => m.LoginComponent),
