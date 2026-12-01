@@ -43,14 +43,9 @@
 
 /* Your buttons. On a phone: a full row under the name */
 .profile-actions {
-  @apply grid w-full gap-2;
+  @apply flex items-center gap-2 max-sm:w-full;
 
-  @variant sm {
-    @apply flex w-fit;
-  }
-  
-
-  & > a {
+  & > [appButton] {
     @apply max-sm:flex-1;
   }
 }

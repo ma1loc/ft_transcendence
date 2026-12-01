@@ -14,12 +14,15 @@ import { Avatar } from "../../shared/components/avatar/avatar";
 import { Button } from "../../shared/components/button/button";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Icon } from "../../shared/components/icon/icon";
+import { IconButton } from "../../shared/components/icon-button/icon-button";
+import { Menu } from "../../shared/components/menu/menu";
+import { Separator } from "../../shared/directives/separator";
 import { Paginator } from "../../shared/components/paginator/paginator";
 import { ProductItem } from "../shop/product-item/product-item";
 
 @Component({
   selector: "app-seller-profile",
-  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon, Paginator, ProductItem],
+  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon, IconButton, Menu, Separator, Paginator, ProductItem],
   templateUrl: "./seller-profile.html",
   styleUrl: "./seller-profile.css",
 })

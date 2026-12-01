@@ -56,6 +56,28 @@
               {{ "sell.newTitle" | transloco }}
             </a>
           }
+          <app-menu #actionsMenu>
+            <button
+              appIconButton
+              menuTrigger
+              type="button"
+              [attr.aria-label]="'sellerProfile.moreActions' | transloco"
+              [attr.aria-expanded]="actionsMenu.isOpen()"
+            >
+              <app-icon name="more_vert" />
+            </button>
+            @if (seller.productCount > 0) {
+              <button class="menu-row" type="button">
+                <app-icon name="download" />
+                {{ "sellerProfile.exportCsv" | transloco }}
+              </button>
+              <hr appSeparator class="my-1" />
+            }
+            <button class="menu-row" type="button">
+              <app-icon name="cloud_upload" />
+              {{ "sellerProfile.importProducts" | transloco }}
+            </button>
+          </app-menu>
         </div>
       } @else {
         <div class="profile-actions">
