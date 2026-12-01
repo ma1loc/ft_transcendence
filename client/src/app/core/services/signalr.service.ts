@@ -1,7 +1,7 @@
-import { effect, inject, Injectable, signal } from "@angular/core";
+import { computed, effect, inject, Injectable, signal } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
-import { Subject } from "rxjs";
+import { Subject, take } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { AccountService } from "./account.service";
 import { LogoutService } from "./logout.service";
@@ -50,18 +50,30 @@ export class SignalrService {
   // The ids of the users who are online now. Empty for a visitor
   onlineUserIds = signal<string[]>([]);
 
+  // null for a visitor. A new user object with the same id (a saved profile)
+  // gives the same value, so the effect below does not run again
+  private userId = computed(() => this.accountService.currentUser()?.id ?? null);
+
   constructor() {
-    // Runs each time the user changes: app start, log in, log out
+    // Visitors get the live product updates too.
+    // Runs each time the user changes (app start, log in, log out): the hub
+    // reads the cookie only when the connection opens, so it opens again
     effect(() => {
-      if (this.accountService.currentUser()) {
-        this.createHubConnection();
-      } else {
-        this.stopHubConnection();
-      }
+      const userId = this.userId();
+      this.stopHubConnection()
+        .then(() => {
+          if (this.userId() === userId) {
+            this.createHubConnection();
+          }
+        })
+        .catch(() => {
+          this.connectionState.set("disconnected");
+          this.showToast("realtime.connectionFailed", toastTypes.Error);
+        });
     });
   }
 
-  // Opens the live connection to the API (login only: the hub needs the cookie)
+  // Opens the live connection to the API. With the cookie of a user, or as a visitor
   createHubConnection() {
     // Already open: keep it
     if (this.hubConnection) return;
@@ -136,12 +148,14 @@ export class SignalrService {
     // came: the bell loads its number again
     this.hubConnection.onreconnected(() => {
       this.connectionState.set("connected");
-      this.notificationService.loadUnreadCount();
+      if (this.accountService.currentUser()) {
+        this.notificationService.loadUnreadCount();
+      }
       this.reconnectedSubject.next();
       this.showToast("realtime.connectionBack", toastTypes.Success);
     });
 
-    // Stopped (log out), or SignalR stopped trying
+    // Stopped (the user changed), or SignalR stopped trying
     this.hubConnection.onclose(() => {
       this.connectionState.set("disconnected");
     });
@@ -149,18 +163,22 @@ export class SignalrService {
     this.hubConnection
       .start()
       .then(() => this.connectionState.set("connected"))
-      .catch(() => this.connectionState.set("disconnected"));
+      .catch(() => {
+        this.connectionState.set("disconnected");
+        this.showToast("realtime.connectionFailed", toastTypes.Error);
+      });
   }
 
-  // Closes the live connection (log out)
-  stopHubConnection() {
-    if (!this.hubConnection) return;
-
-    this.hubConnection
-      .stop()
-      .catch(() => {});
+  // Closes the live connection. Done when the promise ends
+  stopHubConnection(): Promise<void> {
+    const connection = this.hubConnection;
     this.hubConnection = undefined;
     this.onlineUserIds.set([]);
+    if (!connection) {
+      return Promise.resolve();
+    }
+
+    return connection.stop();
   }
 
   // The hub sends this seller's events to this tab (the group "seller-" + id)
@@ -182,7 +200,9 @@ export class SignalrService {
   }
 
   private showToast(key: string, type: toastTypes) {
-    const text = this.transloco.translate(key);
-    this.toastService.exposeToastEvent(text, type);
+    this.transloco
+      .selectTranslate(key)
+      .pipe(take(1))
+      .subscribe((text) => this.toastService.exposeToastEvent(text, type));
   }
 }
