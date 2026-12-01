@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, effect, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
@@ -63,7 +63,8 @@ export class SellerProfile {
   // true while Follow or Following waits for the API
   followBusy = signal(false);
 
-  private id = "";
+  // The seller id in the address
+  private id = signal("");
   private request?: Subscription;
   private productsRequest?: Subscription;
 
@@ -78,10 +79,58 @@ export class SellerProfile {
       this.request?.unsubscribe();
       this.productsRequest?.unsubscribe();
     });
+
+    // Join this seller's group while the page is open and the connection is up.
+    // A new id or leaving the page: onCleanup leaves the old group first.
+    // Back after a lost connection: the hub forgot the group, so it joins again
+    effect((onCleanup) => {
+      const id = this.id();
+      const state = this.signalrService.connectionState();
+      if (!id || state !== "connected") {
+        return;
+      }
+
+      this.signalrService.joinSellerPage(id);
+      onCleanup(() => {
+        if (this.signalrService.connectionState() === "connected") {
+          this.signalrService.leaveSellerPage(id);
+        }
+      });
+    });
+
+    // This seller changed (name, photo, followers) or was deleted (404: not found)
+    this.signalrService.sellerUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.id));
+    this.signalrService.sellerDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.id));
+
+    // This seller added, edited or deleted a product: the list and count change
+    this.signalrService.productCreated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+
+    // Back after a lost connection: the page may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.load(this.id()));
+  }
+
+  private loadIfThisSeller(sellerId: string | null) {
+    if (sellerId === this.id()) {
+      this.load(this.id());
+    }
   }
 
   private load(id: string) {
-    this.id = id;
+    this.id.set(id);
     this.request?.unsubscribe();
     this.seller.set(null);
     this.products.set([]);
@@ -104,7 +153,7 @@ export class SellerProfile {
     this.loading.set(true);
 
     this.productsRequest = this.shopService
-      .getSellerProducts(this.id, this.pageIndex())
+      .getSellerProducts(this.id(), this.pageIndex())
       .subscribe({
         next: (page) => {
           this.products.set(page.data);

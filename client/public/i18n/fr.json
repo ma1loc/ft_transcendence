@@ -864,6 +864,8 @@
   },
   "realtime": {
     "connectionLost": "La connexion en direct est perdue. Nouvel essai...",
-    "connectionBack": "La connexion en direct est revenue."
+    "connectionBack": "La connexion en direct est revenue.",
+    "sellerGroupFailed": "Impossible de mettre à jour la connexion en direct du vendeur. Actualisez la page et réessayez.",
+    "connectionFailed": "La connexion en direct n’a pas pu s’ouvrir. Actualisez la page pour réessayer."
   }
 }

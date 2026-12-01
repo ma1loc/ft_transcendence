@@ -7,3 +7,8 @@ export type Seller = {
   followerCount: number;
   isFollowing: boolean;
 };
+
+// What the hub sends when a seller changes (name, photo, followers) or is deleted
+export type SellerEvent = {
+  id: string;
+};

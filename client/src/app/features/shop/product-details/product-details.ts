@@ -15,6 +15,7 @@ import { CART_FULL, CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { ErrorPage } from "../../../shared/components/error-page/error-page";
 import { AccountService } from "../../../core/services/account.service";
+import { SignalrService } from "../../../core/services/signalr.service";
 
 // 5 or fewer: "Only 3 left"
 const LOW_STOCK = 5;
@@ -37,6 +38,7 @@ export class ProductDetails {
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
   private accountService = inject(AccountService);
+  private signalrService = inject(SignalrService);
 
   // null while it loads, and when it failed
   product = signal<Product | null>(null);
@@ -96,6 +98,29 @@ export class ProductDetails {
       this.id = Number(params.get("id"));
       this.load();
     });
+
+    // Someone changed this product (price, stock, photos): load it again
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        if (event.id === this.id) {
+          this.load();
+        }
+      });
+
+    // Someone deleted this product: the "not found" box
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        if (event.id === this.id) {
+          this.state.set("notFound");
+        }
+      });
+
+    // Back after a lost connection: the product may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.load());
 
     // Leaving the page stops the requests that are still running
     inject(DestroyRef).onDestroy(() => {
