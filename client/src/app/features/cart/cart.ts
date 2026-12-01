@@ -47,7 +47,7 @@ export class Cart {
   lines = computed(() => {
     const lines: CartLine[] = [];
     for (const item of this.cartService.items()) {
-      const product = this.products().find((p) => p.id === item.productId);
+      const product = this.productOf(item.productId);
       if (product) lines.push({ product, quantity: item.quantity });
     }
     return lines;
@@ -134,10 +134,14 @@ export class Cart {
   private checkStock() {
     const items = this.cartService.items();
     const fixed = items
-      .map((item) => ({
-        productId: item.productId,
-        quantity: Math.min(item.quantity, this.stockOf(item.productId)),
-      }))
+      .map((item) => {
+        // No product: it is gone, so its stock is 0
+        const stock = this.productOf(item.productId)?.quantityInStock ?? 0;
+        return {
+          productId: item.productId,
+          quantity: Math.min(item.quantity, stock),
+        };
+      })
       .filter((item) => item.quantity > 0);
 
     // Same length: nothing was taken out, so the lines are in the same order
@@ -152,9 +156,9 @@ export class Cart {
     });
   }
 
-  // The stock of a loaded product. Not loaded (gone): 0
-  private stockOf(productId: number) {
-    return this.products().find((product) => product.id === productId)?.quantityInStock ?? 0;
+  // The loaded product with this id. Not loaded, or gone: undefined
+  private productOf(productId: number) {
+    return this.products().find((product) => product.id === productId);
   }
 
 
