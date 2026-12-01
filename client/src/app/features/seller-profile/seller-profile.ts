@@ -1,10 +1,12 @@
-import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, effect, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
+import { FollowsService } from "../../core/services/follows.service";
+import { SignalrService } from "../../core/services/signalr.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
 import { Seller } from "../../shared/models/seller";
 import { Product } from "../../shared/models/product";
@@ -26,6 +28,8 @@ export class SellerProfile {
   private route = inject(ActivatedRoute);
   private shopService = inject(ShopService);
   private accountService = inject(AccountService);
+  private followsService = inject(FollowsService);
+  private signalrService = inject(SignalrService);
 
   // null while it loads
   seller = signal<Seller | null>(null);
@@ -34,6 +38,12 @@ export class SellerProfile {
   isMine = computed(() => {
     const user = this.accountService.currentUser();
     return !!user && this.seller()?.id === user.id;
+  });
+
+  // true while the seller is online (the hub's list of online ids)
+  isOnline = computed(() => {
+    const seller = this.seller();
+    return !!seller && this.signalrService.onlineUserIds().includes(seller.id);
   });
 
   // The products of the page that is shown
@@ -50,7 +60,11 @@ export class SellerProfile {
   showSkeleton = computed(() => this.loading() && this.products().length === 0);
   skeletonCards = [1, 2, 3, 4, 5, 6];
 
-  private id = "";
+  // true while Follow or Following waits for the API
+  followBusy = signal(false);
+
+  // The seller id in the address
+  private id = signal("");
   private request?: Subscription;
   private productsRequest?: Subscription;
 
@@ -65,10 +79,58 @@ export class SellerProfile {
       this.request?.unsubscribe();
       this.productsRequest?.unsubscribe();
     });
+
+    // Join this seller's group while the page is open and the connection is up.
+    // A new id or leaving the page: onCleanup leaves the old group first.
+    // Back after a lost connection: the hub forgot the group, so it joins again
+    effect((onCleanup) => {
+      const id = this.id();
+      const state = this.signalrService.connectionState();
+      if (!id || state !== "connected") {
+        return;
+      }
+
+      this.signalrService.joinSellerPage(id);
+      onCleanup(() => {
+        if (this.signalrService.connectionState() === "connected") {
+          this.signalrService.leaveSellerPage(id);
+        }
+      });
+    });
+
+    // This seller changed (name, photo, followers) or was deleted (404: not found)
+    this.signalrService.sellerUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.id));
+    this.signalrService.sellerDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.id));
+
+    // This seller added, edited or deleted a product: the list and count change
+    this.signalrService.productCreated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+
+    // Back after a lost connection: the page may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.load(this.id()));
+  }
+
+  private loadIfThisSeller(sellerId: string | null) {
+    if (sellerId === this.id()) {
+      this.load(this.id());
+    }
   }
 
   private load(id: string) {
-    this.id = id;
+    this.id.set(id);
     this.request?.unsubscribe();
     this.seller.set(null);
     this.products.set([]);
@@ -91,7 +153,7 @@ export class SellerProfile {
     this.loading.set(true);
 
     this.productsRequest = this.shopService
-      .getSellerProducts(this.id, this.pageIndex())
+      .getSellerProducts(this.id(), this.pageIndex())
       .subscribe({
         next: (page) => {
           this.products.set(page.data);
@@ -120,6 +182,39 @@ export class SellerProfile {
     this.pageIndex.set(pageIndex);
     this.loadProducts();
     window.scrollTo({ top: 0 });
+  }
+
+  // Follow or Following: the request, then the new state
+  toggleFollow(seller: Seller) {
+    this.followBusy.set(true);
+
+    if (seller.isFollowing) {
+      this.followsService
+        .unfollow(seller.id)
+        .subscribe({
+          next: () => this.showFollowing(seller, false),
+          // The button keeps its old state; the user can click again
+          error: () => this.followBusy.set(false),
+        });
+    } else {
+      this.followsService
+        .follow(seller.id)
+        .subscribe({
+          next: () => this.showFollowing(seller, true),
+          error: () => this.followBusy.set(false),
+        });
+    }
+  }
+
+  // The new state, and the count up or down by 1
+  private showFollowing(seller: Seller, isFollowing: boolean) {
+    const change = isFollowing ? 1 : -1;
+    this.seller.set({
+      ...seller,
+      isFollowing: isFollowing,
+      followerCount: seller.followerCount + change,
+    });
+    this.followBusy.set(false);
   }
 
   // The empty state's button, on your own page: open the product form

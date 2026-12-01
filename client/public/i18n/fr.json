@@ -120,7 +120,9 @@
     "inCart": "Vous en avez {{count}} dans votre panier",
     "cartUpdated": "Panier mis à jour",
     "cartFull": "Votre panier est plein : 50 produits au maximum.",
-    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard."
+    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard.",
+    "cartNotSaved": "Votre navigateur n'a pas pu enregistrer votre panier. Vos dernières modifications seront perdues quand vous rechargerez la page.",
+    "cartReadError": "Nous n'avons pas pu lire votre panier enregistré ; il peut donc apparaître vide."
   },
   "qtyStepper": {
     "quantity": "Quantité",
@@ -204,6 +206,7 @@
   "userMenu": {
     "myOrders": "Mes commandes",
     "sales": "Ventes",
+    "following": "Abonnements",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
@@ -674,7 +677,8 @@
     "details": {
       "placedOn": "Passée le {{date}}",
       "items": "{{count}} articles",
-      "deliveryTo": "Livraison à"
+      "deliveryTo": "Livraison à",
+      "from": "De {{name}}"
     },
     "emptyTitle": "Aucune commande pour le moment",
     "emptyLead": "Quand vous achetez quelque chose, votre commande s'affiche ici."
@@ -800,7 +804,21 @@
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
     "visitorEmptyLead": "Ce vendeur n'a encore rien à vendre.",
     "editProfile": "Modifier le profil",
-    "products": "Produits"
+    "products": "Produits",
+    "followers": "{{count}} abonnés",
+    "follow": "Suivre",
+    "following": "Abonné",
+    "online": "En ligne"
+  },
+  "following": {
+    "title": "Abonnements",
+    "empty": "Vous ne suivez encore aucune boutique",
+    "emptyLead": "Suivez un vendeur depuis sa page, et sa boutique s'affiche ici.",
+    "unfollow": "Ne plus suivre",
+    "followers": "Abonnés",
+    "followersEmpty": "Pas encore d'abonnés",
+    "followersEmptyLead": "Quand quelqu'un suit votre boutique, il s'affiche ici.",
+    "openMyPage": "Ouvrir votre page vendeur"
   },
   "notifications": {
     "bell": "Notifications, {{count}} non lues",
@@ -844,12 +862,15 @@
       "OrderCancelled": "Votre commande {{name}} a été annulée",
       "OrderShipped": "Votre commande {{name}} a été expédiée",
       "OrderDelivered": "Votre commande {{name}} a été livrée",
-      "OrderRefunded": "Votre commande {{name}} a été remboursée"
+      "OrderRefunded": "Votre commande {{name}} a été remboursée",
+      "NewProduct": "Nouveau produit « {{name}} »"
     }
   },
   "realtime": {
     "connectionLost": "La connexion en direct est perdue. Nouvel essai...",
-    "connectionBack": "La connexion en direct est revenue."
+    "connectionBack": "La connexion en direct est revenue.",
+    "sellerGroupFailed": "Impossible de mettre à jour la connexion en direct du vendeur. Actualisez la page et réessayez.",
+    "connectionFailed": "La connexion en direct n’a pas pu s’ouvrir. Actualisez la page pour réessayer."
   },
   "admin": {
     "title": "Admin",
@@ -917,3 +938,4 @@
     }
   }
 }
+

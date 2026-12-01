@@ -48,5 +48,10 @@ export class UserMenu {
       icon: "sell",
       label: "userMenu.sales",
     },
+    {
+      path: "/following",
+      icon: "group",
+      label: "userMenu.following",
+    },
   ];
 }

@@ -19,7 +19,8 @@ export type NotificationType =
   | "OrderCancelled"
   | "OrderShipped"
   | "OrderDelivered"
-  | "OrderRefunded";
+  | "OrderRefunded"
+  | "NewProduct";
 
 // One notification, as the API sends it (NotificationDto)
 export type Notification = {

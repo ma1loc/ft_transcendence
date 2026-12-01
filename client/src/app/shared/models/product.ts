@@ -12,6 +12,12 @@ export type Product = {
   ownerId: string | null;
 }
 
+// What the hub sends when a product is created, changed or deleted
+export type ProductEvent = {
+  id: number;
+  ownerId: string | null;
+};
+
 // One photo of a product. The API sends them in order: the first is the main photo
 export type ProductImage = {
   id: number;

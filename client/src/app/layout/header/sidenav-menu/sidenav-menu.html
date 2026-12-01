@@ -73,6 +73,16 @@
     <app-icon name="sell" />
     {{ "userMenu.sales" | transloco }}
   </a>
+  <a
+    class="sidenav-link"
+    routerLink="/following"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page"
+    (click)="close()"
+  >
+    <app-icon name="group" />
+    {{ "userMenu.following" | transloco }}
+  </a>
 
   <hr appSeparator />
 

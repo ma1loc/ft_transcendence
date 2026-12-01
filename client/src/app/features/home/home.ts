@@ -1,7 +1,9 @@
 import { Component, computed, inject, OnInit, signal } from "@angular/core";
+import { HttpErrorResponse } from "@angular/common/http";
 import { Router, RouterLink } from "@angular/router";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { ShopService } from "../../core/services/shop.service";
+import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Icon } from "../../shared/components/icon/icon";
 import { FormsModule } from "@angular/forms";
 import { Button } from "../../shared/components/button/button";
@@ -9,6 +11,8 @@ import { InputField } from "../../shared/directives/input";
 import { shuffle } from "../../shared/utils/shuffle";
 import { Product } from "../../shared/models/product";
 import { ProductItem } from "../shop/product-item/product-item";
+import { SignalrService } from "../../core/services/signalr.service";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
   selector: "app-home",
@@ -19,6 +23,9 @@ import { ProductItem } from "../shop/product-item/product-item";
 export class Home implements OnInit {
   shopService = inject(ShopService);
   private router = inject(Router);
+  private signalrService = inject(SignalrService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
   query = signal("");
 
   // 4 random types: shuffle a copy, then take the first 4
@@ -30,9 +37,58 @@ export class Home implements OnInit {
   heroProducts = computed(() => this.shopService.homeProducts().slice(0, 3));
   gridProducts = computed(() => this.shopService.homeProducts().slice(3, 11));
 
+  constructor() {
+    // A product of the home changed: get it again and put it in its place.
+    // Gone in the meantime (404): take it out
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        if (!this.isOnHome(event.id)) {
+          return;
+        }
+        this.shopService
+          .getProduct(event.id)
+          .subscribe({
+            next: (product) => this.replaceProduct(product),
+            error: (error: HttpErrorResponse) => {
+              if (error.status === 404) {
+                this.removeProduct(event.id);
+                return;
+              }
+              this.toastService.exposeToastEvent(
+                this.transloco.translate("product.loadError"),
+                toastTypes.Error,
+              );
+            },
+          });
+      });
+
+    // A product of the home was deleted: take it out
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.removeProduct(event.id));
+  }
+
   ngOnInit(): void {
     this.shopService.getTypes();
     this.shopService.getRandomProducts();
+  }
+
+  private isOnHome(id: number) {
+    const products = this.shopService.homeProducts();
+    return products.some((product) => product.id === id);
+  }
+
+  private replaceProduct(product: Product) {
+    this.shopService.homeProducts.update((list) =>
+      list.map((item) => (item.id === product.id ? product : item)),
+    );
+  }
+
+  private removeProduct(id: number) {
+    this.shopService.homeProducts.update((list) =>
+      list.filter((item) => item.id !== id),
+    );
   }
 
   search() {

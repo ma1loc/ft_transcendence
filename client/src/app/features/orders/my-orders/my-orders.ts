@@ -9,6 +9,8 @@ import { OrderService } from "../../../core/services/order.service";
 import { Order, OrderCounts } from "../../../shared/models/order";
 import { EmptyState } from "../../../shared/components/empty-state/empty-state";
 import { Paginator } from "../../../shared/components/paginator/paginator";
+import { SignalrService } from "../../../core/services/signalr.service";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 type FilterTypes = "all" | "inProgress" | "delivered" | "cancelled";
 
@@ -37,20 +39,39 @@ export class MyOrders {
   page = signal<number>(0);
   pageSize = signal<number>(10);
   totalOrders = signal<number>(0);
+  private signalrService = inject(SignalrService);
 
   constructor() {
     effect(() => {
-      this.orderServ.getOrders(this.page() + 1, this.pageSize(), this.selectedFilter()).subscribe({
+      this.loadOrders();
+    });
+    this.loadCounts();
+
+    // One of your orders changed: its status and the counts can change
+    this.signalrService.orderUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
+        this.loadOrders();
+        this.loadCounts();
+      });
+  }
+
+  private loadOrders() {
+    this.orderServ
+      .getOrders(this.page() + 1, this.pageSize(), this.selectedFilter())
+      .subscribe({
         next: (res) => {
           this.orders.set(res.data);
           this.totalOrders.set(res.count);
         }
-      })
-    })
-    this.orderServ.getCount().subscribe({
-      next: (res) => {
-        this.counts.set(res);
-      }
-    })
+      });
+  }
+
+  private loadCounts() {
+    this.orderServ
+      .getCount()
+      .subscribe({
+        next: (res) => this.counts.set(res),
+      });
   }
 }
