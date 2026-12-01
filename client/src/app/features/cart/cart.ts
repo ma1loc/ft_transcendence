@@ -1,9 +1,7 @@
 import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
-import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { catchError, concatMap, from, of, throwError, toArray } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { CartService } from "../../core/services/cart.service";
 import { ShopService } from "../../core/services/shop.service";
@@ -112,27 +110,15 @@ export class Cart {
     this.loadProducts([id]);
   }
 
-  // One request per product, one after the other (nginx refuses a burst of more than ~10).
-  // A product that is gone (404) is skipped. Another error shows "Try again"
+  // All the missing products in one request. A product that is gone is not in
+  // the answer. A failed request shows "Try again"
   private loadProducts(ids: number[]) {
     this.loading.set(true);
-    return from(ids)
-      .pipe(
-        concatMap((id) =>
-          this.shopService
-            .getProduct(id)
-            .pipe(
-              catchError((error: HttpErrorResponse) =>
-                error.status === 404 ? of(null) : throwError(() => error),
-              ),
-            ),
-        ),
-        toArray(),
-      )
+    return this.shopService
+      .getProductsByIds(ids)
       .subscribe({
         next: (products) => {
-          const found = products.filter((product) => product !== null);
-          this.products.update((list) => [...list, ...found]);
+          this.products.update((list) => [...list, ...products]);
           this.loading.set(false);
           this.checkStock();
         },
@@ -143,7 +129,7 @@ export class Cart {
       });
   }
 
-  // A product that is gone (404), sold out, or with less stock than the cart:
+  // A product that is gone, sold out, or with less stock than the cart:
   // the cart gets the right numbers, in one save. Every product of the cart is loaded here
   private checkStock() {
     const items = this.cartService.items();

@@ -20,6 +20,9 @@ import { ToastService, toastTypes } from "./toast.service";
 // The error of setQuantity when a 51st product is added
 export const CART_FULL = "cartFull";
 
+// The error of setQuantity when the API saves less than the asked quantity
+const CART_SHORT = "cartShort";
+
 @Injectable({ providedIn: "root" })
 export class CartService {
   private http = inject(HttpClient);
@@ -105,7 +108,16 @@ export class CartService {
           }
           return this.save(items, cart.deliveryMethodId);
         }),
-        map((cart) => cart.items),
+        map((cart) => {
+          const line = cart.items.find((item) => item.productId === productId);
+          // No line: the saved quantity is 0
+          const saved = line?.quantity ?? 0;
+          if (saved < quantity) {
+            // The cart signal already has the saved cart (see save)
+            throw CART_SHORT;
+          }
+          return cart.items;
+        }),
       );
   }
 
