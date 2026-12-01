@@ -1,7 +1,7 @@
-import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import { computed, effect, inject, Injectable, linkedSignal, signal, untracked } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
-import { catchError, concatMap, from, map, Observable, of, switchMap, tap, throwError, toArray } from "rxjs";
+import { map, Observable, of, switchMap, tap, throwError } from "rxjs";
 import { environment } from "../../../environments/environment";
 import { Cart, LocalCartItem } from "../../shared/models/cart";
 import { User } from "../../shared/models/user";
@@ -13,9 +13,7 @@ import {
   withQuantity,
 } from "../../shared/utils/local-cart";
 import { AccountService } from "./account.service";
-import { ShopService } from "./shop.service";
 import { ToastService, toastTypes } from "./toast.service";
-
 
 // The error of setQuantity when a 51st product is added
 export const CART_FULL = "cartFull";
@@ -28,7 +26,6 @@ export class CartService {
   private http = inject(HttpClient);
   private accountService = inject(AccountService);
   private baseUrl = environment.ApiUrl;
-  private shopService = inject(ShopService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -129,15 +126,10 @@ export class CartService {
       .pipe(
         // The server cart shows at once, and stays if the merge fails
         tap((cart) => this.cart.set(cart)),
-        switchMap((cart) =>
-          this.getStock([...cart.items, ...local]).pipe(
-            map((products) => ({
-              items: mergeItems(cart.items, local, products),
-              deliveryMethodId: cart.deliveryMethodId,
-            })),
-          ),
-        ),
-        switchMap((body) => this.save(body.items, body.deliveryMethodId)),
+        switchMap((cart) => {
+          const items = mergeItems(cart.items, local);
+          return this.save(items, cart.deliveryMethodId);
+        }),
       )
       .subscribe({
         next: () => this.setLocalItems([]),
@@ -148,24 +140,6 @@ export class CartService {
           );
         },
       });
-  }
-
-  // One request per product, one after the other (nginx refuses a burst of more than ~10).
-  // A product that is gone (404) is null. Another error stops the merge
-  private getStock(items: LocalCartItem[]) {
-    const ids = new Set(items.map((item) => item.productId));
-    return from(ids).pipe(
-      concatMap((id) =>
-        this.shopService
-          .getProduct(id)
-          .pipe(
-            catchError((error: HttpErrorResponse) =>
-              error.status === 404 ? of(null) : throwError(() => error),
-            ),
-          ),
-      ),
-      toArray(),
-    );
   }
 
   // Saves this whole list of lines in one go (the cart page fixes the stock with it).

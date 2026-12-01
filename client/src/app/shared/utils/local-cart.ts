@@ -1,5 +1,4 @@
 import { LocalCartItem } from "../models/cart";
-import { Product } from "../models/product";
 
 // The key of the visitor's cart in localStorage
 const CART_KEY = "cart";
@@ -52,20 +51,9 @@ export function withQuantity(items: LocalCartItem[], productId: number, quantity
 }
 
 // The user's cart with the visitor's cart added. The same product adds up,
-// never more than its stock or 99; stock 0 or gone: out. Server items first, 50 at most
-export function mergeItems(
-  server: LocalCartItem[],
-  local: LocalCartItem[],
-  products: (Product | null)[],
-) {
-  const stock = new Map<number, number>();
-  for (const product of products) {
-    if (product) {
-      stock.set(product.id, product.quantityInStock);
-    }
-  }
-
-  // A Map keeps the order: the server items, then the new ones
+// 99 at most. Server lines first, 50 lines at most. The API checks the stock
+export function mergeItems(server: LocalCartItem[], local: LocalCartItem[]) {
+  // A Map keeps the order: the server lines, then the new ones
   const total = new Map<number, number>();
   for (const item of [...server, ...local]) {
     total.set(item.productId, (total.get(item.productId) ?? 0) + item.quantity);
@@ -74,9 +62,8 @@ export function mergeItems(
   return [...total]
     .map(([productId, quantity]) => ({
       productId,
-      quantity: Math.min(quantity, MAX_QUANTITY, stock.get(productId) ?? 0),
+      quantity: Math.min(quantity, MAX_QUANTITY),
     }))
-    .filter((item) => item.quantity > 0)
     .slice(0, MAX_ITEMS);
 }
 
