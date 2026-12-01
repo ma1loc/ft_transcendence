@@ -179,6 +179,7 @@ export class CartService {
   setDeliveryMethod(deliveryMethodId: number) {
     return this.readCart()
       .pipe(
+        tap((cart) => this.cart.set(cart)),
         switchMap((cart) => this.save(cart.items, deliveryMethodId)),
       );
   }
