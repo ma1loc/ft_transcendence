@@ -188,6 +188,16 @@ export class CartService {
   // Saves the visitor's cart in the signal and in the browser
   private setLocalItems(items: LocalCartItem[]) {
     this.localItems.set(items);
-    saveLocalCart(items);
+    const saved = saveLocalCart(items);
+    if (!saved) {
+      // The cart still works until the next reload.
+      // Show this toast after the caller's "Added to your cart" toast.
+      setTimeout(() => {
+        this.toastService.exposeToastEvent(
+          this.transloco.translate("product.cartNotSaved"),
+          toastTypes.Warning,
+        );
+      });
+    }
   }
 }

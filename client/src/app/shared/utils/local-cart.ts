@@ -28,12 +28,14 @@ export function readLocalCart(): LocalCartItem[] {
   }
 }
 
-// Saves the visitor's cart in the browser
-export function saveLocalCart(items: LocalCartItem[]) {
+// Saves the visitor's cart in the browser.
+// true: saved. false: the browser refused (storage full or blocked)
+export function saveLocalCart(items: LocalCartItem[]): boolean {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
+    return true;
   } catch {
-    // Storage full or blocked: the cart works until the next reload
+    return false;
   }
 }
 
