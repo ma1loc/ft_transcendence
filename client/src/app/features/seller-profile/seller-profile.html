@@ -82,7 +82,11 @@
               </button>
               <hr appSeparator class="my-1" />
             }
-            <button class="menu-row" type="button">
+            <button
+              class="menu-row"
+              type="button"
+              (click)="openImportDialog()"
+            >
               <app-icon name="cloud_upload" />
               {{ "sellerProfile.importProducts" | transloco }}
             </button>

@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { finalize, Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
+import { DialogHostService } from "../../core/services/dialog-host.service";
 import { FollowsService } from "../../core/services/follows.service";
 import { SignalrService } from "../../core/services/signalr.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
@@ -20,6 +21,7 @@ import { Menu } from "../../shared/components/menu/menu";
 import { Separator } from "../../shared/directives/separator";
 import { Paginator } from "../../shared/components/paginator/paginator";
 import { ProductItem } from "../shop/product-item/product-item";
+import { ImportProductsDialog } from "./import-products-dialog/import-products-dialog";
 
 @Component({
   selector: "app-seller-profile",
@@ -36,6 +38,7 @@ export class SellerProfile {
   private signalrService = inject(SignalrService);
 
   private destroyRef = inject(DestroyRef);
+  private dialogHost = inject(DialogHostService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
@@ -281,6 +284,10 @@ export class SellerProfile {
       followerCount: seller.followerCount + change,
     });
     this.followBusy.set(false);
+  }
+
+  openImportDialog() {
+    this.dialogHost.openDialog(ImportProductsDialog);
   }
 
   // The empty state's button, on your own page: open the product form

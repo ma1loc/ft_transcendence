@@ -55,7 +55,7 @@
 
       <!-- 09: cart -->
       <a appIconButton routerLink="/cart" [badge]="cartBadge()"
-        [attr.aria-label]="cartAriaLabel()">
+        [attr.aria-label]="cartAriaLabel() | transloco : { count: cartCount() ?? 0 }">
         <app-icon name="shopping_cart" />
       </a>
 

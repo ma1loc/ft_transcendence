@@ -1,0 +1,6 @@
+@reference "#styles";
+
+/* What the ZIP must hold, as a short list */
+.import-help {
+  @apply flex list-disc flex-col gap-1 ps-5 text-sm;
+}

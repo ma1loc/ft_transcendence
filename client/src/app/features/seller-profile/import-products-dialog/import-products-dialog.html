@@ -1,0 +1,39 @@
+<div
+  class="dialog-card max-w-full"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="import-dialog-title"
+>
+  <h2 class="dialog-title" id="import-dialog-title">
+    {{ "sellerProfile.importProducts" | transloco }}
+  </h2>
+  <p class="text-sm">
+    {{ "sellerProfile.importLead" | transloco }}
+  </p>
+  <ul class="import-help">
+    <li>
+      {{ "sellerProfile.importFile" | transloco }}
+    </li>
+    <li>
+      {{ "sellerProfile.importImages" | transloco }}
+    </li>
+    <li>
+      {{ "sellerProfile.importLimits" | transloco }}
+    </li>
+    <li>
+      {{ "sellerProfile.importTwice" | transloco }}
+    </li>
+  </ul>
+  <p class="text-sm text-muted">
+    {{ "sellerProfile.importTip" | transloco }}
+  </p>
+  <div class="dialog-actions">
+    <button
+      appButton="text"
+      type="button"
+      (click)="close()"
+    >
+      {{ "profile.cancel" | transloco }}
+    </button>
+  </div>
+</div>
