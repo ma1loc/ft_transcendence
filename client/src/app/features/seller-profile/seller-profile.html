@@ -61,13 +61,22 @@
               appIconButton
               menuTrigger
               type="button"
-              [attr.aria-label]="'sellerProfile.moreActions' | transloco"
+              [disabled]="exporting()"
+              [attr.aria-label]="(exporting() ? 'sellerProfile.exporting' : 'sellerProfile.moreActions') | transloco"
               [attr.aria-expanded]="actionsMenu.isOpen()"
             >
-              <app-icon name="more_vert" />
+              @if (exporting()) {
+                <app-icon name="progress_activity" class="motion-safe:animate-spin" />
+              } @else {
+                <app-icon name="more_vert" />
+              }
             </button>
             @if (seller.productCount > 0) {
-              <button class="menu-row" type="button">
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts()"
+              >
                 <app-icon name="download" />
                 {{ "sellerProfile.exportCsv" | transloco }}
               </button>
@@ -78,6 +87,24 @@
               {{ "sellerProfile.importProducts" | transloco }}
             </button>
           </app-menu>
+          @if (exporting()) {
+            <span
+              class="export-status"
+              role="status"
+              aria-live="polite"
+            >
+              {{ "sellerProfile.exporting" | transloco }}
+              @if (exportProgress() !== null) {
+                <span dir="ltr">
+                  {{ exportProgress() }}%
+                </span>
+              } @else if (exportLoadedMb() !== null) {
+                <span dir="ltr">
+                  {{ exportLoadedMb() }} MB
+                </span>
+              }
+            </span>
+          }
         </div>
       } @else {
         <div class="profile-actions">

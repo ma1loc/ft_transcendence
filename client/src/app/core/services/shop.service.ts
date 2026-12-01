@@ -145,6 +145,15 @@ export class ShopService {
     return this.http.delete(this.baseUrl + "products/" + id);
   }
 
+  exportProducts(format: "csv") {
+    return this.http.get(this.baseUrl + "products/export", {
+      params: { format },
+      observe: "events",
+      reportProgress: true,
+      responseType: "blob",
+    });
+  }
+
   // How many products these params find, without loading them: one page of
   // 1 product, and only the count is read
   countProducts(shopParams: ShopParams) {

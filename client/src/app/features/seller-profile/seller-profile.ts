@@ -1,13 +1,14 @@
 import { Component, computed, DestroyRef, effect, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { HttpErrorResponse } from "@angular/common/http";
+import { HttpErrorResponse, HttpEventType } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
-import { TranslocoPipe } from "@jsverse/transloco";
-import { Subscription } from "rxjs";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { finalize, Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { FollowsService } from "../../core/services/follows.service";
 import { SignalrService } from "../../core/services/signalr.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
+import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Seller } from "../../shared/models/seller";
 import { Product } from "../../shared/models/product";
 import { Avatar } from "../../shared/components/avatar/avatar";
@@ -33,6 +34,14 @@ export class SellerProfile {
   private accountService = inject(AccountService);
   private followsService = inject(FollowsService);
   private signalrService = inject(SignalrService);
+
+  private destroyRef = inject(DestroyRef);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
+
+  exporting = signal(false);
+  exportProgress = signal<number | null>(null);
+  exportLoadedMb = signal<string | null>(null);
 
   // null while it loads
   seller = signal<Seller | null>(null);
@@ -78,7 +87,7 @@ export class SellerProfile {
     });
 
     // Leaving the page stops the requests that are still running
-    inject(DestroyRef).onDestroy(() => {
+    this.destroyRef.onDestroy(() => {
       this.request?.unsubscribe();
       this.productsRequest?.unsubscribe();
     });
@@ -185,6 +194,60 @@ export class SellerProfile {
     this.pageIndex.set(pageIndex);
     this.loadProducts();
     window.scrollTo({ top: 0 });
+  }
+
+  exportProducts() {
+    if (this.exporting()) return;
+
+    this.exporting.set(true);
+    this.exportProgress.set(null);
+    this.exportLoadedMb.set(null);
+
+    this.shopService.exportProducts("csv")
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.exporting.set(false);
+          this.exportProgress.set(null);
+          this.exportLoadedMb.set(null);
+        }),
+      )
+      .subscribe({
+        next: (event) => {
+          if (event.type === HttpEventType.DownloadProgress) {
+            if (event.total && event.total > 0) {
+              this.exportProgress.set(Math.min(100, Math.round((100 * event.loaded) / event.total)));
+              this.exportLoadedMb.set(null);
+            } else {
+              this.exportProgress.set(null);
+              this.exportLoadedMb.set((event.loaded / (1024 * 1024)).toFixed(1));
+            }
+          } else if (event.type === HttpEventType.Response && event.body) {
+            const url = URL.createObjectURL(event.body);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "products-export.zip";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 0);
+          }
+        },
+        error: (error: HttpErrorResponse) => this.showExportError(error),
+      });
+  }
+
+  private async showExportError(error: HttpErrorResponse) {
+    // The interceptor handles sign-in, permission and server errors.
+    if (error.status !== 400 && error.status !== 0) return;
+
+    let message = this.transloco.translate("sellerProfile.exportFailed");
+    if (error.status === 400 && error.error instanceof Blob) {
+      // The ZIP request also receives the API's JSON error as a blob.
+      const body = await new Response(error.error).json().catch(() => null);
+      if (typeof body?.message === "string" && body.message.trim()) {
+        message = body.message;
+      }
+    }
+    this.toastService.exposeToastEvent(message, toastTypes.Error);
   }
 
   // Follow or Following: the request, then the new state

@@ -804,6 +804,8 @@
     "editProfile": "Edit profile",
     "moreActions": "More actions",
     "exportCsv": "Export as CSV",
+    "exporting": "Exporting products…",
+    "exportFailed": "Could not export your products. Please try again.",
     "importProducts": "Import products",
     "products": "Products",
     "followers": "{{count}} followers",
