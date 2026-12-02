@@ -805,6 +805,7 @@
     "editProfile": "Modifier le profil",
     "moreActions": "Plus d'actions",
     "exportCsv": "Exporter en CSV",
+    "exportJson": "Exporter en JSON",
     "exporting": "Export des produits…",
     "exportFailed": "Impossible d’exporter vos produits. Veuillez réessayer.",
     "importProducts": "Importer des produits",

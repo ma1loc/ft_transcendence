@@ -207,14 +207,14 @@ export class SellerProfile {
     window.scrollTo({ top: 0 });
   }
 
-  exportProducts() {
+  exportProducts(format: "csv" | "json") {
     if (this.exporting()) return;
 
     this.exporting.set(true);
     this.exportProgress.set(null);
     this.exportLoadedMb.set(null);
 
-    this.shopService.exportProducts("csv")
+    this.shopService.exportProducts(format)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {

@@ -76,10 +76,18 @@
               <button
                 class="menu-row"
                 type="button"
-                (click)="exportProducts()"
+                (click)="exportProducts('csv')"
               >
                 <app-icon name="download" />
                 {{ "sellerProfile.exportCsv" | transloco }}
+              </button>
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts('json')"
+              >
+                <app-icon name="download" />
+                {{ "sellerProfile.exportJson" | transloco }}
               </button>
               <hr appSeparator class="my-1" />
             }

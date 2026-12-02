@@ -702,6 +702,7 @@
     "editProfile": "تعديل الملف الشخصي",
     "moreActions": "إجراءات أخرى",
     "exportCsv": "تحميل بصيغة CSV",
+    "exportJson": "تحميل بصيغة JSON",
     "exporting": "جارٍ تحميل المنتجات…",
     "exportFailed": "تعذّر تحميل منتجاتك. يُرجى المحاولة مرة أخرى.",
     "importProducts": "استيراد منتجات",

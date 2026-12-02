@@ -147,7 +147,7 @@ export class ShopService {
     return this.http.delete(this.baseUrl + "products/" + id);
   }
 
-  exportProducts(format: "csv") {
+  exportProducts(format: "csv" | "json") {
     return this.http.get(this.baseUrl + "products/export", {
       params: { format },
       observe: "events",
