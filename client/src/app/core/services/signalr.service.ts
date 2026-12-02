@@ -20,6 +20,9 @@ export class SignalrService {
   private logoutService = inject(LogoutService);
   private hubUrl = environment.hubUrl;
   private hubConnection?: HubConnection;
+  private retryTimer?: ReturnType<typeof setTimeout>;
+  private readonly retryWaitsMs = [5000, 10000, 30000];
+  private retryStep = 0;
 
   // The state of the live connection
   connectionState = signal<"connected" | "reconnecting" | "disconnected">("disconnected");
@@ -86,28 +89,34 @@ export class SignalrService {
   }
 
   // Opens the live connection to the API. With the cookie of a user, or as a visitor
-  createHubConnection() {
-    // Already open: keep it
-    if (this.hubConnection) return;
+  createHubConnection(isRetry = false) {
+    this.clearRetryTimer();
 
-    this.hubConnection = new HubConnectionBuilder()
+    // Already open: keep it
+    if (this.hubConnection) {
+      return;
+    }
+
+    const connection = new HubConnectionBuilder()
       .withUrl(this.hubUrl, { withCredentials: true })
       .withAutomaticReconnect()
       .configureLogging(LogLevel.None)
       .build();
 
+    this.hubConnection = connection;
+
     // A new notification for this user: the bell's number goes up
-    this.hubConnection.on("ReceivedNotification", () => {
+    connection.on("ReceivedNotification", () => {
       this.notificationService.unreadCount.update((count) => count + 1);
     });
 
     // Sent once on each connect: every user who is online now
-    this.hubConnection.on("OnlineUsers", (ids: string[]) => {
+    connection.on("OnlineUsers", (ids: string[]) => {
       this.onlineUserIds.set(ids);
     });
 
     // Another user comes online: add their id
-    this.hubConnection.on("UserIsOnline", (id: string) => {
+    connection.on("UserIsOnline", (id: string) => {
       this.onlineUserIds.update((ids) => {
         if (ids.includes(id)) {
           return ids;
@@ -117,76 +126,100 @@ export class SignalrService {
     });
 
     // Another user goes offline: remove their id
-    this.hubConnection.on("UserIsOffline", (id: string) => {
+    connection.on("UserIsOffline", (id: string) => {
       this.onlineUserIds.update((ids) => ids.filter((onlineId) => onlineId !== id));
     });
 
     // Product events, for everyone on the site
-    this.hubConnection.on("ProductCreated", (event: ProductEvent) => {
+    connection.on("ProductCreated", (event: ProductEvent) => {
       this.productCreatedSubject.next(event);
     });
-    this.hubConnection.on("ProductUpdated", (event: ProductEvent) => {
+    connection.on("ProductUpdated", (event: ProductEvent) => {
       this.productUpdatedSubject.next(event);
     });
-    this.hubConnection.on("ProductDeleted", (event: ProductEvent) => {
+    connection.on("ProductDeleted", (event: ProductEvent) => {
       this.productDeletedSubject.next(event);
     });
 
     // Seller events
-    this.hubConnection.on("SellerUpdated", (event: SellerEvent) => {
+    connection.on("SellerUpdated", (event: SellerEvent) => {
       this.sellerUpdatedSubject.next(event);
     });
-    this.hubConnection.on("SellerDeleted", (event: SellerEvent) => {
+    connection.on("SellerDeleted", (event: SellerEvent) => {
       this.sellerDeletedSubject.next(event);
     });
 
     // Order events, only for the buyer
-    this.hubConnection.on("OrderUpdated", (event: OrderEvent) => {
+    connection.on("OrderUpdated", (event: OrderEvent) => {
       this.orderUpdatedSubject.next(event);
     });
 
     // An admin deleted this user: log out at once
-    this.hubConnection.on("ForceLogout", () => {
+    connection.on("ForceLogout", () => {
       this.logoutService.logout();
     });
 
     // Lost: SignalR tries again by itself
-    this.hubConnection.onreconnecting(() => {
+    connection.onreconnecting(() => {
+      if (this.hubConnection !== connection) {
+        return;
+      }
       this.connectionState.set("reconnecting");
       this.showToast("realtime.connectionLost", toastTypes.Warning);
     });
 
     // Back after a loss. The notifications sent while it was lost never
     // came: the bell loads its number again
-    this.hubConnection.onreconnected(() => {
-      this.connectionState.set("connected");
-      if (this.accountService.currentUser()) {
-        this.notificationService.loadUnreadCount();
+    connection.onreconnected(() => {
+      if (this.hubConnection !== connection) {
+        return;
       }
-      this.reconnectedSubject.next();
-      this.showToast("realtime.connectionBack", toastTypes.Success);
+      this.retryStep = 0;
+      this.handleReconnected();
     });
 
     // Stopped (the user changed), or SignalR stopped trying
-    this.hubConnection.onclose(() => {
+    connection.onclose(() => {
+      if (this.hubConnection !== connection) {
+        return;
+      }
+      this.hubConnection = undefined;
       this.connectionState.set("disconnected");
+      this.scheduleRetry();
     });
 
-    this.hubConnection
+    connection
       .start()
-      .then(() => this.connectionState.set("connected"))
-      .catch((error) => {
-        console.log(error);
+      .then(() => {
+        if (this.hubConnection !== connection) {
+          return;
+        }
+        this.retryStep = 0;
+        if (isRetry) {
+          this.handleReconnected();
+        } else {
+          this.connectionState.set("connected");
+        }
+      })
+      .catch(() => {
+        if (this.hubConnection !== connection) {
+          return;
+        }
+        this.hubConnection = undefined;
         this.connectionState.set("disconnected");
         this.showToast("realtime.connectionFailed", toastTypes.Error);
+        this.scheduleRetry();
       });
   }
 
   // Closes the live connection. Done when the promise ends
   stopHubConnection(): Promise<void> {
+    this.clearRetryTimer();
+    this.retryStep = 0;
     const connection = this.hubConnection;
     this.hubConnection = undefined;
     this.onlineUserIds.set([]);
+    this.connectionState.set("disconnected");
     if (!connection) {
       return Promise.resolve();
     }
@@ -210,6 +243,34 @@ export class SignalrService {
       .catch(() =>
         this.showToast("realtime.sellerGroupFailed", toastTypes.Error),
       );
+  }
+
+  private handleReconnected() {
+    this.connectionState.set("connected");
+    if (this.accountService.currentUser()) {
+      this.notificationService.loadUnreadCount();
+    }
+    this.reconnectedSubject.next();
+    this.showToast("realtime.connectionBack", toastTypes.Success);
+  }
+
+  // Tries to open the connection again after 5 s, 10 s, 30 s, then every 30 s
+  private scheduleRetry() {
+    this.clearRetryTimer();
+    const index = Math.min(this.retryStep, this.retryWaitsMs.length - 1);
+    const delay = this.retryWaitsMs[index];
+    this.retryStep++;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = undefined;
+      this.createHubConnection(true);
+    }, delay);
+  }
+
+  private clearRetryTimer() {
+    if (this.retryTimer !== undefined) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = undefined;
+    }
   }
 
   private showToast(key: string, type: toastTypes) {
