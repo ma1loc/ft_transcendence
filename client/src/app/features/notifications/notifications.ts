@@ -124,7 +124,6 @@ export class Notifications {
     this.loadAllCount();
   }
 
-
   // The count of a page of 1 = how many notifications in all
   loadAllCount() {
     this.notificationService

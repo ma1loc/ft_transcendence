@@ -1,7 +1,7 @@
 @reference "#styles";
 
 .toast-container {
-  @apply w-80 h-fit fixed bottom-5 inset-e-5 z-30 shadow-lg;
+  @apply w-80 max-w-[calc(100%-2.5rem)] h-fit fixed bottom-5 inset-e-5 z-30 shadow-lg;
 }
 
 .toast {
@@ -25,7 +25,7 @@
 }
 
 .msg {
-  @apply max-w-52 ms-4;
+  @apply min-w-0 max-w-52 ms-4 wrap-break-word;
 }
 
 button {

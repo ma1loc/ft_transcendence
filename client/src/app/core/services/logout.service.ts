@@ -34,7 +34,8 @@ export class LogoutService {
     });
   }
 
-  private logout() {
+  // Also called by SignalrService when an admin deletes this user
+  logout() {
     this.accountService.logout().subscribe({
       next: () => {
         this.accountService.currentUser.set(null);

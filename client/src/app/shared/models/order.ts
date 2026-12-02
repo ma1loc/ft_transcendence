@@ -107,3 +107,8 @@ export type PaymentStart = {
   paymentIntentId: string,
   clientSecret: string
 }
+
+// What the hub sends to the buyer when one of their orders changes
+export type OrderEvent = {
+  id: number;
+};

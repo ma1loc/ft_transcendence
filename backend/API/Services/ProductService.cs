@@ -8,6 +8,8 @@ using Core.Models;
 using Core.Specifications;
 using API.Extensions;
 using API.RequestHelpers;
+using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.Services;
 
@@ -17,7 +19,8 @@ public class ProductService(
     IImageService imageService,
     ICacheService cache,
     INotificationService notification,
-    IRealtimeEventSender events) : IProductService
+    IRealtimeEventSender events,
+    StoreContext store) : IProductService
 {    
     public async Task<Pagination<Product>> GetProductsAsync(ProductSpecParams parameters,
         CancellationToken cancellationToken = default)
@@ -85,6 +88,20 @@ public class ProductService(
         await cache.ClearProductCacheAsync();
         await events.SendToAllAsync("ProductCreated", new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id, product.Name);
+        var followerIds = await store.ShopFollows
+            .AsNoTracking()
+            .Where(f => f.SellerId == ownerId)
+            .Select(f => f.FollowerId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+        foreach (var followerId in followerIds)
+        {
+            await notification.CreateNotificationAsync(
+                followerId,
+                NotificationType.NewProduct,
+                product.Id,
+                product.Name);
+        }
         return product;
     }
 

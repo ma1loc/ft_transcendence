@@ -32,7 +32,7 @@ export class NotificationCard {
   // The icon of its kind: a product, an order, an API key, the account
   icon = computed(() => {
     const type = this.notification().type;
-    if (type.startsWith("Product")) {
+    if (type.startsWith("Product") || type === "NewProduct") {
       return "inventory_2";
     }
     if (type.startsWith("Order") || type === "PaymentFailed") {
@@ -56,6 +56,7 @@ export class NotificationCard {
     switch (notification.type) {
       case "ProductCreated":
       case "ProductUpdated":
+      case "NewProduct":
         return notification.referenceId ? "/shop/" + notification.referenceId : null;
       case "ApiKeyCreated":
       case "ApiKeyRevoked":
