@@ -53,9 +53,11 @@
                   <span
                     class="timeline-step"
                     [class.done]="i + 1 <= stepOf(order.fulfillmentStatus)"
-                    [class.current]="i + 1 === stepOf(order.fulfillmentStatus)"
+                    [class.current]="i + 1 === stepOf(order.fulfillmentStatus) && stepOf(order.fulfillmentStatus) !== timelineProgress.length"
                   >
-                    @if (i + 1 < stepOf(order.fulfillmentStatus)){
+                    @if (i + 1 < stepOf(order.fulfillmentStatus) ||
+                    stepOf(order.fulfillmentStatus) === timelineProgress.length)
+                    {
                     <app-icon name="full_circle" />
                     } @else {
                     <app-icon name="circle" />
