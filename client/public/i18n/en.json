@@ -245,6 +245,16 @@
     },
     "invalidPhotoType": "Only JPG or PNG images are allowed.",
     "photoTooLarge": "The image is too large. Max size is 2 MB.",
+    "photoSaved": "Your photo has been updated.",
+    "photoSaveFailed": "Couldn't upload your photo. Please try again.",
+    "photoRemoved": "Your photo has been removed.",
+    "photoRemoveFailed": "Couldn't remove your photo. Please try again.",
+    "removeConfirmation": {
+      "title": "Remove your photo?",
+      "message": "Your initials will show instead.",
+      "confirm": "Remove",
+      "cancel": "Keep photo"
+    },
     "saved": "Your profile has been updated.",
     "saveFailed": "Couldn't update your profile. Please try again."
   },
@@ -528,6 +538,16 @@
     "forbidden": "You can't do this with your account."
   },
   "checkout": {
+    "success": {
+      "title": "Thank you, {{name}}! Your order is paid.",
+      "order": "Order #{{id}} · {{total}}",
+      "preparing": "Your packages are being prepared by {{sellers}}. You get a notification when each one ships.",
+      "follow": "Follow each package in My orders.",
+      "viewOrder": "View order",
+      "continueShopping": "Continue shopping",
+      "failedTitle": "Your payment didn't go through.",
+      "failedLead": "Nothing was charged. You can try again from My orders."
+    },
     "title": "Checkout",
     "steps": {
       "address": "Address",
@@ -540,6 +560,8 @@
       "deliveryTo": "Delivery to",
       "delivery": "Delivery",
       "payment": "Payment",
+      "byCard": "By card",
+      "itemsShipping": "{{count}} items · Each package ships on its own.",
       "change": "Change",
       "editCart": "Edit cart",
       "packages": "{{count}} packages",
@@ -610,6 +632,12 @@
         "country": "Enter your country.",
         "postalCode": "Enter a valid postal code (2 to 10 characters)."
       }
+    },
+    "payAgain": {
+      "cannotPay": "This order can't be paid anymore. It may be paid already, or it expired.",
+      "declined": "Your payment didn't go through. Try another card.",
+      "title": "Pay for order #{{id}}",
+      "lead": "Your last payment didn't go through. Try again with another card."
     }
   },
   "status": {
@@ -645,7 +673,9 @@
       "placedOn": "Placed on {{date}}",
       "items": "{{count}} items",
       "deliveryTo": "Delivery to"
-    }
+    },
+    "emptyTitle": "No orders here yet",
+    "emptyLead": "When you buy something, your order shows here."
   },
   "sales": {
     "title": "Sales",
@@ -671,6 +701,10 @@
       "status": "Status"
     },
     "ship": "Ship",
+    "loadFailed": "Couldn't load your sales. Please try again.",
+    "summaryFailed": "Couldn't load your sales summary.",
+    "emptyTitle": "No sales here yet",
+    "emptyLead": "When a buyer orders your products, the sale shows here.",
     "details": {
       "paidOn": "Paid on {{date}}",
       "itemsToShip": "Items to ship",
@@ -682,7 +716,30 @@
       "cancelRefund": "Cancel and refund",
       "cancelHint": "You can cancel only before it ships.",
       "markDelivered": "Mark as delivered",
-      "deliveredHint": "Mark it once the buyer has received the package."
+      "deliveredHint": "Mark it once the buyer has received the package.",
+      "loadFailed": "Couldn't load this sale.",
+      "actionFailed": "Something went wrong. Please try again.",
+      "shippedToast": "Marked as shipped.",
+      "deliveredToast": "Marked as delivered.",
+      "cancelledToast": "Sale cancelled. The buyer is refunded.",
+      "shipConfirm": {
+        "title": "Mark as shipped?",
+        "message": "Do it once the package is handed to the delivery service. The buyer will see it's on the way.",
+        "confirm": "Mark as shipped",
+        "cancel": "Not yet"
+      },
+      "deliverConfirm": {
+        "title": "Mark as delivered?",
+        "message": "Do it once the buyer has received the package.",
+        "confirm": "Mark as delivered",
+        "cancel": "Not yet"
+      },
+      "cancelConfirm": {
+        "title": "Cancel this sale?",
+        "message": "The buyer gets a refund for your items, and they go back in stock. You can't undo this.",
+        "confirm": "Cancel and refund",
+        "cancel": "Keep the sale"
+      }
     }
   },
   "sell": {
@@ -741,5 +798,50 @@
     "emptyLead": "What you sell shows here, for everyone.",
     "editProfile": "Edit profile",
     "products": "Products"
+  },
+  "notifications": {
+    "bell": "Notifications, {{count}} unread",
+    "unread": "Unread:",
+    "more": "More actions",
+    "markRead": "Mark as read",
+    "delete": "Delete",
+    "title": "Notifications",
+    "deleteError": "We couldn't delete the notification. Try again.",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet",
+    "emptyLead": "When you create, change or delete a product or an order, you see it here.",
+    "seeAll": "See all",
+    "show": "Show",
+    "all": "All",
+    "unreadOnly": "Unread",
+    "today": "Today",
+    "earlier": "Earlier",
+    "loading": "Loading the notifications",
+    "noUnread": "No unread notifications",
+    "noUnreadLead": "You have read them all.",
+    "showAll": "Show all",
+    "loadError": "We couldn't load the notifications",
+    "types": {
+      "ProductCreated": "Your new product “{{name}}” is in the shop",
+      "ProductUpdated": "Your product “{{name}}” was updated",
+      "ProductDeleted": "Your product “{{name}}” was deleted",
+      "ApiKeyCreated": "A new API key was created",
+      "ApiKeyRevoked": "An API key was deleted",
+      "AccountCreated": "Welcome! Your account is ready",
+      "ProfileUpdated": "Your profile was updated",
+      "AddressSaved": "Your address was saved",
+      "AvatarUpdated": "Your profile photo was changed",
+      "AvatarRemoved": "Your profile photo was removed",
+      "RoleChanged": "Your role was changed",
+      "UserDeleted": "A user account was deleted",
+      "OrderPlaced": "Your order {{name}} was placed",
+      "OrderPaid": "Your order {{name}} is paid",
+      "OrderReceived": "You have a new order: {{name}}",
+      "PaymentFailed": "The payment for your order {{name}} failed",
+      "OrderCancelled": "Your order {{name}} was cancelled",
+      "OrderShipped": "Your order {{name}} was shipped",
+      "OrderDelivered": "Your order {{name}} was delivered",
+      "OrderRefunded": "Your order {{name}} was refunded"
+    }
   }
 }

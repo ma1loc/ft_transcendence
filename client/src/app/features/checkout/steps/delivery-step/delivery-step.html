@@ -12,7 +12,7 @@
     role="radiogroup"
     [attr.aria-label]="'checkout.delivery.label' | transloco"
   >
-    @for (method of deliveryMethods; track method.id) {
+    @for (method of deliveryMethods(); track method.id) {
     <label class="delivery-option">
       <div class="delivery-choice">
         <input
@@ -24,11 +24,12 @@
           [checked]="method.id === selectedId()"
         />
         <div class="delivery-body">
-          <span class="delivery-name">{{
-            "checkout.delivery.methods." + method.id + ".name" | transloco
-          }}</span>
+          <span class="delivery-name"
+            >{{ "checkout.delivery.methods." + method.id + ".name" | transloco
+            }}</span
+          >
           <span class="delivery-time"
-            >@if (method.carrier) {{{ method.carrier }} ·} {{
+            >@if (method.shortName) {{{ method.shortName }} ·} {{
             "checkout.delivery.methods." + method.id + ".time" | transloco
             }}</span
           >

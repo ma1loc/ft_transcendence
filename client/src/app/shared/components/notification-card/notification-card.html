@@ -1,0 +1,64 @@
+<div
+  class="notification-row"
+  [class.unread]="!notification().isRead"
+  [class.compact]="compact()">
+  @if (link(); as link) {
+    <a class="notification-main" [routerLink]="link" (click)="opened.emit()">
+      <span class="notification-type">
+        <app-icon [name]="icon()" />
+      </span>
+      <span class="notification-text">
+        @if (!notification().isRead) {
+          <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
+        }
+        <span class="notification-message">
+          {{ "notifications.types." + notification().type | transloco: { name: notification().referenceName } }}
+        </span>
+        <time class="notification-time" [attr.datetime]="notification().createdAt">
+          {{ time() }}
+        </time>
+      </span>
+    </a>
+  } @else {
+    <div class="notification-main">
+      <span class="notification-type">
+        <app-icon [name]="icon()" />
+      </span>
+      <span class="notification-text">
+        @if (!notification().isRead) {
+          <span class="sr-only">{{ "notifications.unread" | transloco }}</span>
+        }
+        <span class="notification-message">
+          {{ "notifications.types." + notification().type | transloco: { name: notification().referenceName } }}
+        </span>
+        <time class="notification-time" [attr.datetime]="notification().createdAt">
+          {{ time() }}
+        </time>
+      </span>
+    </div>
+  }
+
+  <!-- Outside the link: the ⋮ menu never opens the page.
+       In the bell the list scrolls, so the panel is fixed -->
+  <app-menu class="notification-menu" [fixed]="compact()">
+    <button
+      appIconButton
+      menuTrigger
+      class="notification-more"
+      type="button"
+      aria-haspopup="menu"
+      [attr.aria-label]="'notifications.more' | transloco">
+      <app-icon name="more_vert" />
+    </button>
+    @if (!notification().isRead) {
+      <button class="menu-row" type="button" (click)="markRead.emit()">
+        <app-icon name="done" />
+        {{ "notifications.markRead" | transloco }}
+      </button>
+    }
+    <button class="menu-row danger" type="button" (click)="remove.emit()">
+      <app-icon name="delete" />
+      {{ "notifications.delete" | transloco }}
+    </button>
+  </app-menu>
+</div>

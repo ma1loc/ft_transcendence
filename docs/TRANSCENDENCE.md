@@ -4,17 +4,26 @@ Roster: [TEAM_PLAN.md](TEAM_PLAN.md). Lecture assignments: [COURSE.md](COURSE.md
 
 ## What we build
 
-A marketplace, on the course's e-commerce domain with one change: a product has an owner, so any user can sell.
+**SouqCraft**: a general marketplace, on the course's e-commerce domain with one change: a product has an owner, so any user can sell.
 
 That change costs about a day and makes every module make sense:
 
 | Module | Plain shop | Marketplace |
 |---|---|---|
-| Chat | why would buyers chat? | buyer ↔ seller about an item |
-| Profiles + friends | bolted on | follow a seller you trust |
-| Real-time notifications | "your order shipped" | new message, item sold, price drop |
-| Roles & permissions | admin vs customer | admin / seller / buyer |
+| Seller profile | none | `/sellers/:id`: a seller's page and products |
+| Real-time | page reload | online presence, live stock and price |
+| Notifications | "your order shipped" | product, order, API key and account events |
+| Roles & permissions | admin vs customer | Admin and User; every user can sell |
 | File upload | admin uploads photos | every seller uploads their own |
+
+### What we leave out (team decision, 2026-11-20)
+
+| Left out | Module | Pts |
+|---|---|---|
+| Chat, friends | User interaction (Web major) | 2 |
+| Coupons and promotions | Module of choice (minor) | 1 |
+
+Not in the README, not in the demo. Claimed points: 25 → 22.
 
 Give it your own name, palette and seed data. Credit the course in the README's Resources section — the subject requires that section anyway.
 
@@ -36,17 +45,17 @@ Use `DateTime.UtcNow` throughout the application so stored timestamps have one u
 
 **`docs/course-deltas.md`** — one line for every place the project differs from the video, such as Docker instead of Azure or marketplace-specific behavior. A owns it. Five people watching the same videos at different speeds need it.
 
-## Modules — 25 points claimed
+## Modules — 24 points claimed
 
 | Module | Category | Pts | Owner |
 |---|---|---|---|
 | Frontend + backend framework (Angular + ASP.NET Core) | Web major | 2 | A + C |
 | Real-time features (SignalR) | Web major | 2 | C |
-| User interaction — chat, profiles, friends | Web major | 2 | D |
 | Public API — API key, rate limiting, docs, 5+ endpoints | Web major | 2 | A |
 | ORM (EF Core) | Web minor | 1 | A |
 | Advanced search — filters, sorting, pagination | Web minor | 1 | C |
 | File upload & management | Web minor | 1 | E |
+| Custom-made design system — palette, typography, icons, 10+ components | Web minor | 1 | C |
 | Notification system — all create / update / delete | Web minor | 1 | A + C |
 | Standard user management | UM major | 2 | B |
 | Advanced permissions — roles, user CRUD | UM major | 2 | B |
@@ -54,14 +63,16 @@ Use `DateTime.UtcNow` throughout the application so stored timestamps have one u
 | 2FA | UM minor | 1 | E |
 | 3 languages (EN / FR / AR) | i18n minor | 1 | D |
 | RTL support | i18n minor | 1 | C |
+| Support for additional browsers (Firefox, brave) | i18n minor | 1 | C + E |
 | Data export / import (JSON, CSV, XML) | Data minor | 1 | A |
 | Health checks, status page, backups & DR | DevOps minor | 1 | E |
 | **Stripe payments** | Choice major | 2 | B |
-| **Coupons and promotions** | Choice minor | 1 | D |
 
-### Why 25 when you need 14
+Left out: User interaction (chat, friends, 2) and Coupons (1). See "What we leave out".
 
-14 passes. Bonus caps at 5 more, so **19 validated is the ceiling**. The 6 points above it are insurance against a module being rejected at defense, not extra grade.
+### Why 24 when you need 14
+
+14 passes. Bonus caps at 5 more, so **19 validated is the ceiling**. The 5 points above it are insurance against a module being rejected at defense, not extra grade.
 
 Bonus is scored only if the mandatory part is perfect. A `docker compose up` that needs a manual step, or a placeholder ToS page, deletes all 5 bonus points. Priority order: mandatory perfect, then 14, then bonus.
 
@@ -69,13 +80,12 @@ A module that half-works scores 0. If something is not finished, cut it from the
 
 **If you run out of time, cut in this order.** Removing the claim from the README is part of cutting it.
 
-1. **Notification system** (1) — the "all create / update / delete actions" bar is strict, and it is your third module riding on SignalR.
-2. **Coupons** (1) — a second Module of choice in the same flow as the first carries the most judgement risk on the board.
-3. **2FA** (1) — no course support, and OAuth already answers "extra authentication method".
-4. **RTL** (1) — only if the logical-properties rule slipped. If you followed it, RTL is nearly free and should be cut last.
-5. **Data export / import** (1) — cheap to build, so it goes last.
+1. **Notification system** (1) — the "all create / update / delete actions" bar is strict, and it is your second module riding on SignalR.
+2. **2FA** (1) — no course support, and OAuth already answers "extra authentication method".
+3. **RTL** (1) — only if the logical-properties rule slipped. If you followed it, RTL is nearly free and should be cut last.
+4. **Data export / import** (1) — cheap to build, so it goes last.
 
-Cutting all five leaves 20, still above the 19 ceiling.
+Coupons were on this list; they are already cut. Cutting all four leaves 20, one above the 19 ceiling: cut only what does not work.
 
 ### Stripe — Module of choice, major, B
 
@@ -97,24 +107,59 @@ At defense, lead with the distributed-systems problem, not the checkout form: th
 
 Card data never touches your server — Stripe Elements and confirmation tokens keep you out of PCI scope. Know this; evaluators ask.
 
-### Coupons — Module of choice, minor, D
+### Coupons — cut (2026-11-20)
 
-No listed module covers discounts. S20 is a challenge brief rather than a walkthrough, so you implement it yourself. Say that at defense.
+Not built. Payment uses the cart total as it is; there is no discount step.
 
-"Enter a code, subtract 10%" gets rejected as trivial. What makes it a module:
+### Finishing two claimed modules (2026-11-21)
 
-- Rules: percentage or fixed, validity window, total usage cap, per-user cap, minimum order value, scope (site / seller / category).
-- A redemption ledger — who redeemed what, when — not a counter that drifts.
-- **The server recomputes the total.** Never accept a discounted amount from the client. This is the "buy anything for €0.01" bug.
-- Atomic redemption when two users race for the last use of a single-use coupon.
-- Re-validation at payment confirmation — a coupon can expire between checkout and webhook.
-- Admin and seller CRUD, plus an explicit stacking rule.
+Plans: `AI-md-files/to_compelet_ft_t/` (order in `00-ORDER.md`).
 
-Demo it by attacking it: open DevTools, tamper with the total, show the server rejecting it. Ten seconds, and it doubles as evidence for the mandatory both-sides validation item.
+| Module | Missing part | Plan |
+|---|---|---|
+| Standard user management | "add other users as friends and see their online status" | Shop followers: Follow / Unfollow a seller's shop, a Following page, an online dot on the shops you follow. Backend B (migration A), page + button D, online dot C. |
+| Advanced permissions | a clear "different actions per role" | An admin can edit and delete any user's product. Backend B, frontend C. |
 
-**Keep it separate from Stripe.** Coupons are a *cart-level* concern that finishes before payment starts — payment consumes a computed total and knows nothing about coupons. D demos coupons, B demos payments. Two owners, two demos, two modules.
+Risk: the subject says friends; followers are one-way. If evaluators may refuse it, make it two-way ("Follow back" = friends).
 
-Build it in week 7. It is small and self-contained.
+### Extra modules we can add (2026-11-21)
+
+Added to the claimed list (2026-11-21): **Custom-made design system** (Web minor, 1) and **Support for additional browsers** (minor, 1). Claimed points: 22 → 24.
+
+Before these two, our plans claimed 22 points, and the grade stops at 19 (14 to pass plus 5 bonus). So a new module does not raise the grade. It replaces a module that fails at the defense.
+
+**1. Custom-made design system: almost free, recommended**
+
+The subject asks for a color palette, typography, icons, and at least 10 reusable components. We already have all four:
+
+| Needed | What we have |
+|---|---|
+| Palette | Sections 01–11 and 17 of the design artifact: tokens, color roles, status colors, contrast, dark mode. |
+| Typography | Section 12. |
+| Icons | Section 15, with 68 SVG icons in the design and 62 in the app. |
+| 10+ components | 19 in `shared/`: button, icon-button, input, checkbox, radio, separator, menu, lists, avatar, toast, dialog-host, confirmation-dialog, alert, paginator, empty-state, qty-stepper, order-summary, error-page, icon. |
+
+The work left is a README section and a defense demo of the artifact. Owner: C, who built most of it.
+
+**2. Support for additional browsers: small** (Accessibility and Internationalization, minor, 1 point)
+
+- Test every page in Firefox and Safari, then fix what breaks. Edge does not count as different, because it runs on the same engine as Chrome.
+- Write the browser-specific limitations in the README.
+- It fits the week 7 hardening, when we already test three browsers. Owner: C or E.
+
+**3. Medium options, only if someone has time**
+
+- **PWA** (Web minor, 1): Angular's own tool adds the install file and a service worker. Offline mode would only show cached pages.
+- **GDPR** (Data minor, 1): our data export plan covers part of it. It still needs "delete my account" (admin soft delete is planned), and confirmation emails, which means sending email, which we do not do yet.
+- **Monitoring with Prometheus and Grafana** (DevOps major, 2): mostly setup work for E, but it is a full major.
+
+**4. Already designed, but cut: User interaction** (Web major, 2)
+
+- The `messages.html` chat design exists, and the profile page is planned.
+- It still needs a two-way friends system, not the one-way followers we plan. With two-way friends, one feature would also cover the friends part of standard user management.
+- We cut it on 2026-11-20 because chat is big.
+
+**Advice:** add the design system point now, and plan additional browsers for the hardening week.
 
 ## Two rules to set in week 1
 
@@ -126,13 +171,12 @@ Both protect claimed modules, and both get three times more expensive if you wai
 
 Followed from the start, i18n and RTL cost about 2 days each. Retrofitted in week 7, about a week each.
 
-## Three modules on one technology
+## Two modules on one technology
 
-Real-time features, chat, and notifications all run on SignalR. That is 5 points on one stack, and an evaluator may ask whether it is one feature claimed three times. Rehearse three separate demos:
+Real-time features and notifications both run on SignalR. That is 3 points on one stack, and an evaluator may ask whether it is one feature claimed twice. Rehearse two separate demos:
 
-- **User interaction** — the chat itself: buyer ↔ seller conversation, history, friends, profiles.
-- **Real-time features** — not chat: online presence, live stock and price updates, visible reconnection after connection loss.
-- **Notification system** — the EF Core interceptor firing on create, update and delete.
+- **Real-time features** — online presence, live stock and price updates, visible reconnection after connection loss.
+- **Notification system** — a notification for every create, update and delete: the bell, its unread number, and the notifications page.
 
 ## Work the course does not teach
 
@@ -142,7 +186,7 @@ Real-time features, chat, and notifications all run on SignalR. That is 5 points
 | HTTPS on the deployed app | E |
 | `.env` ignored, `.env.example` committed | E |
 | Privacy Policy + Terms of Service pages | D |
-| Chat, friends, online status | D + B |
+| Online status (presence) | C + B |
 | Profile page + avatar | D + E |
 | File upload — validation both sides, storage, preview, delete | E |
 | OAuth 2.0 | D |
@@ -174,8 +218,8 @@ A credential found anywhere in git history is immediate failure. Missing or plac
 | **0 — Days 1–3** | Pin versions. Repo and branch rules. API contract. A: SQL Server EF configuration, migrations and `course-deltas.md`. E: SQL Server + Redis containers. Add the seller to the product. Set the i18n and RTL rules. Everyone starts the common core. |
 | **1 — Weeks 1–2** | Track base sections. E builds the walking skeleton. |
 | **2 — Weeks 3–5** | Split sections. Real endpoints, real pages. Search, permissions, public API, user management. i18n and RTL go here, not later. |
-| **3 — Week 6** | SignalR: chat, presence, notifications. File upload. OAuth + 2FA. Health checks + backups. B starts Stripe. |
-| **4 — Week 7** | Coupons. Hardening: console clean, mobile, validation on both sides tested with empty fields, wrong formats, SQL injection and XSS. Privacy Policy + ToS. Three browsers logged in at once. |
+| **3 — Week 6** | SignalR: presence, live stock and price, notifications. File upload. OAuth + 2FA. Health checks + backups. B starts Stripe. |
+| **4 — Week 7** | Hardening: console clean, mobile, validation on both sides tested with empty fields, wrong formats, SQL injection and XSS. Privacy Policy + ToS. Three browsers logged in at once. |
 | **5 — Week 8** | README. Clone from scratch into an empty folder and run it. Defense rehearsal: each person explains their role, their modules, and one part they did not write. |
 
 ## Evaluation traps

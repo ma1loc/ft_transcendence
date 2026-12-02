@@ -65,8 +65,8 @@ docker compose logs client nginx
 
 ## HTTPS Certificates
 
-`gen-secrets.sh` generates self-signed local certificates with OpenSSL when
-they are missing, without sudo or system trust-store installation:
+`make secrets` retrieves `dev.crt` and `dev.key` from Infisical
+`/TLS-certificate` into the project root's runtime folder:
 
 ```text
 secrets/certs/dev.crt
@@ -74,8 +74,9 @@ secrets/certs/dev.key
 ```
 
 Accept the certificate in your browser or use `curl --cacert secrets/certs/dev.crt`
-for local HTTPS checks. Existing certificate pairs are reused. Run
-`./gen-secrets.sh --regenerate-certs` to explicitly replace them.
+for local HTTPS checks. Certificate pairs are validated before local files are
+updated. Incomplete or mismatched pairs stop preparation.
+See [infrastructure secrets](../INFISICAL_INFRASTRUCTURE_SECRETS.md) for renewal.
 
 Compose mounts them read-only into nginx at:
 
@@ -84,7 +85,7 @@ Compose mounts them read-only into nginx at:
 ```
 
 If the certificates are missing, nginx exits with a message telling the team to
-run `./gen-secrets.sh`.
+run `make secrets`.
 
 These are development certificates. Production must use a certificate issued by
 a trusted authority or an approved internal CA.

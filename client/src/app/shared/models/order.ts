@@ -1,6 +1,14 @@
 import { ChipStatus } from "../components/status-chip/status-chip"
 import { Address } from "./user"
 
+export type DeliveryMethod = {
+  id: number;
+  shortName: string;
+  description: string;
+  deliveryTime: string;
+  price: number;
+};
+
 export type OrderItem = {
   id: number,
   productId: number | null,
@@ -17,7 +25,8 @@ export type SellerOrder = {
   sellerName: string,
   fulfillmentStatus: ChipStatus,
   subtotal: number,
-  items: OrderItem[]
+  items: OrderItem[],
+  sellerAvatarUrl: string | null
 }
 
 export type Order = {
@@ -40,10 +49,38 @@ export type OrderCounts = {
   cancelled: number
 }
 
-/*  TODO:
-  > SALES ENDPOINTS BACKEND
-  GET /api/orders/sales/{id}
-*/
+export type SellerSaleCounts = {
+  processing: number,
+  shipped: number,
+  delivered: number,
+  cancelled: number,
+  all: number,
+}
+
+export type SellerSaleList = {
+  id: number,
+  orderId: number,
+  createdAt: string,
+  buyerName: string,
+  itemCount: number,
+  subtotal: number,
+  status: ChipStatus,
+}
+
+export type SellerSalePage = {
+  page: number,
+  pageSize: number,
+  totalCount: number,
+  counts: SellerSaleCounts,
+  items: SellerSaleList[],
+}
+
+export type SellerSaleSummary = {
+  toShip: number,
+  onTheWay: number,
+  thisMonthRevenue: number,
+}
+
 export type Sale = {
   id: number,
   orderId: number,
@@ -51,7 +88,22 @@ export type Sale = {
   status: ChipStatus,
   buyerName: string,
   shippingAddress: Address,
-  deliveryMethodName: string,
+  deliveryMethodName: string | null,
   items: OrderItem[],
-  subtotal: number
+  subtotal: number,
+  shippedAt: string | null,
+  deliveredAt: string | null,
+}
+
+/*
+  back-end answer shape -> 'startPayment'
+  - paymentIntentId: every payment on stripe has an id
+    back-end used it to track the stat of the order
+    ex: 'pi_3UfjLH2QwJBJpzsx1'
+  - clientSecret: ticket stripe generated it for browser payment
+    ex: 'pi_3UfjLH2QwJBJpzsx1_secret_TJ3H'
+*/
+export type PaymentStart = {
+  paymentIntentId: string,
+  clientSecret: string
 }

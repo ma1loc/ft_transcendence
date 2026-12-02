@@ -51,15 +51,19 @@ This warning does not mean the login cookies were unencrypted. Protecting cookie
 
 `dp` means **Data Protection**. `db` means **database**.
 
-The certificate/private-key pair is separate from the Data Protection keys. .NET generates and rotates Data Protection keys automatically. Our script generates the certificate pair once and reuses it.
+The certificate/private-key pair is separate from the Data Protection keys. .NET generates and rotates Data Protection keys automatically. Our Bash setup fetches the existing certificate pair from Infisical.
 
 This certificate also has a separate purpose from the HTTPS certificate used by Nginx. It does not need a public certificate authority or a real domain name for this setup.
 
 ## 4. Exactly what changed?
 
-### `gen-secrets.sh`: create the certificate pair when missing
+### `infisical-core-secrets.sh`: fetch the certificate pair from Infisical
 
-The new block is at the **bottom** of [gen-secrets.sh](../gen-secrets.sh), after the existing SQL password and HTTPS certificate handling.
+[infisical-core-secrets.sh](../scripts/infisical-core-secrets.sh) fetches the
+runtime certificate files. `make secrets`
+checks the saved Infisical login first, then reads `/dataprotection-certificate`
+in the configured project/environment. The entries are `certificate.pem` and
+`private.pem`.
 
 It uses these paths on your computer:
 
@@ -68,31 +72,15 @@ secrets/dataprotection/certificate.pem
 secrets/dataprotection/private.pem
 ```
 
-The conditions work like this:
+The existing Infisical values are fetched into local runtime files. Missing or
+empty entries, access failures, invalid PEM, and mismatched pairs stop the
+fetch without changing existing runtime files. The script never generates or
+uploads replacement values. OpenSSL verifies that the certificate and private
+key match before publishing local files. Keep the original private key:
+replacing it can make saved Data Protection keys unreadable.
 
-```sh
-if [ -s "$DP_CERT_FILE" ] && [ -s "$DP_KEY_FILE" ]; then
-    # Both files exist and contain data: reuse them.
-elif [ -e "$DP_CERT_FILE" ] || [ -e "$DP_KEY_FILE" ]; then
-    # Something exists, but the pair is incomplete: stop.
-else
-    # Neither file exists: generate the pair.
-fi
-```
-
-| Shell syntax | Meaning |
-| --- | --- |
-| `-s` | File exists and is not empty. |
-| `-e` | File exists, even if empty. |
-| `&&` | AND: both conditions must be true. |
-| `||` | OR: at least one condition must be true. |
-| `elif` | Otherwise, check another condition. |
-| `>&2` | Send a message to the error output. |
-| `exit 1` | Stop the script and report failure. |
-
-The script stops for an incomplete pair because replacing the original private key could make existing encrypted Data Protection keys unreadable. File-size checks do not verify that an existing pair is valid or matches; loading it in .NET provides additional validation.
-
-The OpenSSL command creates a self-signed RSA certificate:
+The original stored development pair was created using these OpenSSL options;
+the current fetch script does not run certificate-generation commands:
 
 | Option | Meaning |
 | --- | --- |
@@ -106,7 +94,9 @@ The OpenSSL command creates a self-signed RSA certificate:
 
 Do not regenerate this pair on every startup. Later certificate rotation should be planned so that old saved keys remain decryptable.
 
-The existing `--regenerate-certs` argument still regenerates only the HTTPS development certificate. It does not replace the Data Protection pair.
+Automatic sync does not rotate certificates. The old `--regenerate-certs`
+argument is no longer supported. See [infrastructure secrets](INFISICAL_INFRASTRUCTURE_SECRETS.md)
+for renewal and recovery details.
 
 ### `docker-compose.yml`: preserve keys and mount secrets
 
@@ -194,13 +184,11 @@ The private-key file is not itself password-encrypted in this minimal setup. Hos
 
 ```mermaid
 flowchart TD
-    A[make up] --> B[gen-secrets.sh]
+    A[make up] --> B[Check Infisical login]
     B --> C{Certificate pair exists?}
-    C -->|Both nonempty| D[Reuse existing pair]
-    C -->|Neither exists| E[Generate pair once]
-    C -->|Incomplete| F[Stop with an error]
+    C -->|In Infisical| D[Fetch and validate pair]
+    C -->|Missing or incomplete| F[Stop with an error]
     D --> G[Build and start containers]
-    E --> G
     G --> H[API loads certificate and private key]
     H --> I[Data Protection reads existing keys or generates keys when needed]
     I --> J[Newly saved keys are encrypted and stored in the volume]

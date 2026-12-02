@@ -1,0 +1,43 @@
+@reference "#styles";
+
+.success {
+  @apply mx-auto flex max-w-xl flex-col items-center gap-6 py-8 text-center sm:py-12;
+}
+
+.success-art {
+  --icon-size: 3rem;
+  @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-success/10 text-success;
+}
+
+.success-art.failed {
+  @apply bg-error/10 text-error;
+}
+
+.success-text {
+  @apply flex flex-col items-center gap-2;
+}
+
+.success-title {
+  @apply text-3xl font-extrabold tracking-tight text-balance;
+}
+
+.success-lead {
+  @apply text-base text-pretty text-muted;
+}
+
+.next-steps {
+  --icon-size: 1.25rem;
+  @apply flex w-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-4 text-start text-sm sm:p-6;
+
+  li {
+    @apply flex items-start gap-3;
+  }
+
+  .icon {
+    @apply mt-0.5 text-primary;
+  }
+}
+
+.success-actions {
+  @apply flex flex-wrap justify-center gap-3;
+}

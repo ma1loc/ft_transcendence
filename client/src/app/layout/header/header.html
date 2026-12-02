@@ -48,6 +48,11 @@
         </app-menu>
       </div>
 
+      <!-- Logged in only: the bell, just before the cart -->
+      @if (currentUser.currentUser()) {
+        <app-notification-bell />
+      }
+
       <!-- 09: cart -->
       <a appIconButton routerLink="/cart" [badge]="cartBadge()"
         [attr.aria-label]="'nav.cartItems' | transloco: { count: cartCount() }">

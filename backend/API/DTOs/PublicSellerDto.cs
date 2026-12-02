@@ -6,5 +6,8 @@ namespace API.DTOs;
 public sealed record PublicSellerDto(
     string Id,
     string DisplayName,
-    int ProductCount
+    int ProductCount,
+    int FollowerCount,
+    bool IsFollowing,
+    string? AvatarUrl
 );

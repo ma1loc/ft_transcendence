@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, computed, inject, signal } from "@angular/core";
 import {
   ChipStatus,
   StatusChip,
@@ -11,7 +11,8 @@ import { RouterLink, ActivatedRoute } from "@angular/router";
 import { Avatar } from "../../../shared/components/avatar/avatar";
 import { Separator } from "../../../shared/directives/separator";
 import { OrderService } from "../../../core/services/order.service";
-import { Order } from "../../../shared/models/order";
+import { DeliveryMethod, Order } from "../../../shared/models/order";
+import { DeliveryService } from "../../../core/services/delivery.service";
 
 @Component({
   imports: [
@@ -32,14 +33,27 @@ import { Order } from "../../../shared/models/order";
 export class OrderDetails {
   private route = inject(ActivatedRoute);
   orderServ = inject(OrderService);
+  deliveryServ = inject(DeliveryService);
   myOrder = signal<Order | null>(null);
+  deliveryMethods = signal<DeliveryMethod[]>([]);
 
   constructor() {
     const id = Number(this.route.snapshot.paramMap.get("id"));
     this.orderServ.getOrder(id).subscribe({
       next: (res) => this.myOrder.set(res),
     });
+    this.deliveryServ.getDeliveryMethods().subscribe(
+      {
+        next: (res) => { this.deliveryMethods.set(res); }
+      }
+    )
   }
+
+  deliveryMethod = computed(() => {
+    return this.deliveryMethods().find((method) => {
+      return method.id === this.myOrder()?.deliveryMethodId
+    })
+  })
 
   timelineProgress = ["Paid",
     "Preparing",

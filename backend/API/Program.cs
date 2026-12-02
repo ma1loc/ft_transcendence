@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
 using API.Extensions;
+using API.HealthChecks;
 using Core.Entities;
 using Infrastructure.Services;
 using API.Hubs;
@@ -19,8 +20,12 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddGoogleOAuthSecrets();
+builder.Configuration.AddStripeSecrets();
 
 var certificate = X509Certificate2.CreateFromPemFile(
     "/run/secrets/dp_certificate",
@@ -92,6 +97,7 @@ builder.Services.AddSingleton<IImageService>(services => new ImageService(
     services.GetRequiredService<IOptions<ImageUploadOptions>>(),
     services.GetRequiredService<ILogger<ImageService>>()));
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IProductImportExportService, ProductImportExportService>();
 builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddCors();
@@ -99,15 +105,24 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
     ConnectionMultiplexer.Connect(redisConnection,  
     options => options.AbortOnConnectFail = false));
 builder.Services.AddScoped<ICacheService, RedisCacheService>();
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddOptions<BackupStatusOptions>()
+    .BindConfiguration("BackupStatus")
+    .Validate(options => options.MaxAgeHours > 0, "BackupStatus:MaxAgeHours must be positive.")
+    .Validate(options => !string.IsNullOrWhiteSpace(options.StatusFilePath),
+        "BackupStatus:StatusFilePath is required.")
+    .ValidateOnStart();
 builder.Services.AddHealthChecks()
-    .AddDbContextCheck<StoreContext>("sqlserver")
-    .AddCheck<RedisHealthCheck>("redis");
+    .AddDbContextCheck<StoreContext>("sqlserver", tags: ["readiness"])
+    .AddCheck<RedisHealthCheck>("redis", tags: ["readiness"])
+    .AddCheck<BackupFreshnessHealthCheck>("backups", tags: ["status"]);
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
+builder.Services.AddScoped<ISellerSalesService, SellerSalesService>();
 builder.Services.AddScoped<IOrderCheckoutService, OrderCheckoutService>();
 builder.Services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
 builder.Services.AddScoped<IOrderPaymentService, OrderPaymentService>();
@@ -164,10 +179,14 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.MapHealthChecks("/health");
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+    Predicate = registration => registration.Tags.Contains("readiness")
+});
+app.MapServiceStatus();
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
-app.MapHub<RealtimeHub>("/api/hubs/realtime").RequireAuthorization();
-
+app.MapHub<RealtimeHub>("/api/hubs/realtime")
+    .RequireRateLimiting(RateLimitingExtensions.HubPolicy);
 var identityGroup = app.MapGroup("/api");
 identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 identityGroup.MapIdentityApi<AppUser>();

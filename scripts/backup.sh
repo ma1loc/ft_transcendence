@@ -10,4 +10,15 @@ backup="/var/opt/mssql/backup/${DB_NAME}_$(date +%Y%m%d_%H%M%S_%N).bak"
     "BACKUP DATABASE [$DB_NAME] TO DISK = N'$backup' WITH COPY_ONLY, CHECKSUM;"
 
 echo "Backup saved: $backup"
+
+# Publish only successful completion metadata, never credentials or backup contents.
+status_file="${BACKUP_STATUS_FILE:-/var/opt/mssql/status/last-success}"
+mkdir -p "$(dirname "$status_file")"
+status_tmp=$(mktemp "${status_file}.XXXXXX")
+trap 'rm -f -- "$status_tmp"' EXIT
+date -u +'%Y-%m-%dT%H:%M:%SZ' > "$status_tmp"
+chmod 644 "$status_tmp"
+mv -f -- "$status_tmp" "$status_file"
+trap - EXIT
+
 find /var/opt/mssql/backup -maxdepth 1 -type f -name "${DB_NAME}_*.bak" ! -newermt "$BACKUP_RETENTION_DAYS days ago" -print -delete

@@ -15,6 +15,7 @@ public sealed class OrderCheckoutService(
     ICartService carts,
     IUnitOfWork unitOfWork,
     ICacheService cache,
+    IRealtimeEventSender events,
     ILogger<OrderCheckoutService> logger) : IOrderCheckoutService
 {
     public async Task<CheckoutResult> CreateAsync(
@@ -163,6 +164,12 @@ public sealed class OrderCheckoutService(
         // committed stock reservation, not the other way around.
         try { await cache.IncrementAsync("products:cache-version"); }
         catch (Exception ex) { logger.LogWarning(ex, "Could not invalidate product stock cache"); }
+
+        // Inventory is committed and cache invalidated. Notify all connected
+        // clients to refresh only the product ids present in this checkout.
+        foreach (var product in products.Values.OrderBy(p => p.Id))
+            await events.SendToAllAsync("ProductUpdated",
+                new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
 
         try
         {

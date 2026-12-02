@@ -7,6 +7,7 @@ namespace API.Extensions;
 public static class RateLimitingExtensions
 {
     public const string ApiPolicy = "api";
+    public const string HubPolicy = "hub";
 
     public static IServiceCollection AddApiRateLimiting(
         this IServiceCollection services, IConfiguration configuration)
@@ -14,7 +15,11 @@ public static class RateLimitingExtensions
         var permitLimit = configuration.GetValue("RateLimiting:PermitLimit", 60);
         var windowSeconds = configuration.GetValue("RateLimiting:WindowSeconds", 60);
 
-        if (permitLimit <= 0 || windowSeconds <= 0)
+        var hubConnectionsPerIp =
+    configuration.GetValue(
+        "RateLimiting:HubConnectionsPerIp", 20);
+
+        if (permitLimit <= 0 || windowSeconds <= 0 || hubConnectionsPerIp <= 0)
             throw new InvalidOperationException("Rate limiting permit limit and window seconds must be positive.");
 
         services.AddRateLimiter(options =>
@@ -22,6 +27,14 @@ public static class RateLimitingExtensions
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(ApiPolicy, context =>
             {
+                // Stripe callbacks have their own bounded allowance in nginx.
+                // A burst must not exhaust the ordinary per-client API allowance.
+                if (HttpMethods.IsPost(context.Request.Method) &&
+                    context.Request.Path.Equals("/api/stripewebhooks", StringComparison.OrdinalIgnoreCase))
+                {
+                    return RateLimitPartition.GetNoLimiter<string>("stripe-webhooks");
+                }
+
                 // Normalize IPv4 and IPv4-mapped IPv6 so they share one allowance.
                 var clientIp = context.Connection.RemoteIpAddress?.MapToIPv6().ToString() ?? "unknown";
 
@@ -33,7 +46,20 @@ public static class RateLimitingExtensions
                     AutoReplenishment = true
                 });
             });
+            options.AddPolicy(HubPolicy, context =>
+            {
+                var clientIp =
+                    context.Connection.RemoteIpAddress?
+                        .MapToIPv6().ToString() ?? "unknown";
 
+                return RateLimitPartition.GetConcurrencyLimiter(
+                    clientIp,
+                    _ => new ConcurrencyLimiterOptions
+                    {
+                        PermitLimit = hubConnectionsPerIp,
+                        QueueLimit = 0
+                    });
+            });
             options.OnRejected = async (context, cancellationToken) =>
             {
                 if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))

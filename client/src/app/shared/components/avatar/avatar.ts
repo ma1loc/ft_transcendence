@@ -1,4 +1,4 @@
-import { Component, inject, input } from "@angular/core";
+import { Component, computed, inject, input } from "@angular/core";
 import { AvatarService } from "../../../core/services/avatar.service";
 
 type AvatarSize = "sm" | "md" | "lg";
@@ -6,11 +6,9 @@ type AvatarSize = "sm" | "md" | "lg";
 @Component({
   selector: "app-avatar",
   styleUrl: "./avatar.css",
-  template: "{{ avatarService.getUserAvatar }}",
+  templateUrl: "./avatar.html",
   host: {
     "aria-hidden": "true",
-    "[class.md]": "size() === 'md'",
-    "[class.lg]": "size() === 'lg'",
   },
 })
 export class Avatar {
@@ -19,4 +17,16 @@ export class Avatar {
   // <app-avatar />           -> "sm"
   // <app-avatar size="lg" /> -> "lg"
   size = input<AvatarSize>("sm");
+  url = input<string | null>(null);
+  name = input<string | null>(null);
+
+  nameInitials = computed(() =>
+    (this.name() ?? "")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word.charAt(0))
+      .join("")
+      .toUpperCase(),
+  );
 }

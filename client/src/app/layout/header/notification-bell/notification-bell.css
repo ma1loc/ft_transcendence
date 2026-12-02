@@ -1,0 +1,66 @@
+@reference "#styles";
+
+:host {
+  @apply flex;
+}
+
+/* Phones: the menu is not a box of its own,
+   so its panel spans the header (styles.css) */
+.notifications-menu {
+  @apply max-sm:static;
+}
+
+/* Never past the bottom of the screen: the screen under the header,
+   minus the panel's margin, padding and an 8px gap.
+   The head stays; only the list scrolls */
+.notifications-panel {
+  @apply flex max-h-[min(40rem,calc(100dvh-var(--header-height)-1.375rem))] flex-col;
+}
+
+/* The title, and "Mark all as read" */
+.notifications-head {
+  @apply flex min-h-11 shrink-0 flex-wrap items-center justify-between gap-x-2 ps-3;
+}
+
+.notifications-title {
+  @apply min-w-0 text-base font-medium wrap-anywhere;
+}
+
+/* A long translation wraps; a very long word breaks */
+.mark-all {
+  @apply wrap-anywhere;
+}
+
+/* One card per notification, 8px apart. p-1: room for the cards' focus ring */
+.notifications-list {
+  @apply flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-contain p-1;
+}
+
+/* "See all": the home page's link, as wide as the panel, 44px tall */
+.notifications-foot {
+  @apply flex shrink-0 flex-col;
+}
+
+.notifications-see-all {
+  --icon-size: 1.25rem;
+  @apply inline-flex min-h-11 items-center justify-center gap-1 rounded-md text-sm font-medium;
+  @apply text-center text-primary wrap-anywhere underline-offset-4 hover:underline;
+}
+
+/* No notifications: an icon and two lines, no box, no button */
+.notifications-empty {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-2 px-4 py-8 text-center;
+
+  > app-icon {
+    @apply text-muted;
+  }
+}
+
+.notifications-empty-title {
+  @apply text-base font-medium;
+}
+
+.notifications-empty-lead {
+  @apply text-sm text-balance text-muted;
+}

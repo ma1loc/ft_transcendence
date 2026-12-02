@@ -36,7 +36,7 @@
           >
           @if (delivery(); as method) {
           <span class="text-review">
-            @if (method.carrier) { {{ method.carrier }} · } {{ method.time }} ·
+            @if (method.shortName) { {{ method.shortName }} · } {{ method.deliveryTime }} ·
             @if (method.price > 0) { {{ method.price | currency }} } @else { {{
             "checkout.delivery.free" | transloco }} }
           </span>
@@ -57,8 +57,9 @@
           <span class="label-review"
             >{{ "checkout.review.payment" | transloco }}</span
           >
-          <!-- Hardcoded -->
-          <span class="text-review">Visa •••• 4242 · 12/27</span>
+          <span class="text-review"
+            >{{ "checkout.review.byCard" | transloco }}</span
+          >
         </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(3)">
@@ -70,13 +71,12 @@
       <div class="review-main">
         <app-icon name="inventory" />
         <div class="review-body">
-          <span class="label-review">{{
-            "checkout.review.packages" | transloco: { count: count() }
-          }}</span>
-          <!-- Hardcoded -->
-          <span class="text-review"
-            >Aicha: 1 item · Karim: 3 items. Each ships on its own.</span
+          <span class="label-review"
+            >{{ "cart.items" | transloco: { count: count() } }}</span
           >
+          <span class="text-review">
+            {{ "checkout.review.itemsShipping" | transloco: { count: count() } }}
+          </span>
         </div>
       </div>
       <a appButton="text" routerLink="/cart"
@@ -92,7 +92,12 @@
       <app-icon name="arrow_back"></app-icon>
       {{ "checkout.review.back" | transloco }}
     </button>
-    <button appButton="filled" type="button">
+    <button
+      appButton="filled"
+      [loading]="isLoading()"
+      type="button"
+      (click)="pay.emit()"
+    >
       <app-icon name="lock" />
       {{ "checkout.review.pay" | transloco }} {{total() | currency}}
     </button>

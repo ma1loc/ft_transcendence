@@ -1,0 +1,90 @@
+@reference "#styles";
+
+:host {
+  @apply block;
+}
+
+/* One notification = one card: a thin border, no shadow */
+.notification-row {
+  @apply relative flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1;
+}
+
+/* The keyboard ring goes around the whole card, like the product card */
+.notification-row:has(> a.notification-main:focus-visible) {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Hover anywhere on the card: the link's layer covers all of it */
+.notification-row:hover > a.notification-main {
+  @apply after:bg-on-surface/8;
+}
+
+/* The type circle, then the text */
+.notification-main {
+  @apply flex min-h-12 min-w-0 flex-1 items-start gap-3 rounded-md px-3 py-2 text-start text-base;
+}
+
+/* The link covers the whole card with its layer (after): a click
+   anywhere on the card opens the page. A card with no page has no hover */
+a.notification-main {
+  @apply after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none;
+}
+
+/* One grey circle for every type: the icon says which */
+.notification-type {
+  --icon-size: 1.25rem;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-on-surface/8 text-on-surface/70;
+}
+
+/* min-w-0: a long text wraps inside the card */
+.notification-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.notification-message {
+  @apply wrap-anywhere;
+}
+
+.notification-time {
+  @apply text-sm text-muted;
+}
+
+/* Unread: a light primary tint and a 2px primary line on the start side.
+   The time is on-surface/70: text-muted is too light on the tint */
+.notification-row.unread {
+  @apply border-s-2 border-s-primary bg-primary/10;
+
+  .notification-message {
+    @apply font-medium;
+  }
+
+  .notification-time {
+    @apply text-on-surface/70;
+  }
+}
+
+/* In the bell: smaller text, the message on 2 lines at most */
+.notification-row.compact {
+  .notification-main {
+    @apply text-sm;
+  }
+
+  .notification-message {
+    @apply line-clamp-2;
+  }
+
+  .notification-time {
+    @apply text-xs;
+  }
+}
+
+/* The ⋮ menu at the card's end. app-menu is relative,
+   so it sits above the link's layer */
+.notification-menu {
+  @apply shrink-0;
+}
+
+/* Muted: the message stays the strongest thing on the card */
+.notification-more {
+  @apply text-muted hover:text-on-surface;
+}
