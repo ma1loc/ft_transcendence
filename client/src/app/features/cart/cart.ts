@@ -110,7 +110,6 @@ export class Cart {
       return;
     }
 
-    this.products.update((list) => list.filter((product) => !ids.includes(product.id)));
     this.loadProducts(ids);
   }
 
@@ -122,9 +121,12 @@ export class Cart {
       .getProductsByIds(ids)
       .subscribe({
         next: (products) => {
-          this.products.update((list) => [...list, ...products]);
+          this.products.update((list) => [
+            ...list.filter((product) => !ids.includes(product.id)),
+            ...products,
+          ]);
           this.loading.set(false);
-          this.checkStock();
+          this.checkStock(ids);
         },
         error: () => {
           this.loading.set(false);
@@ -135,10 +137,13 @@ export class Cart {
 
   // A product that is gone, sold out, or with less stock than the cart:
   // the cart gets the right numbers, in one save. Every product of the cart is loaded here
-  private checkStock() {
+  private checkStock(ids: number[]) {
     const items = this.cartService.items();
     const fixed = items
       .map((item) => {
+        if (!ids.includes(item.productId)) {
+          return item;
+        }
         // No product: it is gone, so its stock is 0
         const stock = this.productOf(item.productId)?.quantityInStock ?? 0;
         return {
