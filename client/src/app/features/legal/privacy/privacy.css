@@ -56,8 +56,6 @@
   @apply mt-12 pt-6 border-t border-current opacity-80 flex justify-between items-center text-sm;
 }
 
-/* TODO: check it out later on */
-/* the team: one column on phones, two from sm, three from lg */
 .team-list {
   @apply mt-4 grid grid-cols-1 gap-3;
 
