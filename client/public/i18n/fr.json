@@ -121,6 +121,7 @@
     "cartUpdated": "Panier mis à jour",
     "cartFull": "Votre panier est plein : 50 produits au maximum.",
     "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard.",
+    "mergeTooMany": "Certains produits choisis avant votre connexion n'ont pas été ajoutés : un panier contient 50 produits au maximum.",
     "cartNotSaved": "Votre navigateur n'a pas pu enregistrer votre panier. Vos dernières modifications seront perdues quand vous rechargerez la page.",
     "cartReadError": "Nous n'avons pas pu lire votre panier enregistré ; il peut donc apparaître vide."
   },
