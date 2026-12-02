@@ -821,6 +821,8 @@
     "zipTooLarge": "Le fichier dépasse 100 Mo.",
     "import": "Importer",
     "importing": "Importation…",
+    "imported": "{{count}} produits importés.",
+    "importedOne": "1 produit importé.",
     "importFailed": "Impossible d'importer vos produits. Réessayez.",
     "products": "Produits",
     "followers": "{{count}} abonnés",

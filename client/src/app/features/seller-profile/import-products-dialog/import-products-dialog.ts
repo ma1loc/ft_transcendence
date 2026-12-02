@@ -79,9 +79,10 @@ export class ImportProductsDialog {
     this.dialogHost.locked.set(true);
 
     this.shopService.importProducts(file).subscribe({
-      next: () => {
+      next: (answer) => {
         this.importing.set(false);
-        this.dialogHost.locked.set(false);
+        this.dialogHost.close();
+        this.shopService.productsImported.next(answer.importedCount);
       },
       error: (error: HttpErrorResponse) => {
         this.importing.set(false);

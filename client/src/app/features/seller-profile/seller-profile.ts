@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, effect, ElementRef, inject, signal, viewChild } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { HttpErrorResponse, HttpEventType } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
@@ -78,6 +78,9 @@ export class SellerProfile {
   // true while Follow or Following waits for the API
   followBusy = signal(false);
 
+  // The ⋮ button: the focus goes back to it after an import
+  private moreButton = viewChild("moreButton", { read: ElementRef });
+
   // The seller id in the address
   private id = signal("");
   private request?: Subscription;
@@ -131,6 +134,11 @@ export class SellerProfile {
     this.signalrService.productDeleted
       .pipe(takeUntilDestroyed())
       .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+
+    // A good import: say how many, load the seller and page 1 again
+    this.shopService.productsImported
+      .pipe(takeUntilDestroyed())
+      .subscribe((count) => this.showImported(count));
 
     // Back after a lost connection: the page may be old
     this.signalrService.reconnected
@@ -284,6 +292,25 @@ export class SellerProfile {
       followerCount: seller.followerCount + change,
     });
     this.followBusy.set(false);
+  }
+
+  // The toast, then the new count and page 1. The seller stays on the page, so the ⋮ button stays too
+  private showImported(count: number) {
+    const key = count === 1 ? "sellerProfile.importedOne" : "sellerProfile.imported";
+    const text = this.transloco.translate(key, { count: count });
+    this.toastService.exposeToastEvent(text, toastTypes.Success);
+    this.moreButton()?.nativeElement.focus();
+    this.pageIndex.set(0);
+    this.request?.unsubscribe();
+    this.request = this.shopService
+      .getSeller(this.id())
+      .subscribe({
+        next: (seller) => {
+          this.seller.set(seller);
+          this.loadProducts();
+        },
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
   }
 
   openImportDialog() {

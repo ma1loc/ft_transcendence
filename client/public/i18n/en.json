@@ -821,6 +821,8 @@
     "zipTooLarge": "The file is larger than 100 MB.",
     "import": "Import",
     "importing": "Importing…",
+    "imported": "{{count}} products imported.",
+    "importedOne": "1 product imported.",
     "importFailed": "We couldn't import your products. Try again.",
     "products": "Products",
     "followers": "{{count}} followers",

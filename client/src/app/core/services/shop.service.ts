@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
 import { toQueryParams } from "../../shared/utils/shop-query-params";
-import { map, Subscription, switchMap, of, Observable } from "rxjs";
+import { map, Subscription, switchMap, of, Observable, Subject } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { Seller } from "../../shared/models/seller";
@@ -27,6 +27,8 @@ export class ShopService {
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = environment.ApiUrl;
   private router = inject(Router);
+  // The import dialog sends the number of imported products; the seller page shows them
+  productsImported = new Subject<number>();
   productList = signal<Product[]>([]);
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
