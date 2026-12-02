@@ -54,11 +54,18 @@ export class SignalrService {
   // gives the same value, so the effect below does not run again
   private userId = computed(() => this.accountService.currentUser()?.id ?? null);
 
+  // false until the app knows the user (or knows it is a visitor): no connection before that
+  private userKnown = signal(false);
+
   constructor() {
     // Visitors get the live product updates too.
     // Runs each time the user changes (app start, log in, log out): the hub
     // reads the cookie only when the connection opens, so it opens again
     effect(() => {
+      // Read first, so the effect runs again when it turns true
+      if (!this.userKnown()) {
+        return;
+      }
       const userId = this.userId();
       this.stopHubConnection()
         .then(() => {
@@ -71,6 +78,11 @@ export class SignalrService {
           this.showToast("realtime.connectionFailed", toastTypes.Error);
         });
     });
+  }
+
+  // Called by InitService once the user is known: the first connection opens
+  startAfterInit() {
+    this.userKnown.set(true);
   }
 
   // Opens the live connection to the API. With the cookie of a user, or as a visitor
@@ -163,7 +175,8 @@ export class SignalrService {
     this.hubConnection
       .start()
       .then(() => this.connectionState.set("connected"))
-      .catch(() => {
+      .catch((error) => {
+        console.log(error);
         this.connectionState.set("disconnected");
         this.showToast("realtime.connectionFailed", toastTypes.Error);
       });
