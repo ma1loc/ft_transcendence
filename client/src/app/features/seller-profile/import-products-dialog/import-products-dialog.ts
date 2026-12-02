@@ -1,6 +1,9 @@
 import { Component, computed, inject, signal } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { HttpErrorResponse } from "@angular/common/http";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { DialogHostService } from "../../../core/services/dialog-host.service";
+import { ShopService } from "../../../core/services/shop.service";
+import { Alert } from "../../../shared/components/alert/alert";
 import { Button } from "../../../shared/components/button/button";
 import { Icon } from "../../../shared/components/icon/icon";
 
@@ -9,12 +12,14 @@ const ZIP_SIZE_MAX = 100 * 1024 * 1024;
 
 @Component({
   selector: "app-import-products-dialog",
-  imports: [TranslocoPipe, Button, Icon],
+  imports: [TranslocoPipe, Button, Icon, Alert],
   templateUrl: "./import-products-dialog.html",
   styleUrl: "./import-products-dialog.css",
 })
 export class ImportProductsDialog {
   protected dialogHost = inject(DialogHostService);
+  private shopService = inject(ShopService);
+  private transloco = inject(TranslocoService);
 
   // The file picked in the file window, or null
   file = signal<File | null>(null);
@@ -34,8 +39,14 @@ export class ImportProductsDialog {
     return null;
   });
 
-  // Import works only with a good file
-  canImport = computed(() => this.file() !== null && this.fileError() === null);
+  // true while the file is sent
+  importing = signal(false);
+
+  // The text of the last import error, or null
+  importError = signal<string | null>(null);
+
+  // Import works only with a good file, and not while it is sent
+  canImport = computed(() => this.file() !== null && this.fileError() === null && !this.importing());
 
   // The size in MB, with one decimal: 4.2
   fileSizeMb = computed(() => {
@@ -53,8 +64,43 @@ export class ImportProductsDialog {
       return;
     }
     this.file.set(file);
+    this.importError.set(null);
     // Empty again: the same file can be picked again
     input.value = "";
+  }
+
+  importProducts() {
+    const file = this.file();
+    if (!file || !this.canImport()) {
+      return;
+    }
+    this.importing.set(true);
+    this.importError.set(null);
+    this.dialogHost.locked.set(true);
+
+    this.shopService.importProducts(file).subscribe({
+      next: () => {
+        this.importing.set(false);
+        this.dialogHost.locked.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.importing.set(false);
+        this.dialogHost.locked.set(false);
+        this.importError.set(this.errorText(error));
+      },
+    });
+  }
+
+  // 400: the API's sentence, as it comes. Any other error: our own sentence
+  private errorText(error: HttpErrorResponse) {
+    if (error.status === 400) {
+      // The service's errors are JSON with a message; the controller's are plain text
+      const message = typeof error.error === "string" ? error.error : error.error?.message;
+      if (typeof message === "string" && message.trim()) {
+        return message;
+      }
+    }
+    return this.transloco.translate("sellerProfile.importFailed");
   }
 
   close() {

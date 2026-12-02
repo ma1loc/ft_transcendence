@@ -820,6 +820,8 @@
     "notZip": "Choose a .zip file.",
     "zipTooLarge": "The file is larger than 100 MB.",
     "import": "Import",
+    "importing": "Importing…",
+    "importFailed": "We couldn't import your products. Try again.",
     "products": "Products",
     "followers": "{{count}} followers",
     "follow": "Follow",

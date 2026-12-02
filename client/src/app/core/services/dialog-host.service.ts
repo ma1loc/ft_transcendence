@@ -11,6 +11,8 @@ export class DialogHostService {
   left = signal<number | null>(null)
   top = signal<number | null>(null);
   component = signal<any>(null);
+  // true while the dialog is busy: Escape and the backdrop don't close it
+  locked = signal(false);
   
   private closedSubject = new Subject<void>();
   closed = this.closedSubject.asObservable();
@@ -19,9 +21,17 @@ export class DialogHostService {
     this.component.set(component);
   }
 
+  // Escape and the backdrop: close, unless the dialog is busy
+  dismiss() {
+    if (this.locked()) return;
+
+    this.close();
+  }
+
   close() {
     if (!this.component()) return;
 
+    this.locked.set(false);
     this.component.set(null);
     this.closedSubject.next();
   }

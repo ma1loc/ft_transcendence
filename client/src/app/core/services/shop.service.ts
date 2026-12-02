@@ -154,6 +154,17 @@ export class ShopService {
     });
   }
 
+  // Adds the products of one ZIP file as new products. The import dialog shows its own errors
+  importProducts(file: File) {
+    const formData = new FormData();
+    formData.append("File", file);
+    return this.http.post<{ message: string; importedCount: number }>(
+      this.baseUrl + "products/import",
+      formData,
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
   // How many products these params find, without loading them: one page of
   // 1 product, and only the count is read
   countProducts(shopParams: ShopParams) {

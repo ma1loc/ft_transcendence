@@ -41,6 +41,7 @@
         type="button"
         [attr.aria-invalid]="fileError() ? true : null"
         [attr.aria-describedby]="fileError() ? 'import-file-error' : null"
+        [disabled]="importing()"
         (click)="fileInput.click()"
       >
         <app-icon name="attach_file" />
@@ -73,10 +74,16 @@
       </p>
     }
   </div>
+  @if (importError(); as error) {
+    <app-alert type="error">
+      <span dir="auto">{{ error }}</span>
+    </app-alert>
+  }
   <div class="dialog-actions">
     <button
       appButton="text"
       type="button"
+      [disabled]="importing()"
       (click)="close()"
     >
       {{ "profile.cancel" | transloco }}
@@ -85,8 +92,14 @@
       appButton="filled"
       type="button"
       [disabled]="!canImport()"
+      [loading]="importing()"
+      (click)="importProducts()"
     >
-      {{ "sellerProfile.import" | transloco }}
+      @if (importing()) {
+        {{ "sellerProfile.importing" | transloco }}
+      } @else {
+        {{ "sellerProfile.import" | transloco }}
+      }
     </button>
   </div>
 </div>
