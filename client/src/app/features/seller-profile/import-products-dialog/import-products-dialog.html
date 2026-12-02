@@ -27,6 +27,52 @@
   <p class="text-sm text-muted">
     {{ "sellerProfile.importTip" | transloco }}
   </p>
+  <div class="form-field">
+    <div class="import-file">
+      <input
+        #fileInput
+        type="file"
+        hidden
+        accept=".zip,application/zip"
+        (change)="pickFile(fileInput)"
+      />
+      <button
+        appButton
+        type="button"
+        [attr.aria-invalid]="fileError() ? true : null"
+        [attr.aria-describedby]="fileError() ? 'import-file-error' : null"
+        (click)="fileInput.click()"
+      >
+        <app-icon name="attach_file" />
+        {{ "sellerProfile.chooseZip" | transloco }}
+      </button>
+      @if (file(); as chosen) {
+        <p class="import-file-name">
+          <bdi>{{ chosen.name }}</bdi>
+          <span class="import-file-size">
+            {{ "sellerProfile.fileSize" | transloco: { size: fileSizeMb() } }}
+          </span>
+        </p>
+      } @else {
+        <p class="import-file-none">
+          {{ "sellerProfile.noFile" | transloco }}
+        </p>
+      }
+    </div>
+    @if (fileError(); as error) {
+      <p
+        class="error-hint"
+        id="import-file-error"
+        role="alert"
+      >
+        <app-icon
+          class="hint-icon"
+          name="error"
+        />
+        {{ error | transloco }}
+      </p>
+    }
+  </div>
   <div class="dialog-actions">
     <button
       appButton="text"
@@ -34,6 +80,13 @@
       (click)="close()"
     >
       {{ "profile.cancel" | transloco }}
+    </button>
+    <button
+      appButton="filled"
+      type="button"
+      [disabled]="!canImport()"
+    >
+      {{ "sellerProfile.import" | transloco }}
     </button>
   </div>
 </div>
