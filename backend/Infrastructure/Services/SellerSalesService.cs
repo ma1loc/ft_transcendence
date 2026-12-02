@@ -113,7 +113,7 @@ public sealed class SellerSalesService(
                 string.IsNullOrWhiteSpace(order.PaymentIntentId))
                 return Invalid("Only confirmed paid sales can be cancelled and refunded.");
 
-            if (!string.Equals(order.Currency, "MAD", StringComparison.OrdinalIgnoreCase) ||
+            if (!string.Equals(order.Currency, "USD", StringComparison.OrdinalIgnoreCase) ||
                 order.Total <= 0 ||
                 order.Total * 100m != decimal.Truncate(order.Total * 100m) ||
                 sale.Subtotal < 0 ||
