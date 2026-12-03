@@ -4,6 +4,7 @@ import { PAGE_SIZES, ShopParams, SORTS } from "../../shared/models/shop-params";
 // Higher pages count as this one. The API's numbers stay small, and
 // getProducts() then goes to the real last page
 const MAX_PAGE = 10000;
+const MAX_SEARCH = 100;
 
 // ShopParams -> the address:
 // /shop?q=lamp&types=Lamps,Decor&brands=Nova&sort=priceAsc&page=2
@@ -25,7 +26,7 @@ export function toQueryParams(params: ShopParams): Params {
 // a typo) falls back to its default
 export function fromQueryParams(query: ParamMap): ShopParams {
   const params = new ShopParams();
-  params.search = query.get("q")?.trim() ?? "";
+  params.search = query.get("q")?.trim().slice(0, MAX_SEARCH) ?? "";
   params.types = splitList(query.get("types"));
   params.brands = splitList(query.get("brands"));
 
