@@ -15,5 +15,7 @@ export class InitService {
 		if (status.isAuthenticated)
 			await firstValueFrom(this.accountService.getUserInfo())
     } catch {}
+    // The user is known now, or this is a visitor: open the live connection
+    this.signalrService.startAfterInit();
   }
 }

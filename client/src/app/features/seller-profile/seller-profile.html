@@ -56,6 +56,68 @@
               {{ "sell.newTitle" | transloco }}
             </a>
           }
+          <app-menu #actionsMenu>
+            <button
+              #moreButton
+              appIconButton
+              menuTrigger
+              type="button"
+              [disabled]="exporting()"
+              [attr.aria-label]="(exporting() ? 'sellerProfile.exporting' : 'sellerProfile.moreActions') | transloco"
+              [attr.aria-expanded]="actionsMenu.isOpen()"
+            >
+              @if (exporting()) {
+                <app-icon name="progress_activity" class="motion-safe:animate-spin" />
+              } @else {
+                <app-icon name="more_vert" />
+              }
+            </button>
+            @if (seller.productCount > 0) {
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts('csv')"
+              >
+                <app-icon name="download" />
+                {{ "sellerProfile.exportCsv" | transloco }}
+              </button>
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts('json')"
+              >
+                <app-icon name="download" />
+                {{ "sellerProfile.exportJson" | transloco }}
+              </button>
+              <hr appSeparator class="my-1" />
+            }
+            <button
+              class="menu-row"
+              type="button"
+              (click)="openImportDialog()"
+            >
+              <app-icon name="cloud_upload" />
+              {{ "sellerProfile.importProducts" | transloco }}
+            </button>
+          </app-menu>
+          @if (exporting()) {
+            <span
+              class="export-status"
+              role="status"
+              aria-live="polite"
+            >
+              {{ "sellerProfile.exporting" | transloco }}
+              @if (exportProgress() !== null) {
+                <span dir="ltr">
+                  {{ exportProgress() }}%
+                </span>
+              } @else if (exportLoadedMb() !== null) {
+                <span dir="ltr">
+                  {{ exportLoadedMb() }} MB
+                </span>
+              }
+            </span>
+          }
         </div>
       } @else {
         <div class="profile-actions">

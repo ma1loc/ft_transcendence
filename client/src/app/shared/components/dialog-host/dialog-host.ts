@@ -8,7 +8,7 @@ import { NgComponentOutlet } from "@angular/common";
   styleUrl: "./dialog-host.css",
   templateUrl: "./dialog-host.html",
   host: {
-    "(document:keydown.escape)": "dialogService.close()",
+    "(document:keydown.escape)": "dialogService.dismiss()",
   },
 })
 export class DialogHost {

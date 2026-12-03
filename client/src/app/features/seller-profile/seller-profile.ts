@@ -1,25 +1,31 @@
-import { Component, computed, DestroyRef, effect, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, effect, ElementRef, inject, signal, viewChild } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { HttpErrorResponse } from "@angular/common/http";
+import { HttpErrorResponse, HttpEventType } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
-import { TranslocoPipe } from "@jsverse/transloco";
-import { Subscription } from "rxjs";
+import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { finalize, Subscription } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
+import { DialogHostService } from "../../core/services/dialog-host.service";
 import { FollowsService } from "../../core/services/follows.service";
 import { SignalrService } from "../../core/services/signalr.service";
 import { SELLER_PAGE_SIZE, ShopService } from "../../core/services/shop.service";
+import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Seller } from "../../shared/models/seller";
 import { Product } from "../../shared/models/product";
 import { Avatar } from "../../shared/components/avatar/avatar";
 import { Button } from "../../shared/components/button/button";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Icon } from "../../shared/components/icon/icon";
+import { IconButton } from "../../shared/components/icon-button/icon-button";
+import { Menu } from "../../shared/components/menu/menu";
+import { Separator } from "../../shared/directives/separator";
 import { Paginator } from "../../shared/components/paginator/paginator";
 import { ProductItem } from "../shop/product-item/product-item";
+import { ImportProductsDialog } from "./import-products-dialog/import-products-dialog";
 
 @Component({
   selector: "app-seller-profile",
-  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon, Paginator, ProductItem],
+  imports: [TranslocoPipe, RouterLink, Avatar, Button, EmptyState, Icon, IconButton, Menu, Separator, Paginator, ProductItem],
   templateUrl: "./seller-profile.html",
   styleUrl: "./seller-profile.css",
 })
@@ -30,6 +36,15 @@ export class SellerProfile {
   private accountService = inject(AccountService);
   private followsService = inject(FollowsService);
   private signalrService = inject(SignalrService);
+
+  private destroyRef = inject(DestroyRef);
+  private dialogHost = inject(DialogHostService);
+  private toastService = inject(ToastService);
+  private transloco = inject(TranslocoService);
+
+  exporting = signal(false);
+  exportProgress = signal<number | null>(null);
+  exportLoadedMb = signal<string | null>(null);
 
   // null while it loads
   seller = signal<Seller | null>(null);
@@ -63,6 +78,9 @@ export class SellerProfile {
   // true while Follow or Following waits for the API
   followBusy = signal(false);
 
+  // The ⋮ button: the focus goes back to it after an import
+  private moreButton = viewChild("moreButton", { read: ElementRef });
+
   // The seller id in the address
   private id = signal("");
   private request?: Subscription;
@@ -75,7 +93,7 @@ export class SellerProfile {
     });
 
     // Leaving the page stops the requests that are still running
-    inject(DestroyRef).onDestroy(() => {
+    this.destroyRef.onDestroy(() => {
       this.request?.unsubscribe();
       this.productsRequest?.unsubscribe();
     });
@@ -116,6 +134,11 @@ export class SellerProfile {
     this.signalrService.productDeleted
       .pipe(takeUntilDestroyed())
       .subscribe((event) => this.loadIfThisSeller(event.ownerId));
+
+    // A good import: say how many, load the seller and page 1 again
+    this.shopService.productsImported
+      .pipe(takeUntilDestroyed())
+      .subscribe((count) => this.showImported(count));
 
     // Back after a lost connection: the page may be old
     this.signalrService.reconnected
@@ -184,6 +207,60 @@ export class SellerProfile {
     window.scrollTo({ top: 0 });
   }
 
+  exportProducts(format: "csv" | "json") {
+    if (this.exporting()) return;
+
+    this.exporting.set(true);
+    this.exportProgress.set(null);
+    this.exportLoadedMb.set(null);
+
+    this.shopService.exportProducts(format)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.exporting.set(false);
+          this.exportProgress.set(null);
+          this.exportLoadedMb.set(null);
+        }),
+      )
+      .subscribe({
+        next: (event) => {
+          if (event.type === HttpEventType.DownloadProgress) {
+            if (event.total && event.total > 0) {
+              this.exportProgress.set(Math.min(100, Math.round((100 * event.loaded) / event.total)));
+              this.exportLoadedMb.set(null);
+            } else {
+              this.exportProgress.set(null);
+              this.exportLoadedMb.set((event.loaded / (1024 * 1024)).toFixed(1));
+            }
+          } else if (event.type === HttpEventType.Response && event.body) {
+            const url = URL.createObjectURL(event.body);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "products-export.zip";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 0);
+          }
+        },
+        error: (error: HttpErrorResponse) => this.showExportError(error),
+      });
+  }
+
+  private async showExportError(error: HttpErrorResponse) {
+    // The interceptor handles sign-in, permission and server errors.
+    if (error.status !== 400 && error.status !== 0) return;
+
+    let message = this.transloco.translate("sellerProfile.exportFailed");
+    if (error.status === 400 && error.error instanceof Blob) {
+      // The ZIP request also receives the API's JSON error as a blob.
+      const body = await new Response(error.error).json().catch(() => null);
+      if (typeof body?.message === "string" && body.message.trim()) {
+        message = body.message;
+      }
+    }
+    this.toastService.exposeToastEvent(message, toastTypes.Error);
+  }
+
   // Follow or Following: the request, then the new state
   toggleFollow(seller: Seller) {
     this.followBusy.set(true);
@@ -215,6 +292,29 @@ export class SellerProfile {
       followerCount: seller.followerCount + change,
     });
     this.followBusy.set(false);
+  }
+
+  // The toast, then the new count and page 1. The seller stays on the page, so the ⋮ button stays too
+  private showImported(count: number) {
+    const key = count === 1 ? "sellerProfile.importedOne" : "sellerProfile.imported";
+    const text = this.transloco.translate(key, { count: count });
+    this.toastService.exposeToastEvent(text, toastTypes.Success);
+    this.moreButton()?.nativeElement.focus();
+    this.pageIndex.set(0);
+    this.request?.unsubscribe();
+    this.request = this.shopService
+      .getSeller(this.id())
+      .subscribe({
+        next: (seller) => {
+          this.seller.set(seller);
+          this.loadProducts();
+        },
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
+  }
+
+  openImportDialog() {
+    this.dialogHost.openDialog(ImportProductsDialog);
   }
 
   // The empty state's button, on your own page: open the product form

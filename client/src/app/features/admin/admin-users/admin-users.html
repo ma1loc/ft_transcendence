@@ -35,7 +35,7 @@
     @for (user of users()?.data ?? []; track user.id) {
     <div class="admin-row">
       <div class="user-cell">
-        <app-avatar [name]="fullName(user)" url="" />
+        <app-avatar [name]="fullName(user)" [url]="user.avatarUrl" />
         <span class="user-cell-name" dir="auto">{{ fullName(user) }}</span>
         @if (isMe(user)) {
         <span class="you-tag">{{ "admin.users.you" | transloco }}</span>

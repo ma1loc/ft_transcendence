@@ -24,7 +24,7 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 
 **Also builds**
 - [x] .NET solution structure — API, Core, Infrastructure projects
-- [ ] All entity models and EF entity configurations *(so far: Product, Image, Address, DeliveryMethod, ApiKey, Notification, cart; no Order, Coupon yet)*
+- [x] All entity models and EF entity configurations *(Product, Image, Address, DeliveryMethod, ApiKey, Notification, Order, SellerOrder, OrderItem, StripeProcessedEvent, ShopFollow; Coupon cut)*
 - [x] DbContext
 - [x] SQL Server: EF Core SQL Server provider
 - [x] SQL Server: secret-based connection string
@@ -43,13 +43,13 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] Redis cache service
 - [ ] Response caching attribute
 - [x] Cache invalidation
-- [ ] Order aggregate *(not started: no Order entity)*
-- [ ] Unit of Work *(not started)*
+- [x] Order aggregate *(Order → SellerOrder → OrderItem)*
+- [x] Unit of Work
 - [x] ⚑ API key authentication handler
 - [x] ⚑ Rate limiting configuration
 - [x] ⚑ Swagger / OpenAPI documentation
-- [ ] ⚑ Export endpoints
-- [ ] ⚑ Import endpoints with validation
+- [x] ⚑ Export endpoints *(`GET products/export?format=csv|json`, ZIP with photos; no XML)*
+- [x] ⚑ Import endpoints with validation *(`POST products/import`, ZIP; client screen in progress)*
 - [ ] ⚑ EF Core SaveChanges interceptor raising notification events
 - [ ] ⚑ Database schema diagram for the README
 - [ ] ⚑ API contract document *(with B)*
@@ -79,19 +79,19 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] Admin controller
 - [x] ⚑ Admin users: list endpoint
 - [x] Admin users: change role endpoint *(`PUT admin/users/{id}/role`)*
-- [x] ⚑ Admin users: delete endpoint *(gives 500 for a user with an avatar, soft delete planned)*
+- [x] ⚑ Admin users: delete endpoint *(soft delete)*
 - [ ] Authorization policies on every endpoint
-- [x] SignalR hub *(`/api/hubs/realtime`; no product or stock events yet)*
-- [ ] Order controller
-- [ ] Order queries
-- [ ] PaymentIntent creation
-- [ ] ⚑ Idempotency keys on PaymentIntent creation
-- [ ] Stripe webhook endpoint with signature verification
-- [ ] ⚑ Webhook event deduplication
-- [ ] ⚑ Order state machine tolerant of webhook-before-redirect
-- [ ] ⚑ Per-seller order split
-- [ ] ⚑ Reconciliation job for missed webhooks
-- [ ] Refund endpoint
+- [x] SignalR hub *(`/api/hubs/realtime`; product, stock, order, seller events, online status, visitors)*
+- [x] Order controller
+- [x] Order queries *(buyer orders, seller sales, admin orders, paged)*
+- [x] PaymentIntent creation
+- [x] ⚑ Idempotency keys on PaymentIntent creation
+- [x] Stripe webhook endpoint with signature verification
+- [x] ⚑ Webhook event deduplication *(`StripeProcessedEvents`)*
+- [x] ⚑ Order state machine tolerant of webhook-before-redirect
+- [x] ⚑ Per-seller order split
+- [x] ⚑ Reconciliation job for missed webhooks *(`StripeReconciliationWorker`)*
+- [x] Refund endpoint *(admin and seller)*
 - [ ] Server-side validation on every endpoint he owns
 
 ---
@@ -119,19 +119,19 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [ ] API base service
 - [x] Signals store: cart
 - [x] Signals store: user
-- [ ] Signals store: notifications
+- [x] Signals store: notifications *(`NotificationService`, `unreadCount`)*
 - [x] Product list page
 - [x] Product detail page
 - [x] Filter dialog
 - [x] Sort control
 - [x] Pagination
 - [x] Search box
-- [ ] SignalR client service
-- [ ] ⚑ Reconnection and disconnect handling
-- [ ] ⚑ Online presence indicator
-- [ ] ⚑ Live stock and price updates on the product page
-- [ ] ⚑ Notification bell
-- [ ] ⚑ Notification centre *(page `/notifications`)*
+- [x] SignalR client service
+- [x] ⚑ Reconnection and disconnect handling
+- [x] ⚑ Online presence indicator *(seller page)*
+- [x] ⚑ Live stock and price updates on the product page
+- [x] ⚑ Notification bell
+- [x] ⚑ Notification centre *(page `/notifications`)*
 - [x] ⚑ RTL layout mirroring
 - [x] ⚑ Direction switching
 - [x] ⚑ Responsive layouts and mobile breakpoints
@@ -150,7 +150,7 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 *24 of 33 items ⚑*
 
 **Modules — 5 pts**
-- ⚑ User interaction —  profiles, friends — Major, 2
+- ⚑ User interaction —  profiles, friends — Major, 2 *(friends = follow a shop, Following / Followers page)*
 - ⚑ OAuth 2.0 — Minor, 1
 - ⚑ 3 languages (EN / FR / AR) — Minor, 1
 
@@ -161,8 +161,8 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [ ] Role guard
 - [ ] Empty-cart guard
 - [x] ⚑ Profile page
-- [ ] ⚑ Edit-profile form *(does not save yet)*
-- [ ] ⚑ Avatar upload UI
+- [x] ⚑ Edit-profile form
+- [x] ⚑ Avatar upload UI *(upload and remove)*
 - [x] ⚑ OAuth login buttons
 - [x] ⚑ OAuth callback handling *(`account/auth-callback`; check Google login end to end)*
 - [x] ⚑ Transloco setup
@@ -170,15 +170,15 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] ⚑ FR translation file
 - [x] ⚑ AR translation file
 - [x] ⚑ Language switcher
-- [ ] Admin orders table with row actions
-- [ ] ⚑ Admin users table
+- [ ] Admin orders table with row actions *(in progress)*
+- [ ] ⚑ Admin users table *(in progress)*
 - [x] Confirmation dialogs
 - [ ] Role-based display directive
 - [x] ⚑ Add product *(done by C: `/products/new`, photos 1–5)*
 - [x] ⚑ Edit product *(done by C: `/products/:id/edit`, photos)*
 - [x] ⚑ Delete product *(done by C)*
 - [x] ⚑ Seller profile page *(done by C: own page with "New product", header link)*
-- [x] Checkout stepper UI *(with B; 4 steps; address saved with `account/address`; no orders API yet)*
+- [x] Checkout stepper UI *(with B; creates the order, Stripe payment, Pay again)*
 - [x] ⚑ Privacy Policy page
 - [x] ⚑ Terms of Service page
 
@@ -209,7 +209,7 @@ Across the whole project, 72 of 146 items are ⚑ — the course covers about 51
 - [x] ⚑ TOTP 2FA: QR code
 - [x] ⚑ TOTP 2FA: verification at login *(logout forgets the 2FA browser cookie; recovery codes left out, team choice)*
 - [x] ⚑ Health check endpoints *(`/health`: SQL Server + Redis)*
-- [ ] ⚑ Status page
+- [ ] ⚑ Status page *(in progress)*
 - [x] ⚑ Database backup script scheduled in compose
 - [x] ⚑ Documented restore and disaster recovery procedure
 - [x] ⚑ README

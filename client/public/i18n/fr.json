@@ -121,6 +121,7 @@
     "cartUpdated": "Panier mis à jour",
     "cartFull": "Votre panier est plein : 50 produits au maximum.",
     "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard.",
+    "mergeTooMany": "Certains produits choisis avant votre connexion n'ont pas été ajoutés : un panier contient 50 produits au maximum.",
     "cartNotSaved": "Votre navigateur n'a pas pu enregistrer votre panier. Vos dernières modifications seront perdues quand vous rechargerez la page.",
     "cartReadError": "Nous n'avons pas pu lire votre panier enregistré ; il peut donc apparaître vide."
   },
@@ -792,6 +793,28 @@
     "emptyLead": "Ce que vous vendez s'affiche ici, pour tout le monde.",
     "visitorEmptyLead": "Ce vendeur n'a encore rien à vendre.",
     "editProfile": "Modifier le profil",
+    "moreActions": "Plus d'actions",
+    "exportCsv": "Exporter en CSV",
+    "exportJson": "Exporter en JSON",
+    "exporting": "Export des produits…",
+    "exportFailed": "Impossible d’exporter vos produits. Veuillez réessayer.",
+    "importProducts": "Importer des produits",
+    "importLead": "Ajoutez de nombreux produits en une fois depuis un fichier ZIP. Chaque produit devient un nouveau produit de votre boutique.",
+    "importFile": "products.csv ou products.json : un produit par ligne",
+    "importImages": "un dossier images : 1 à 5 photos par produit",
+    "importLimits": "500 produits et 100 Mo au maximum",
+    "importTwice": "Importer deux fois le même fichier ajoute les produits deux fois.",
+    "importTip": "Exportez d'abord vos produits pour obtenir un fichier au bon format.",
+    "chooseZip": "Choisir un fichier ZIP",
+    "noFile": "Aucun fichier choisi",
+    "fileSize": "{{size}} Mo",
+    "notZip": "Choisissez un fichier .zip.",
+    "zipTooLarge": "Le fichier dépasse 100 Mo.",
+    "import": "Importer",
+    "importing": "Importation…",
+    "imported": "{{count}} produits importés.",
+    "importedOne": "1 produit importé.",
+    "importFailed": "Impossible d'importer vos produits. Réessayez.",
     "products": "Produits",
     "followers": "{{count}} abonnés",
     "follow": "Suivre",
@@ -926,4 +949,3 @@
     }
   }
 }
-

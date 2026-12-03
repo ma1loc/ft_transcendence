@@ -134,18 +134,31 @@ export class CartService {
   // After log in: the visitor's cart goes into the user's cart, in one POST.
   // Failed: the server cart stays, the local cart too (it tries again at the next log in or reload)
   private mergeLocalCart(local: LocalCartItem[]) {
+    // true when the two carts have more than 50 products: mergeItems keeps the first 50
+    let tooMany = false;
     return this.http
       .get<Cart>(this.baseUrl + "cart")
       .pipe(
         // The server cart shows at once, and stays if the merge fails
         tap((cart) => this.cart.set(cart)),
         switchMap((cart) => {
+          const allItems = [...cart.items, ...local];
+          const ids = new Set(allItems.map((item) => item.productId));
+          tooMany = ids.size > MAX_ITEMS;
           const items = mergeItems(cart.items, local);
           return this.save(items, cart.deliveryMethodId);
         }),
       )
       .subscribe({
-        next: () => this.setLocalItems([]),
+        next: () => {
+          this.setLocalItems([]);
+          if (tooMany) {
+            this.toastService.exposeToastEvent(
+              this.transloco.translate("product.mergeTooMany"),
+              toastTypes.Warning,
+            );
+          }
+        },
         error: () => {
           this.toastService.exposeToastEvent(
             this.transloco.translate("product.mergeError"),
