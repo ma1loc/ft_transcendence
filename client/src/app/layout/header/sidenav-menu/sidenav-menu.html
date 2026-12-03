@@ -102,6 +102,13 @@
     <app-icon name="settings" />
     {{ "userMenu.settings" | transloco }}
   </a>
+
+  @if (currentUser.currentUser()?.roles?.includes("Admin")) {
+  <a class="sidenav-link" routerLink="/admin" (click)="close()">
+    <app-icon name="security" />
+    {{ "userMenu.admin" | transloco }}
+  </a>
+  }
   <button class="sidenav-link" type="button" (click)="onLogout()">
     <app-icon class="flip-rtl" name="logout" />
     {{ "userMenu.logout" | transloco }}

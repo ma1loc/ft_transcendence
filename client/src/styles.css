@@ -72,6 +72,10 @@
     @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
   }
 
+  body:has(.dialog-backdrop) {
+    @apply overflow-hidden;
+  }
+
   /* One focus ring for every link and button (Foundations 11) */
   :where(a, button, [tabindex]):focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;

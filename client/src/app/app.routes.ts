@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 import { guestGuard } from "./core/guards/guest-guard";
 import { authGuard } from "./core/guards/auth-guard";
+import { adminGuard } from "./core/guards/admin-guard";
 
 export const routes: Routes = [
   {
@@ -182,6 +183,25 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/checkout/pay-again/pay-again").then((m) => m.PayAgain),
     canActivate: [authGuard],
+  },
+  {
+    path: "admin",
+    loadComponent: () =>
+      import("./features/admin/admin/admin").then((m) => m.Admin),
+    canActivate: [adminGuard],
+    children: [
+      { path: "", redirectTo: "users", pathMatch: "full" },
+      {
+        path: "users",
+        loadComponent: () =>
+          import("./features/admin/admin-users/admin-users").then((m) => m.AdminUsers)
+      },
+      {
+        path: "orders",
+        loadComponent: () =>
+          import("./features/admin/admin-orders/admin-orders").then((m) => m.AdminOrders)
+      }
+    ]
   },
 
   { path: "**", redirectTo: "not-found", pathMatch: "full" },

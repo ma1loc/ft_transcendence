@@ -7,6 +7,15 @@ up: secrets
 	docker volume create mssql-backups
 	docker compose up -d --build
 
+api:
+	docker compose up -d --no-deps --build api
+
+client:
+	docker compose up -d --no-deps --build client
+
+start:
+	docker compose up -d
+
 backup:
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
 
@@ -47,4 +56,4 @@ env:
 secrets: env
 	./gen-secrets.sh
 
-.PHONY: all up down clean fclean re env secrets backup backup-logs restore ps disaster-backup disaster-restore
+.PHONY: all up api client start down clean fclean re env secrets backup backup-logs restore ps disaster-backup disaster-restore
