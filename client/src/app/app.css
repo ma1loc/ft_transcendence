@@ -1,12 +1,12 @@
 @reference "#styles";
 
 .main-container {
-  @apply grid;
+  @apply flex flex-col min-h-dvh;
 }
 
 /* At least one screen under the header, so the footer starts below the screen.
    min-w-0: a grid item won't shrink under its content width without it */
 .page-content {
   @apply mx-auto w-full min-w-0 max-w-screen-xl px-4 pt-6 pb-16
-  min-h-[calc(100dvh-var(--header-height))];
+  flex-1;
 }
