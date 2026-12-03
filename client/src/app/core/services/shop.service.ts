@@ -6,13 +6,19 @@ import { environment } from '../../../environments/environment';
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
 import { toQueryParams } from "../../shared/utils/shop-query-params";
-import { map, Subscription, switchMap, of } from "rxjs";
+import { map, Subscription, switchMap, of, Observable } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { Seller } from "../../shared/models/seller";
 
 // The API's max page size (MaxPageSize in ProductSpecParams.cs)
 const HOME_PAGE_SIZE = 50;
+
+// The products on one page of a seller's profile
+export const SELLER_PAGE_SIZE = 12;
+
+// getProductsByIds: a cart has 50 products at most, the API's max page size
+const IDS_PAGE_SIZE = 50;
 
 @Injectable({
 	providedIn: 'root'
@@ -183,12 +189,41 @@ export class ShopService {
     });
   }
 
-  // A seller's public page. The API answers 404 when the seller has no
-  // products, or does not exist. The seller page shows its own errors
+  // A seller's public page, also with 0 products. The API answers 404 when
+  // the user does not exist. The seller page shows its own errors
   getSeller(id: string) {
     return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
+  }
+
+  // These products, in one request (50 ids at most). A product that is gone
+  // is not in the answer. The caller shows its own errors
+  getProductsByIds(ids: number[]): Observable<Product[]> {
+    // No ids: no request. Without ids, the API answers with all the products
+    if (ids.length === 0) {
+      return of([]);
+    }
+
+    const params = new HttpParams()
+      .set("ids", ids.join(","))
+      .set("pageSize", IDS_PAGE_SIZE);
+    return this.http
+      .get<Pagination<Product>>(this.baseUrl + "products", {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
+      })
+      .pipe(map((response) => response.data));
+  }
+
+  // One page of a seller's products. pageIndex starts at 0, the API's at 1
+  getSellerProducts(ownerId: string, pageIndex: number) {
+    const params = {
+      ownerId: ownerId,
+      pageSize: SELLER_PAGE_SIZE,
+      pageIndex: pageIndex + 1,
+    };
+    return this.http.get<Pagination<Product>>(this.baseUrl + "products", { params });
   }
 
   // One page of 50 products (the API's pageIndex starts at 1)

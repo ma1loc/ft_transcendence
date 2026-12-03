@@ -55,3 +55,41 @@
 .legal-footer {
   @apply mt-12 pt-6 border-t border-current opacity-80 flex justify-between items-center text-sm;
 }
+
+.team-list {
+  @apply mt-4 grid grid-cols-1 gap-3;
+
+  @variant sm {
+    @apply grid-cols-2;
+  }
+
+  @variant lg {
+    @apply grid-cols-3;
+  }
+}
+
+/* a card: photo, then name / role / @username */
+.team-card {
+  @apply flex items-center gap-3 rounded-xl border border-muted/40 bg-surface-container p-3
+    transition-colors hover:bg-on-surface/8;
+}
+
+.team-photo {
+  @apply size-12 shrink-0 rounded-full bg-on-surface/8 object-cover;
+}
+
+.team-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.team-name {
+  @apply truncate font-medium;
+}
+
+.team-role {
+  @apply text-xs text-muted;
+}
+
+.team-github {
+  @apply truncate text-xs text-primary;
+}

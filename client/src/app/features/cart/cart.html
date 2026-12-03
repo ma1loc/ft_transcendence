@@ -12,7 +12,7 @@
     <app-alert>{{ "cart.stockChanged" | transloco }}</app-alert>
   }
 
-  @if (error()) {
+  @if (error() || cartService.cartLoadError()) {
     <div role="alert">
       <app-empty-state
         icon="wifi_off"

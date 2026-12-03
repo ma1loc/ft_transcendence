@@ -12,7 +12,7 @@ public class Order : BaseEntity
 
     public OrderStatus Status { get; set; } = OrderStatus.PendingPayment;
 
-    public string Currency { get; set; } = "MAD";
+    public string Currency { get; set; } = "USD";
 
     public decimal Subtotal { get; set; }
 

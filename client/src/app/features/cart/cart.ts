@@ -1,11 +1,11 @@
 import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
-import { HttpErrorResponse } from "@angular/common/http";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { catchError, concatMap, from, of, throwError, toArray } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { CartService } from "../../core/services/cart.service";
 import { ShopService } from "../../core/services/shop.service";
+import { SignalrService } from "../../core/services/signalr.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Alert } from "../../shared/components/alert/alert";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
@@ -28,6 +28,7 @@ export class Cart {
   private shopService = inject(ShopService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
+  private signalrService = inject(SignalrService);
   cartService = inject(CartService);
 
   // The products of the cart, from the API: name, price, photo, stock
@@ -46,7 +47,7 @@ export class Cart {
   lines = computed(() => {
     const lines: CartLine[] = [];
     for (const item of this.cartService.items()) {
-      const product = this.products().find((p) => p.id === item.productId);
+      const product = this.productOf(item.productId);
       if (product) lines.push({ product, quantity: item.quantity });
     }
     return lines;
@@ -74,29 +75,50 @@ export class Cart {
       const request = this.loadProducts(missing);
       onCleanup(() => request.unsubscribe());
     });
+
+    // A product of the cart changed (stock, price) or was deleted
+    this.signalrService.productUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.reloadProduct(event.id));
+    this.signalrService.productDeleted
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => this.reloadProduct(event.id));
+
+    // Back after a lost connection: every product of the cart loads again
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reloadAll());
   }
 
-  // One request per product, one after the other (nginx refuses a burst of more than ~10).
-  // A product that is gone (404) is skipped. Another error shows "Try again"
+  private reloadAll() {
+    const items = this.cartService.items();
+    const ids = items.map((item) => item.productId);
+    this.products.set([]);
+    this.loadProducts(ids);
+  }
+
+  // Loads one product of the cart again. checkStock then fixes the cart:
+  // less stock lowers the quantity, a deleted product (404) leaves the cart
+  private reloadProduct(id: number) {
+    const items = this.cartService.items();
+    const inCart = items.some((item) => item.productId === id);
+    if (!inCart) {
+      return;
+    }
+
+    this.products.update((list) => list.filter((product) => product.id !== id));
+    this.loadProducts([id]);
+  }
+
+  // All the missing products in one request. A product that is gone is not in
+  // the answer. A failed request shows "Try again"
   private loadProducts(ids: number[]) {
     this.loading.set(true);
-    return from(ids)
-      .pipe(
-        concatMap((id) =>
-          this.shopService
-            .getProduct(id)
-            .pipe(
-              catchError((error: HttpErrorResponse) =>
-                error.status === 404 ? of(null) : throwError(() => error),
-              ),
-            ),
-        ),
-        toArray(),
-      )
+    return this.shopService
+      .getProductsByIds(ids)
       .subscribe({
         next: (products) => {
-          const found = products.filter((product) => product !== null);
-          this.products.update((list) => [...list, ...found]);
+          this.products.update((list) => [...list, ...products]);
           this.loading.set(false);
           this.checkStock();
         },
@@ -107,15 +129,19 @@ export class Cart {
       });
   }
 
-  // A product that is gone (404), sold out, or with less stock than the cart:
+  // A product that is gone, sold out, or with less stock than the cart:
   // the cart gets the right numbers, in one save. Every product of the cart is loaded here
   private checkStock() {
     const items = this.cartService.items();
     const fixed = items
-      .map((item) => ({
-        productId: item.productId,
-        quantity: Math.min(item.quantity, this.stockOf(item.productId)),
-      }))
+      .map((item) => {
+        // No product: it is gone, so its stock is 0
+        const stock = this.productOf(item.productId)?.quantityInStock ?? 0;
+        return {
+          productId: item.productId,
+          quantity: Math.min(item.quantity, stock),
+        };
+      })
       .filter((item) => item.quantity > 0);
 
     // Same length: nothing was taken out, so the lines are in the same order
@@ -130,14 +156,18 @@ export class Cart {
     });
   }
 
-  // The stock of a loaded product. Not loaded (gone): 0
-  private stockOf(productId: number) {
-    return this.products().find((product) => product.id === productId)?.quantityInStock ?? 0;
+  // The loaded product with this id. Not loaded, or gone: undefined
+  private productOf(productId: number) {
+    return this.products().find((product) => product.id === productId);
   }
 
 
   // "Try again": the effect runs again and loads what is missing
   retry() {
+    if (this.cartService.cartLoadError()) {
+      this.cartService.retryLoadCart();
+      return;
+    }
     this.error.set(false);
   }
 

@@ -2,5 +2,6 @@
 export const environment = {
   production: false,
   ApiUrl: "/api/",
+  hubUrl: "/api/hubs/realtime",
   defaultLang: "en",
 };

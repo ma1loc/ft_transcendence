@@ -1,8 +1,7 @@
-
 using System.Globalization;
 using System.IO.Compression;
-using ValidationException = System.ComponentModel.DataAnnotations.ValidationException;
 using System.Security.Authentication;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using API.DTOs;
 using API.Extensions;
@@ -14,6 +13,7 @@ using Core.Specifications;
 using CsvHelper;
 using CsvHelper.Configuration;
 using Microsoft.Extensions.Options;
+using ValidationException = System.ComponentModel.DataAnnotations.ValidationException;
 
 namespace API.Services;
 
@@ -34,7 +34,7 @@ public class ProductImportExportService(
     private const long MaxCsvSize = 2 * 1024 * 1024;
 
     private static readonly Regex ImagePathPattern = new(
-        @"^images/[1-9][0-9]{0,3}-[1-5]\.(jpg|png|gif|webp)$",
+        @"^images/[A-Za-z0-9_-]{1,100}\.(jpg|png|gif|webp)$",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     // --------------------------------------------------
@@ -43,9 +43,18 @@ public class ProductImportExportService(
 
     public async Task<MemoryStream> ExportAsync(
         string userId,
+        string format,
         CancellationToken cancellationToken = default)
     {
         RequireUser(userId);
+
+        var normalizedFormat = format?.Trim().ToLowerInvariant();
+
+        if (normalizedFormat is not ("csv" or "json"))
+        {
+            throw new ValidationException(
+                "Invalid export format. Supported formats are 'csv' and 'json'.");
+        }
 
         // No paging: export every product belonging to this user.
         var specification = new BaseSpecification<Product>(
@@ -60,11 +69,11 @@ public class ProductImportExportService(
             ZipArchiveMode.Create,
             leaveOpen: true))
         {
-            var csvRows = new List<ProductImportDto>();
+            var csvRows = new List<ProductCsvRow>();
 
             for (var productIndex = 0;
-                 productIndex < products.Count;
-                 productIndex++)
+                productIndex < products.Count;
+                productIndex++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -84,7 +93,7 @@ public class ProductImportExportService(
 
                 var rowNumber = productIndex + 1;
 
-                var row = new ProductImportDto
+                var row = new ProductCsvRow
                 {
                     Name = product.Name,
                     Description = product.Description,
@@ -111,63 +120,87 @@ public class ProductImportExportService(
                     var archivePath =
                         $"images/{rowNumber}-{imageIndex + 1}{extension}";
 
-                    var imageEntry = archive.CreateEntry(
-                        archivePath,
-                        CompressionLevel.Fastest);
-
-                    await using var source =
-                        await imageService.OpenReadAsync(
+                    Stream source;
+                    try
+                    {
+                        source = await imageService.OpenReadAsync(
                             image,
                             cancellationToken);
-
-                    await using var destination = imageEntry.Open();
-
-                    await source.CopyToAsync(
-                        destination,
-                        cancellationToken);
-
-                    switch (imageIndex)
-                    {
-                        case 0:
-                            row.Image1 = archivePath;
-                            break;
-                        case 1:
-                            row.Image2 = archivePath;
-                            break;
-                        case 2:
-                            row.Image3 = archivePath;
-                            break;
-                        case 3:
-                            row.Image4 = archivePath;
-                            break;
-                        case 4:
-                            row.Image5 = archivePath;
-                            break;
                     }
+                    catch (FileNotFoundException)
+                    {
+                        throw new ValidationException(
+                            $"A photo of product '{product.Name}' is missing on the server.");
+                    }
+
+                    await using (source)
+                    {
+                        var imageEntry = archive.CreateEntry(
+                            archivePath,
+                            CompressionLevel.Fastest);
+
+                        await using var destination = imageEntry.Open();
+
+                        await source.CopyToAsync(
+                            destination,
+                            cancellationToken);
+                    }
+
+                    row.SetImagePath(imageIndex, archivePath);
                 }
 
                 csvRows.Add(row);
             }
 
-            var csvEntry = archive.CreateEntry(
-                "products.csv",
-                CompressionLevel.Fastest);
-
-            await using var csvStream = csvEntry.Open();
-            await using var writer = new StreamWriter(
-                csvStream,
-                leaveOpen: true);
-            using var csv = new CsvWriter(
-                writer,
-                new CsvConfiguration(CultureInfo.InvariantCulture));
-
-            csv.WriteRecords(csvRows);
-            await writer.FlushAsync(cancellationToken);
+            await WriteManifestAsync(
+                archive,
+                normalizedFormat,
+                csvRows,
+                cancellationToken);
         }
 
         result.Position = 0;
 
         return result;
+    }
+
+    private static async Task WriteManifestAsync(
+        ZipArchive archive,
+        string format,
+        List<ProductCsvRow> csvRows,
+        CancellationToken cancellationToken)
+    {
+        if (format == "json")
+        {
+            var jsonRows = csvRows.Select(row => row.ToJsonRow()).ToList();
+
+            var jsonEntry = archive.CreateEntry(
+                "products.json",
+                CompressionLevel.Fastest);
+
+            await using var jsonStream = jsonEntry.Open();
+            await JsonSerializer.SerializeAsync(
+                jsonStream,
+                jsonRows,
+                JsonSerializerOptions.Web,
+                cancellationToken);
+            return;
+        }
+
+        var csvEntry = archive.CreateEntry(
+            "products.csv",
+            CompressionLevel.Fastest);
+
+        await using var csvStream = csvEntry.Open();
+        await using var writer = new StreamWriter(
+            csvStream,
+            leaveOpen: true);
+        using var csv = new CsvWriter(
+            writer,
+            new CsvConfiguration(CultureInfo.InvariantCulture));
+
+        csv.WriteRecords(csvRows);
+        await writer.FlushAsync(cancellationToken);
     }
 
     // --------------------------------------------------
@@ -196,6 +229,7 @@ public class ProductImportExportService(
 
         try
         {
+            // using here means automatically disposing the archive when done, but leaving the zipStream open for further use.
             using var archive = new ZipArchive(
                 zipStream,
                 ZipArchiveMode.Read,
@@ -203,38 +237,12 @@ public class ProductImportExportService(
 
             ValidateArchive(archive);
 
-            var csvEntry = archive.GetEntry("products.csv")
-                ?? throw new ValidationException(
-                    "The ZIP file must contain products.csv.");
-
-            if (csvEntry.Length > MaxCsvSize)
-            {
-                throw new ValidationException(
-                    "The products.csv file is too large.");
-            }
-
-            List<ProductImportDto> rows;
-
-            await using (var csvStream = csvEntry.Open())
-            using (var reader = new StreamReader(csvStream))
-            using (var csv = new CsvReader(
-                reader,
-                new CsvConfiguration(CultureInfo.InvariantCulture)
-                {
-                    HeaderValidated = null,
-                    MissingFieldFound = null,
-                    BadDataFound = context =>
-                        throw new ValidationException(
-                            "The CSV file contains invalid data.")
-                }))
-            {
-                rows = csv.GetRecords<ProductImportDto>().ToList();
-            }
+            var rows = await ReadManifestRowsAsync(archive, cancellationToken);
 
             if (rows.Count == 0)
             {
                 throw new ValidationException(
-                    "The CSV file does not contain any products.");
+                    "The import file does not contain any products.");
             }
 
             if (rows.Count > MaxProducts)
@@ -252,11 +260,13 @@ public class ProductImportExportService(
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var row = rows[index];
+                var row = rows[index]
+                    ?? throw new ValidationException(
+                        $"Product row {index + 1} is invalid.");
 
                 ValidateProduct(row);
 
-                var imagePaths = row.GetImagePaths();
+                var imagePaths = row.Images ?? [];
 
                 if (imagePaths.Count is < 1 or > Product.MaxImages)
                 {
@@ -282,18 +292,8 @@ public class ProductImportExportService(
                 {
                     var imagePath = imagePaths[imageIndex];
 
-                    var expectedPath =
-                        $"images/{index + 1}-{imageIndex + 1}";
-
-                    if (!imagePath.StartsWith(
-                        expectedPath,
-                        StringComparison.OrdinalIgnoreCase))
-                    {
-                        throw new ValidationException(
-                            $"Invalid image path in product row {index + 1}.");
-                    }
-
-                    if (!ImagePathPattern.IsMatch(imagePath))
+                    if (string.IsNullOrWhiteSpace(imagePath) ||
+                        !ImagePathPattern.IsMatch(imagePath))
                     {
                         throw new ValidationException(
                             $"Invalid image path: {imagePath}");
@@ -338,11 +338,13 @@ public class ProductImportExportService(
                 products.Add(product);
             }
 
-            // Reject files that are not referenced by the CSV.
+            // Reject files that are not referenced by the manifest.
             var archiveImagePaths = archive.Entries
-                .Where(entry => entry.FullName.StartsWith(
-                    "images/",
-                    StringComparison.OrdinalIgnoreCase))
+                .Where(entry =>
+                    !IsIgnoredArchiveEntry(entry.FullName) &&
+                    entry.FullName.StartsWith(
+                        "images/",
+                        StringComparison.OrdinalIgnoreCase))
                 .Select(entry => entry.FullName)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
@@ -397,6 +399,72 @@ public class ProductImportExportService(
         }
     }
 
+    private static async Task<List<ProductJsonRow>> ReadManifestRowsAsync(
+        ZipArchive archive,
+        CancellationToken cancellationToken)
+    {
+        var csvEntry = archive.GetEntry("products.csv");
+        var jsonEntry = archive.GetEntry("products.json");
+
+        if (csvEntry != null && jsonEntry != null)
+        {
+            throw new ValidationException(
+                "The ZIP file cannot contain both products.csv and products.json.");
+        }
+
+        if (csvEntry == null && jsonEntry == null)
+        {
+            throw new ValidationException(
+                "The ZIP file must contain products.csv or products.json.");
+        }
+
+        if (jsonEntry != null)
+        {
+            if (jsonEntry.Length > MaxCsvSize)
+            {
+                throw new ValidationException(
+                    "The products.json file is too large.");
+            }
+
+            try
+            {
+                await using var jsonStream = jsonEntry.Open();
+                return await JsonSerializer.DeserializeAsync<List<ProductJsonRow>>(
+                    jsonStream,
+                    JsonSerializerOptions.Web,
+                    cancellationToken) ?? [];
+            }
+            catch (JsonException)
+            {
+                throw new ValidationException(
+                    "The JSON file contains invalid data.");
+            }
+        }
+
+        if (csvEntry!.Length > MaxCsvSize)
+        {
+            throw new ValidationException(
+                "The products.csv file is too large.");
+        }
+
+        await using var csvStream = csvEntry.Open();
+        using var reader = new StreamReader(csvStream);
+        using var csv = new CsvReader(
+            reader,
+            new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                HeaderValidated = null,
+                MissingFieldFound = null,
+                BadDataFound = _ =>
+                    throw new ValidationException(
+                        "The CSV file contains invalid data.")
+            });
+
+        return csv.GetRecords<ProductCsvRow>()
+            .Select(row => row.ToJsonRow())
+            .ToList();
+    }
+
     // --------------------------------------------------
     // VALIDATION
     // --------------------------------------------------
@@ -410,7 +478,7 @@ public class ProductImportExportService(
         }
     }
 
-    private static void ValidateProduct(ProductImportDto product)
+    private static void ValidateProduct(ProductJsonRow product)
     {
         if (string.IsNullOrWhiteSpace(product.Name) ||
             product.Name.Length > 100)
@@ -463,6 +531,10 @@ public class ProductImportExportService(
         };
     }
 
+    private static bool IsIgnoredArchiveEntry(string fullName) =>
+        fullName.EndsWith('/') ||
+        fullName.StartsWith("__MACOSX/", StringComparison.OrdinalIgnoreCase);
+
     private static void ValidateArchive(ZipArchive archive)
     {
         if (archive.Entries.Count > MaxProducts * (Product.MaxImages + 1))
@@ -478,6 +550,11 @@ public class ProductImportExportService(
 
         foreach (var entry in archive.Entries)
         {
+            if (IsIgnoredArchiveEntry(entry.FullName))
+            {
+                continue;
+            }
+
             if (!names.Add(entry.FullName))
             {
                 throw new ValidationException(
@@ -492,7 +569,7 @@ public class ProductImportExportService(
                     "The uncompressed ZIP contents are too large.");
             }
 
-            if (entry.FullName == "products.csv")
+            if (entry.FullName is "products.csv" or "products.json")
             {
                 continue;
             }

@@ -73,6 +73,16 @@
     <app-icon name="sell" />
     {{ "userMenu.sales" | transloco }}
   </a>
+  <a
+    class="sidenav-link"
+    routerLink="/following"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page"
+    (click)="close()"
+  >
+    <app-icon name="group" />
+    {{ "userMenu.following" | transloco }}
+  </a>
 
   <hr appSeparator />
 
@@ -92,6 +102,13 @@
     <app-icon name="settings" />
     {{ "userMenu.settings" | transloco }}
   </a>
+
+  @if (currentUser.currentUser()?.roles?.includes("Admin")) {
+  <a class="sidenav-link" routerLink="/admin" (click)="close()">
+    <app-icon name="security" />
+    {{ "userMenu.admin" | transloco }}
+  </a>
+  }
   <button class="sidenav-link" type="button" (click)="onLogout()">
     <app-icon class="flip-rtl" name="logout" />
     {{ "userMenu.logout" | transloco }}

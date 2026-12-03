@@ -1,0 +1,38 @@
+@reference "#styles";
+
+.order-row {
+  @variant lg {
+    @apply grid-cols-[5rem_minmax(0,1fr)_7rem_6rem_10rem_2.5rem];
+  }
+}
+
+.order-number {
+  @apply font-medium tabular-nums;
+}
+
+.order-date {
+  @apply text-sm text-muted;
+  @variant max-lg {
+    @apply justify-self-end;
+  }
+}
+
+.order-total {
+  @apply font-medium tabular-nums;
+}
+
+.order-status {
+  @variant max-lg {
+    @apply row-start-1 col-start-2 justify-self-end;
+  }
+}
+
+.order-buyer {
+  @variant max-lg {
+    @apply row-start-2 col-start-1;
+  }
+}
+
+.order-refund {
+  @apply justify-self-end;
+}

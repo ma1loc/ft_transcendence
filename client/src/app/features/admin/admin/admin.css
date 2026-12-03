@@ -1,0 +1,43 @@
+@reference "#styles";
+
+.admin-page {
+  @apply flex w-full flex-col gap-6 p-5;
+}
+
+.admin-title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.admin-layout {
+  @apply grid gap-8;
+
+  @variant lg {
+    @apply grid-cols-[16rem_1fr] items-start;
+  }
+}
+
+.admin-nav {
+  @apply grid grid-cols-4 gap-1;
+
+  @variant lg {
+    @apply sticky top-24 grid-cols-1;
+  }
+}
+
+.admin-tab {
+  --icon-size: 1.25rem;
+  @apply flex min-w-0 flex-col items-center justify-center gap-1 rounded-md
+    px-1 py-2 text-xs font-medium hover:bg-on-surface/8;
+
+  @variant lg {
+    @apply h-10 flex-row justify-start gap-2 px-3 py-0 text-sm;
+  }
+}
+
+.admin-tab.active {
+  @apply bg-primary/10 text-primary;
+}
+
+.admin-body {
+  @apply flex min-w-0 flex-col;
+}
