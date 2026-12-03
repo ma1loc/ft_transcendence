@@ -65,6 +65,29 @@ services:
       - ./scripts/infisical-stripe.sh:/usr/local/bin/infisical-stripe.sh:ro
     restart: "no"
 
+  stripe-cli:
+    image: stripe/stripe-cli:v1.55.17
+    profiles: [stripe-listener]
+    init: true
+    environment:
+      TINI_KILL_PROCESS_GROUP: "1"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        set -o pipefail
+        /bin/stripe listen --color off \
+          --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,charge.refunded,refund.updated \
+          --forward-to https://nginx/api/stripewebhooks --skip-verify 2>&1 |
+          awk '{ gsub(/whsec_[A-Za-z0-9_]+/, "[signing secret hidden]"); print; fflush() }'
+    volumes:
+      - stripe-cli-config:/root/.config/stripe
+    networks:
+      - stripe-webhooks
+    depends_on:
+      nginx:
+        condition: service_healthy
+    restart: unless-stopped
+
   mssql:
     build:
       context: .
@@ -300,6 +323,7 @@ services:
     networks:
       proxy:
         ipv4_address: ${NGINX_PROXY_IP:-172.30.0.2}
+      stripe-webhooks:
 
     depends_on:
       client:
@@ -325,6 +349,8 @@ networks:
     ipam:
       config:
         - subnet: ${PROXY_SUBNET:-172.30.0.0/29}
+  stripe-webhooks:
+    driver: bridge
 
 
 secrets:
@@ -346,6 +372,7 @@ volumes:
   # Runtime files are recreated from Infisical after fclean.
   google-oauth-secrets:
   stripe-secrets:
+  stripe-cli-config:
   mssql-data:
   # External volumes survive even `docker compose down -v`.
   mssql-backups:
