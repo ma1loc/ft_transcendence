@@ -1,9 +1,9 @@
 import { Component, computed, inject, input, linkedSignal, signal } from "@angular/core";
 import { CurrencyPipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
-import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { TranslocoPipe } from "@jsverse/transloco";
 import { CartService } from "../../../core/services/cart.service";
-import { ToastService, toastTypes } from "../../../core/services/toast.service";
+import { finalize } from "rxjs";
 import { Icon } from "../../../shared/components/icon/icon";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
@@ -20,8 +20,6 @@ const MAX_QUANTITY = 99;
 })
 export class CartItem {
   private cartService = inject(CartService);
-  private toastService = inject(ToastService);
-  private transloco = inject(TranslocoService);
 
   // The product (name, price, photo, stock) and how many are in the cart
   product = input.required<Product>();
@@ -40,13 +38,15 @@ export class CartItem {
   save(quantity: number) {
     this.shown.set(quantity);
     this.saving.set(true);
-    this.cartService.setQuantity(this.product().id, quantity).subscribe({
-      next: () => this.saving.set(false),
-      error: () => {
-        this.saving.set(false);
+    const request =
+      quantity === 0
+        ? this.cartService.remove(this.product().id)
+        : this.cartService.setQuantity(this.product().id, quantity);
+    request.pipe(
+      finalize(() => {
         this.shown.set(this.quantity());
-        this.toastService.exposeToastEvent(this.transloco.translate("product.cartError"), toastTypes.Error);
-      },
-    });
+        this.saving.set(false);
+      }),
+    ).subscribe();
   }
 }

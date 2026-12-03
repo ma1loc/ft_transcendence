@@ -1,3 +1,4 @@
+import { finalize } from "rxjs";
 import { Component, computed, inject, input, signal } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { CurrencyPipe } from "@angular/common";
@@ -5,7 +6,7 @@ import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
 import { Product } from "../../../shared/models/product";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
-import { CART_FULL, CartService } from "../../../core/services/cart.service";
+import { CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { AccountService } from "../../../core/services/account.service";
 
@@ -51,16 +52,19 @@ export class ProductItem {
 
   // One more of this product in the cart
   addToCart() {
+    if (!this.accountService.currentUser()) {
+      this.router.navigate(["/account/login"], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     const product = this.product();
     this.saving.set(true);
-    this.cartService.setQuantity(product.id, this.cartService.quantityOf(product.id) + 1).subscribe({
+    this.cartService.add(product.id, 1).pipe(
+      finalize(() => this.saving.set(false)),
+    ).subscribe({
       next: () => {
-        this.saving.set(false);
         this.toast("product.added", toastTypes.Success);
-      },
-      error: (error) => {
-        this.saving.set(false);
-        this.toast(error === CART_FULL ? "product.cartFull" : "product.cartError", toastTypes.Error);
       },
     });
   }

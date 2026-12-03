@@ -1,12 +1,12 @@
 import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
-import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { TranslocoPipe } from "@jsverse/transloco";
+import { concatMap, defaultIfEmpty, EMPTY, from, takeWhile } from "rxjs";
 import { AccountService } from "../../core/services/account.service";
 import { CartService } from "../../core/services/cart.service";
 import { ShopService } from "../../core/services/shop.service";
 import { SignalrService } from "../../core/services/signalr.service";
-import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Alert } from "../../shared/components/alert/alert";
 import { EmptyState } from "../../shared/components/empty-state/empty-state";
 import { Product } from "../../shared/models/product";
@@ -26,8 +26,6 @@ export class Cart {
   private router = inject(Router);
   private accountService = inject(AccountService);
   private shopService = inject(ShopService);
-  private toastService = inject(ToastService);
-  private transloco = inject(TranslocoService);
   private signalrService = inject(SignalrService);
   cartService = inject(CartService);
 
@@ -130,30 +128,41 @@ export class Cart {
   }
 
   // A product that is gone, sold out, or with less stock than the cart:
-  // the cart gets the right numbers, in one save. Every product of the cart is loaded here
+  // fixes each changed line one command at a time using the latest revision
   private checkStock() {
-    const items = this.cartService.items();
-    const fixed = items
+    const fixes = this.cartService
+      .items()
       .map((item) => {
         // No product: it is gone, so its stock is 0
         const stock = this.productOf(item.productId)?.quantityInStock ?? 0;
+        const quantity = Math.min(item.quantity, stock);
         return {
           productId: item.productId,
-          quantity: Math.min(item.quantity, stock),
+          quantity,
+          changed: quantity !== item.quantity,
         };
       })
-      .filter((item) => item.quantity > 0);
+      .filter((item) => item.changed);
 
-    // Same length: nothing was taken out, so the lines are in the same order
-    const changed =
-      fixed.length !== items.length || fixed.some((item, index) => item.quantity !== items[index].quantity);
-    if (!changed) return;
+    if (fixes.length === 0) {
+      return;
+    }
 
     this.stockChanged.set(true);
-    this.cartService.setItems(fixed).subscribe({
-      error: () =>
-        this.toastService.exposeToastEvent(this.transloco.translate("product.cartError"), toastTypes.Error),
-    });
+    const user = this.accountService.currentUser();
+    from(fixes)
+      .pipe(
+        concatMap((fix) => {
+          const command = this.accountService.currentUser() !== user
+            ? EMPTY
+            : fix.quantity === 0
+              ? this.cartService.remove(fix.productId)
+              : this.cartService.setQuantity(fix.productId, fix.quantity);
+          return command.pipe(defaultIfEmpty(null));
+        }),
+        takeWhile((cart) => cart !== null),
+      )
+      .subscribe();
   }
 
   // The loaded product with this id. Not loaded, or gone: undefined
