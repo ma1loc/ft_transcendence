@@ -16,7 +16,7 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
     }
 
     public async Task<IntentState> CreateForOrderAsync(
-        int orderId, string buyerId, long amountMinor, string currency,
+        int orderId, Guid checkoutId, string buyerId, long amountMinor, string currency,
         CancellationToken cancellationToken = default)
     {
         var service = new PaymentIntentService(Client());
@@ -37,8 +37,8 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
             },
             new RequestOptions
             {
-                // Stable across network retries and even a crash after Stripe creates it.
-                IdempotencyKey = $"souqcraft:order:{orderId}:payment:v1"
+                // Order numbers can repeat across databases. The checkout ID survives retries.
+                IdempotencyKey = $"souqcraft:order:{orderId}:checkout:{checkoutId:N}:payment:v2"
             },
             cancellationToken);
 

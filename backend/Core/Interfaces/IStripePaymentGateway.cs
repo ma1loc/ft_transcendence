@@ -17,7 +17,7 @@ public sealed record RefundState(string Id, string Status);
 public interface IStripePaymentGateway
 {
     Task<IntentState> CreateForOrderAsync(
-        int orderId, string buyerId, long amountMinor, string currency,
+        int orderId, Guid checkoutId, string buyerId, long amountMinor, string currency,
         CancellationToken cancellationToken = default);
 
     Task<IntentState> CancelAsync(string paymentIntentId, CancellationToken cancellationToken = default);

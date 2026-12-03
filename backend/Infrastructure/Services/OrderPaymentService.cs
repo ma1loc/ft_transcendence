@@ -34,7 +34,7 @@ public sealed class OrderPaymentService(
 
         var intent = string.IsNullOrWhiteSpace(order.PaymentIntentId)
             ? await stripe.CreateForOrderAsync(
-                order.Id, buyerId, amountMinor, order.Currency, cancellationToken)
+                order.Id, order.CheckoutId, buyerId, amountMinor, order.Currency, cancellationToken)
             : await stripe.RetrieveAsync(order.PaymentIntentId, cancellationToken);
 
         VerifyOwnershipAndAmount(order, intent);
