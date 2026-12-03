@@ -1,7 +1,7 @@
 import { Component, computed, inject } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
-import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../core/services/language.service";
 import { AccountService } from "../../core/services/account.service";
 import { AvatarService } from "../../core/services/avatar.service";
@@ -46,7 +46,6 @@ import { NotificationBell } from "./notification-bell/notification-bell";
 export class Header {
   themeToggleService = inject(ThemeToggleService);
   languageService = inject(languageService);
-  private transloco = inject(TranslocoService);
   currentUser = inject(AccountService);
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
@@ -79,22 +78,16 @@ export class Header {
   });
 
   cartAriaLabel = computed(() => {
-    this.languageService.lang();
-
     if (!this.currentUser.currentUser()) {
-      return this.transloco.translate("nav.cart");
+      return "nav.cart";
     }
-
     if (this.cartLoadError()) {
-      return this.transloco.translate("cart.loadError");
+      return "cart.loadError";
     }
-
-    const count = this.cartCount();
-    if (count === null) {
-      return this.transloco.translate("cart.loading");
+    if (this.cartCount() === null) {
+      return "cart.loading";
     }
-
-    return this.transloco.translate("nav.cartItems", { count });
+    return "nav.cartItems";
   });
 
   openSidenav() {

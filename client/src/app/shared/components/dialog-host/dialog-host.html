@@ -1,5 +1,5 @@
 @if (dialogService.component()) {
-  <div class="dialog-backdrop {{isDark()}}" animate.leave="dialog-leave" (click)="dialogService.close()">
+  <div class="dialog-backdrop {{isDark()}}" animate.leave="dialog-leave" (click)="dialogService.dismiss()">
     <div class="dialog-panel" [style.right]="right()" 
     [style.bottom]="bottom()" [style.left]="left()" [style.top]="top()"
     (click)="$event.stopPropagation()">
