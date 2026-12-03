@@ -71,8 +71,13 @@ export class AddressStep {
       ],
     }),
     line2: new FormControl("", Validators.maxLength(200)),
-    city: new FormControl("", { validators: [Validators.required] }),
-    state: new FormControl("", { validators: [Validators.maxLength(50)] }),
+    city: new FormControl("", {
+      validators: [
+        Validators.required,
+        Validators.maxLength(100),
+      ],
+    }),
+    state: new FormControl("", { validators: [Validators.maxLength(100)] }),
     country: new FormControl("", {
       validators: [Validators.required, Validators.maxLength(25)],
     }),
@@ -80,7 +85,7 @@ export class AddressStep {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(10),
+        Validators.maxLength(30),
       ],
     }),
   });

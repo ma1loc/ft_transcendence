@@ -622,7 +622,7 @@
         "city": "Saisissez votre ville.",
         "state": "Vérifiez votre région.",
         "country": "Saisissez votre pays.",
-        "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
+        "postalCode": "Saisissez un code postal valide (2 à 30 caractères)."
       }
     },
     "payAgain": {
