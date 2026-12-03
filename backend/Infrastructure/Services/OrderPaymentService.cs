@@ -19,6 +19,10 @@ public sealed class OrderPaymentService(
     IRealtimeEventSender events,
     ILogger<OrderPaymentService> logger) : IOrderPaymentService
 {
+    // Stripe may prune request-idempotency results after 24 hours. Never
+    // auto-repeat unresolved provider creations past this conservative window.
+    private static readonly TimeSpan SafeRetryWindow = TimeSpan.FromHours(23);
+
     public async Task<PaymentStartResult?> StartAsync(
         string buyerId, int orderId, CancellationToken cancellationToken = default)
     {
@@ -31,6 +35,29 @@ public sealed class OrderPaymentService(
             throw new InvalidOperationException("This order cannot be paid.");
 
         var amountMinor = ValidateAmount(order);
+
+        if (string.IsNullOrWhiteSpace(order.PaymentIntentId))
+        {
+            // Pre-migration orders may already have an orphaned v1 intent at
+            // Stripe. A new v2 key could create a second intent for that order.
+            if (order.PaymentKeyVersion != 2)
+                throw new InvalidOperationException(
+                    "Legacy checkout has an uncertain payment attempt. Reconcile it before paying again, or create a new checkout.");
+
+            if (order.PaymentAttemptStartedAtUtc is DateTime started)
+            {
+                if (DateTime.UtcNow - started >= SafeRetryWindow)
+                    throw new InvalidOperationException(
+                        "Unresolved Stripe payment attempt is too old to retry safely. Manual reconciliation is required.");
+            }
+            else
+            {
+                // Commit BEFORE the external API request; a crash after Stripe
+                // creates an intent must not erase the retry-start timestamp.
+                order.PaymentAttemptStartedAtUtc = DateTime.UtcNow;
+                await context.SaveChangesAsync(cancellationToken);
+            }
+        }
 
         var intent = string.IsNullOrWhiteSpace(order.PaymentIntentId)
             ? await stripe.CreateForOrderAsync(
@@ -97,11 +124,16 @@ public sealed class OrderPaymentService(
             .SingleOrDefaultAsync(o => o.PaymentIntentId == intent.Id,
                 cancellationToken);
 
-        if (order is null && intent.OrderId is int metadataOrderId)
+        if (order is null && intent.OrderId is int metadataOrderId &&
+            Guid.TryParseExact(intent.CheckoutId, "N", out var checkoutId))
         {
+            // The old fallback used only a database-local order ID, which
+            // can identify an unrelated order after a database reset. Never
+            // attach unlinked legacy events without a checkout identity.
             order = await context.Orders
                 .Include(o => o.SellerOrders)
-                .SingleOrDefaultAsync(o => o.Id == metadataOrderId, cancellationToken);
+                .SingleOrDefaultAsync(o => o.Id == metadataOrderId &&
+                    o.CheckoutId == checkoutId, cancellationToken);
         }
 
         List<(int ProductId, string SellerId)> stockReleased = [];
@@ -202,8 +234,24 @@ public sealed class OrderPaymentService(
             return new PaymentRefundResult("succeeded");
         }
 
+        if (order.FullRefundAttemptStartedAtUtc is DateTime refundStarted)
+        {
+            if (DateTime.UtcNow - refundStarted >= SafeRetryWindow)
+                throw new InvalidOperationException(
+                    "Unresolved full refund is too old to retry safely. Reconcile it with Stripe first.");
+        }
+        else
+        {
+            // Save the attempt before the provider call, not inside the later
+            // settlement transaction (which could roll back after Stripe wins).
+            order.FullRefundAttemptStartedAtUtc = DateTime.UtcNow;
+            await context.SaveChangesAsync(cancellationToken);
+        }
+
         var refund = await stripe.RefundFullAsync(
-            order.Id, order.PaymentIntentId, cancellationToken);
+            order.Id, order.PaymentIntentId,
+            useLegacyKey: intentBefore.CheckoutId is null,
+            cancellationToken: cancellationToken);
         if (refund.Status == "succeeded")
         {
             var verified = await stripe.RetrieveAsync(
@@ -499,12 +547,19 @@ public sealed class OrderPaymentService(
 
     private static void VerifyOwnershipAndAmount(Order order, IntentState intent)
     {
-        // Every created intent has immutable order metadata and server-computed amount.
-        if (intent.OrderId != order.Id ||
+        // New Stripe requests contain checkout_id. Legacy intents may omit it,
+        // but are trusted only when this exact intent ID was already stored in
+        // our database before the migration.
+        bool checkoutMatches = intent.CheckoutId is not null
+            ? Guid.TryParseExact(intent.CheckoutId, "N", out var stripeCheckoutId) &&
+              stripeCheckoutId == order.CheckoutId
+            : string.Equals(order.PaymentIntentId, intent.Id, StringComparison.Ordinal);
+
+        if (!checkoutMatches || intent.OrderId != order.Id ||
             intent.BuyerId != order.BuyerId ||
             !string.Equals(intent.Currency, order.Currency, StringComparison.OrdinalIgnoreCase) ||
             intent.AmountMinor != checked((long)(order.Total * 100m)))
-            throw new InvalidOperationException("Stripe intent does not match this order.");
+            throw new InvalidOperationException("Stripe intent does not match this checkout and order.");
     }
 
     private static void ApplyState(Order order, IntentState intent, string? eventType)

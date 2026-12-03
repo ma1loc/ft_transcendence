@@ -247,3 +247,61 @@ only as a separate test/sandbox suite using securely supplied credentials and
 an isolated database. Never put backend credentials in test source files or
 frontend bundles. Record each scenario's expected result, actual order state,
 event receipt, and pass/fail status before calling payment testing complete.
+
+## Safe Stripe idempotency-key migration (December 2026)
+
+The retry-key rollout requires the `AddStripeRetryMarkers` migration **before**
+the revised API is started. Do not update existing `PaymentKeyVersion = NULL`
+rows to 2 automatically: there may be a provider-created v1 intent whose ID
+was never saved to SQL.
+
+- **New checkouts** set `PaymentKeyVersion = 2`. Their first payment attempt
+  saves `PaymentAttemptStartedAtUtc` before calling Stripe, then uses a key
+  containing the persisted checkout GUID. Attempts with no saved PaymentIntent
+  after **23 hours** refuse another automatic create: inspect Stripe and the
+  order before deciding whether to retry or start a fresh checkout.
+- **Old checkouts** with an already saved `PaymentIntentId` still retrieve
+  that exact intent. Old checkouts *without* a saved intent are deliberately
+  blocked until manually reconciled; this is preferable to creating an
+  unintended second PaymentIntent under a new key. A genuinely unattempted
+  checkout can be replaced with a new checkout ID after validating the order
+  and restoring/canceling the old reservation as appropriate.
+- **New Stripe intents** carry `checkout_id` metadata. Webhooks can attach
+  an otherwise unknown intent only when both the order ID *and* checkout GUID
+  match SQL. Existing intents without checkout metadata are accepted only if
+  SQL already links that exact PaymentIntent ID.
+- **Refunds** from new intents use an idempotency key anchored to Stripe's
+  PaymentIntent ID, not a database-local order ID. Refunds for legacy intents
+  retain the old key and identical Stripe request parameters so an in-flight
+  keyed retry stays compatible. The response is checked for the expected
+  PaymentIntent ID and partial-refund amount. A mismatch is not credited to
+  the new order. Ambiguous old refunds require manual review.
+- **Seller partial refunds** save their start timestamp before contacting
+  Stripe and refuse automated retries after 23 hours. Full refunds do the
+  same unless Stripe already confirms the entire payment was refunded.
+  Neither path can guarantee cross-system atomicity; investigate outstanding
+  refunds before retrying an old request manually.
+
+### Sandbox verification before merge
+
+1. Apply the new migration to a disposable SQL Server database.
+2. Create a fresh checkout and call `POST /api/payments/{id}/intent` twice;
+   verify one Stripe PaymentIntent and the same client secret.
+3. Simulate Stripe success followed by a lost DB write; retry inside 23 hours
+   and verify no second intent. Artificially age the marker beyond 23 hours
+   and verify the API refuses an automatic new creation.
+4. Load a pre-migration order with no `PaymentIntentId`: verify an explicit
+   conflict, not a new Stripe operation. Load one linked to an old Stripe
+   intent: retrieval remains possible.
+5. Deliver valid test webhooks for the same checkout and for a different
+   checkout with a reused order ID. Only the matching checkout can be changed.
+6. Use two disposable databases sharing one Stripe **test** account with
+   reused order and seller-order numbers: create new intents, refund each seller
+   once, and verify no cross-database idempotency response collision.
+7. Simulate a refund succeeding at Stripe while the SQL update fails; repeat
+   inside the safe window and verify no second refund or stock restoration.
+   Verify a mismatched legacy refund cannot restore another order's stock.
+8. Exercise Stripe-disabled mode and the PR #199 → #200 → #201 configuration
+   sequence. Keep tests and provider credentials isolated from real payments.
+
+Build-only CI does **not** verify any of the provider/SQL race scenarios above.
