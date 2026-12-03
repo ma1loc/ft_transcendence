@@ -21,6 +21,8 @@ import { CurrencyPipe } from "@angular/common";
 export class PayAgain {
 
   isLoading = signal<boolean>(false);
+  paymentReady = signal(false);
+  stripeUnavailable = signal(false);
   route = inject(ActivatedRoute);
   orderServ = inject(OrderService);
   stripeServ = inject(StripeService);
@@ -37,22 +39,28 @@ export class PayAgain {
     because the order it's already created will skip createOrder on
     the payment process.
   */
-  ngOnInit() {
+  async ngOnInit() {
     const id: number = Number(this.route.snapshot.paramMap.get("id"));
 
     this.orderServ.getOrder(id).subscribe({
       next: (res) => this.order.set(res),
     });
 
+    const stripe = await this.stripeServ.stripe;
+    if (!stripe) {
+      this.stripeUnavailable.set(true);
+      return;
+    }
+
     // a fresh payment for the same order(clientSecret)
     this.orderServ.startPayment(id).subscribe({
-      next: async (res) => {
+      next: (res) => {
         this.clientSecret = res.clientSecret;
-        const stripe = await this.stripeServ.stripe;
-        this.elements = stripe!.elements({
+        this.elements = stripe.elements({
           appearance: { theme: this.themeServ.theme ? "night" : "stripe" }, clientSecret: this.clientSecret
         });
         this.elements.create("payment", { wallets: { applePay: "never", googlePay: "never" } }).mount("#payment-element");
+        this.paymentReady.set(true);
       },
       error: () => {
         this.toastServ.exposeToastEvent(
@@ -71,12 +79,12 @@ export class PayAgain {
   });
 
   async payAgain() {
-    if (!this.elements) return;
-    this.isLoading.set(true);
-
+    const elements = this.elements;
     const stripe = await this.stripeServ.stripe;
-    const result = await stripe!.confirmPayment({
-      elements: this.elements,
+    if (!stripe || !elements) return;
+    this.isLoading.set(true);
+    const result = await stripe.confirmPayment({
+      elements,
       confirmParams: {
         return_url: window.location.origin + "/checkout/success?orderId=" + this.order()?.id,
       },
