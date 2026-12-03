@@ -14,7 +14,7 @@ folder `/stripe`. Use the same Stripe test account/sandbox for all three keys:
 | --- | --- | --- |
 | `Stripe__SecretKey` (`sk_test_...`) | Infisical `/stripe` | Backend only |
 | `Stripe__WebhookSecret` (`whsec_...`) | Infisical `/stripe` | Backend only |
-| `stripePublicKey` (`pk_test_...`) | Both Angular environment files | Public browser configuration |
+| `Stripe__PublishableKey` (`pk_test_...`) | Infisical `/stripe` | Public browser configuration |
 
 Project/domain/environment come from the existing `INFISICAL_*` settings in
 `.env`. Enter backend secrets directly in Infisical's UI, not in chat, Git,
@@ -26,33 +26,33 @@ It is separate from the API key; another endpoint's secret will not work.
 See [Stripe API keys](https://docs.stripe.com/keys) and
 [signature verification](https://docs.stripe.com/webhooks/signature).
 
-After provisioning both entries, add these non-secret settings to `.env`:
+After provisioning all three entries, set these values in `.env`:
 
 ```dotenv
 STRIPE_ENABLED=true
 INFISICAL_STRIPE_PATH=/stripe
 ```
 
-The default is disabled so a fresh clone can start before Stripe is ready.
+Set `STRIPE_ENABLED=false` to start the app before Stripe is ready.
 
 ## 2. How loading works
 
 1. `make` checks the saved Infisical login, prompting if login is needed.
 2. Compose runs `stripe-secrets` using the pinned CLI image and the existing
    `souqcraft-infisical-auth` login volume.
-3. When enabled, it fetches only `Stripe__SecretKey` and `Stripe__WebhookSecret`.
+3. When enabled, it fetches `Stripe__SecretKey`, `Stripe__WebhookSecret`, and
+   `Stripe__PublishableKey`.
    Missing/inaccessible entries, malformed values, and live API keys fail the
    job without printing values. Prefix checks do not verify credentials with
    Stripe or prove they belong to the same account.
-4. The complete pair is published together in the `stripe-secrets` Docker
+4. All three values are published together in the `stripe-secrets` Docker
    volume. Failed fetching keeps the previous generation and blocks dependent
    API startup. An already running API keeps its in-memory settings.
 5. The API mounts this volume read-only at `/run/secrets/stripe` and reads
-   `current/Stripe__SecretKey` and `current/Stripe__WebhookSecret` at process
-   startup. `AddStripeSecrets()` maps these to `Stripe:SecretKey` and
-   `Stripe:WebhookSecret` for the existing payment code.
+   the three files under `current/` at startup. The authenticated endpoint
+   `GET /api/payments/config` returns only the publishable key to Angular.
 
-With `STRIPE_ENABLED=false`, the job publishes two empty files without contacting
+With `STRIPE_ENABLED=false`, the job publishes three empty files without contacting
 Infisical. The API then disables reconciliation and returns `503` for payment
 creation and webhook handling, while the rest of the application remains usable.
 
@@ -65,6 +65,19 @@ continuously.
 The old ignored `secrets/stripe/test.env` is no longer read or generated.
 Existing copies remain untouched; remove them yourself after confirming the
 migration. Git and Docker ignore rules still exclude local secret files.
+
+### Local webhook listener
+
+For the first setup, run `make stripe-login`, open the pairing link, and
+authorize the same Stripe sandbox as your API key. Run `make stripe-webhook-secret`
+and save the printed `whsec_...` as `Stripe__WebhookSecret` in Infisical.
+Docker saves the CLI login for later runs.
+
+`make up` starts the listener after nginx is healthy when
+`API_ENVIRONMENT=Development` and `STRIPE_ENABLED=true`. If the CLI needs
+authorization, an interactive run prints a pairing link and waits for approval.
+A noninteractive run prints the login command and skips listener startup.
+Check forwarding with `docker compose logs -f stripe-cli`.
 
 ## 3. Public HTTPS webhook
 
@@ -119,7 +132,7 @@ Verify without displaying secret values:
 ```sh
 docker compose ps -a stripe-secrets
 docker compose logs stripe-secrets
-docker exec api sh -c 'for key in Stripe__SecretKey Stripe__WebhookSecret; do if [ -s "/run/secrets/stripe/current/$key" ]; then echo "$key: present"; else echo "$key: empty or missing"; exit 1; fi; done'
+docker exec api sh -c 'for key in Stripe__SecretKey Stripe__WebhookSecret Stripe__PublishableKey; do if [ -s "/run/secrets/stripe/current/$key" ]; then echo "$key: present"; else echo "$key: empty or missing"; exit 1; fi; done'
 ```
 
 When enabled, expect `Exited (0)` and `Stripe test settings prepared from
@@ -134,19 +147,13 @@ must be treated as sensitive.
 
 ## 5. Frontend and payment tests
 
-Both Angular environments already contain a `pk_test_...` publishable key.
-Confirm it belongs to the same test account as the Infisical API key. Never
-place `sk_test_...` or `whsec_...` in frontend code.
+Use the `pk_test_...` publishable key from the same Stripe sandbox as the
+Infisical API key. Angular loads it at runtime to initialize Stripe Elements.
+Checkout creates an application order and calls `POST /api/payments/{orderId}/intent`.
+Stripe.js confirms the PaymentIntent using the returned `clientSecret`.
 
-The checkout payment UI is still a mock. The frontend teammate must replace
-ordinary card inputs with Stripe Elements, create an application order, call
-`POST /api/payments/{orderId}/intent`, and confirm with Stripe.js using the
-returned PaymentIntent `clientSecret`. That per-payment value differs from
-the backend API key. Read order status from the backend; a browser return alone
-must not mark an order Paid. Never send raw card details to this API.
-
-After frontend integration, reviewed migrations, and webhook setup, test in
-Stripe test mode and compare provider state with application order state:
+After webhook setup, test in Stripe's sandbox and compare the payment status in
+Stripe with the order status in SouqCraft:
 
 | Scenario | Expected result |
 | --- | --- |
@@ -215,7 +222,7 @@ enabled or changed.
    and select the five events listed above. For localhost, use a Stripe CLI
    listener instead; it supplies its own signing secret. Save the test API key
    and the correct destination/listener secret directly in Infisical `/stripe`.
-   Confirm the Angular publishable key belongs to that same test account.
+   Add the publishable key from that same sandbox as `Stripe__PublishableKey`.
 2. Review the payment PRs and schema changes, compile the backend, and use an
    isolated test database. Add `STRIPE_ENABLED=true` to `.env`, then build/start
    the reviewed test stack and verify successful retrieval and nonempty API

@@ -73,15 +73,14 @@ transition.
 | `/TLS-certificate`: `dev.crt`, `dev.key` | Root `secrets/certs/`; mounted at `/etc/nginx/certs` | nginx uses the certificate and private key for HTTPS |
 | `/dataprotection-certificate`: `certificate.pem`, `private.pem` | Root `secrets/dataprotection/`; mounted as `/run/secrets/dp_certificate` and `/run/secrets/dp_private_key` | API encrypts saved Data Protection keys using the certificate and decrypts them using the private key |
 | `/google-auth`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FRONTEND_AUTH_CALLBACK_URL` | `google-oauth-secrets` Docker volume; API reads `/run/secrets/google/current/` | Google authentication and the frontend sign-in callback URL |
-| `/stripe`: `Stripe__SecretKey`, `Stripe__WebhookSecret` | `stripe-secrets` Docker volume; API reads `/run/secrets/stripe/current/` | Backend Stripe API requests and webhook signature verification |
+| `/stripe`: `Stripe__SecretKey`, `Stripe__WebhookSecret`, `Stripe__PublishableKey` | `stripe-secrets` Docker volume; API reads `/run/secrets/stripe/current/` | Stripe API requests, webhook verification, and browser payment configuration |
 
 Google settings map to `Authentication:Google:ClientId`,
 `Authentication:Google:ClientSecret`, and `Frontend:AuthCallbackUrl` in .NET.
-Stripe settings map to `Stripe:SecretKey` and `Stripe:WebhookSecret`.
+Stripe settings map to `Stripe:SecretKey`, `Stripe:WebhookSecret`, and `Stripe:PublishableKey`.
 The API loads these at process startup. Stripe is optional: when
 `STRIPE_ENABLED=false`, its job publishes empty settings and payments remain
-unavailable. The Angular `pk_test_...` publishable key is public browser
-configuration; backend Stripe secrets stay out of frontend files.
+unavailable. Angular reads the public `pk_test_...` key from `GET /api/payments/config`.
 
 `.env` holds identifiers, paths, and non-secret application settings rather
 than the secret values. The saved Infisical login lives in the external
