@@ -215,7 +215,8 @@
       "message": "Voulez-vous vraiment vous déconnecter ?",
       "cancel": "Annuler",
       "confirm": "Se déconnecter"
-    }
+    },
+    "admin": "Administration"
   },
   "profileMenu": {
     "profile": "Profil",
@@ -650,7 +651,8 @@
     "shipped": "Expédiée",
     "delivered": "Livrée",
     "cancelled": "Annulée",
-    "refunded": "Remboursée"
+    "refunded": "Remboursée",
+    "paid": "Payée"
   },
   "timeline": {
     "steps": {
@@ -869,5 +871,71 @@
     "connectionBack": "La connexion en direct est revenue.",
     "sellerGroupFailed": "Impossible de mettre à jour la connexion en direct du vendeur. Actualisez la page et réessayez.",
     "connectionFailed": "La connexion en direct n’a pas pu s’ouvrir. Actualisez la page pour réessayer."
+  },
+  "admin": {
+    "title": "Admin",
+    "tabs": {
+      "users": "Utilisateurs",
+      "orders": "Commandes"
+    },
+    "roles": {
+      "Admin": "Admin",
+      "User": "Utilisateur"
+    },
+    "users": {
+      "count": "{{count}} utilisateurs",
+      "searchLabel": "Rechercher par nom ou e-mail",
+      "you": "Vous",
+      "columns": {
+        "user": "Utilisateur",
+        "email": "E-mail",
+        "role": "Rôle"
+      },
+      "deleteLabel": "Supprimer {{name}}",
+      "cancel": "Annuler",
+      "roleConfirm": {
+        "title": "Changer le rôle ?",
+        "toAdmin": "{{name}} deviendra admin et pourra gérer les utilisateurs et les commandes.",
+        "toUser": "{{name}} perdra l'accès admin.",
+        "confirm": "Changer le rôle"
+      },
+      "deleteConfirm": {
+        "title": "Supprimer cet utilisateur ?",
+        "message": "Le compte de {{name}} sera supprimé. Cette action est irréversible.",
+        "confirm": "Supprimer"
+      },
+      "roleChanged": "Le rôle de {{name}} a été modifié.",
+      "deleted": "{{name}} a été supprimé.",
+      "loadFailed": "Impossible de charger les utilisateurs.",
+      "actionFailed": "Une erreur est survenue. Réessayez.",
+      "lastAdmin": "Le dernier admin ne peut pas devenir Utilisateur.",
+      "demoteFirst": "Passez cet admin en Utilisateur avant de le supprimer.",
+      "emptyTitle": "Aucun utilisateur trouvé",
+      "emptyLead": "Essayez un autre nom ou e-mail."
+    },
+    "orders": {
+      "count": "{{count}} commandes",
+      "status": "Statut",
+      "all": "Toutes",
+      "columns": {
+        "number": "N°",
+        "buyer": "E-mail de l'acheteur",
+        "date": "Date",
+        "total": "Total",
+        "status": "Statut"
+      },
+      "refundLabel": "Rembourser la commande n°{{id}}",
+      "refundConfirm": {
+        "title": "Rembourser cette commande ?",
+        "message": "La commande n°{{id}} sera entièrement remboursée à l'acheteur. Cette action est irréversible.",
+        "confirm": "Rembourser"
+      },
+      "refunded": "La commande n°{{id}} a été remboursée.",
+      "cannotRefund": "Seules les commandes payées peuvent être remboursées.",
+      "loadFailed": "Impossible de charger les commandes.",
+      "emptyTitle": "Aucune commande",
+      "emptyLead": "Aucune commande n'a encore ce statut."
+    }
   }
 }
+

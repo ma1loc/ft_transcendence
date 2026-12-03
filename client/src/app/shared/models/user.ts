@@ -5,6 +5,7 @@ export type User = {
   email: string;
   address: Address | null;
   avatar: { url: string } | null;
+  roles: string[];
 };
 
 export type Address = {
