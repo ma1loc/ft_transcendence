@@ -8,6 +8,12 @@ public class AppUserConfiguration : IEntityTypeConfiguration<AppUser>
 {
     public void Configure(EntityTypeBuilder<AppUser> builder)
     {
+        builder.Property(user => user.FirstName)
+            .HasMaxLength(50);
+
+        builder.Property(user => user.LastName)
+            .HasMaxLength(50);
+
         builder.Property(user => user.IsDeleted)
             .HasDefaultValue(false);
 
