@@ -32,7 +32,8 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
                 Metadata = new Dictionary<string, string>
                 {
                     ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                    ["buyer_id"] = buyerId
+                    ["buyer_id"] = buyerId,
+                    ["checkout_id"] = checkoutId.ToString("N")
                 }
             },
             new RequestOptions
@@ -63,7 +64,7 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
 
     public async Task<RefundState> RefundSellerShareAsync(
         int orderId, int sellerOrderId, string paymentIntentId, long amountMinor,
-        CancellationToken cancellationToken = default)
+        bool useLegacyKey, CancellationToken cancellationToken = default)
     {
         if (amountMinor <= 0)
             throw new ArgumentOutOfRangeException(nameof(amountMinor));
@@ -74,12 +75,19 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
             {
                 PaymentIntent = paymentIntentId,
                 Amount = amountMinor,
-                Reason = "requested_by_customer"
+                Reason = "requested_by_customer",
+                Metadata = new Dictionary<string, string>
+                {
+                    ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    ["seller_order_id"] = sellerOrderId.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                }
             },
             new RequestOptions
             {
                 // A repeated HTTP request or SQL failure must not refund twice.
-                IdempotencyKey = $"souqcraft:order:{orderId}:seller:{sellerOrderId}:refund:v1"
+                IdempotencyKey = useLegacyKey
+                    ? $"souqcraft:order:{orderId}:seller:{sellerOrderId}:refund:v1"
+                    : $"souqcraft:refund:{paymentIntentId}:seller:{sellerOrderId}:v2"
             }, cancellationToken);
 
         // Stripe may replay the original 'pending' create response for this
@@ -87,11 +95,17 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
         if (refund.Status != "succeeded")
             refund = await service.GetAsync(refund.Id, cancellationToken: cancellationToken);
 
+        if (!string.Equals(refund.PaymentIntentId, paymentIntentId, StringComparison.Ordinal) ||
+            refund.Amount != amountMinor)
+            throw new InvalidOperationException(
+                "Stripe returned a refund for a different payment or amount; manual reconciliation required.");
+
         return new RefundState(refund.Id, refund.Status);
     }
 
     public async Task<RefundState> RefundFullAsync(
-        int orderId, string paymentIntentId, CancellationToken cancellationToken = default)
+        int orderId, string paymentIntentId, bool useLegacyKey,
+        CancellationToken cancellationToken = default)
     {
         var refund = await new RefundService(Client()).CreateAsync(
             new RefundCreateOptions
@@ -99,8 +113,17 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
                 PaymentIntent = paymentIntentId,
                 Reason = "requested_by_customer"
             },
-            new RequestOptions { IdempotencyKey = $"souqcraft:order:{orderId}:full-refund:v1" },
-            cancellationToken);
+            new RequestOptions
+            {
+                IdempotencyKey = useLegacyKey
+                    ? $"souqcraft:order:{orderId}:full-refund:v1"
+                    : $"souqcraft:refund:{paymentIntentId}:full:v2"
+            }, cancellationToken);
+
+        if (!string.Equals(refund.PaymentIntentId, paymentIntentId, StringComparison.Ordinal))
+            throw new InvalidOperationException(
+                "Stripe returned a full refund for another payment; manual reconciliation required.");
+
         return new RefundState(refund.Id, refund.Status);
     }
 
@@ -126,9 +149,14 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
             intent.Metadata.TryGetValue("buyer_id", out var parsedBuyerId))
             buyerId = parsedBuyerId;
 
+        string? checkoutId = null;
+        if (intent.Metadata is not null &&
+            intent.Metadata.TryGetValue("checkout_id", out var rawCheckoutId))
+            checkoutId = rawCheckoutId;
+
         return new IntentState(
             intent.Id, intent.Status, intent.Amount, intent.Currency,
             orderId, buyerId, fullyRefunded, intent.ClientSecret,
-            intent.LastPaymentError is not null);
+            intent.LastPaymentError is not null, checkoutId);
     }
 }
