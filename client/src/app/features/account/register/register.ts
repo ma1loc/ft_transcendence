@@ -68,7 +68,7 @@ export class RegisterComponent {
         Validators.required,
         Validators.email,
         Validators.minLength(3),
-        Validators.maxLength(255),
+        Validators.maxLength(256),
       ],
     }),
     password: new FormControl("", {
