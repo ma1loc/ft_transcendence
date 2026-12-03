@@ -127,11 +127,7 @@ app.UseRouting();
 // All registration must go through AccountController.
 app.Use(async (context, next) =>
 {
-    if (HttpMethods.IsPost(context.Request.Method) &&
-        string.Equals(
-            context.Request.Path.Value,
-            "/api/register",
-            StringComparison.OrdinalIgnoreCase))
+    if (context.GetEndpoint() is RouteEndpoint { RoutePattern.RawText: "/api/register" })
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return;

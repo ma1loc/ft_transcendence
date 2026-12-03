@@ -11,8 +11,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasKey(p => p.Id);
         builder.Property(p => p.Name).IsRequired().HasMaxLength(100);
         builder.Property(p => p.Description).HasMaxLength(500);
-        builder.Property(p => p.Type).IsRequired().HasMaxLength(50);
-        builder.Property(p => p.Brand).IsRequired().HasMaxLength(50);
+        builder.Property(p => p.Type).IsRequired().HasMaxLength(Product.MaxTypeLength);
+        builder.Property(p => p.Brand).IsRequired().HasMaxLength(Product.MaxBrandLength);
         builder.Property(p => p.Price).HasColumnType("decimal(18,2)");
         // Repository consumers such as the cart also require the image metadata.
         builder.Navigation(p => p.Images).AutoInclude();

@@ -224,6 +224,7 @@
               id="quantityInStock"
               type="number"
               min="1"
+              [max]="stockMax"
               step="1"
               formControlName="quantityInStock"
               [class.input-error]="showError(form.controls.quantityInStock)"

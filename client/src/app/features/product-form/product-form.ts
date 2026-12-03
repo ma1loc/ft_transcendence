@@ -66,6 +66,7 @@ export class ProductForm {
   nameMax = NAME_MAX;
   descriptionMax = DESCRIPTION_MAX;
   photosMax = PHOTOS_MAX;
+  readonly stockMax = 2_147_483_647;
 
   // The fields of CreateProductDto, with the API's rules
   form = new FormGroup({
@@ -89,7 +90,12 @@ export class ProductForm {
       validators: [Validators.required, Validators.min(0.01), Validators.max(999999.99)],
     }),
     quantityInStock: new FormControl<number | null>(1, {
-      validators: [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)],
+      validators: [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(this.stockMax),
+        Validators.pattern(/^\d+$/),
+      ],
     }),
   });
 

@@ -495,21 +495,21 @@ public class ProductImportExportService(
         }
 
         if (string.IsNullOrWhiteSpace(product.Type) ||
-            product.Type.Length > 50)
+            product.Type.Length > Product.MaxTypeLength)
         {
             throw new ValidationException(
-                "Product type must contain between 1 and 50 characters.");
+                $"Product type must contain between 1 and {Product.MaxTypeLength} characters.");
         }
 
         if (string.IsNullOrWhiteSpace(product.Brand) ||
-            product.Brand.Length > 50)
+            product.Brand.Length > Product.MaxBrandLength)
         {
             throw new ValidationException(
-                "Product brand must contain between 1 and 50 characters.");
+                $"Product brand must contain between 1 and {Product.MaxBrandLength} characters.");
         }
 
-        if (product.Price < 0.01m ||
-            product.Price > 999999.99m)
+        if (product.Price < Product.MinPrice ||
+            product.Price > Product.MaxPrice)
         {
             throw new ValidationException(
                 "Product price is invalid.");
