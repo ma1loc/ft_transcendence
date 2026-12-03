@@ -86,7 +86,7 @@ export class ProductForm {
       validators: [Validators.required, Validators.pattern(NOT_BLANK), Validators.maxLength(50)],
     }),
     price: new FormControl<number | null>(null, {
-      validators: [Validators.required, Validators.min(0.01)],
+      validators: [Validators.required, Validators.min(0.01), Validators.max(999999.99)],
     }),
     quantityInStock: new FormControl<number | null>(1, {
       validators: [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)],

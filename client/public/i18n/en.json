@@ -765,7 +765,7 @@
     "priceStock": "Price and stock",
     "price": "Price",
     "priceHint": "More than $0. Delivery is added at checkout.",
-    "priceError": "The price must be more than $0.",
+    "priceError": "The price must be $0.01 to $999,999.99.",
     "stock": "Quantity in stock",
     "stockHint": "At least 1. It goes down with each order.",
     "stockError": "Use a whole number, 1 or more.",
