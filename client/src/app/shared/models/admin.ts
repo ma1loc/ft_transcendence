@@ -6,6 +6,7 @@ export type AdminUser = {
   lastName: string | null;
   email: string | null;
   role: AdminRole;
+  avatarUrl: string | null;
 };
 
 export type AdminOrderStatus = "PendingPayment" | "Paid" | "PaymentFailed" | "Cancelled" | "Refunded";
