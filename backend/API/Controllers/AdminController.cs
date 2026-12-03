@@ -58,6 +58,7 @@ public class AdminController(
             .ThenBy(u => u.Id)
             .Skip((pageIndex - 1) * pageSize)
             .Take(pageSize)
+            .Include(u => u.Avatar)
             .ToListAsync();
 
         var data = new List<AdminUserDto>();
@@ -71,7 +72,8 @@ public class AdminController(
                 user.FirstName,
                 user.LastName,
                 user.Email,
-                roles.Contains("Admin") ? "Admin" : "User"
+                roles.Contains("Admin") ? "Admin" : "User",
+                user.Avatar?.Url
             ));
         }
 
