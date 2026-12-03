@@ -6,6 +6,15 @@ all: up
 up: env secrets
 	docker compose up -d --build
 
+api:
+	docker compose up -d --no-deps --build api
+
+client:
+	docker compose up -d --no-deps --build client
+
+start:
+	docker compose up -d
+
 infisical-auth:
 	docker volume create souqcraft-infisical-auth
 
@@ -78,4 +87,4 @@ secrets:  infisical-auth backup-volume
 	docker compose run --rm --no-deps infisical-login
 	bash scripts/infisical-core-secrets.sh
 
-.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login backup backup-logs restore ps disaster-backup disaster-restore
+.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login backup backup-logs restore ps disaster-backup disaster-restore api client start

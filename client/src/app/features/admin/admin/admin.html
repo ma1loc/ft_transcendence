@@ -1,0 +1,23 @@
+<div class="admin-page">
+  <h1 class="admin-title">{{ "admin.title" | transloco }}</h1>
+
+  <div class="admin-layout">
+    <nav class="admin-nav" [attr.aria-label]="'admin.title' | transloco">
+      @for (tab of tabs; track tab.path) {
+      <a
+        class="admin-tab"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="tab.path"
+      >
+        <app-icon [name]="tab.icon" />
+        <span>{{ tab.label | transloco }}</span>
+      </a>
+      }
+    </nav>
+
+    <section class="admin-body">
+      <router-outlet />
+    </section>
+  </div>
+</div>

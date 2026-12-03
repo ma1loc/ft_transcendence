@@ -18,6 +18,7 @@ export class Avatar {
   // <app-avatar size="lg" /> -> "lg"
   size = input<AvatarSize>("sm");
   url = input<string | null>(null);
+  avatarUrl = input<string | null>(null);
   name = input<string | null>(null);
 
   nameInitials = computed(() =>

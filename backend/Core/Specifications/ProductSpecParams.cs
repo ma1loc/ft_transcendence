@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using System.ComponentModel.DataAnnotations;
 
 namespace Core.Specifications;
 
@@ -68,6 +69,7 @@ public class ProductSpecParams
 
     private string? _search;
 
+    [MaxLength(100, ErrorMessage = "Search term cannot exceed 100 characters.")]
     public string Search
     {
         get => _search ?? "";

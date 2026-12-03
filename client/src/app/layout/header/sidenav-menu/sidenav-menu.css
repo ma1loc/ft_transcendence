@@ -7,6 +7,10 @@
   starting:[translate:-100%] rtl:starting:[translate:100%];
 }
 
+.sidenav > * {
+  @apply shrink-0;
+}
+
 /* Closing: the dialog host adds .dialog-leave to its backdrop */
 :host-context(.dialog-leave) .sidenav {
   @apply [translate:-100%] rtl:[translate:100%];

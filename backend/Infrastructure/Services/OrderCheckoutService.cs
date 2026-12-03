@@ -122,7 +122,7 @@ public sealed class OrderCheckoutService(
             CheckoutId = checkoutId,
             ShippingAddress = shippingAddress,
             DeliveryMethodId = delivery.Id,
-            Currency = "MAD",
+            Currency = "USD",
             Subtotal = subtotal,
             DeliveryFee = delivery.Price,
             Total = total,

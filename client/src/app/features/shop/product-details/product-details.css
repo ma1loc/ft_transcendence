@@ -175,3 +175,22 @@
   --icon-size: 1rem;
   @apply flex items-center gap-1 text-xs text-muted wrap-anywhere;
 }
+
+/* Who sells it. The name is a link to the seller's page */
+.seller-box {
+  @apply flex flex-wrap items-center gap-3 rounded-lg border border-outline-variant p-4;
+}
+
+/* min-w-0: a long name shrinks the box's text, not the page */
+.seller-box-body {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+/* A long name wraps, even one long word */
+.seller-box-name {
+  @apply w-fit max-w-full rounded-sm font-medium wrap-break-word hover:underline;
+}
+
+.seller-box-meta {
+  @apply text-xs text-muted;
+}

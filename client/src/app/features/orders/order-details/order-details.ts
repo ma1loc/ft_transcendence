@@ -13,6 +13,8 @@ import { Separator } from "../../../shared/directives/separator";
 import { OrderService } from "../../../core/services/order.service";
 import { DeliveryMethod, Order } from "../../../shared/models/order";
 import { DeliveryService } from "../../../core/services/delivery.service";
+import { SignalrService } from "../../../core/services/signalr.service";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
   imports: [
@@ -34,19 +36,41 @@ export class OrderDetails {
   private route = inject(ActivatedRoute);
   orderServ = inject(OrderService);
   deliveryServ = inject(DeliveryService);
+  private signalrService = inject(SignalrService);
   myOrder = signal<Order | null>(null);
   deliveryMethods = signal<DeliveryMethod[]>([]);
+  private id = Number(this.route.snapshot.paramMap.get("id"));
 
   constructor() {
-    const id = Number(this.route.snapshot.paramMap.get("id"));
-    this.orderServ.getOrder(id).subscribe({
-      next: (res) => this.myOrder.set(res),
-    });
+    this.loadOrder();
+
+    // This order changed (paid, shipped...): load it again
+    this.signalrService.orderUpdated
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        if (event.id === this.id) {
+          this.loadOrder();
+        }
+      });
+
+    // Back after a lost connection: the status may be old
+    this.signalrService.reconnected
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.loadOrder());
+
     this.deliveryServ.getDeliveryMethods().subscribe(
       {
         next: (res) => { this.deliveryMethods.set(res); }
       }
     )
+  }
+
+  private loadOrder() {
+    this.orderServ
+      .getOrder(this.id)
+      .subscribe({
+        next: (res) => this.myOrder.set(res),
+      });
   }
 
   deliveryMethod = computed(() => {

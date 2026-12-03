@@ -21,5 +21,6 @@ public enum NotificationType
     OrderCancelled,
     OrderShipped,
     OrderDelivered,
-    OrderRefunded
+    OrderRefunded,
+    NewProduct
 }

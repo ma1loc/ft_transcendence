@@ -481,7 +481,7 @@ public sealed class OrderPaymentService(
 
     private static long ValidateAmount(Order order)
     {
-        if (!string.Equals(order.Currency, "MAD", StringComparison.OrdinalIgnoreCase) ||
+        if (!string.Equals(order.Currency, "USD", StringComparison.OrdinalIgnoreCase) ||
             order.Total <= 0m || order.Total > 99999999m ||
             order.DeliveryFee < 0m ||
             order.Total != order.Subtotal + order.DeliveryFee ||

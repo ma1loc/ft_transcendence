@@ -4,6 +4,7 @@ public interface IProductImportExportService
 {
     Task<MemoryStream> ExportAsync(
         string userId,
+        string format,
         CancellationToken cancellationToken = default);
 
     Task<int> ImportAsync(

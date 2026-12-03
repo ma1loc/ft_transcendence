@@ -29,7 +29,10 @@
                 />
               </span>
               <div class="package-desc">
-                <h3>From {{order.sellerName}}</h3>
+                <h3>
+                  {{ "orders.details.from" | transloco: { name: order.sellerName
+                  } }}
+                </h3>
                 <span
                   >{{ "orders.details.items" | transloco: { count:
                   order.items.length } }}</span
@@ -50,9 +53,11 @@
                   <span
                     class="timeline-step"
                     [class.done]="i + 1 <= stepOf(order.fulfillmentStatus)"
-                    [class.current]="i + 1 === stepOf(order.fulfillmentStatus)"
+                    [class.current]="i + 1 === stepOf(order.fulfillmentStatus) && stepOf(order.fulfillmentStatus) !== timelineProgress.length"
                   >
-                    @if (i + 1 < stepOf(order.fulfillmentStatus)){
+                    @if (i + 1 < stepOf(order.fulfillmentStatus) ||
+                    stepOf(order.fulfillmentStatus) === timelineProgress.length)
+                    {
                     <app-icon name="full_circle" />
                     } @else {
                     <app-icon name="circle" />

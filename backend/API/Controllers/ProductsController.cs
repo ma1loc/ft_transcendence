@@ -54,7 +54,8 @@ public class ProductsController(
     [Authorize]
     [HttpGet("export")]
     public async Task<IActionResult> ExportProducts(
-        CancellationToken cancellationToken)
+        [FromQuery] string format = "csv",
+        CancellationToken cancellationToken = default)
     {
         var userId = userManager.GetUserId(User);
 
@@ -63,6 +64,7 @@ public class ProductsController(
 
         var zipStream = await importExportService.ExportAsync(
             userId,
+            format,
             cancellationToken);
 
         return File(
