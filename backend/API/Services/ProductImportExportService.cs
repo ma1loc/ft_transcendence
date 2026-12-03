@@ -494,14 +494,18 @@ public class ProductImportExportService(
                 "Product description must contain between 1 and 500 characters.");
         }
 
-        if (string.IsNullOrWhiteSpace(product.Type))
+        if (string.IsNullOrWhiteSpace(product.Type) ||
+            product.Type.Length > 50)
         {
-            throw new ValidationException("Product type is required.");
+            throw new ValidationException(
+                "Product type must contain between 1 and 50 characters.");
         }
 
-        if (string.IsNullOrWhiteSpace(product.Brand))
+        if (string.IsNullOrWhiteSpace(product.Brand) ||
+            product.Brand.Length > 50)
         {
-            throw new ValidationException("Product brand is required.");
+            throw new ValidationException(
+                "Product brand must contain between 1 and 50 characters.");
         }
 
         if (product.Price < 0.01m ||

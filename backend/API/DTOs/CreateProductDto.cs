@@ -20,9 +20,11 @@ public class CreateProductDto
     public List<IFormFile> Images { get; set; } = [];
 
     [Required]
+    [MaxLength(50)]
     public string Type { get; set; } = string.Empty;
 
     [Required]
+    [MaxLength(50)]
     public string Brand { get; set; } = string.Empty;
 
     [Range(1, int.MaxValue)]
