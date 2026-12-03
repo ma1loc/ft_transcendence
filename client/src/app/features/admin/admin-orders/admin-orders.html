@@ -1,0 +1,90 @@
+<div class="admin-panel">
+  <header class="panel-header">
+    <h2 class="panel-title">{{ "admin.tabs.orders" | transloco }}</h2>
+    <p class="panel-count">
+      {{ "admin.orders.count" | transloco: { count: orders()?.count ?? 0 } }}
+    </p>
+  </header>
+
+  <app-menu #statusMenu align="start" class="w-fit">
+    <button
+      appButton
+      menuTrigger
+      type="button"
+      [attr.aria-expanded]="statusMenu.isOpen()"
+    >
+      <app-icon name="filter_list" />
+      <span
+        >{{ "admin.orders.status" | transloco }}: {{ statusLabel() | transloco
+        }}</span
+      >
+      <app-icon name="arrow_drop_down" />
+    </button>
+    <app-single-list
+      [ngModel]="status()"
+      (ngModelChange)="onStatusChange($event)"
+    >
+      @for (filter of filters; track filter.value) {
+      <app-single-option [value]="filter.value">
+        {{ filter.label | transloco }}
+      </app-single-option>
+      }
+    </app-single-list>
+  </app-menu>
+
+  @if (orders()?.data?.length) {
+  <div class="admin-list">
+    <div class="admin-row order-row admin-row-head" aria-hidden="true">
+      <span>{{ "admin.orders.columns.number" | transloco }}</span>
+      <span>{{ "admin.orders.columns.buyer" | transloco }}</span>
+      <span>{{ "admin.orders.columns.date" | transloco }}</span>
+      <span>{{ "admin.orders.columns.total" | transloco }}</span>
+      <span>{{ "admin.orders.columns.status" | transloco }}</span>
+      <span></span>
+    </div>
+    <hr appSeparator class="head-separator" />
+
+    @for (order of orders()?.data ?? []; track order.orderId) {
+    <div class="admin-row order-row">
+      <span class="order-number">#{{ order.orderId }}</span>
+      <span class="user-email order-buyer" [title]="order.buyerEmail ?? ''"
+        >{{ order.buyerEmail }}</span
+      >
+      <span class="order-date">{{ order.createdAt | date }}</span>
+      <span class="order-total">{{ order.total | currency }}</span>
+      <app-status-chip class="order-status" [status]="order.status" />
+
+      @if (order.status === "Paid") {
+      <button
+        appIconButton
+        type="button"
+        class="order-refund"
+        [attr.aria-label]="'admin.orders.refundLabel' | transloco: { id: order.orderId }"
+        [title]="'admin.orders.refundLabel' | transloco: { id: order.orderId }"
+        (click)="onRefund(order)"
+      >
+        <app-icon name="undo" />
+      </button>
+      } @else {
+      <span class="order-refund"></span>
+      }
+    </div>
+    @if (!$last) {
+    <hr appSeparator />
+    } }
+  </div>
+
+  <app-paginator
+    [length]="orders()?.count ?? 0"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize"
+    (pageIndexChange)="onPageChange($event)"
+  />
+  } @else if (orders()) {
+  <app-empty-state
+    icon="receipt_long"
+    [message]="'admin.orders.emptyTitle' | transloco"
+    [description]="'admin.orders.emptyLead' | transloco"
+  />
+  }
+</div>

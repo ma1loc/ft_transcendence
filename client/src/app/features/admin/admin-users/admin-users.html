@@ -1,0 +1,101 @@
+<div class="admin-panel">
+  <header class="panel-header">
+    <h2 class="panel-title">{{ "admin.tabs.users" | transloco }}</h2>
+    <p class="panel-count">
+      {{ "admin.users.count" | transloco: { count: users()?.count ?? 0 } }}
+    </p>
+  </header>
+
+  <form class="shop-search" role="search" (ngSubmit)="onSearch()">
+    <input
+      appInput
+      type="search"
+      name="search"
+      [placeholder]="'admin.users.searchLabel' | transloco"
+      [attr.aria-label]="'admin.users.searchLabel' | transloco"
+      [(ngModel)]="search"
+      maxlength="100"
+    />
+    <button appButton type="submit">
+      <app-icon name="search" />
+      {{ 'shop.search' | transloco }}
+    </button>
+  </form>
+
+  @if (users()?.data?.length) {
+  <div class="admin-list admin-users">
+    <div class="admin-row admin-row-head" aria-hidden="true">
+      <span>{{ "admin.users.columns.user" | transloco }}</span>
+      <span>{{ "admin.users.columns.email" | transloco }}</span>
+      <span>{{ "admin.users.columns.role" | transloco }}</span>
+      <span></span>
+    </div>
+    <hr appSeparator class="head-separator" />
+
+    @for (user of users()?.data ?? []; track user.id) {
+    <div class="admin-row">
+      <div class="user-cell">
+        <app-avatar [name]="fullName(user)" url="" />
+        <span class="user-cell-name" dir="auto">{{ fullName(user) }}</span>
+        @if (isMe(user)) {
+        <span class="you-tag">{{ "admin.users.you" | transloco }}</span>
+        }
+      </div>
+
+      <span class="user-email" [title]="user.email ?? ''">{{ user.email }}</span>
+
+      @if (isMe(user)) {
+      <span class="role-text">{{ "admin.roles." + user.role | transloco }}</span>
+      } @else {
+      <app-menu #roleMenu align="start" class="role-cell">
+        <button
+          appButton
+          menuTrigger
+          type="button"
+          [attr.aria-expanded]="roleMenu.isOpen()"
+        >
+          <span>{{ "admin.roles." + user.role | transloco }}</span>
+          <app-icon name="arrow_drop_down" />
+        </button>
+        <app-single-list
+          [ngModel]="user.role"
+          (ngModelChange)="onRoleChange(user, $event)"
+        >
+          @for (role of roles; track role) {
+          <app-single-option [value]="role">
+            {{ "admin.roles." + role | transloco }}
+          </app-single-option>
+          }
+        </app-single-list>
+      </app-menu>
+
+      <button
+        appIconButton
+        type="button"
+        class="delete-cell"
+        [attr.aria-label]="'admin.users.deleteLabel' | transloco: { name: fullName(user) }"
+        (click)="onDelete(user)"
+      >
+        <app-icon name="delete" />
+      </button>
+      }
+    </div>
+    @if (!$last) {
+    <hr appSeparator />
+    } }
+  </div>
+
+  <app-paginator
+    [length]="users()?.count ?? 0"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize"
+    (pageIndexChange)="onPageChange($event)"
+  />
+  } @else if (users()) {
+  <app-empty-state
+    icon="person"
+    [message]="'admin.users.emptyTitle' | transloco"
+    [description]="'admin.users.emptyLead' | transloco"
+  />
+  }
+</div>

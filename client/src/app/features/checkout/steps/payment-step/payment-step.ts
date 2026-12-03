@@ -73,7 +73,7 @@ export class PaymentStep implements OnInit {
     const stripe = await this.stripeServ.stripe;
     this.elements = stripe!.elements({
       mode: "payment", amount: Math.round(this.total() * 100) || 100,
-      currency: "mad", appearance: { theme: this.themeServ.theme ? "night" : "stripe" }
+      currency: "usd", appearance: { theme: this.themeServ.theme ? "night" : "stripe" }
     });
     this.elements.create("payment", { wallets: { applePay: "never", googlePay: "never" } }).mount("#payment-element");
   }

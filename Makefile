@@ -27,6 +27,15 @@ stripe-listen:
 stripe-webhook-secret:
 	@docker compose run --rm --no-deps -T --entrypoint /bin/stripe stripe-cli listen --print-secret
 
+api:
+	docker compose up -d --no-deps --build api
+
+client:
+	docker compose up -d --no-deps --build client
+
+start:
+	docker compose up -d
+
 backup:
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
 
@@ -88,4 +97,4 @@ secrets:  infisical-auth backup-volume
 	docker compose run --rm --no-deps infisical-login
 	bash scripts/infisical-core-secrets.sh
 
-.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login stripe-login stripe-listen stripe-webhook-secret backup backup-logs restore ps disaster-backup disaster-restore
+.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login stripe-login stripe-listen stripe-webhook-secret backup backup-logs restore ps disaster-backup disaster-restore api client start
