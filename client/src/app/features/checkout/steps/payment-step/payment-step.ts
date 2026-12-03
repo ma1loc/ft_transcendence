@@ -100,7 +100,7 @@ export class PaymentStep implements OnInit {
     this.orderServ.createOrder(this.checkoutId(), this.address()!).subscribe(
       {
         next: (order) => {
-          this.cartServ.cart.update((cart) => cart ? { ...cart, items: [] } : cart);
+          this.cartServ.refreshCart();
           this.orderServ.startPayment(order.id).subscribe({
             next: async (res) => {
               const payment = await stripe!.confirmPayment({

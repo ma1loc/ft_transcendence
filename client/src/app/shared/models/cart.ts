@@ -26,3 +26,8 @@ export type CartAction =
   | { type: "remove"; productId: number }
   | { type: "clear" }
   | { type: "setDeliveryMethod"; deliveryMethodId: number | null };
+
+// What the hub sends to the user when their cart changes
+export type CartEvent = {
+  revision: string | null;
+};

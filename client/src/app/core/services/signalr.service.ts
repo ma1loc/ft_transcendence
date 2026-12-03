@@ -10,6 +10,7 @@ import { ToastService, toastTypes } from "./toast.service";
 import { ProductEvent } from "../../shared/models/product";
 import { SellerEvent } from "../../shared/models/seller";
 import { OrderEvent } from "../../shared/models/order";
+import { CartEvent } from "../../shared/models/cart";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
@@ -46,6 +47,10 @@ export class SignalrService {
   // One of your orders changed: paid, shipped, cancelled...
   private orderUpdatedSubject = new Subject<OrderEvent>();
   orderUpdated = this.orderUpdatedSubject.asObservable();
+
+  // The signed-in user's cart changed on another tab or after checkout
+  private cartUpdatedSubject = new Subject<CartEvent>();
+  cartUpdated = this.cartUpdatedSubject.asObservable();
 
   // The ids of the users who are online now. Empty for a visitor
   onlineUserIds = signal<string[]>([]);
@@ -131,6 +136,11 @@ export class SignalrService {
     // Order events, only for the buyer
     this.hubConnection.on("OrderUpdated", (event: OrderEvent) => {
       this.orderUpdatedSubject.next(event);
+    });
+
+    // Cart events, only for the signed-in user
+    this.hubConnection.on("CartUpdated", (event: CartEvent) => {
+      this.cartUpdatedSubject.next(event);
     });
 
     // An admin deleted this user: log out at once
