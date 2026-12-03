@@ -6,6 +6,15 @@ all: up
 up: env secrets
 	bash scripts/start-souqcraft.sh
 
+api:
+	docker compose up -d --no-deps --build api
+
+client:
+	docker compose up -d --no-deps --build client
+
+start:
+	docker compose up -d
+
 infisical-auth:
 	docker volume create souqcraft-infisical-auth
 
@@ -26,15 +35,6 @@ stripe-listen:
 
 stripe-webhook-secret:
 	@docker compose run --rm --no-deps -T --entrypoint /bin/stripe stripe-cli listen --print-secret
-
-api:
-	docker compose up -d --no-deps --build api
-
-client:
-	docker compose up -d --no-deps --build client
-
-start:
-	docker compose up -d
 
 backup:
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
