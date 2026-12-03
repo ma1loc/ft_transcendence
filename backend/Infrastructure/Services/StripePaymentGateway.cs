@@ -76,7 +76,9 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
                 PaymentIntent = paymentIntentId,
                 Amount = amountMinor,
                 Reason = "requested_by_customer",
-                Metadata = new Dictionary<string, string>
+                // Do not modify the request parameters of a v1 refund retry;
+                // Stripe compares the full request when reusing a key.
+                Metadata = useLegacyKey ? null : new Dictionary<string, string>
                 {
                     ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture),
                     ["seller_order_id"] = sellerOrderId.ToString(System.Globalization.CultureInfo.InvariantCulture)
