@@ -250,7 +250,8 @@ public sealed class OrderPaymentService(
 
         var refund = await stripe.RefundFullAsync(
             order.Id, order.PaymentIntentId,
-            useLegacyKey: intentBefore.CheckoutId is null, cancellationToken);
+            useLegacyKey: intentBefore.CheckoutId is null,
+            cancellationToken: cancellationToken);
         if (refund.Status == "succeeded")
         {
             var verified = await stripe.RetrieveAsync(
