@@ -616,8 +616,8 @@
       "algeria": "Algérie",
       "formInvalid": "Certains champs sont vides ou incorrects. Veuillez les vérifier.",
       "errors": {
-        "fullName": "Saisissez votre nom complet (2 à 100 caractères).",
-        "line1": "Saisissez votre adresse (2 à 100 caractères).",
+        "fullName": "Saisissez votre nom complet (2 à 200 caractères).",
+        "line1": "Saisissez votre adresse (2 à 200 caractères).",
         "line2": "Vérifiez cette ligne.",
         "city": "Saisissez votre ville.",
         "state": "Vérifiez votre région.",

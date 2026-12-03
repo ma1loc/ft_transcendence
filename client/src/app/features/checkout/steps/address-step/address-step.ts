@@ -60,17 +60,17 @@ export class AddressStep {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(100),
+        Validators.maxLength(200),
       ],
     }),
     line1: new FormControl("", {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(100),
+        Validators.maxLength(200),
       ],
     }),
-    line2: new FormControl("", Validators.maxLength(100)),
+    line2: new FormControl("", Validators.maxLength(200)),
     city: new FormControl("", { validators: [Validators.required] }),
     state: new FormControl("", { validators: [Validators.maxLength(50)] }),
     country: new FormControl("", {

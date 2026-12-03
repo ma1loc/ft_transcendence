@@ -616,8 +616,8 @@
       "algeria": "Algeria",
       "formInvalid": "Some fields are missing or wrong. Please check them.",
       "errors": {
-        "fullName": "Enter your full name (2 to 100 characters).",
-        "line1": "Enter your address (2 to 100 characters).",
+        "fullName": "Enter your full name (2 to 200 characters).",
+        "line1": "Enter your address (2 to 200 characters).",
         "line2": "Check this line.",
         "city": "Enter your city.",
         "state": "Check your state.",
