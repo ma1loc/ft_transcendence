@@ -509,7 +509,7 @@ public class ProductImportExportService(
         }
 
         if (product.Price < 0.01m ||
-            product.Price > 9999999999999999.99m)
+            product.Price > 999999.99m)
         {
             throw new ValidationException(
                 "Product price is invalid.");

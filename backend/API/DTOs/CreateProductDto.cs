@@ -13,7 +13,7 @@ public class CreateProductDto
     [StringLength(500)]
     public string Description { get; set; } = string.Empty;
 
-    [Range(0.01, double.MaxValue)]
+    [Range(0.01, 999999.99)]
     public decimal Price { get; set; }
 
     [MaxLength(Product.MaxImages)]
