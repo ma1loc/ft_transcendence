@@ -237,8 +237,8 @@
     "email": "E-mail",
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "firstNameInvalid": "Le prénom doit contenir 2 à 15 lettres.",
-    "lastNameInvalid": "Le nom doit contenir 2 à 15 lettres.",
+    "firstNameInvalid": "Le prénom doit contenir 2 à 50 lettres.",
+    "lastNameInvalid": "Le nom doit contenir 2 à 50 lettres.",
     "discardConfirmation": {
       "title": "Annuler les modifications ?",
       "message": "Les modifications de votre profil seront perdues.",

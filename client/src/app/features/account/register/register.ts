@@ -53,14 +53,14 @@ export class RegisterComponent {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(15),
+        Validators.maxLength(50),
       ],
     }),
     lastName: new FormControl("", {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(15),
+        Validators.maxLength(50),
       ],
     }),
     email: new FormControl("", {

@@ -237,8 +237,8 @@
     "email": "Email",
     "cancel": "Cancel",
     "save": "Save changes",
-    "firstNameInvalid": "First name must be 2 to 15 letters.",
-    "lastNameInvalid": "Last name must be 2 to 15 letters.",
+    "firstNameInvalid": "First name must be 2 to 50 letters.",
+    "lastNameInvalid": "Last name must be 2 to 50 letters.",
     "discardConfirmation": {
       "title": "Discard changes?",
       "message": "Your changes to your profile will be lost.",
