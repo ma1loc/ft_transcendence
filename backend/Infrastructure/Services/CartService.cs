@@ -445,6 +445,8 @@ public class CartService(
         {
             if (!products.TryGetValue(item.ProductId, out var product))
             {
+                item.AvailableQuantity = 0;
+                item.Status = "unavailable";
                 continue;
             }
 
@@ -453,6 +455,18 @@ public class CartService(
             item.PictureUrl = GetPrimaryImageUrl(product);
             item.Brand = product.Brand;
             item.Type = product.Type;
+
+            if (product.QuantityInStock <= 0)
+            {
+                item.AvailableQuantity = 0;
+                item.Status = "unavailable";
+                continue;
+            }
+
+            item.AvailableQuantity = product.QuantityInStock;
+            item.Status = item.Quantity > product.QuantityInStock
+                ? "stockShort"
+                : "available";
         }
     }
 
