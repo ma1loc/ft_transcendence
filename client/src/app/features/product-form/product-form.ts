@@ -80,10 +80,10 @@ export class ProductForm {
       validators: [Validators.required, Validators.pattern(NOT_BLANK), Validators.maxLength(DESCRIPTION_MAX)],
     }),
     type: new FormControl("", {
-      validators: [Validators.required, Validators.pattern(NOT_BLANK)],
+      validators: [Validators.required, Validators.pattern(NOT_BLANK), Validators.maxLength(50)],
     }),
     brand: new FormControl("", {
-      validators: [Validators.required, Validators.pattern(NOT_BLANK)],
+      validators: [Validators.required, Validators.pattern(NOT_BLANK), Validators.maxLength(50)],
     }),
     price: new FormControl<number | null>(null, {
       validators: [Validators.required, Validators.min(0.01)],
