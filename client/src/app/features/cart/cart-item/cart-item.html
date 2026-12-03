@@ -1,20 +1,47 @@
 <span class="cart-photo">
-  <img [src]="product().images[0]?.url" alt="" />
+  @if (item().pictureUrl) {
+    <img [src]="item().pictureUrl" alt="" />
+  } @else {
+    <app-icon name="image_not_supported" />
+  }
 </span>
 
 <span class="cart-name">
-  <a dir="auto" [routerLink]="['/shop', product().id]">{{ product().name }}</a>
-  <span>{{ product().price | currency }}</span>
+  @if (item().status === "unavailable") {
+    <span class="cart-name-text" dir="auto">
+      {{ item().productName }}
+    </span>
+  } @else {
+    <a dir="auto" [routerLink]="['/shop', item().productId]">
+      {{ item().productName }}
+    </a>
+  }
+  <span class="cart-price">
+    {{ item().price | currency }}
+  </span>
+  @if (item().status === "stockShort") {
+    <span class="cart-status cart-status-short">
+      {{ "cart.stockShort" | transloco: { count: item().availableQuantity } }}
+    </span>
+  } @else if (item().status === "unavailable") {
+    <span class="cart-status cart-status-unavailable">
+      {{ "cart.unavailable" | transloco }}
+    </span>
+  }
 </span>
 
-<span class="cart-line-total">{{ product().price * quantity() | currency }}</span>
+<span class="cart-line-total">
+  {{ item().price * item().quantity | currency }}
+</span>
 
 <fieldset class="cart-qty" [disabled]="saving()">
-  <app-qty-stepper [value]="shown()" [max]="maxQuantity()" (valueChange)="save($event)" />
+  @if (item().status !== "unavailable") {
+    <app-qty-stepper [value]="shown()" [max]="maxQuantity()" (valueChange)="save($event)" />
+  }
   <button
     appIconButton
     type="button"
-    [attr.aria-label]="'cart.remove' | transloco: { name: product().name }"
+    [attr.aria-label]="'cart.remove' | transloco: { name: item().productName }"
     (click)="save(0)"
   >
     <app-icon name="delete" />

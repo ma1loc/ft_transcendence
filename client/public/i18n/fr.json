@@ -515,7 +515,10 @@
     "total": "Total",
     "checkout": "Passer la commande",
     "continueShopping": "Continuer mes achats",
-    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
+    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier.",
+    "stockIssue": "Certains articles sont indisponibles ou ont moins de stock. Modifiez-les ou retirez-les avant de commander.",
+    "stockShort": "Plus que {{count}} en stock",
+    "unavailable": "Indisponible"
   },
   "errors": {
     "notFound": {

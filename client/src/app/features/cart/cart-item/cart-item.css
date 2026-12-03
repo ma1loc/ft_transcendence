@@ -8,7 +8,7 @@
 
 /* bg-on-surface/5: a grey square while the photo loads */
 .cart-photo {
-  @apply row-span-2 aspect-square overflow-hidden rounded-md bg-on-surface/5 sm:row-span-1;
+  @apply row-span-2 flex aspect-square items-center justify-center overflow-hidden rounded-md bg-on-surface/5 text-muted sm:row-span-1;
 
   img {
     @apply size-full object-cover;
@@ -22,10 +22,26 @@
   a {
     @apply line-clamp-2 text-sm font-medium wrap-anywhere hover:underline;
   }
+}
 
-  span {
-    @apply text-xs text-muted tabular-nums;
-  }
+.cart-name-text {
+  @apply line-clamp-2 text-sm font-medium text-muted wrap-anywhere;
+}
+
+.cart-price {
+  @apply text-xs text-muted tabular-nums;
+}
+
+.cart-status {
+  @apply text-xs font-medium;
+}
+
+.cart-status-short {
+  @apply text-warning;
+}
+
+.cart-status-unavailable {
+  @apply text-error;
 }
 
 .cart-line-total {
@@ -34,5 +50,5 @@
 
 /* A fieldset: [disabled] turns off the stepper and the bin together while the cart is saved */
 .cart-qty {
-  @apply col-span-2 col-start-2 flex min-w-0 items-center gap-2 disabled:opacity-60 sm:col-span-1 sm:col-start-auto;
+  @apply col-span-2 col-start-2 flex min-w-0 items-center gap-2 disabled:opacity-60 sm:col-span-1 sm:col-start-auto sm:justify-end;
 }

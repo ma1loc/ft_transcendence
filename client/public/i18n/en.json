@@ -515,7 +515,10 @@
     "total": "Total",
     "checkout": "Checkout",
     "continueShopping": "Continue shopping",
-    "stockChanged": "Some products sold out or have less stock now. We changed your cart."
+    "stockChanged": "Some products sold out or have less stock now. We changed your cart.",
+    "stockIssue": "Some items are unavailable or have less stock now. Update or remove them before checkout.",
+    "stockShort": "Only {{count}} left in stock",
+    "unavailable": "Unavailable"
   },
   "errors": {
     "notFound": {

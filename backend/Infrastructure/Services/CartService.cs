@@ -99,8 +99,6 @@ public class CartService(
         }
 
         RefreshCartItems(currentCart, products);
-        currentCart.ClientSecret = null;
-        currentCart.PaymentIntentId = null;
         currentCart.Revision = Guid.NewGuid().ToString("N");
 
         var saveResult = await cache.CompareAndSetByRevisionAsync(

@@ -2,12 +2,12 @@ import { Component, computed, inject, input, linkedSignal, signal } from "@angul
 import { CurrencyPipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
-import { CartService } from "../../../core/services/cart.service";
 import { finalize } from "rxjs";
+import { CartService } from "../../../core/services/cart.service";
 import { Icon } from "../../../shared/components/icon/icon";
 import { IconButton } from "../../../shared/components/icon-button/icon-button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
-import { Product } from "../../../shared/models/product";
+import { CartItem as CartItemModel } from "../../../shared/models/cart";
 
 // The API takes 1 to 99 of one product
 const MAX_QUANTITY = 99;
@@ -21,15 +21,14 @@ const MAX_QUANTITY = 99;
 export class CartItem {
   private cartService = inject(CartService);
 
-  // The product (name, price, photo, stock) and how many are in the cart
-  product = input.required<Product>();
-  quantity = input.required<number>();
+  // The cart line returned by the API (name, price, photo, quantity, stock, status)
+  item = input.required<CartItemModel>();
 
   // The number in the stepper. It follows the cart, and goes back to it after an error
-  shown = linkedSignal(() => this.quantity());
+  shown = linkedSignal(() => this.item().quantity);
 
-  // Never more than the stock, and 99 at most
-  maxQuantity = computed(() => Math.min(this.product().quantityInStock, MAX_QUANTITY));
+  // Never more than the available stock, and 99 at most
+  maxQuantity = computed(() => Math.max(1, Math.min(this.item().availableQuantity, MAX_QUANTITY)));
 
   // true while the cart is saved: the stepper and the bin wait
   saving = signal(false);
@@ -40,13 +39,15 @@ export class CartItem {
     this.saving.set(true);
     const request =
       quantity === 0
-        ? this.cartService.remove(this.product().id)
-        : this.cartService.setQuantity(this.product().id, quantity);
-    request.pipe(
-      finalize(() => {
-        this.shown.set(this.quantity());
-        this.saving.set(false);
-      }),
-    ).subscribe();
+        ? this.cartService.remove(this.item().productId)
+        : this.cartService.setQuantity(this.item().productId, quantity);
+    request
+      .pipe(
+        finalize(() => {
+          this.shown.set(this.item().quantity);
+          this.saving.set(false);
+        }),
+      )
+      .subscribe();
   }
 }

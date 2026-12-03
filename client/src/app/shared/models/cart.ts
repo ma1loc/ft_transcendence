@@ -1,9 +1,13 @@
+export type CartItemStatus = "available" | "stockShort" | "unavailable";
+
 // One line of the cart, as the API sends it (CartItem.cs)
 export type CartItem = {
   productId: number;
   productName: string;
   price: number;
   quantity: number;
+  availableQuantity: number;
+  status: CartItemStatus;
   pictureUrl: string;
   brand: string;
   type: string;
@@ -14,8 +18,6 @@ export type Cart = {
   id: string;
   items: CartItem[];
   deliveryMethodId: number | null;
-  clientSecret: string | null;
-  paymentIntentId: string | null;
   revision: string | null;
 };
 

@@ -66,6 +66,21 @@ export class CartService {
     this.signalrService.reconnected.subscribe(() => {
       this.refreshCart();
     });
+
+    this.signalrService.productUpdated.subscribe((event) => {
+      this.refreshIfInCart(event.id);
+    });
+
+    this.signalrService.productDeleted.subscribe((event) => {
+      this.refreshIfInCart(event.id);
+    });
+  }
+
+  private refreshIfInCart(productId: number) {
+    const inCart = this.items().some((item) => item.productId === productId);
+    if (inCart) {
+      this.refreshCart();
+    }
   }
 
   refreshCart() {
