@@ -28,6 +28,16 @@ public class Order : BaseEntity
 
     public string? PaymentIntentId { get; set; }
 
+    // Null denotes a checkout created before the safe Stripe retry scheme.
+    // Existing orders with no saved PaymentIntent need manual reconciliation.
+    public int? PaymentKeyVersion { get; set; }
+
+    // Committed before calling Stripe; a stale unresolved attempt must not
+    // recreate an intent once Stripe's idempotency-key retention expires.
+    public DateTime? PaymentAttemptStartedAtUtc { get; set; }
+
+    public DateTime? FullRefundAttemptStartedAtUtc { get; set; }
+
     public ICollection<SellerOrder> SellerOrders { get; set; }
         = new List<SellerOrder>();
     
