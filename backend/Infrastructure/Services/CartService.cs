@@ -2,30 +2,34 @@ using Core.Entities;
 using Core.Interfaces;
 using Core.Models;
 using Core.Specifications;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
 public class CartService(
     ICacheService cache,
     IGenericRepository<Product> productRepository,
-    IGenericRepository<DeliveryMethod> deliveryRepository) : ICartService
+    IGenericRepository<DeliveryMethod> deliveryRepository,
+    IRealtimeEventSender events,
+    ILogger<CartService> logger) : ICartService
 {
     private static readonly TimeSpan CartExpiration = TimeSpan.FromDays(30);
     private const int MaxDistinctItems = 50;
     private const int MaxItemQuantity = 99;
 
-    public async Task<bool> DeleteCartAsync(string key)
+    private static string GetCartKey(string userId)
     {
-        return await cache.DeleteAsync(key);
+        return $"cart:user:{userId}";
     }
 
-    public async Task<ShoppingCart?> GetCartAsync(string key)
+    public async Task<ShoppingCart?> GetCartAsync(string userId)
     {
-        return await cache.GetAsync<ShoppingCart>(key);
+        return await cache.GetAsync<ShoppingCart>(GetCartKey(userId));
     }
 
-    public async Task<CartCommandResult> GetRefreshedCartAsync(string key)
+    public async Task<CartCommandResult> GetRefreshedCartAsync(string userId)
     {
+        var key = GetCartKey(userId);
         var readResult = await cache.TryGetAsync<ShoppingCart>(key);
         if (readResult.Status == CacheReadStatus.Unavailable)
         {
@@ -39,7 +43,7 @@ public class CartService(
         return new CartCommandResult(CartCommandStatus.Ok, cart);
     }
 
-    public async Task<CartCommandResult> ExecuteCommandAsync(string key, CartCommand command)
+    public async Task<CartCommandResult> ExecuteCommandAsync(string userId, CartCommand command)
     {
         var validationError = ValidateCommandShape(command);
         if (validationError is not null)
@@ -47,6 +51,7 @@ public class CartService(
             return new CartCommandResult(CartCommandStatus.BadRequest, Error: validationError);
         }
 
+        var key = GetCartKey(userId);
         var readResult = await cache.TryGetAsync<ShoppingCart>(key);
         if (readResult.Status == CacheReadStatus.Unavailable)
         {
@@ -60,6 +65,15 @@ public class CartService(
         {
             await RefreshCartItemsAsync(currentCart);
             return new CartCommandResult(CartCommandStatus.Conflict, currentCart);
+        }
+
+        if (command.Type == "add" &&
+            currentCart.Items.Count >= MaxDistinctItems &&
+            !currentCart.Items.Any(item => item.ProductId == command.ProductId))
+        {
+            return new CartCommandResult(
+                CartCommandStatus.CartFull,
+                Error: "Cart cannot contain more than 50 distinct items.");
         }
 
         Dictionary<int, Product> products = [];
@@ -97,6 +111,7 @@ public class CartService(
 
         if (saveResult.Status == CacheCompareAndSetStatus.Saved)
         {
+            await NotifyCartUpdatedAsync(userId, currentCart.Revision);
             return new CartCommandResult(CartCommandStatus.Ok, currentCart);
         }
 
@@ -110,6 +125,52 @@ public class CartService(
         return new CartCommandResult(
             CartCommandStatus.Unavailable,
             Error: "Cart storage is unavailable.");
+    }
+
+    public async Task<CartCommandResult> ClearRevisionAsync(string userId, string? expectedRevision)
+    {
+        var key = GetCartKey(userId);
+        var normalizedExpectedRevision = string.IsNullOrEmpty(expectedRevision)
+            ? null
+            : expectedRevision;
+        var clearedCart = new ShoppingCart
+        {
+            Id = key,
+            Revision = Guid.NewGuid().ToString("N")
+        };
+
+        var saveResult = await cache.CompareAndSetByRevisionAsync(
+            key,
+            normalizedExpectedRevision,
+            clearedCart,
+            CartExpiration);
+
+        if (saveResult.Status == CacheCompareAndSetStatus.Saved)
+        {
+            await NotifyCartUpdatedAsync(userId, clearedCart.Revision);
+            return new CartCommandResult(CartCommandStatus.Ok, clearedCart);
+        }
+
+        if (saveResult.Status == CacheCompareAndSetStatus.Conflict)
+        {
+            return new CartCommandResult(CartCommandStatus.Conflict);
+        }
+
+        return new CartCommandResult(
+            CartCommandStatus.Unavailable,
+            Error: "Cart storage is unavailable.");
+    }
+
+    private async Task NotifyCartUpdatedAsync(string userId, string? revision)
+    {
+        try
+        {
+            await events.SendToUserAsync(userId, "CartUpdated", new { revision });
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not send CartUpdated for user {UserId}", userId);
+        }
     }
 
     private static string? ValidateCommandShape(CartCommand? command)
@@ -237,11 +298,6 @@ public class CartService(
         int amount)
     {
         var existing = items.FirstOrDefault(item => item.ProductId == productId);
-        if (existing is null && items.Count >= MaxDistinctItems)
-        {
-            return "Cart cannot contain more than 50 distinct items.";
-        }
-
         var quantity = (long)(existing?.Quantity ?? 0) + amount;
         var validationError = ValidateStockIncrease(products, productId, quantity);
         if (validationError is not null)

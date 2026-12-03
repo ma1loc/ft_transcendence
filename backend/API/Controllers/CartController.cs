@@ -11,30 +11,30 @@ namespace API.Controllers;
 [Authorize]
 public class CartController(ICartService cartService) : BaseApiController
 {
-    private string? GetCartKey()
+    private string? GetUserId()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        return string.IsNullOrEmpty(userId) ? null : $"cart:user:{userId}";
+        return string.IsNullOrEmpty(userId) ? null : userId;
     }
 
     [HttpGet]
     public async Task<ActionResult<ShoppingCart>> GetCart()
     {
-        var key = GetCartKey();
-        if (key is null)
+        var userId = GetUserId();
+        if (userId is null)
         {
             return Unauthorized();
         }
 
-        var result = await cartService.GetRefreshedCartAsync(key);
+        var result = await cartService.GetRefreshedCartAsync(userId);
         return MapResult(result);
     }
 
     [HttpPost("commands")]
     public async Task<ActionResult<ShoppingCart>> ExecuteCommand([FromBody] CartCommandDto dto)
     {
-        var key = GetCartKey();
-        if (key is null)
+        var userId = GetUserId();
+        if (userId is null)
         {
             return Unauthorized();
         }
@@ -48,7 +48,7 @@ public class CartController(ICartService cartService) : BaseApiController
             dto.HasDeliveryMethodId,
             dto.DeliveryMethodId);
 
-        var result = await cartService.ExecuteCommandAsync(key, command);
+        var result = await cartService.ExecuteCommandAsync(userId, command);
         return MapResult(result);
     }
 
@@ -58,6 +58,7 @@ public class CartController(ICartService cartService) : BaseApiController
         {
             CartCommandStatus.Ok => Ok(result.Cart),
             CartCommandStatus.BadRequest => BadRequest(result.Error),
+            CartCommandStatus.CartFull => BadRequest(new { code = "cartFull", message = result.Error }),
             CartCommandStatus.Conflict => Conflict(result.Cart),
             CartCommandStatus.Unavailable => StatusCode(503),
             _ => StatusCode(503)

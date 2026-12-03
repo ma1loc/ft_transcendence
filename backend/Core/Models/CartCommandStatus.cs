@@ -5,5 +5,6 @@ public enum CartCommandStatus
     Ok,
     BadRequest,
     Conflict,
-    Unavailable
+    Unavailable,
+    CartFull
 }
