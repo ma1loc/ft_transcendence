@@ -70,7 +70,21 @@
     "course": "Nous sommes partis de l'architecture de l'application SkiNet (API .NET et Angular) du cours Udemy",
     "courseEnd": ", puis nous avons construit SouqCraft dessus.",
     "design": "Le design a été modifié par Alae Azzaoui, avec Claude :",
-    "designLink": "Système de design"
+    "designLink": "Système de design",
+    "team": "L'équipe",
+    "roles": {
+      "techLead": "Responsable technique",
+      "developer": "Développeur",
+      "productOwner": "Product Owner",
+      "projectManager": "Chef de projet"
+    },
+    "tracks": {
+      "imane": "Socle serveur, base de données, migrations, cache, notifications, schéma des commandes, suivi des boutiques, import et export de produits",
+      "mohamed": "Fonctionnalités serveur : identité, rôles, API du panier, hub SignalR et événements en direct, vendeurs, commandes, paiements Stripe, ventes et remboursements",
+      "alae": "Socle de l'interface : boutique, recherche, accueil, mise en page, composants partagés, panier, fiche et formulaire produit, page vendeur, notifications, mises à jour en direct, abonnements et système de design",
+      "youness": "Fonctionnalités de l'interface : connexion et inscription, paramètres, connexion en deux étapes, clés API, connexion Google, commande, paiement Stripe, pages de commandes et de ventes et pages légales",
+      "ilyas": "DevOps : Docker, intégration continue, HTTPS, secrets, limitation du débit, reprise après sinistre et import d'images"
+    }
   },
   "shop": {
     "addToCart": "Ajouter au panier",

@@ -26,4 +26,40 @@
       </li>
     </ul>
   </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <h2 class="section-title" id="team-title">
+      {{ "about.team" | transloco }}
+    </h2>
+    <ul class="seller-grid">
+      @for (person of team; track person.id) {
+        <li>
+          <article class="team-card">
+            <div class="team-head">
+              <app-avatar
+                class="person-avatar"
+                [class]="'person-' + person.letter.toLowerCase()"
+                [name]="person.name"
+                size="md"
+              />
+              <div class="team-head-text">
+                <h3 class="team-name">
+                  {{ person.name }}
+                </h3>
+                <p class="team-role">
+                  {{ person.letter }} · {{ ("about.roles." + person.role) | transloco }}
+                </p>
+              </div>
+            </div>
+            <p class="team-track">
+              {{ ("about.tracks." + person.id) | transloco }}
+            </p>
+            <a class="see-all" [href]="'https://github.com/' + person.github" dir="ltr">
+              github.com/{{ person.github }}
+            </a>
+          </article>
+        </li>
+      }
+    </ul>
+  </section>
 </div>

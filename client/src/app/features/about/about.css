@@ -27,3 +27,68 @@
     @apply rounded-sm font-medium text-primary underline underline-offset-4 hover:no-underline;
   }
 }
+
+.section {
+  @apply flex flex-col gap-6;
+}
+
+.section-title {
+  @apply text-2xl font-bold tracking-tight text-balance;
+}
+
+.seller-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.person-a {
+  --person: var(--color-person-a);
+}
+
+.person-b {
+  --person: var(--color-person-b);
+}
+
+.person-c {
+  --person: var(--color-person-c);
+}
+
+.person-d {
+  --person: var(--color-person-d);
+}
+
+.person-e {
+  --person: var(--color-person-e);
+}
+
+.person-avatar {
+  --avatar-background: var(--person);
+  --avatar-foreground: var(--color-on-person);
+}
+
+.team-card {
+  @apply flex h-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-4;
+}
+
+.team-head {
+  @apply flex items-center gap-3;
+}
+
+.team-head-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.team-name {
+  @apply font-semibold wrap-break-word;
+}
+
+.team-role {
+  @apply text-sm font-medium text-primary;
+}
+
+.team-track {
+  @apply text-sm text-muted;
+}
+
+.see-all {
+  @apply mt-auto self-start rounded-md text-sm font-medium text-primary wrap-anywhere hover:underline;
+}
