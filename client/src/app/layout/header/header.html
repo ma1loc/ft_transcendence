@@ -4,8 +4,6 @@
       <app-logo />
     </a>
 
-    <!-- 07 links, Home, shop, (Seller profile), (Admin dashbord), 
-     contact (no page yet, and it will change to About)  -->
     <nav class="nav-links" [attr.aria-label]="'nav.main' | transloco">
       <a class="nav-link" routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: true }">
@@ -23,9 +21,9 @@
           {{ "nav.sellerProfile" | transloco }}
         </a>
       }
-      <a class="nav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">
-        <app-icon name="mail" />
-        {{ "nav.contact" | transloco }}
+      <a class="nav-link" routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <app-icon name="info" />
+        {{ "nav.about" | transloco }}
       </a>
     </nav>
 

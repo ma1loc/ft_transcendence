@@ -1,0 +1,29 @@
+@reference "#styles";
+
+.about-page {
+  @apply flex flex-col gap-12 lg:gap-16;
+}
+
+.about-intro {
+  @apply flex max-w-prose flex-col items-start gap-3;
+}
+
+.about-title {
+  @apply text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+}
+
+.about-lead {
+  @apply text-lg text-on-surface;
+}
+
+.about-stack {
+  @apply text-sm text-muted;
+}
+
+.about-facts {
+  @apply flex list-disc flex-col gap-1 ps-5 text-sm text-on-surface;
+
+  a {
+    @apply rounded-sm font-medium text-primary underline underline-offset-4 hover:no-underline;
+  }
+}

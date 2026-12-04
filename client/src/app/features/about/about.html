@@ -1,0 +1,29 @@
+<div class="about-page">
+  <section class="about-intro" aria-labelledby="about-title">
+    <h1 class="about-title" id="about-title">
+      {{ "about.title" | transloco }}
+    </h1>
+    <p class="about-lead">
+      {{ "about.lead" | transloco }}
+    </p>
+    <p class="about-stack" dir="ltr">
+      Angular, Tailwind CSS · ASP.NET Core · SQL Server, Redis · SignalR · Docker, nginx
+    </p>
+    <ul class="about-facts">
+      <li>
+        {{ "about.course" | transloco }}
+        <a
+          href="https://www.udemy.com/course/learn-to-build-an-e-commerce-app-with-net-core-and-angular"
+          dir="ltr"
+          lang="en"
+        >Learn to build an e-commerce app with .NET Core and Angular</a>{{ "about.courseEnd" | transloco }}
+      </li>
+      <li>
+        {{ "about.design" | transloco }}
+        <a href="https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw">
+          {{ "about.designLink" | transloco }}
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>

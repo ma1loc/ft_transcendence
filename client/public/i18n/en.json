@@ -48,6 +48,7 @@
     "home": "Home",
     "shop": "Shop",
     "sellerProfile": "Seller profile",
+    "about": "About",
     "contact": "Contact",
     "login": "Log in",
     "register": "Register",
@@ -62,6 +63,14 @@
     "account": "Account menu",
     "main": "Main",
     "loading": "Loading"
+  },
+  "about": {
+    "title": "About SouqCraft",
+    "lead": "SouqCraft is our ft_transcendence project at 42 school: a general marketplace where anyone sells anything.",
+    "course": "We started from the SkiNet app's architecture (.NET API and Angular) in the Udemy course",
+    "courseEnd": ", then built SouqCraft on top of it.",
+    "design": "The design was changed by Alae Azzaoui, using Claude:",
+    "designLink": "Design system"
   },
   "shop": {
     "addToCart": "Add to cart",

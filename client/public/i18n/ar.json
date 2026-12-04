@@ -48,6 +48,7 @@
     "home": "الرئيسية",
     "shop": "المتجر",
     "sellerProfile": "صفحة البائع",
+    "about": "حول",
     "contact": "اتصل بنا",
     "login": "تسجيل الدخول",
     "register": "إنشاء حساب",
@@ -62,6 +63,14 @@
     "account": "قائمة الحساب",
     "main": "القائمة الرئيسية",
     "loading": "جارٍ التحميل"
+  },
+  "about": {
+    "title": "حول SouqCraft",
+    "lead": "SouqCraft هو مشروعنا ft_transcendence في مدرسة 42: سوق عام، يبيع فيه أي شخص أي شيء.",
+    "course": "انطلقنا من بنية تطبيق SkiNet (واجهة .NET وAngular) من دورة Udemy",
+    "courseEnd": "، ثم بنينا SouqCraft فوقها.",
+    "design": "غيّر Alae Azzaoui التصميم باستعمال Claude:",
+    "designLink": "نظام التصميم"
   },
   "shop": {
     "addToCart": "أضف إلى السلة",
