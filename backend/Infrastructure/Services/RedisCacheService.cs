@@ -212,4 +212,112 @@ public sealed class RedisCacheService(
             return false;
         }
     }
+
+    public async Task<Dictionary<string, string>?> HashGetAllAsync(string key)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var entries = await redis.GetDatabase().HashGetAllAsync(key);
+            var result = new Dictionary<string, string>(entries.Length, StringComparer.Ordinal);
+            foreach (var entry in entries)
+            {
+                if (!entry.Name.IsNullOrEmpty && !entry.Value.IsNullOrEmpty)
+                {
+                    result[entry.Name.ToString()] = entry.Value.ToString();
+                }
+            }
+
+            return result;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash read failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<string?> HashGetAsync(string key, string field)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var value = await redis.GetDatabase().HashGetAsync(key, field);
+            return value.IsNullOrEmpty ? null : value.ToString();
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash field read failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<bool> HashSetAsync(string key, string field, string value, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            var db = redis.GetDatabase();
+            await db.HashSetAsync(key, field, value);
+            await db.KeyExpireAsync(key, expiration);
+            return true;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash write failed for {CacheKey}", key);
+            return false;
+        }
+    }
+
+    public async Task<long?> HashIncrementAsync(string key, string field, long value, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var db = redis.GetDatabase();
+            var next = await db.HashIncrementAsync(key, field, value);
+            await db.KeyExpireAsync(key, expiration);
+            return next;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash increment failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<bool> HashDeleteAsync(string key, string field)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            await redis.GetDatabase().HashDeleteAsync(key, field);
+            return true;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash delete failed for {CacheKey}", key);
+            return false;
+        }
+    }
 }
