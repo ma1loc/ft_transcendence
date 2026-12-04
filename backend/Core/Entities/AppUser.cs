@@ -4,6 +4,8 @@ namespace Core.Entities;
 
 public class AppUser : IdentityUser
 {
+    public const int MaxNameLength = 50;
+
     public string? FirstName { get; set; }
 
     public string? LastName { get; set; }

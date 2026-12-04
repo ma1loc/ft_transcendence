@@ -229,9 +229,11 @@ public class ProductService(
     {
         if (string.IsNullOrWhiteSpace(input.Name) || input.Name.Length > 100 ||
             string.IsNullOrWhiteSpace(input.Description) || input.Description.Length > 500 ||
-            string.IsNullOrWhiteSpace(input.Type) || string.IsNullOrWhiteSpace(input.Brand) ||
-            input.Price < 0.01m || input.Price > 9999999999999999.99m || input.QuantityInStock < 1)
-            throw new ValidationException("Valid product details, a positive price and positive stock are required.");
+            string.IsNullOrWhiteSpace(input.Type) || input.Type.Length > Product.MaxTypeLength ||
+            string.IsNullOrWhiteSpace(input.Brand) || input.Brand.Length > Product.MaxBrandLength ||
+            input.Price < Product.MinPrice || input.Price > Product.MaxPrice ||
+            input.QuantityInStock < 1)
+            throw new ValidationException("Valid product details, price and stock are required.");
         if (retainedImages + input.Images.Count is < 1 or > Product.MaxImages)
             throw new ValidationException($"A product must have between 1 and {Product.MaxImages} images.");
     }

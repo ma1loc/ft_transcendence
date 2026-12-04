@@ -46,7 +46,7 @@ export class Profile {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(15),
+        Validators.maxLength(50),
         Validators.pattern(/^[A-Za-z_]+$/),
       ],
     }),
@@ -54,7 +54,7 @@ export class Profile {
       validators: [
         Validators.required,
         Validators.minLength(2),
-        Validators.maxLength(15),
+        Validators.maxLength(50),
         Validators.pattern(/^[A-Za-z_]+$/),
       ],
     }),

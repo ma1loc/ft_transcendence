@@ -15,6 +15,7 @@
           id="home-search"
           type="search"
           name="search"
+          maxlength="100"
           [(ngModel)]="query"
           [placeholder]="'home.hero.searchPlaceholder' | transloco"
         />
@@ -126,7 +127,9 @@
         }
       </ol>
     </div>
-    <a appButton="filled" class="sell-btn" routerLink="/account/register">
+    @let user = currentUser();
+    <a appButton="filled" class="sell-btn"
+      [routerLink]="user ? ['/sellers', user.id] : '/account/register'">
       {{ "home.sell.button" | transloco }}
     </a>
   </section>

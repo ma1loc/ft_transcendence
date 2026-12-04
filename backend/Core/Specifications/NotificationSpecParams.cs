@@ -2,6 +2,7 @@ namespace Core.Specifications;
 
 public class NotificationSpecParams
 {
+    private const int MaxPageIndex = 100_000;
     private const int MaxPageSize = 50;
 
     private int _pageIndex = 1;
@@ -9,7 +10,7 @@ public class NotificationSpecParams
     public int PageIndex
     {
         get => _pageIndex;
-        set => _pageIndex = Math.Max(1, value);
+        set => _pageIndex = Math.Clamp(value, 1, MaxPageIndex);
     }
 
     private int _pageSize = 6;
