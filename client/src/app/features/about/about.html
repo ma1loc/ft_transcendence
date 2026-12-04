@@ -14,13 +14,19 @@
         {{ "about.course" | transloco }}
         <a
           href="https://www.udemy.com/course/learn-to-build-an-e-commerce-app-with-net-core-and-angular"
+          target="_blank"
+          rel="noopener"
           dir="ltr"
           lang="en"
         >Learn to build an e-commerce app with .NET Core and Angular</a>{{ "about.courseEnd" | transloco }}
       </li>
       <li>
         {{ "about.design" | transloco }}
-        <a href="https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw">
+        <a
+          href="https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw"
+          target="_blank"
+          rel="noopener"
+        >
           {{ "about.designLink" | transloco }}
         </a>
       </li>
@@ -54,7 +60,13 @@
             <p class="team-track">
               {{ ("about.tracks." + person.id) | transloco }}
             </p>
-            <a class="see-all" [href]="'https://github.com/' + person.github" dir="ltr">
+            <a
+              class="see-all"
+              [href]="'https://github.com/' + person.github"
+              target="_blank"
+              rel="noopener"
+              dir="ltr"
+            >
               github.com/{{ person.github }}
             </a>
           </article>
@@ -151,7 +163,12 @@
       {{ "about.contact" | transloco }}
     </h2>
     <div class="about-github">
-      <a appButton="filled" href="https://github.com/meslakiam/ft_transcendence">
+      <a
+        appButton="filled"
+        href="https://github.com/meslakiam/ft_transcendence"
+        target="_blank"
+        rel="noopener"
+      >
         <app-icon name="forum" />
         <span>
           {{ "about.github" | transloco }}
