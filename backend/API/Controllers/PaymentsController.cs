@@ -12,8 +12,20 @@ namespace API.Controllers;
 public sealed class PaymentsController(
     IOrderPaymentService payments,
     UserManager<AppUser> users,
-    IConfiguration configuration) : BaseApiController
+    IConfiguration configuration,
+    ILogger<PaymentsController> logger) : BaseApiController
 {
+    [HttpGet("config")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult GetConfig()
+    {
+        var publishableKey = string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"])
+            ? null
+            : configuration["Stripe:PublishableKey"];
+
+        return Ok(new { publishableKey });
+    }
+
     // No amount, currency or user ID is accepted from the client.
     [HttpPost("{orderId:int}/intent")]
     public async Task<ActionResult<PaymentStartResult>> CreatePaymentIntent(
@@ -40,8 +52,11 @@ public sealed class PaymentsController(
         {
             return BadRequest("The order total is below the minimum card payment.");
         }
-        catch (StripeException)
+        catch (StripeException ex)
         {
+            logger.LogWarning(
+                "Stripe could not start payment for order {OrderId}. Stripe status {Status}, type {Type}, code {Code}.",
+                orderId, ex.HttpStatusCode, ex.StripeError?.Type, ex.StripeError?.Code);
             // Never return Stripe internals or secret keys to a client.
             return StatusCode(StatusCodes.Status502BadGateway, "Payment provider unavailable.");
         }

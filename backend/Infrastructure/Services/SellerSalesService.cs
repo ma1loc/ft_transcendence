@@ -83,6 +83,22 @@ public sealed class SellerSalesService(
         var orderId = await FindOwnedOrderIdAsync(sellerOrderId, sellerId, cancellationToken);
         if (orderId is null) return NotFound();
 
+        // Commit the start marker BEFORE Stripe can create the refund. It must
+        // survive a later SQL rollback. This conditional update is repeat-safe.
+        if (!string.IsNullOrWhiteSpace(configuration["Stripe:SecretKey"]))
+        {
+            var startedAt = DateTime.UtcNow;
+            await context.SellerOrders
+                .Where(s => s.Id == sellerOrderId && s.SellerId == sellerId &&
+                    (s.FulfillmentStatus == FulfillmentStatus.Pending ||
+                     s.FulfillmentStatus == FulfillmentStatus.Processing) &&
+                    s.Order.Status == OrderStatus.Paid &&
+                    s.Order.PaymentIntentId != null &&
+                    s.RefundAttemptStartedAtUtc == null)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(
+                    s => s.RefundAttemptStartedAtUtc, startedAt), cancellationToken);
+        }
+
         var releasedProducts = new List<int>();
         string? changedBuyerId = null;
 
@@ -132,13 +148,19 @@ public sealed class SellerSalesService(
                 intent.AmountMinor != checked((long)(order.Total * 100m)))
                 return Invalid("Stripe has not confirmed a matching, refundable payment.");
 
+            if (sale.RefundAttemptStartedAtUtc is not DateTime refundStarted ||
+                DateTime.UtcNow - refundStarted >= TimeSpan.FromHours(23))
+                return Invalid("Unresolved seller refund cannot be retried safely. Reconcile it with Stripe first.");
+
             var amountMinor = checked((long)(sale.Subtotal * 100m));
             if (amountMinor > 0)
             {
                 // Stripe's idempotency key is tied to this SellerOrder, not to
                 // this HTTP request. Retrying after a failed SQL commit is safe.
                 var refund = await stripe.RefundSellerShareAsync(
-                    order.Id, sale.Id, order.PaymentIntentId, amountMinor, cancellationToken);
+                    order.Id, sale.Id, order.PaymentIntentId, amountMinor,
+                    useLegacyKey: intent.CheckoutId is null,
+                    cancellationToken: cancellationToken);
                 if (refund.Status != "succeeded")
                     return new SellerSaleChangeResult(
                         SellerSaleChangeStatus.RefundNotConfirmed,
