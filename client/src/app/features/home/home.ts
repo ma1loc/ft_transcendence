@@ -2,6 +2,7 @@ import { Component, computed, inject, OnInit, signal } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Router, RouterLink } from "@angular/router";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { AccountService } from "../../core/services/account.service";
 import { ShopService } from "../../core/services/shop.service";
 import { ToastService, toastTypes } from "../../core/services/toast.service";
 import { Icon } from "../../shared/components/icon/icon";
@@ -22,6 +23,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 })
 export class Home implements OnInit {
   shopService = inject(ShopService);
+  readonly currentUser = inject(AccountService).currentUser;
   private router = inject(Router);
   private signalrService = inject(SignalrService);
   private toastService = inject(ToastService);

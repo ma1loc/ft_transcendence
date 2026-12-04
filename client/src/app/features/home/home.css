@@ -95,7 +95,7 @@
 }
 
 .category-tile {
-  @apply flex flex-col items-center gap-2 rounded-lg text-center;
+  @apply flex flex-col items-center gap-2 rounded-lg text-center overflow-hidden;
 
   &:hover .category-image {
     @apply bg-primary/20;
@@ -112,7 +112,7 @@
 }
 
 .category-name {
-  @apply line-clamp-2 text-sm font-medium text-balance;
+  @apply line-clamp-2 max-w-full px-1 text-sm font-medium text-balance wrap-anywhere;
 }
 
 /* 2 columns on phones, 3 from md, 4 from lg */
