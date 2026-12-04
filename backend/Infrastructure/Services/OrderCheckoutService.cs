@@ -120,6 +120,7 @@ public sealed class OrderCheckoutService(
         {
             BuyerId = buyerId,
             CheckoutId = checkoutId,
+            PaymentKeyVersion = 2,
             ShippingAddress = shippingAddress,
             DeliveryMethodId = delivery.Id,
             Currency = "USD",

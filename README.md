@@ -156,12 +156,11 @@ Follow the [Stripe test setup guide](docs/services/STRIPE_TEST_SETUP.md) for
 private API credentials, public HTTPS webhook setup, the frontend publishable
 key, and the payment/refund/reconciliation test checklist. Stripe credentials
 are fetched from Infisical `/stripe` into a separate Docker volume mounted
-read-only by the API. Set `STRIPE_ENABLED=true` in `.env` only after provisioning
-both `Stripe__SecretKey` and `Stripe__WebhookSecret` in the configured environment.
-The default is `false`, so the app can start before Stripe is ready. The existing
-Infisical login is reused. Only test
-API keys are accepted by this file-loading path. This configuration does not
-deploy the payment PRs to production.
+read-only by the API. Set `STRIPE_ENABLED=true` in `.env` after provisioning
+`Stripe__SecretKey`, `Stripe__WebhookSecret`, and `Stripe__PublishableKey` in the
+configured environment. Set it to `false` to start without Stripe. The API returns
+only the publishable key to Angular at runtime. The fetch job reuses the existing
+Infisical login and accepts Stripe test keys.
 
 ## Daily database backup
 
@@ -382,11 +381,12 @@ and OpenAPI. `AddControllers()` registers controller services, and
 
 The status endpoint returns HTTP 200 when healthy and HTTP 503 when degraded
 or unhealthy. It disables response caching and omits exceptions, connection
-strings, and internal diagnostic details. Nginx proxies both health endpoints;
-the JSON route uses the existing gateway rate limit. If the API or gateway is
+strings, and internal diagnostic details. Nginx proxies both health endpoints
+without rate limiting. If the API or gateway is
 unreachable, consumers must display an unavailable or unknown state rather than
-reuse a previous healthy result. This endpoint supplies data for a future Angular
-status page; it does not enumerate Docker containers or verify external providers.
+reuse a previous healthy result. Open `/health/status` directly to view the JSON
+status report; there is no frontend status page or separate liveness endpoint.
+It does not enumerate Docker containers or verify external providers.
 
 The `api` field means the process handled this request; it remains healthy even
 when a dependency fails. If no response arrives, clients must mark API availability

@@ -24,6 +24,9 @@ public class SellerOrder : BaseEntity
 
     public DateTime? DeliveredAt { get; set; }
 
+    // Durable start marker, saved before calling Stripe for a seller refund.
+    public DateTime? RefundAttemptStartedAtUtc { get; set; }
+
     public ICollection<OrderItem> OrderItems { get; set; }
         = new List<OrderItem>();
 }

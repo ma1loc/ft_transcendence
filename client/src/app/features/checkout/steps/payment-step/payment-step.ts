@@ -32,6 +32,8 @@ export class PaymentStep implements OnInit {
   checkoutId = input<string>("");
   address = input<Address | null>(null);
   elements?: StripeElements;
+  paymentReady = signal(false);
+  stripeUnavailable = signal(false);
   paying = signal<boolean>(false);
   cartServ = inject(CartService);
   router = inject(Router);
@@ -71,17 +73,25 @@ export class PaymentStep implements OnInit {
   */
   async ngOnInit() {
     const stripe = await this.stripeServ.stripe;
-    this.elements = stripe!.elements({
+    if (!stripe) {
+      this.stripeUnavailable.set(true);
+      return;
+    }
+
+    this.elements = stripe.elements({
       mode: "payment", amount: Math.round(this.total() * 100) || 100,
       currency: "usd", appearance: { theme: this.themeServ.theme ? "night" : "stripe" }
     });
     this.elements.create("payment", { wallets: { applePay: "never", googlePay: "never" } }).mount("#payment-element");
+    this.paymentReady.set(true);
   }
 
   async pay() {
 
     const stripe = await this.stripeServ.stripe;
-    const result = await this.elements?.submit();
+    const elements = this.elements;
+    if (!stripe || !elements) return;
+    const result = await elements.submit();
 
     if (result?.error) {
       this.failed.emit();
@@ -103,8 +113,8 @@ export class PaymentStep implements OnInit {
           this.cartServ.refreshCart();
           this.orderServ.startPayment(order.id).subscribe({
             next: async (res) => {
-              const payment = await stripe!.confirmPayment({
-                elements: this.elements!,
+              const payment = await stripe.confirmPayment({
+                elements,
                 clientSecret: res.clientSecret,
                 confirmParams: { return_url: window.location.origin + "/checkout/success?orderId=" + order.id },
               });

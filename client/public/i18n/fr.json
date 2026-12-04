@@ -568,6 +568,7 @@
       "expiry": "Expiration",
       "cvc": "CVC",
       "securityHint": "Stripe gère votre carte. Ni SouqCraft ni les vendeurs ne la voient.",
+      "unavailable": "Les paiements par carte sont temporairement indisponibles.",
       "back": "Retour",
       "next": "Suivant : Récapitulatif"
     },

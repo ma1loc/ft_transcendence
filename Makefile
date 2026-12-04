@@ -4,7 +4,7 @@ export DISASTER_BACKUP_DIR
 all: up
 
 up: env secrets
-	docker compose up -d --build
+	bash scripts/start-souqcraft.sh
 
 api:
 	docker compose up -d --no-deps --build api
@@ -24,6 +24,17 @@ backup-volume:
 
 infisical-login: env infisical-auth backup-volume
 	docker compose run --rm --no-deps infisical-login login-force
+
+stripe-login stripe-listen stripe-webhook-secret: | env infisical-auth backup-volume
+
+stripe-login:
+	docker compose run --rm --no-deps --entrypoint /bin/stripe stripe-cli login
+
+stripe-listen:
+	docker compose up -d --no-deps stripe-cli
+
+stripe-webhook-secret:
+	@docker compose run --rm --no-deps -T --entrypoint /bin/stripe stripe-cli listen --print-secret
 
 backup:
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/backup.sh backup
@@ -48,13 +59,12 @@ ps:
 	docker compose ps -a
 
 down: env
-	docker compose down
+	docker compose --profile stripe-listener down
 
-clean: env
-	docker compose down
+clean: down
 
 fclean: env
-	docker compose down -v --rmi local --remove-orphans
+	docker compose --profile stripe-listener down -v --rmi local --remove-orphans
 
 # DESTRUCTIVE: applies to the current Docker daemon, across all projects.
 # Includes database, uploads, backups, and the saved Infisical login volume.
@@ -87,4 +97,4 @@ secrets:  infisical-auth backup-volume
 	docker compose run --rm --no-deps infisical-login
 	bash scripts/infisical-core-secrets.sh
 
-.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login backup backup-logs restore ps disaster-backup disaster-restore api client start
+.PHONY: all up down clean fclean prune re env dev prod production development secrets infisical-auth backup-volume infisical-login stripe-login stripe-listen stripe-webhook-secret backup backup-logs restore ps disaster-backup disaster-restore api client start

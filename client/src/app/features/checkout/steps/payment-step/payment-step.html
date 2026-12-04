@@ -2,6 +2,9 @@
   <h2 class="card-title">{{ "checkout.payment.title" | transloco }}</h2>
   <div class="payment-form">
     <div id="payment-element"></div>
+    @if (stripeUnavailable()) {
+      <p role="alert">{{ "checkout.payment.unavailable" | transloco }}</p>
+    }
     <div class="security-hint">
       <p>
         <app-icon name="lock"></app-icon>
@@ -14,7 +17,7 @@
         <app-icon name="arrow_back"></app-icon>
         {{ "checkout.payment.back" | transloco }}
       </button>
-      <button appButton="filled" type="button" (click)="next.emit(4)">
+      <button appButton="filled" type="button" [disabled]="!paymentReady()" (click)="next.emit(4)">
         {{ "checkout.payment.next" | transloco }}
       </button>
     </div>
