@@ -174,8 +174,8 @@ public sealed class OrderCheckoutService(
 
         try
         {
-            var clearResult = await carts.ClearRevisionAsync(buyerId, cart.Revision);
-            if (clearResult.Status == CartCommandStatus.Unavailable)
+            var clearResult = await carts.ClearCartAsync(buyerId);
+            if (clearResult.Status == CartStatus.Unavailable)
             {
                 logger.LogWarning(
                     "Order {OrderId} saved but cart storage was unavailable during cleanup",
