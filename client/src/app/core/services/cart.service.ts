@@ -1,9 +1,9 @@
 import { HttpClient, HttpContext, HttpErrorResponse } from "@angular/common/http";
 import { computed, effect, inject, Injectable, linkedSignal, signal, untracked } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
-import { catchError, defer, EMPTY, filter, map, Observable, of, Subscription, switchMap, tap } from "rxjs";
+import { catchError, defer, EMPTY, filter, map, Observable, Subscription, tap } from "rxjs";
 import { environment } from "../../../environments/environment";
-import { Cart, CartAction, CartItem } from "../../shared/models/cart";
+import { Cart, CartItem } from "../../shared/models/cart";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { AccountService } from "./account.service";
 import { SignalrService } from "./signalr.service";
@@ -50,17 +50,10 @@ export class CartService {
       untracked(() => this.refreshCart());
     });
 
-    this.signalrService.cartUpdated.subscribe((event) => {
-      if (!this.userId()) {
-        return;
+    this.signalrService.cartUpdated.subscribe(() => {
+      if (this.userId()) {
+        this.refreshCart();
       }
-
-      const currentCart = this.cart();
-      if (currentCart && event && event.revision === currentCart.revision) {
-        return;
-      }
-
-      this.refreshCart();
     });
 
     this.signalrService.reconnected.subscribe(() => {
@@ -142,26 +135,36 @@ export class CartService {
   }
 
   add(productId: number, amount: number): Observable<Cart> {
-    return this.sendCommand({ type: "add", productId, amount });
+    return this.sendUpdate(() =>
+      this.http.post<Cart>(this.baseUrl + "cart/items", { productId, amount }, this.localErrors),
+    );
   }
 
   setQuantity(productId: number, quantity: number): Observable<Cart> {
-    return this.sendCommand({ type: "setQuantity", productId, quantity });
+    return this.sendUpdate(() =>
+      this.http.put<Cart>(this.baseUrl + `cart/items/${productId}`, { quantity }, this.localErrors),
+    );
   }
 
   remove(productId: number): Observable<Cart> {
-    return this.sendCommand({ type: "remove", productId });
+    return this.sendUpdate(() =>
+      this.http.delete<Cart>(this.baseUrl + `cart/items/${productId}`, this.localErrors),
+    );
   }
 
   clear(): Observable<Cart> {
-    return this.sendCommand({ type: "clear" });
+    return this.sendUpdate(() =>
+      this.http.delete<Cart>(this.baseUrl + "cart", this.localErrors),
+    );
   }
 
   setDeliveryMethod(deliveryMethodId: number | null): Observable<Cart> {
-    return this.sendCommand({ type: "setDeliveryMethod", deliveryMethodId });
+    return this.sendUpdate(() =>
+      this.http.put<Cart>(this.baseUrl + "cart/delivery-method", { deliveryMethodId }, this.localErrors),
+    );
   }
 
-  private sendCommand(action: CartAction): Observable<Cart> {
+  private sendUpdate(request: () => Observable<Cart>): Observable<Cart> {
     return defer(() => {
       const userId = this.userId();
       const epoch = this.accountEpoch;
@@ -170,21 +173,14 @@ export class CartService {
       }
 
       const isSameAccount = () => userId === this.userId() && epoch === this.accountEpoch;
-      const current = this.cart();
-      const cart = current ? of(current) : this.loadCart();
-      return cart.pipe(
-        switchMap(({ revision }) => this.http.post<Cart>(
-          this.baseUrl + "cart/commands",
-          { ...action, expectedRevision: revision },
-          this.localErrors,
-        )),
+      return request().pipe(
         filter(() => isSameAccount()),
         tap((updated) => {
           this.acceptCart(updated);
         }),
         catchError((error: HttpErrorResponse) => {
           if (isSameAccount()) {
-            this.showCommandError(error);
+            this.showError(error);
           }
           return EMPTY;
         }),
@@ -192,18 +188,10 @@ export class CartService {
     });
   }
 
-  private showCommandError(error: HttpErrorResponse) {
+  private showError(error: HttpErrorResponse) {
     let key = "product.cartError";
-    let type = toastTypes.Error;
 
-    if (error.status === 409) {
-      const cart = error.error as Cart;
-      if (cart && Array.isArray(cart.items)) {
-        this.acceptCart(cart);
-      }
-      key = "product.cartConflict";
-      type = toastTypes.Warning;
-    } else if (
+    if (
       error.status === 400
       && (error.error?.code === "cartFull"
         || (typeof error.error === "string" && error.error.includes("cartFull")))
@@ -213,6 +201,6 @@ export class CartService {
       key = "errors.unauthorized";
     }
 
-    this.toastService.exposeToastEvent(this.transloco.translate(key), type);
+    this.toastService.exposeToastEvent(this.transloco.translate(key), toastTypes.Error);
   }
 }
