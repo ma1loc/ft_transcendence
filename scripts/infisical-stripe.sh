@@ -33,7 +33,7 @@ if [ "$enabled" = true ]; then
     infisical vault set file --silent >/dev/null
 fi
 
-for key in Stripe__SecretKey Stripe__WebhookSecret; do
+for key in Stripe__SecretKey Stripe__WebhookSecret Stripe__PublishableKey; do
     if [ "$enabled" = true ]; then
         if ! infisical secrets-manager secrets get "$key" \
             --domain="$domain" \
@@ -50,6 +50,7 @@ for key in Stripe__SecretKey Stripe__WebhookSecret; do
         case "$key" in
             Stripe__SecretKey) pattern='^sk_test_[A-Za-z0-9_]+$' ;;
             Stripe__WebhookSecret) pattern='^whsec_[A-Za-z0-9_]+$' ;;
+            Stripe__PublishableKey) pattern='^pk_test_[A-Za-z0-9_]+$' ;;
         esac
         # The CLI may append a newline; reject embedded newlines and whitespace.
         value="$(cat "$staging_dir/$key")"

@@ -156,12 +156,11 @@ Follow the [Stripe test setup guide](docs/services/STRIPE_TEST_SETUP.md) for
 private API credentials, public HTTPS webhook setup, the frontend publishable
 key, and the payment/refund/reconciliation test checklist. Stripe credentials
 are fetched from Infisical `/stripe` into a separate Docker volume mounted
-read-only by the API. Set `STRIPE_ENABLED=true` in `.env` only after provisioning
-both `Stripe__SecretKey` and `Stripe__WebhookSecret` in the configured environment.
-The default is `false`, so the app can start before Stripe is ready. The existing
-Infisical login is reused. Only test
-API keys are accepted by this file-loading path. This configuration does not
-deploy the payment PRs to production.
+read-only by the API. Set `STRIPE_ENABLED=true` in `.env` after provisioning
+`Stripe__SecretKey`, `Stripe__WebhookSecret`, and `Stripe__PublishableKey` in the
+configured environment. Set it to `false` to start without Stripe. The API returns
+only the publishable key to Angular at runtime. The fetch job reuses the existing
+Infisical login and accepts Stripe test keys.
 
 ## Daily database backup
 
