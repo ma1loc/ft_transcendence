@@ -72,6 +72,14 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
 // Apply soft-deletion restrictions to Identity's built-in password login.
 builder.Services.AddScoped<SignInManager<AppUser>, ActiveUserSignInManager>();
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.Zero;
+});
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnValidatePrincipal = RoleCookieValidator.ValidatePrincipalAsync;
+});
 
 // Keep the API working until Google credentials are configured.
 var googleId = builder.Configuration["Authentication:Google:ClientId"];
