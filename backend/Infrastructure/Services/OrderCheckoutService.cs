@@ -1,6 +1,7 @@
 using Core.Entities;
 using Core.Enums;
 using Core.Interfaces;
+using Core.Models;
 using Infrastructure.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -28,8 +29,7 @@ public sealed class OrderCheckoutService(
         var existing = await FindAsync(buyerId, checkoutId, cancellationToken);
         if (existing is not null) return new CheckoutResult(existing, null);
 
-        var cartKey = $"cart:user:{buyerId}";
-        var cart = await carts.GetCartAsync(cartKey);
+        var cart = await carts.GetCartAsync(buyerId);
         if (cart is null || cart.Items is null || cart.Items.Count == 0)
             return new CheckoutResult(null, "Cart is empty.", CheckoutFailure.InvalidRequest);
 
@@ -174,7 +174,13 @@ public sealed class OrderCheckoutService(
 
         try
         {
-            await carts.DeleteCartAsync(cartKey);
+            var clearResult = await carts.ClearRevisionAsync(buyerId, cart.Revision);
+            if (clearResult.Status == CartCommandStatus.Unavailable)
+            {
+                logger.LogWarning(
+                    "Order {OrderId} saved but cart storage was unavailable during cleanup",
+                    order.Id);
+            }
         }
         catch (Exception ex)
         {

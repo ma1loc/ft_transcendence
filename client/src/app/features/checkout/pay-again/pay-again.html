@@ -11,6 +11,9 @@
     <div class="payment-form">
       <!-- Stripe elements -->
       <div id="payment-element"></div>
+      @if (stripeUnavailable()) {
+        <p role="alert">{{ "checkout.payment.unavailable" | transloco }}</p>
+      }
       <div class="security-hint">
         <p>
           <app-icon name="lock"></app-icon>
@@ -22,6 +25,7 @@
         <button
           appButton="filled"
           [loading]="isLoading()"
+          [disabled]="!paymentReady()"
           type="button"
           (click)="payAgain()"
         >
