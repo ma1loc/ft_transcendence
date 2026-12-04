@@ -5,7 +5,10 @@
 
 # Never include runtime secrets or developer-specific configuration in an image.
 .env
+**/.env
+**/.env.*
 secrets/
+**/secrets/
 disaster-backup/
 **/disaster_*.tar.gz
 

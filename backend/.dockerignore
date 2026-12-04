@@ -6,5 +6,6 @@
 # Secrets are mounted at runtime.
 .env
 **/.env
+**/.env.*
 secrets/
 **/secrets/

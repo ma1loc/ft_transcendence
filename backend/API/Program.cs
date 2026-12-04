@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
 using API.Extensions;
+using API.HealthChecks;
 using Core.Entities;
 using Infrastructure.Services;
 using API.Hubs;
@@ -19,8 +20,12 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddGoogleOAuthSecrets();
+builder.Configuration.AddStripeSecrets();
 
 var certificate = X509Certificate2.CreateFromPemFile(
     "/run/secrets/dp_certificate",
@@ -100,9 +105,17 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
     ConnectionMultiplexer.Connect(redisConnection,  
     options => options.AbortOnConnectFail = false));
 builder.Services.AddScoped<ICacheService, RedisCacheService>();
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddOptions<BackupStatusOptions>()
+    .BindConfiguration("BackupStatus")
+    .Validate(options => options.MaxAgeHours > 0, "BackupStatus:MaxAgeHours must be positive.")
+    .Validate(options => !string.IsNullOrWhiteSpace(options.StatusFilePath),
+        "BackupStatus:StatusFilePath is required.")
+    .ValidateOnStart();
 builder.Services.AddHealthChecks()
-    .AddDbContextCheck<StoreContext>("sqlserver")
-    .AddCheck<RedisHealthCheck>("redis");
+    .AddDbContextCheck<StoreContext>("sqlserver", tags: ["readiness"])
+    .AddCheck<RedisHealthCheck>("redis", tags: ["readiness"])
+    .AddCheck<BackupFreshnessHealthCheck>("backups", tags: ["status"]);
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi("SouqCraft");
 builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
@@ -166,7 +179,11 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.MapHealthChecks("/health");
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+    Predicate = registration => registration.Tags.Contains("readiness")
+});
+app.MapServiceStatus();
 app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
 app.MapHub<RealtimeHub>("/api/hubs/realtime")
     .RequireRateLimiting(RateLimitingExtensions.HubPolicy);
@@ -181,7 +198,7 @@ try
     var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
     await StoreContextSeed.SeedAsync(store);
 
-    // Create roles if they do not exist , by default the roles are Admin, Seller and Buyer
+    // Create roles before seeding the owner admin account.
     var roleManager = scope.ServiceProvider
     .GetRequiredService<RoleManager<IdentityRole>>();
 
@@ -207,7 +224,7 @@ try
 }
 catch (Exception exception)
 {
-    app.Logger.LogCritical(exception, "Product database initialization failed");
+    app.Logger.LogCritical(exception, "Database and account initialization failed");
     throw;
 }
 

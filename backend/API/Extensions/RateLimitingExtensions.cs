@@ -27,6 +27,14 @@ public static class RateLimitingExtensions
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(ApiPolicy, context =>
             {
+                // Stripe callbacks have their own bounded allowance in nginx.
+                // A burst must not exhaust the ordinary per-client API allowance.
+                if (HttpMethods.IsPost(context.Request.Method) &&
+                    context.Request.Path.Equals("/api/stripewebhooks", StringComparison.OrdinalIgnoreCase))
+                {
+                    return RateLimitPartition.GetNoLimiter<string>("stripe-webhooks");
+                }
+
                 // Normalize IPv4 and IPv4-mapped IPv6 so they share one allowance.
                 var clientIp = context.Connection.RemoteIpAddress?.MapToIPv6().ToString() ?? "unknown";
 
