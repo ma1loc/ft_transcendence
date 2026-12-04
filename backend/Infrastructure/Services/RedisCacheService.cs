@@ -209,6 +209,55 @@ public sealed class RedisCacheService(
         }
     }
 
+    public async Task<bool> HashDecrementOrDeleteAsync(string key, string field, int amount, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            var db = redis.GetDatabase();
+
+            for (var attempt = 0; attempt < 5; attempt++)
+            {
+                var currentRaw = await db.HashGetAsync(key, field);
+                if (currentRaw.IsNullOrEmpty || !int.TryParse(currentRaw.ToString(), out var current))
+                {
+                    return true;
+                }
+
+                var next = current - amount;
+                var tx = db.CreateTransaction();
+                tx.AddCondition(Condition.HashEqual(key, field, currentRaw));
+
+                if (next <= 0)
+                {
+                    _ = tx.HashDeleteAsync(key, field);
+                }
+                else
+                {
+                    _ = tx.HashSetAsync(key, field, next.ToString());
+                    _ = tx.KeyExpireAsync(key, expiration);
+                }
+
+                if (await tx.ExecuteAsync())
+                {
+                    return true;
+                }
+            }
+
+            logger.LogWarning("Cache hash decrement exceeded retries for {CacheKey} {Field}", key, field);
+            return false;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash decrement failed for {CacheKey}", key);
+            return false;
+        }
+    }
+
     public async Task<bool> HashDeleteAsync(string key, string field)
     {
         if (!redis.IsConnected)

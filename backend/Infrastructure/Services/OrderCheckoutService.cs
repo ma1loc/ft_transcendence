@@ -174,7 +174,8 @@ public sealed class OrderCheckoutService(
 
         try
         {
-            var clearResult = await carts.ClearCartAsync(buyerId);
+            var orderedItems = cart.Items.Select(item => (item.ProductId, item.Quantity));
+            var clearResult = await carts.RemoveOrderedItemsAsync(buyerId, orderedItems);
             if (clearResult.Status == CartStatus.Unavailable)
             {
                 logger.LogWarning(

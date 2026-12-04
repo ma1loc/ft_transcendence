@@ -12,4 +12,5 @@ public interface ICartService
     Task<CartResult> RemoveItemAsync(string userId, int productId);
     Task<CartResult> SetDeliveryMethodAsync(string userId, int? deliveryMethodId);
     Task<CartResult> ClearCartAsync(string userId);
+    Task<CartResult> RemoveOrderedItemsAsync(string userId, IEnumerable<(int ProductId, int Quantity)> orderedItems);
 }

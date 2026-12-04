@@ -214,6 +214,42 @@ public class CartService(
         return new CartResult(CartStatus.Ok, new ShoppingCart { Id = key, Version = version });
     }
 
+    public async Task<CartResult> RemoveOrderedItemsAsync(
+        string userId,
+        IEnumerable<(int ProductId, int Quantity)> orderedItems)
+    {
+        var key = GetCartKey(userId);
+        var allSucceeded = true;
+
+        foreach (var (productId, quantity) in orderedItems)
+        {
+            if (productId <= 0 || quantity <= 0)
+            {
+                continue;
+            }
+
+            var ok = await cache.HashDecrementOrDeleteAsync(key, GetItemField(productId), quantity, CartExpiration);
+            if (!ok)
+            {
+                allSucceeded = false;
+            }
+        }
+
+        if (!await cache.HashDeleteAsync(key, DeliveryMethodField))
+        {
+            allSucceeded = false;
+        }
+
+        if (!allSucceeded)
+        {
+            return Unavailable();
+        }
+
+        await BumpVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
+    }
+
     private async Task<long> BumpVersionAsync(string userId, string cartKey)
     {
         var version = await cache.IncrementAsync(GetVersionKey(userId));
