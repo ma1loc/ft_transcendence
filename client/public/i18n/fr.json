@@ -84,6 +84,32 @@
       "alae": "Socle de l'interface : boutique, recherche, accueil, mise en page, composants partagés, panier, fiche et formulaire produit, page vendeur, notifications, mises à jour en direct, abonnements et système de design",
       "youness": "Fonctionnalités de l'interface : connexion et inscription, paramètres, connexion en deux étapes, clés API, connexion Google, commande, paiement Stripe, pages de commandes et de ventes et pages légales",
       "ilyas": "DevOps : Docker, intégration continue, HTTPS, secrets, limitation du débit, reprise après sinistre et import d'images"
+    },
+    "whoBuiltWhat": "Qui a fait quoi",
+    "groups": {
+      "shop": "Boutique"
+    },
+    "layers": {
+      "app": "Application",
+      "server": "Serveur"
+    },
+    "features": {
+      "homePage": "Page d’accueil",
+      "shopListAndPages": "Catalogue et pagination",
+      "searchFiltersAndSort": "Recherche, filtres et tri",
+      "productPageAndPhotoGallery": "Fiche produit et galerie photo",
+      "cartPage": "Panier des utilisateurs connectés",
+      "sellerPageProducts": "Page vendeur : produits",
+      "followAShop": "Suivre une boutique",
+      "onlineDot": "Indicateur de présence en ligne",
+      "followingAndFollowersPage": "Page des abonnements et des abonnés",
+      "productsApiListFiltersSearch": "API des produits : liste, filtres et recherche",
+      "redisCache": "Cache Redis",
+      "redisCartCommands": "Commandes Redis pour le panier",
+      "currentStockInCartResponses": "Stock actuel dans les réponses de l’API du panier",
+      "sellerProfileApi": "API du profil vendeur",
+      "followAndUnfollowApi": "API de suivi et de désabonnement",
+      "followersAndFollowingListsApi": "API des listes d’abonnés et d’abonnements"
     }
   },
   "shop": {

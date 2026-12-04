@@ -84,6 +84,32 @@
       "alae": "أساس الواجهة: المتجر، البحث، الرئيسية، التخطيط، المكونات المشتركة، السلة، صفحة المنتج، نموذج المنتج، صفحة البائع، الإشعارات، التحديثات المباشرة، المتابعة، نظام التصميم",
       "youness": "ميزات الواجهة: الدخول والتسجيل، الإعدادات، التحقق بخطوتين، مفاتيح API، الدخول عبر Google، إتمام الشراء، الدفع عبر Stripe، صفحات الطلبات والمبيعات، الصفحات القانونية",
       "ilyas": "DevOps: ‏Docker، التكامل المستمر، HTTPS، الأسرار، تحديد المعدل، التعافي من الكوارث، رفع الصور"
+    },
+    "whoBuiltWhat": "من بنى ماذا",
+    "groups": {
+      "shop": "المتجر"
+    },
+    "layers": {
+      "app": "التطبيق",
+      "server": "الخادم"
+    },
+    "features": {
+      "homePage": "الصفحة الرئيسية",
+      "shopListAndPages": "قائمة المتجر والصفحات",
+      "searchFiltersAndSort": "البحث والتصفية والترتيب",
+      "productPageAndPhotoGallery": "صفحة المنتج ومعرض الصور",
+      "cartPage": "صفحة السلة للمستخدمين المسجّلين",
+      "sellerPageProducts": "صفحة البائع: المنتجات",
+      "followAShop": "متابعة متجر",
+      "onlineDot": "نقطة الاتصال",
+      "followingAndFollowersPage": "صفحة المتابَعات والمتابِعين",
+      "productsApiListFiltersSearch": "واجهة المنتجات: القائمة، الفلاتر، البحث",
+      "redisCache": "ذاكرة Redis المؤقتة",
+      "redisCartCommands": "أوامر السلة عبر Redis",
+      "currentStockInCartResponses": "المخزون الحالي في ردود السلة",
+      "sellerProfileApi": "واجهة ملف البائع",
+      "followAndUnfollowApi": "واجهة المتابعة وإلغائها",
+      "followersAndFollowingListsApi": "واجهة قوائم المتابِعين والمتابَعات"
     }
   },
   "shop": {

@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Avatar } from "../../shared/components/avatar/avatar";
-import { team } from "./about-data";
+import { features, team } from "./about-data";
 
 @Component({
   selector: "app-about",
@@ -11,4 +11,5 @@ import { team } from "./about-data";
 })
 export class About {
   readonly team = team;
+  readonly features = features;
 }

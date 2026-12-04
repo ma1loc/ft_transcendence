@@ -92,3 +92,55 @@
 .see-all {
   @apply mt-auto self-start rounded-md text-sm font-medium text-primary wrap-anywhere hover:underline;
 }
+
+.work {
+  @apply flex flex-col gap-10;
+}
+
+.arch-tier {
+  @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-3;
+}
+
+.arch-tier-title {
+  @apply text-base font-semibold;
+}
+
+.arch-layer {
+  @apply flex flex-col gap-2;
+
+  & + & {
+    @apply border-t border-outline-variant pt-3;
+  }
+}
+
+.arch-layer-title {
+  @apply text-sm font-semibold text-muted;
+}
+
+.arch-parts {
+  @apply grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-2;
+}
+
+.arch-part {
+  @apply flex min-h-11 items-center gap-2 overflow-hidden rounded-md border border-outline-variant bg-surface-container py-1.5 pe-2 text-sm;
+}
+
+.arch-bars {
+  @apply -my-1.5 flex w-1 shrink-0 flex-col self-stretch;
+
+  > span {
+    @apply flex-1 bg-(--person);
+  }
+}
+
+.arch-part-name {
+  @apply flex min-w-0 flex-1 flex-col items-start gap-1 font-medium wrap-break-word;
+}
+
+.arch-owners {
+  @apply flex shrink-0 gap-1;
+}
+
+.owner-badge {
+  @apply flex size-6 shrink-0 items-center justify-center rounded-full bg-(--person) text-xs font-bold text-on-person;
+}
