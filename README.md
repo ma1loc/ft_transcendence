@@ -381,11 +381,12 @@ and OpenAPI. `AddControllers()` registers controller services, and
 
 The status endpoint returns HTTP 200 when healthy and HTTP 503 when degraded
 or unhealthy. It disables response caching and omits exceptions, connection
-strings, and internal diagnostic details. Nginx proxies both health endpoints;
-the JSON route uses the existing gateway rate limit. If the API or gateway is
+strings, and internal diagnostic details. Nginx proxies both health endpoints
+without rate limiting. If the API or gateway is
 unreachable, consumers must display an unavailable or unknown state rather than
-reuse a previous healthy result. This endpoint supplies data for a future Angular
-status page; it does not enumerate Docker containers or verify external providers.
+reuse a previous healthy result. Open `/health/status` directly to view the JSON
+status report; there is no frontend status page or separate liveness endpoint.
+It does not enumerate Docker containers or verify external providers.
 
 The `api` field means the process handled this request; it remains healthy even
 when a dependency fails. If no response arrives, clients must mark API availability

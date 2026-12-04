@@ -116,12 +116,6 @@ the `/health` readiness result. Existing backups have no marker until the first
 successful backup with the updated script. Recording completion does not replace
 a restore test.
 
-Run `bash scripts/test-health-status.sh` to exercise status HTTP codes, dependency
-failures, backup freshness, metadata publication, privacy, and readiness isolation
-using temporary files and fake dependencies. It requires .NET 10 and Python 3;
-it never connects to a real database or modifies Docker resources. CI runs it
-after the backend build.
-
 ## What `secrets/.sync.lock` does
 
 This is an empty coordination file, not a secret. The infrastructure fetcher
