@@ -18,4 +18,5 @@ export type Cart = {
   id: string;
   items: CartItem[];
   deliveryMethodId: number | null;
+  version: number;
 };

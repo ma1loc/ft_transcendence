@@ -21,7 +21,6 @@ export class CartService {
   private localErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
   private userId = computed(() => this.accountService.currentUser()?.id ?? null);
   private accountEpoch = 0;
-  private cartVersion = 0;
   private activeLoad?: Subscription;
 
   cartLoadError = signal(false);
@@ -38,7 +37,6 @@ export class CartService {
     effect(() => {
       const userId = this.userId();
       this.accountEpoch++;
-      this.cartVersion++;
       this.cancelActiveLoad();
       this.cartLoadError.set(false);
 
@@ -91,7 +89,11 @@ export class CartService {
   }
 
   private acceptCart(cart: Cart) {
-    this.cartVersion++;
+    const current = this.cart();
+    if (current && cart.version < current.version) {
+      return;
+    }
+
     this.cart.set(cart);
     this.cartLoadError.set(false);
   }
@@ -99,9 +101,7 @@ export class CartService {
   private loadCart(): Observable<Cart> {
     const userId = this.userId();
     const epoch = this.accountEpoch;
-    const version = this.cartVersion;
     const isSameAccount = () => userId !== null && userId === this.userId() && epoch === this.accountEpoch;
-    const isCurrentLoad = () => isSameAccount() && version === this.cartVersion;
 
     if (!userId) {
       return EMPTY;
@@ -111,14 +111,12 @@ export class CartService {
     return this.http.get<Cart>(this.baseUrl + "cart", this.localErrors).pipe(
       filter(() => isSameAccount()),
       map((cart) => {
-        if (isCurrentLoad()) {
-          this.acceptCart(cart);
-        }
+        this.acceptCart(cart);
         return this.cart();
       }),
       filter((cart) => cart !== null),
       catchError(() => {
-        if (isCurrentLoad()) {
+        if (isSameAccount()) {
           this.cartLoadError.set(true);
         }
         return EMPTY;

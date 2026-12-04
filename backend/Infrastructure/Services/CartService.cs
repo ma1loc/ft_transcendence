@@ -18,8 +18,10 @@ public class CartService(
     private const int MaxItemQuantity = 99;
     private const string ItemFieldPrefix = "item:";
     private const string DeliveryMethodField = "deliveryMethodId";
+    private const string VersionField = "version";
 
     private static string GetCartKey(string userId) => $"cart:hash:user:{userId}";
+    private static string GetVersionKey(string userId) => $"cart:version:user:{userId}";
     private static string GetItemField(int productId) => $"{ItemFieldPrefix}{productId}";
 
     public async Task<ShoppingCart?> GetCartAsync(string userId)
@@ -83,6 +85,7 @@ public class CartService(
             return Unavailable();
         }
 
+        await BumpVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -141,6 +144,7 @@ public class CartService(
             return Unavailable();
         }
 
+        await BumpVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -152,12 +156,14 @@ public class CartService(
             return BadRequest("productId must be greater than zero.");
         }
 
-        var deleted = await cache.HashDeleteAsync(GetCartKey(userId), GetItemField(productId));
+        var key = GetCartKey(userId);
+        var deleted = await cache.HashDeleteAsync(key, GetItemField(productId));
         if (!deleted)
         {
             return Unavailable();
         }
 
+        await BumpVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -194,6 +200,7 @@ public class CartService(
             }
         }
 
+        await BumpVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -202,13 +209,28 @@ public class CartService(
     {
         var key = GetCartKey(userId);
         await cache.DeleteAsync(key);
+        var version = await BumpVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
-        return new CartResult(CartStatus.Ok, new ShoppingCart { Id = key });
+        return new CartResult(CartStatus.Ok, new ShoppingCart { Id = key, Version = version });
+    }
+
+    private async Task<long> BumpVersionAsync(string userId, string cartKey)
+    {
+        var version = await cache.IncrementAsync(GetVersionKey(userId));
+        await cache.HashSetAsync(cartKey, VersionField, version.ToString(), CartExpiration);
+        return version;
     }
 
     private async Task<ShoppingCart> BuildCartAsync(string key, Dictionary<string, string> entries)
     {
         var cart = new ShoppingCart { Id = key };
+
+        if (entries.TryGetValue(VersionField, out var versionRaw) &&
+            long.TryParse(versionRaw, out var version) &&
+            version > 0)
+        {
+            cart.Version = version;
+        }
 
         if (entries.TryGetValue(DeliveryMethodField, out var deliveryRaw) &&
             int.TryParse(deliveryRaw, out var deliveryId) &&
