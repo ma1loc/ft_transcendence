@@ -120,10 +120,7 @@
     "inCart": "Vous en avez {{count}} dans votre panier",
     "cartUpdated": "Panier mis à jour",
     "cartFull": "Votre panier est plein : 50 produits au maximum.",
-    "mergeError": "Nous n'avons pas pu ajouter votre panier précédent à votre compte. Nous réessaierons plus tard.",
-    "mergeTooMany": "Certains produits choisis avant votre connexion n'ont pas été ajoutés : un panier contient 50 produits au maximum.",
-    "cartNotSaved": "Votre navigateur n'a pas pu enregistrer votre panier. Vos dernières modifications seront perdues quand vous rechargerez la page.",
-    "cartReadError": "Nous n'avons pas pu lire votre panier enregistré ; il peut donc apparaître vide."
+    "cartConflict": "Votre panier a été modifié ailleurs. Nous l'avons actualisé — veuillez réessayer."
   },
   "qtyStepper": {
     "quantity": "Quantité",
@@ -515,7 +512,9 @@
     "total": "Total",
     "checkout": "Passer la commande",
     "continueShopping": "Continuer mes achats",
-    "stockChanged": "Certains produits sont épuisés ou ont moins de stock. Nous avons modifié votre panier."
+    "stockIssue": "Certains articles sont indisponibles ou ont moins de stock. Modifiez-les ou retirez-les avant de commander.",
+    "stockShort": "Plus que {{count}} en stock",
+    "unavailable": "Indisponible"
   },
   "errors": {
     "notFound": {

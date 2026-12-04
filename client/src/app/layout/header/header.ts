@@ -52,10 +52,14 @@ export class Header {
   private cartService = inject(CartService);
   busyService = inject(BusyService);
 
-  // A visitor's cart is available at once; a user's cart is unknown until it loads
+  // A visitor has no cart badge; a signed-in user's cart is unknown until it loads
   cartCount = computed<number | null>(() => {
-    if (!this.currentUser.currentUser()) return this.cartService.count();
-    if (!this.cartService.cart()) return null;
+    if (!this.currentUser.currentUser()) {
+      return null;
+    }
+    if (!this.cartService.cart()) {
+      return null;
+    }
     return this.cartService.count();
   });
 
@@ -63,15 +67,26 @@ export class Header {
 
   // null hides the badge (IconButton shows it only when it's not null)
   cartBadge = computed(() => {
-    if (this.cartLoadError()) return "!";
+    if (this.cartLoadError()) {
+      return "!";
+    }
     const count = this.cartCount();
-    if (count === null || count === 0) return null;
+    if (count === null || count === 0) {
+      return null;
+    }
     return count > 9 ? "9+" : count;
   });
 
   cartAriaLabel = computed(() => {
-    if (this.cartLoadError()) return "cart.loadError";
-    if (this.cartCount() === null) return "cart.loading";
+    if (!this.currentUser.currentUser()) {
+      return "nav.cart";
+    }
+    if (this.cartLoadError()) {
+      return "cart.loadError";
+    }
+    if (this.cartCount() === null) {
+      return "cart.loading";
+    }
     return "nav.cartItems";
   });
 

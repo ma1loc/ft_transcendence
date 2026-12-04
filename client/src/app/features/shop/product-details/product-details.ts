@@ -1,17 +1,17 @@
 import { Component, computed, DestroyRef, inject, linkedSignal, signal } from "@angular/core";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CurrencyPipe } from "@angular/common";
 import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { Subscription } from "rxjs";
+import { finalize, Subscription } from "rxjs";
 import { ShopService } from "../../../core/services/shop.service";
 import { Product } from "../../../shared/models/product";
 import { Seller } from "../../../shared/models/seller";
 import { Icon } from "../../../shared/components/icon/icon";
 import { Button } from "../../../shared/components/button/button";
 import { QtyStepper } from "../../../shared/components/qty-stepper/qty-stepper";
-import { CART_FULL, CartService } from "../../../core/services/cart.service";
+import { CartService } from "../../../core/services/cart.service";
 import { ToastService, toastTypes } from "../../../core/services/toast.service";
 import { ErrorPage } from "../../../shared/components/error-page/error-page";
 import { AccountService } from "../../../core/services/account.service";
@@ -34,6 +34,7 @@ type StockLevel = "in" | "low" | "out";
 export class ProductDetails {
   private shopService = inject(ShopService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private cartService = inject(CartService);
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
@@ -173,16 +174,25 @@ export class ProductDetails {
   }
 
   addToCart(product: Product) {
+    if (!this.accountService.currentUser()) {
+      this.router.navigate(["/account/login"], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     const wasInCart = this.inCart() > 0;
     this.saving.set(true);
-    this.cartService.setQuantity(product.id, this.quantity()).subscribe({
+    const request = wasInCart
+      ? this.cartService.setQuantity(product.id, this.quantity())
+      : this.cartService.add(product.id, this.quantity());
+    request.pipe(
+      finalize(() => this.saving.set(false)),
+    ).subscribe({
       next: () => {
-        this.saving.set(false);
-        this.toast(wasInCart ? "product.cartUpdated" : "product.added", toastTypes.Success);
-      },
-      error: (error) => {
-        this.saving.set(false);
-        this.toast(error === CART_FULL ? "product.cartFull" : "product.cartError", toastTypes.Error);
+        this.toast(
+          wasInCart ? "product.cartUpdated" : "product.added",
+          toastTypes.Success,
+        );
       },
     });
   }
