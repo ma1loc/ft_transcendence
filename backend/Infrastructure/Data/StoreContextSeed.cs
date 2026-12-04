@@ -1,5 +1,7 @@
 using System.Text.Json;
 using Core.Entities;
+using Core.Interfaces;
+using Core.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
@@ -42,6 +44,59 @@ public static class StoreContextSeed
         await context.SaveChangesAsync();
 
         return products.Count;
+    }
+
+    public static async Task<int> StoreSeedImagesAsync(
+        StoreContext context,
+        IImageService imageService,
+        string adminId
+    )
+    {
+        var images = await context.Images
+            .Where(image => image.StorageKey == null)
+            .ToListAsync();
+
+        if (images.Count == 0)
+            return 0;
+
+        var changedCount = 0;
+
+        foreach (var image in images)
+        {
+            var path = Path.Combine(
+                AppContext.BaseDirectory,
+                "SeedData",
+                "images",
+                image.OriginalName
+            );
+
+            if (!File.Exists(path))
+                continue;
+
+            var file = new FileInfo(path);
+            var upload = new ImageUpload(
+                image.OriginalName,
+                image.ContentType,
+                file.Length,
+                () => File.OpenRead(path)
+            );
+            var stored = await imageService.SaveAsync(
+                upload,
+                adminId
+            );
+
+            image.StorageKey = stored.StorageKey;
+            image.Url = stored.Url;
+            image.Size = stored.Size;
+            image.UploadedByUserId = stored.UploadedByUserId;
+
+            changedCount++;
+        }
+
+        if (changedCount > 0)
+            await context.SaveChangesAsync();
+
+        return changedCount;
     }
 
     private static async Task SeedIfEmptyAsync<T>(

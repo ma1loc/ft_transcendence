@@ -229,8 +229,15 @@ try
             store,
             admin.Id
         );
+        var imageService = scope.ServiceProvider
+            .GetRequiredService<IImageService>();
+        var updatedImages = await StoreContextSeed.StoreSeedImagesAsync(
+            store,
+            imageService,
+            admin.Id
+        );
 
-        if (updatedProducts > 0)
+        if (updatedProducts > 0 || updatedImages > 0)
         {
             var cache = scope.ServiceProvider
                 .GetRequiredService<ICacheService>();
