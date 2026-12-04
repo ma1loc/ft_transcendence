@@ -40,5 +40,10 @@
            Link="SeedData/delivery.json"
            CopyToOutputDirectory="PreserveNewest"
            CopyToPublishDirectory="PreserveNewest" />
+
+  <Content Include="../Infrastructure/Data/SeedData/images/**"
+           Link="SeedData/images/%(Filename)%(Extension)"
+           CopyToOutputDirectory="PreserveNewest"
+           CopyToPublishDirectory="PreserveNewest" />
 </ItemGroup>
 </Project>
