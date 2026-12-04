@@ -40,7 +40,7 @@ E also owns Docker, Compose, nginx, HTTPS, secrets, build validation, README mai
 | Angular production asset build | [client Dockerfile](../client/Dockerfile), [asset publisher](../client/asset-entrypoint.sh) | Production build and nginx serving the latest assets |
 | Six-service orchestration | [Compose](../docker-compose.yml) | Startup order, failures, persistence, dependency recovery |
 | HTTPS gateway | [nginx config](../nginx/nginx.conf), [entrypoint](../nginx/docker-entrypoint.sh) | Redirect, certificate trust, API proxying |
-| Environment and secret generation | [.env.example](../.env.example), [generator](../gen-secrets.sh), [.gitignore](../.gitignore) | Secret readability by non-root containers, existing-file permissions, history scan |
+| Environment and secret fetching | [.env.example](../.env.example), [fetcher](../scripts/infisical-core-secrets.sh), [.gitignore](../.gitignore) | Secret readability by non-root containers, existing-file permissions, history scan |
 | Automatic environment preparation | [Makefile](../Makefile) | Missing `.env` is copied before startup; verify the complete flow in a fresh clone |
 | Shared SQL Server connection handling | [DatabaseConnection](../backend/Infrastructure/DatabaseConnection.cs), [EF context factory](../backend/Infrastructure/AppDbContextFactory.cs) | Runtime/tooling integration with real entities |
 | Controller support and product scaffold | [Program.cs](../backend/API/Program.cs), [ProductsController](../backend/API/Controllers/ProductsController.cs) | `AddControllers()`/`MapControllers()` exist; product actions still need implementation by their owner |
@@ -191,7 +191,7 @@ Complete each exercise before editing that feature in the team repository. Recor
 
 **Learn:** multi-stage builds, production configuration, container DNS, persistent mounts, nginx routing/TLS, Unix ownership and permissions, EF migration deployment, and reading service logs. [Docker's startup-order guide](https://docs.docker.com/compose/how-tos/startup-order/) explains the health and successful-completion dependency conditions used here.
 
-**Work in:** `backend/API/Dockerfile`, `client/Dockerfile`, `client/asset-entrypoint.sh`, `docker-compose.yml`, `sqlServer/`, `nginx/`, `gen-secrets.sh`, `.env.example`, `.gitignore`, build-context `.dockerignore` files, `Makefile`, and `docs/STACK_VERSIONS.md`.
+**Work in:** `backend/API/Dockerfile`, `client/Dockerfile`, `client/asset-entrypoint.sh`, `docker-compose.yml`, `sqlServer/`, `nginx/`, `scripts/infisical-core-secrets.sh`, `.env.example`, `.gitignore`, build-context `.dockerignore` files, `Makefile`, and `docs/STACK_VERSIONS.md`.
 
 **Tasks:**
 

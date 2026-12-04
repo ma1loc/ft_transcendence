@@ -360,6 +360,15 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<int?>("PaymentKeyVersion")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PaymentAttemptStartedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FullRefundAttemptStartedAtUtc")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -501,6 +510,9 @@ namespace Infrastructure.Migrations
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("RefundAttemptStartedAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SellerId")
                         .IsRequired()

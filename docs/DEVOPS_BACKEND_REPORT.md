@@ -308,16 +308,18 @@ DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
 
 The local `.env` file is ignored by Git.
 
-`gen-secrets.sh` creates:
+`scripts/infisical-core-secrets.sh` fetches the runtime file:
 
 ```text
 secrets/db_sa_password
 ```
 
-When either certificate file is missing, OpenSSL generates a self-signed
-certificate and key in `secrets/certs/`, without sudo, downloads, or system
-trust-store changes. Existing pairs are reused; use
-`./gen-secrets.sh --regenerate-certs` to replace them. nginx mounts them read-only.
+Infrastructure credentials are fetched with Bash through `make secrets` from
+Infisical `/passwords`, `/TLS-certificate`, and `/dataprotection-certificate`.
+Missing entries stop startup; the script does not create or update secrets.
+Certificates in `secrets/certs/` are validated
+as a matching pair and nginx mounts them read-only. Automatic sync does not
+rotate certificates; see [infrastructure secrets](INFISICAL_INFRASTRUCTURE_SECRETS.md).
 Accept the certificate in the browser or use curl with `--cacert secrets/certs/dev.crt`.
 
 Compose mounts this file only into the services that need it. This keeps
@@ -385,9 +387,9 @@ the infrastructure structure without requiring business endpoints to exist.
 make secrets
 ```
 
-`make secrets` creates `.env` if missing and generates the SQL Server secret and
-self-signed OpenSSL certificate if missing. Existing certificates remain
-unchanged unless `./gen-secrets.sh --regenerate-certs` is run. If ports `80` or
+`make secrets` creates `.env` if missing, checks the Infisical login, and fetches
+the SQL Server/admin passwords and certificate pairs into `secrets/`.
+The values must already be stored in Infisical. If ports `80` or
 `443` are occupied, set different values in the ignored `.env`, for example:
 
 ```env

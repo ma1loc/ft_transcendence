@@ -20,12 +20,16 @@ public static class AdminAccountSeeder
 
         var email = configuration["ADMIN_EMAIL"]?.Trim();
         var passwordFile = configuration["ADMIN_PASSWORD_FILE"];
-        if (string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(passwordFile))
+        if (string.IsNullOrWhiteSpace(email))
         {
-            logger.LogWarning(
-                "No active admin found; set ADMIN_EMAIL and ADMIN_PASSWORD_FILE to bootstrap one.");
-            return;
+            throw new InvalidOperationException(
+                "Owner admin email is missing. Set ADMIN_EMAIL before starting the API.");
+        }
+
+        if (string.IsNullOrWhiteSpace(passwordFile) || !File.Exists(passwordFile))
+        {
+            throw new InvalidOperationException(
+                "Owner admin password file is missing. Set ADMIN_PASSWORD_FILE to a readable secret file.");
         }
 
         if (!Path.IsPathFullyQualified(passwordFile))

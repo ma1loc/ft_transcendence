@@ -8,7 +8,7 @@ KEY_FILE="$CERT_DIR/dev.key"
 HTTPS_PORT="${HTTPS_PORT:-443}"
 
 if [ ! -s "$CERT_FILE" ] || [ ! -s "$KEY_FILE" ]; then
-    echo "Missing HTTPS certificate files in $CERT_DIR. Run ./gen-secrets.sh first." >&2
+    echo "Missing HTTPS certificate files in $CERT_DIR. Run make secrets first." >&2
     exit 1
 fi
 
