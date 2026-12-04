@@ -30,6 +30,12 @@
   --color-on-error-container: #410002;
   --color-info: #1d4ed8;
   --color-warning: #a15c01;
+  --color-person-a: #1d4ed8;
+  --color-person-b: #0f766e;
+  --color-person-c: #6d28d9;
+  --color-person-d: #be185d;
+  --color-person-e: #4d7c0f;
+  --color-on-person: #ffffff;
 
   /* Two breakpoints under sm (40rem), for the smallest phones:
    max-2xs: under 18rem, max-xs: under 20rem */
@@ -60,6 +66,12 @@
     --color-on-error-container: #ffdad6;
     --color-info: #60a5fa;
     --color-warning: #fbbf24;
+    --color-person-a: #93c5fd;
+    --color-person-b: #5eead4;
+    --color-person-c: #c4b5fd;
+    --color-person-d: #f9a8d4;
+    --color-person-e: #bef264;
+    --color-on-person: #000000;
   }
 
   html {

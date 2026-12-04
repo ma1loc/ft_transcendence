@@ -2,7 +2,9 @@
 
 .user-avatar {
   @apply w-10 h-10 shrink-0 flex justify-center items-center
-  rounded-full bg-primary text-on-primary font-medium select-none;
+  rounded-full font-medium select-none;
+  background-color: var(--avatar-background, var(--color-primary));
+  color: var(--avatar-foreground, var(--color-on-primary));
 }
 
 .user-avatar.md {

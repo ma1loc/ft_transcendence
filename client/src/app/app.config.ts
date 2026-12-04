@@ -1,4 +1,5 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, provideAppInitializer, inject } from '@angular/core';
+import { ApplicationConfig, DOCUMENT, provideBrowserGlobalErrorListeners, isDevMode, provideAppInitializer, inject } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -13,7 +14,15 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideAppInitializer(() => inject(InitService).init()),
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(routes, withInMemoryScrolling({
+      scrollPositionRestoration: 'top',
+      anchorScrolling: 'enabled',
+    })),
+    provideAppInitializer(() => {
+      const document = inject(DOCUMENT);
+      const scroller = inject(ViewportScroller);
+      scroller.setOffset(() => [0, document.querySelector('app-header')?.clientHeight ?? 0]);
+    }),
     provideHttpClient(withInterceptors([errorInterceptor, loadingInterceptor])),
     provideTransloco({
       config: {
