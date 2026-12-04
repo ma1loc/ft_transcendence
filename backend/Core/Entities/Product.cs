@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace Core.Entities;
@@ -5,6 +6,13 @@ namespace Core.Entities;
 public class Product : BaseEntity
 {
     public const int MaxImages = 5;
+    public const int MaxTypeLength = 50;
+    public const int MaxBrandLength = 50;
+    public const string MinPriceText = "0.01";
+    public const string MaxPriceText = "999999.99";
+
+    public static readonly decimal MinPrice = decimal.Parse(MinPriceText, CultureInfo.InvariantCulture);
+    public static readonly decimal MaxPrice = decimal.Parse(MaxPriceText, CultureInfo.InvariantCulture);
 
     public required string Name { get; set; }
     public decimal Price { get; set; }

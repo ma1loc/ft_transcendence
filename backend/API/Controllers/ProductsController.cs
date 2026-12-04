@@ -76,7 +76,8 @@ public class ProductsController(
     [Authorize]
     [HttpPost("import")]
     [Consumes("multipart/form-data")]
-    [RequestSizeLimit(100 * 1024 * 1024)]
+    // Allow multipart headers in addition to the 100 MiB ZIP file.
+    [RequestSizeLimit(101 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 100 * 1024 * 1024)]
     public async Task<IActionResult> ImportProducts(
         [FromForm] ProductImportFileDto request,

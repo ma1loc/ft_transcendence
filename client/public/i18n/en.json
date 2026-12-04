@@ -237,8 +237,8 @@
     "email": "Email",
     "cancel": "Cancel",
     "save": "Save changes",
-    "firstNameInvalid": "First name must be 2 to 15 letters.",
-    "lastNameInvalid": "Last name must be 2 to 15 letters.",
+    "firstNameInvalid": "First name must be 2 to 50 letters.",
+    "lastNameInvalid": "Last name must be 2 to 50 letters.",
     "discardConfirmation": {
       "title": "Discard changes?",
       "message": "Your changes to your profile will be lost.",
@@ -617,13 +617,13 @@
       "algeria": "Algeria",
       "formInvalid": "Some fields are missing or wrong. Please check them.",
       "errors": {
-        "fullName": "Enter your full name (2 to 100 characters).",
-        "line1": "Enter your address (2 to 100 characters).",
+        "fullName": "Enter your full name (2 to 200 characters).",
+        "line1": "Enter your address (2 to 200 characters).",
         "line2": "Check this line.",
         "city": "Enter your city.",
         "state": "Check your state.",
         "country": "Enter your country.",
-        "postalCode": "Enter a valid postal code (2 to 10 characters)."
+        "postalCode": "Enter a valid postal code (2 to 30 characters)."
       }
     },
     "payAgain": {
@@ -766,10 +766,10 @@
     "priceStock": "Price and stock",
     "price": "Price",
     "priceHint": "More than $0. Delivery is added at checkout.",
-    "priceError": "The price must be more than $0.",
+    "priceError": "The price must be $0.01 to $999,999.99.",
     "stock": "Quantity in stock",
-    "stockHint": "At least 1. It goes down with each order.",
-    "stockError": "Use a whole number, 1 or more.",
+    "stockHint": "Enter between 1 and 2,147,483,647 units.",
+    "stockError": "Use a whole number from 1 to 2,147,483,647.",
     "checkFields": "Some fields need a fix. Look for the red text.",
     "saveError": "We couldn't save the product. Try again.",
     "publish": "Publish product",

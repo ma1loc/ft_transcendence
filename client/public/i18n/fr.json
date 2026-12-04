@@ -237,8 +237,8 @@
     "email": "E-mail",
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "firstNameInvalid": "Le prénom doit contenir 2 à 15 lettres.",
-    "lastNameInvalid": "Le nom doit contenir 2 à 15 lettres.",
+    "firstNameInvalid": "Le prénom doit contenir 2 à 50 lettres.",
+    "lastNameInvalid": "Le nom doit contenir 2 à 50 lettres.",
     "discardConfirmation": {
       "title": "Annuler les modifications ?",
       "message": "Les modifications de votre profil seront perdues.",
@@ -617,13 +617,13 @@
       "algeria": "Algérie",
       "formInvalid": "Certains champs sont vides ou incorrects. Veuillez les vérifier.",
       "errors": {
-        "fullName": "Saisissez votre nom complet (2 à 100 caractères).",
-        "line1": "Saisissez votre adresse (2 à 100 caractères).",
+        "fullName": "Saisissez votre nom complet (2 à 200 caractères).",
+        "line1": "Saisissez votre adresse (2 à 200 caractères).",
         "line2": "Vérifiez cette ligne.",
         "city": "Saisissez votre ville.",
         "state": "Vérifiez votre région.",
         "country": "Saisissez votre pays.",
-        "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
+        "postalCode": "Saisissez un code postal valide (2 à 30 caractères)."
       }
     },
     "payAgain": {
@@ -766,10 +766,10 @@
     "priceStock": "Prix et stock",
     "price": "Prix",
     "priceHint": "Plus de 0 $. La livraison est ajoutée au paiement.",
-    "priceError": "Le prix doit être supérieur à 0 $.",
+    "priceError": "Le prix doit être compris entre 0,01 $ et 999 999,99 $.",
     "stock": "Quantité en stock",
-    "stockHint": "Au moins 1. Diminue à chaque commande.",
-    "stockError": "Utilisez un nombre entier, 1 ou plus.",
+    "stockHint": "Saisissez entre 1 et 2 147 483 647 unités.",
+    "stockError": "Utilisez un nombre entier de 1 à 2 147 483 647.",
     "checkFields": "Certains champs sont à corriger. Regardez le texte en rouge.",
     "saveError": "Nous n'avons pas pu enregistrer le produit. Réessayez.",
     "publish": "Publier le produit",
