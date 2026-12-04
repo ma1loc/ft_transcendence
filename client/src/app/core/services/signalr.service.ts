@@ -164,6 +164,11 @@ export class SignalrService {
       this.cartUpdatedSubject.next(event);
     });
 
+    connection.on("RoleChanged", () => {
+      this.showToast("realtime.roleChanged", toastTypes.Info);
+      this.logoutService.logout();
+    });
+
     // An admin deleted this user: log out at once
     connection.on("ForceLogout", () => {
       this.logoutService.logout();
