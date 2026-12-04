@@ -120,9 +120,7 @@
     "inCart": "You have {{count}} in your cart",
     "cartUpdated": "Cart updated",
     "cartFull": "Your cart is full: 50 products at most.",
-    "mergeError": "We couldn't add your earlier cart to your account. We'll try again later.",
-    "cartNotSaved": "Your browser couldn't save your cart. Your latest changes will be lost when you reload.",
-    "cartReadError": "We couldn't read your saved cart, so it may appear empty."
+    "cartConflict": "Your cart changed elsewhere. We refreshed it — please try again."
   },
   "qtyStepper": {
     "quantity": "Quantity",
@@ -514,7 +512,9 @@
     "total": "Total",
     "checkout": "Checkout",
     "continueShopping": "Continue shopping",
-    "stockChanged": "Some products sold out or have less stock now. We changed your cart."
+    "stockIssue": "Some items are unavailable or have less stock now. Update or remove them before checkout.",
+    "stockShort": "Only {{count}} left in stock",
+    "unavailable": "Unavailable"
   },
   "errors": {
     "notFound": {
@@ -792,6 +792,28 @@
     "emptyLead": "What you sell shows here, for everyone.",
     "visitorEmptyLead": "This seller has nothing for sale yet.",
     "editProfile": "Edit profile",
+    "moreActions": "More actions",
+    "exportCsv": "Export as CSV",
+    "exportJson": "Export as JSON",
+    "exporting": "Exporting products…",
+    "exportFailed": "Could not export your products. Please try again.",
+    "importProducts": "Import products",
+    "importLead": "Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.",
+    "importFile": "products.csv or products.json: one product per row",
+    "importImages": "an images folder: 1 to 5 photos for each product",
+    "importLimits": "500 products and 100 MB at most",
+    "importTwice": "Importing the same file twice adds the products twice.",
+    "importTip": "Export your products first to get a file in the right format.",
+    "chooseZip": "Choose a ZIP file",
+    "noFile": "No file chosen",
+    "fileSize": "{{size}} MB",
+    "notZip": "Choose a .zip file.",
+    "zipTooLarge": "The file is larger than 100 MB.",
+    "import": "Import",
+    "importing": "Importing…",
+    "imported": "{{count}} products imported.",
+    "importedOne": "1 product imported.",
+    "importFailed": "We couldn't import your products. Try again.",
     "products": "Products",
     "followers": "{{count}} followers",
     "follow": "Follow",
@@ -926,4 +948,3 @@
     }
   }
 }
-

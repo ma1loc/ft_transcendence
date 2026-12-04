@@ -43,16 +43,16 @@
 
 /* Your buttons. On a phone: a full row under the name */
 .profile-actions {
-  @apply grid w-full gap-2;
+  @apply relative flex items-center gap-2 max-sm:w-full;
 
-  @variant sm {
-    @apply flex w-fit;
-  }
-  
-
-  & > a {
+  & > [appButton] {
     @apply max-sm:flex-1;
   }
+}
+
+/* Download progress under the menu button while exporting */
+.export-status {
+  @apply pointer-events-none absolute top-full inset-e-0 pt-1.5 text-xs text-muted tabular-nums whitespace-nowrap;
 }
 
 /* Follow or Following: one width for both words, so the head does not jump */

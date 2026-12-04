@@ -1,7 +1,7 @@
 import { Component, computed, inject } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { ThemeToggleService } from "../../core/services/theme-toggle.service";
-import { TranslocoPipe, TranslocoService } from "@jsverse/transloco";
+import { TranslocoPipe } from "@jsverse/transloco";
 import { languageService } from "../../core/services/language.service";
 import { AccountService } from "../../core/services/account.service";
 import { AvatarService } from "../../core/services/avatar.service";
@@ -46,17 +46,20 @@ import { NotificationBell } from "./notification-bell/notification-bell";
 export class Header {
   themeToggleService = inject(ThemeToggleService);
   languageService = inject(languageService);
-  private transloco = inject(TranslocoService);
   currentUser = inject(AccountService);
   avatarService = inject(AvatarService);
   dialogService = inject(DialogHostService);
   private cartService = inject(CartService);
   busyService = inject(BusyService);
 
-  // A visitor's cart is available at once; a user's cart is unknown until it loads
+  // A visitor has no cart badge; a signed-in user's cart is unknown until it loads
   cartCount = computed<number | null>(() => {
-    if (!this.currentUser.currentUser()) return this.cartService.count();
-    if (!this.cartService.cart()) return null;
+    if (!this.currentUser.currentUser()) {
+      return null;
+    }
+    if (!this.cartService.cart()) {
+      return null;
+    }
     return this.cartService.count();
   });
 
@@ -64,25 +67,27 @@ export class Header {
 
   // null hides the badge (IconButton shows it only when it's not null)
   cartBadge = computed(() => {
-    if (this.cartLoadError()) return "!";
+    if (this.cartLoadError()) {
+      return "!";
+    }
     const count = this.cartCount();
-    if (count === null || count === 0) return null;
+    if (count === null || count === 0) {
+      return null;
+    }
     return count > 9 ? "9+" : count;
   });
 
   cartAriaLabel = computed(() => {
-    this.languageService.lang();
-
+    if (!this.currentUser.currentUser()) {
+      return "nav.cart";
+    }
     if (this.cartLoadError()) {
-      return this.transloco.translate("cart.loadError");
+      return "cart.loadError";
     }
-
-    const count = this.cartCount();
-    if (count === null) {
-      return this.transloco.translate("cart.loading");
+    if (this.cartCount() === null) {
+      return "cart.loading";
     }
-
-    return this.transloco.translate("nav.cartItems", { count });
+    return "nav.cartItems";
   });
 
   openSidenav() {

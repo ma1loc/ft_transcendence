@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import { Router } from "@angular/router";
 import { ShopParams } from "../../shared/models/shop-params";
 import { toQueryParams } from "../../shared/utils/shop-query-params";
-import { map, Subscription, switchMap, of, Observable } from "rxjs";
+import { map, Subscription, switchMap, of, Subject } from "rxjs";
 import { shuffle } from "../../shared/utils/shuffle";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { Seller } from "../../shared/models/seller";
@@ -17,9 +17,6 @@ const HOME_PAGE_SIZE = 50;
 // The products on one page of a seller's profile
 export const SELLER_PAGE_SIZE = 12;
 
-// getProductsByIds: a cart has 50 products at most, the API's max page size
-const IDS_PAGE_SIZE = 50;
-
 @Injectable({
 	providedIn: 'root'
 })
@@ -27,6 +24,8 @@ export class ShopService {
   private http: HttpClient = inject(HttpClient);
   private baseUrl: string = environment.ApiUrl;
   private router = inject(Router);
+  // The import dialog sends the number of imported products; the seller page shows them
+  productsImported = new Subject<number>();
   productList = signal<Product[]>([]);
   types = signal<string[]>([]);
   brands = signal<string[]>([]);
@@ -145,6 +144,26 @@ export class ShopService {
     return this.http.delete(this.baseUrl + "products/" + id);
   }
 
+  exportProducts(format: "csv" | "json") {
+    return this.http.get(this.baseUrl + "products/export", {
+      params: { format },
+      observe: "events",
+      reportProgress: true,
+      responseType: "blob",
+    });
+  }
+
+  // Adds the products of one ZIP file as new products. The import dialog shows its own errors
+  importProducts(file: File) {
+    const formData = new FormData();
+    formData.append("File", file);
+    return this.http.post<{ message: string; importedCount: number }>(
+      this.baseUrl + "products/import",
+      formData,
+      { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) },
+    );
+  }
+
   // How many products these params find, without loading them: one page of
   // 1 product, and only the count is read
   countProducts(shopParams: ShopParams) {
@@ -195,25 +214,6 @@ export class ShopService {
     return this.http.get<Seller>(this.baseUrl + "sellers/" + id, {
       context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
     });
-  }
-
-  // These products, in one request (50 ids at most). A product that is gone
-  // is not in the answer. The caller shows its own errors
-  getProductsByIds(ids: number[]): Observable<Product[]> {
-    // No ids: no request. Without ids, the API answers with all the products
-    if (ids.length === 0) {
-      return of([]);
-    }
-
-    const params = new HttpParams()
-      .set("ids", ids.join(","))
-      .set("pageSize", IDS_PAGE_SIZE);
-    return this.http
-      .get<Pagination<Product>>(this.baseUrl + "products", {
-        params,
-        context: new HttpContext().set(SKIP_ERROR_HANDLING, true),
-      })
-      .pipe(map((response) => response.data));
   }
 
   // One page of a seller's products. pageIndex starts at 0, the API's at 1

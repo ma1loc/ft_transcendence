@@ -1,5 +1,4 @@
 import { Component, inject, input, output, signal } from "@angular/core";
-import { TranslocoService } from "@jsverse/transloco";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
@@ -9,7 +8,6 @@ import { TranslocoPipe } from "@jsverse/transloco";
 import { CartService } from "../../../../core/services/cart.service";
 import { DeliveryMethod } from "../../../../shared/models/order";
 import { DeliveryService } from "../../../../core/services/delivery.service";
-import { ToastService, toastTypes } from "../../../../core/services/toast.service";
 
 @Component({
   imports: [Icon, Button, Separator, CurrencyPipe, Alert, TranslocoPipe],
@@ -26,8 +24,6 @@ export class DeliveryStep {
   cartServ = inject(CartService);
   deliveryMethods = signal<DeliveryMethod[]>([]);
   deliveryServ = inject(DeliveryService);
-  private toastService = inject(ToastService);
-  private transloco = inject(TranslocoService);
 
   ngOnInit() {
     this.deliveryServ.getDeliveryMethods().subscribe({
@@ -42,14 +38,6 @@ export class DeliveryStep {
       this.alert.set(true);
       return;
     }
-    this.cartServ.setDeliveryMethod(this.selectedId()!).subscribe({
-      next: () => this.next.emit(3),
-      error: () =>
-        this.toastService.exposeToastEvent(
-          this.transloco.translate("product.cartError"),
-          toastTypes.Error,
-        ),
-    });
-
+    this.cartServ.setDeliveryMethod(this.selectedId()!).subscribe(() => this.next.emit(3));
   }
 }
