@@ -189,7 +189,10 @@
       "secretManagerInfisical": "Gestionnaire de secrets (Infisical)",
       "statusPage": "Page d’état"
     },
-    "inProgress": "En cours"
+    "inProgress": "En cours",
+    "contact": "Nous contacter",
+    "github": "Ouvrir le projet sur GitHub",
+    "githubNote": "Une question, un bug, une idée ? Ouvrez une issue."
   },
   "shop": {
     "addToCart": "Ajouter au panier",

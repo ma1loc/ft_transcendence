@@ -189,7 +189,10 @@
       "secretManagerInfisical": "مدير الأسرار (Infisical)",
       "statusPage": "صفحة الحالة"
     },
-    "inProgress": "قيد العمل"
+    "inProgress": "قيد العمل",
+    "contact": "تواصل معنا",
+    "github": "افتح المشروع على GitHub",
+    "githubNote": "سؤال، خطأ أو فكرة؟ افتح بلاغًا في المستودع."
   },
   "shop": {
     "addToCart": "أضف إلى السلة",

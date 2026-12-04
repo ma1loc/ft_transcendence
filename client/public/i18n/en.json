@@ -189,7 +189,10 @@
       "secretManagerInfisical": "Secret manager (Infisical)",
       "statusPage": "Status page"
     },
-    "inProgress": "In progress"
+    "inProgress": "In progress",
+    "contact": "Contact us",
+    "github": "Open the project on GitHub",
+    "githubNote": "A question, a bug or an idea? Open an issue there."
   },
   "shop": {
     "addToCart": "Add to cart",

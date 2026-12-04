@@ -3,12 +3,13 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { Avatar } from "../../shared/components/avatar/avatar";
+import { Button } from "../../shared/components/button/button";
 import { Icon } from "../../shared/components/icon/icon";
 import { Feature, features, team } from "./about-data";
 
 @Component({
   selector: "app-about",
-  imports: [TranslocoPipe, Avatar, Icon],
+  imports: [TranslocoPipe, Avatar, Button, Icon],
   templateUrl: "./about.html",
   styleUrl: "./about.css",
 })

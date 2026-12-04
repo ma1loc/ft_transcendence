@@ -177,3 +177,15 @@
   --icon-size: 1rem;
   @apply flex min-h-7 items-center gap-2 rounded-2xl bg-primary/10 px-2.5 text-xs font-medium text-primary;
 }
+
+.about-github {
+  @apply flex flex-col items-start gap-2;
+
+  > a {
+    @apply max-sm:w-full;
+  }
+}
+
+.about-github-note {
+  @apply text-sm text-muted;
+}
