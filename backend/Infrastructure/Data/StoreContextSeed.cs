@@ -22,6 +22,28 @@ public static class StoreContextSeed
         await context.SaveChangesAsync();
     }
 
+    public static async Task<int> SetSeedProductsOwnerAsync(
+        StoreContext context,
+        string adminId
+    )
+    {
+        var products = await context.Products
+            .Where(product => product.OwnerId == null)
+            .ToListAsync();
+
+        if (products.Count == 0)
+            return 0;
+
+        foreach (var product in products)
+        {
+            product.OwnerId = adminId;
+        }
+
+        await context.SaveChangesAsync();
+
+        return products.Count;
+    }
+
     private static async Task SeedIfEmptyAsync<T>(
         DbSet<T> dbSet,
         string fileName

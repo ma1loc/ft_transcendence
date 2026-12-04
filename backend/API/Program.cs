@@ -217,6 +217,26 @@ try
     }
 
     await AdminAccountSeeder.SeedAsync(scope.ServiceProvider, app.Configuration, app.Logger);
+
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<AppUser>>();
+    var admins = await userManager.GetUsersInRoleAsync("Admin");
+    var admin = admins.FirstOrDefault(user => !user.IsDeleted);
+
+    if (admin is not null)
+    {
+        var updatedProducts = await StoreContextSeed.SetSeedProductsOwnerAsync(
+            store,
+            admin.Id
+        );
+
+        if (updatedProducts > 0)
+        {
+            var cache = scope.ServiceProvider
+                .GetRequiredService<ICacheService>();
+            await cache.ClearProductCacheAsync();
+        }
+    }
 }
 catch (Exception exception)
 {
