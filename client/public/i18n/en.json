@@ -86,6 +86,8 @@
       "ilyas": "DevOps: Docker, CI, HTTPS, secrets, rate limiting, disaster recovery, image upload"
     },
     "whoBuiltWhat": "Who built what",
+    "filter": "Show the work of",
+    "all": "All",
     "groups": {
       "shop": "Shop",
       "selling": "Selling",

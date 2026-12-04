@@ -68,6 +68,33 @@
       {{ "about.whoBuiltWhat" | transloco }}
     </h2>
     <div class="work">
+      <div class="filter-chips" role="group" [attr.aria-label]="'about.filter' | transloco">
+        <button
+          class="filter-chip"
+          type="button"
+          [attr.aria-pressed]="selectedMember() === null"
+          (click)="selectMember(null)"
+        >
+          {{ "about.all" | transloco }}
+          <span class="filter-count">
+            {{ featureCount }}
+          </span>
+        </button>
+        @for (filter of memberFilters; track filter.id) {
+          <button
+            class="filter-chip"
+            type="button"
+            [attr.aria-pressed]="selectedMember() === filter.id"
+            (click)="selectMember(filter.id)"
+          >
+            <span class="person-dot" [class]="filter.color" aria-hidden="true"></span>
+            {{ filter.name }}
+            <span class="filter-count">
+              {{ filter.count }}
+            </span>
+          </button>
+        }
+      </div>
       @for (area of features; track area.id) {
         <section class="arch-tier" [attr.aria-labelledby]="'feature-' + area.id">
           <h3 class="arch-tier-title" [id]="'feature-' + area.id">
@@ -80,7 +107,7 @@
               </h4>
               <ul class="arch-parts">
                 @for (feature of layer.rows; track feature.id) {
-                  <li class="arch-part" [class.in-progress]="feature.inProgress">
+                  <li class="arch-part" [class.in-progress]="feature.inProgress" [class.faded]="isFaded(feature)">
                     <span class="arch-bars" aria-hidden="true">
                       @for (owner of feature.owners; track owner.id) {
                         <span [class]="'person-' + owner.letter.toLowerCase()"></span>

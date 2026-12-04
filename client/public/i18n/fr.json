@@ -86,6 +86,8 @@
       "ilyas": "DevOps : Docker, intégration continue, HTTPS, secrets, limitation du débit, reprise après sinistre et import d'images"
     },
     "whoBuiltWhat": "Qui a fait quoi",
+    "filter": "Voir le travail de",
+    "all": "Tous",
     "groups": {
       "shop": "Boutique",
       "selling": "Vente",

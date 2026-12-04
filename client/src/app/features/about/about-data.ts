@@ -45,7 +45,7 @@ const [imane, mohamed, alae, youness, ilyas] = team;
 
 type TeamMember = (typeof team)[number];
 
-type Feature = {
+export type Feature = {
   id: string;
   owners: readonly TeamMember[];
   inProgress?: boolean;
