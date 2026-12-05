@@ -4,5 +4,10 @@
     "secure": false,
     "changeOrigin": true,
     "ws": true
+  },
+  "/health": {
+    "target": "https://localhost:8443",
+    "secure": false,
+    "changeOrigin": true
   }
 }
