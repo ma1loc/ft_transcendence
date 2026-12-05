@@ -12,29 +12,6 @@ public sealed class RedisCacheService(
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    private const string CompareAndSetByRevisionScript = """
-        local current = redis.call('GET', KEYS[1])
-        local currentRev = ''
-        if current then
-            local ok, parsed = pcall(cjson.decode, current)
-            if not ok or type(parsed) ~= 'table' then
-                return {-1}
-            end
-            local rev = parsed['revision']
-            if rev ~= nil and rev ~= cjson.null and rev ~= '' then
-                if type(rev) ~= 'string' then
-                    return {-1}
-                end
-                currentRev = rev
-            end
-        end
-        if currentRev ~= ARGV[1] then
-            return {0, current or ''}
-        end
-        redis.call('SET', KEYS[1], ARGV[2], 'PX', tonumber(ARGV[3]))
-        return {1}
-        """;
-
     public async Task<T?> GetAsync<T>(string key)
     {
         if (!redis.IsConnected)
@@ -107,76 +84,6 @@ public sealed class RedisCacheService(
         }
     }
 
-    public async Task<CacheCompareAndSetResult<T>> CompareAndSetByRevisionAsync<T>(
-        string key,
-        string? expectedRevision,
-        T value,
-        TimeSpan expiration)
-    {
-        if (!redis.IsConnected)
-        {
-            return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-        }
-
-        try
-        {
-            var json = JsonSerializer.Serialize(value, JsonOptions);
-            var expirationMs = Math.Max(1L, (long)expiration.TotalMilliseconds);
-            var keys = new RedisKey[] { key };
-            var args = new RedisValue[]
-            {
-                expectedRevision ?? string.Empty,
-                json,
-                expirationMs
-            };
-
-            var rawResult = await redis.GetDatabase().ScriptEvaluateAsync(
-                CompareAndSetByRevisionScript,
-                keys,
-                args);
-            if (rawResult.IsNull)
-            {
-                return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-            }
-
-            var values = (RedisResult[]?)rawResult;
-            if (values is null || values.Length == 0)
-            {
-                return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-            }
-
-            var status = (int)values[0];
-            if (status == 1)
-            {
-                return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Saved);
-            }
-
-            if (status == 0)
-            {
-                var currentJson = values.Length > 1 ? (string?)values[1] : null;
-                if (string.IsNullOrEmpty(currentJson))
-                {
-                    return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Conflict);
-                }
-
-                var current = JsonSerializer.Deserialize<T>(currentJson, JsonOptions);
-                if (current is null)
-                {
-                    return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-                }
-
-                return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Conflict, current);
-            }
-
-            return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-        }
-        catch (Exception exception) when (exception is RedisException or RedisTimeoutException or JsonException)
-        {
-            logger.LogWarning(exception, "Cache compare-and-set failed for {CacheKey}", key);
-            return new CacheCompareAndSetResult<T>(CacheCompareAndSetStatus.Unavailable);
-        }
-    }
-
     public async Task<long> IncrementAsync(string key)
     {
         if (!redis.IsConnected)
@@ -209,6 +116,163 @@ public sealed class RedisCacheService(
         catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
         {
             logger.LogWarning(exception, "Cache delete failed for {CacheKey}", key);
+            return false;
+        }
+    }
+
+    public async Task<Dictionary<string, string>?> HashGetAllAsync(string key)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var entries = await redis.GetDatabase().HashGetAllAsync(key);
+            var result = new Dictionary<string, string>(entries.Length, StringComparer.Ordinal);
+            foreach (var entry in entries)
+            {
+                if (!entry.Name.IsNullOrEmpty && !entry.Value.IsNullOrEmpty)
+                {
+                    result[entry.Name.ToString()] = entry.Value.ToString();
+                }
+            }
+
+            return result;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash read failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<string?> HashGetAsync(string key, string field)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var value = await redis.GetDatabase().HashGetAsync(key, field);
+            return value.IsNullOrEmpty ? null : value.ToString();
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash field read failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<bool> HashSetAsync(string key, string field, string value, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            var database = redis.GetDatabase();
+            await database.HashSetAsync(key, field, value);
+            await database.KeyExpireAsync(key, expiration);
+            return true;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash write failed for {CacheKey}", key);
+            return false;
+        }
+    }
+
+    public async Task<long?> HashIncrementAsync(string key, string field, long value, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return null;
+        }
+
+        try
+        {
+            var database = redis.GetDatabase();
+            var newValue = await database.HashIncrementAsync(key, field, value);
+            await database.KeyExpireAsync(key, expiration);
+            return newValue;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash increment failed for {CacheKey}", key);
+            return null;
+        }
+    }
+
+    public async Task<bool> HashDecrementOrDeleteAsync(string key, string field, int amount, TimeSpan expiration)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            var database = redis.GetDatabase();
+
+            for (var attempt = 0; attempt < 5; attempt++)
+            {
+                var savedValue = await database.HashGetAsync(key, field);
+                if (savedValue.IsNullOrEmpty || !int.TryParse(savedValue.ToString(), out var current))
+                {
+                    return true;
+                }
+
+                var remaining = current - amount;
+                var transaction = database.CreateTransaction();
+                transaction.AddCondition(Condition.HashEqual(key, field, savedValue));
+
+                if (remaining <= 0)
+                {
+                    _ = transaction.HashDeleteAsync(key, field);
+                }
+                else
+                {
+                    _ = transaction.HashSetAsync(key, field, remaining.ToString());
+                    _ = transaction.KeyExpireAsync(key, expiration);
+                }
+
+                if (await transaction.ExecuteAsync())
+                {
+                    return true;
+                }
+            }
+
+            logger.LogWarning("Cache hash decrement exceeded retries for {CacheKey} {Field}", key, field);
+            return false;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash decrement failed for {CacheKey}", key);
+            return false;
+        }
+    }
+
+    public async Task<bool> HashDeleteAsync(string key, string field)
+    {
+        if (!redis.IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            await redis.GetDatabase().HashDeleteAsync(key, field);
+            return true;
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache hash delete failed for {CacheKey}", key);
             return false;
         }
     }

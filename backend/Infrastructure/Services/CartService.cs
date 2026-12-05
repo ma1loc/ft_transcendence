@@ -16,394 +16,349 @@ public class CartService(
     private static readonly TimeSpan CartExpiration = TimeSpan.FromDays(30);
     private const int MaxDistinctItems = 50;
     private const int MaxItemQuantity = 99;
+    private const string ItemFieldPrefix = "item:";
+    private const string DeliveryMethodField = "deliveryMethodId";
+    private const string VersionField = "version";
 
-    private static string GetCartKey(string userId)
-    {
-        return $"cart:user:{userId}";
-    }
+    private static string GetCartKey(string userId) => $"cart:hash:user:{userId}";
+    private static string GetVersionKey(string userId) => $"cart:version:user:{userId}";
+    private static string GetItemField(int productId) => $"{ItemFieldPrefix}{productId}";
 
     public async Task<ShoppingCart?> GetCartAsync(string userId)
     {
-        return await cache.GetAsync<ShoppingCart>(GetCartKey(userId));
+        var result = await GetCartResultAsync(userId);
+        return result.Status == CartStatus.Ok ? result.Cart : null;
     }
 
-    public async Task<CartCommandResult> GetRefreshedCartAsync(string userId)
+    public async Task<CartResult> GetCartResultAsync(string userId)
     {
         var key = GetCartKey(userId);
-        var readResult = await cache.TryGetAsync<ShoppingCart>(key);
-        if (readResult.Status == CacheReadStatus.Unavailable)
+        var hashFields = await cache.HashGetAllAsync(key);
+        if (hashFields is null)
         {
-            return new CartCommandResult(
-                CartCommandStatus.Unavailable,
-                Error: "Cart storage is unavailable.");
+            return Unavailable();
         }
 
-        var cart = NormalizeCart(key, readResult.Value);
-        await RefreshCartItemsAsync(cart);
-        return new CartCommandResult(CartCommandStatus.Ok, cart);
+        var cart = await BuildCartAsync(key, hashFields);
+        return new CartResult(CartStatus.Ok, cart);
     }
 
-    public async Task<CartCommandResult> ExecuteCommandAsync(string userId, CartCommand command)
+    public async Task<CartResult> AddItemAsync(string userId, int productId, int amount)
     {
-        var validationError = ValidateCommandShape(command);
-        if (validationError is not null)
+        if (productId <= 0)
         {
-            return new CartCommandResult(CartCommandStatus.BadRequest, Error: validationError);
+            return BadRequest("productId must be greater than zero.");
+        }
+
+        if (amount <= 0 || amount > MaxItemQuantity)
+        {
+            return BadRequest($"amount must be between 1 and {MaxItemQuantity}.");
         }
 
         var key = GetCartKey(userId);
-        var readResult = await cache.TryGetAsync<ShoppingCart>(key);
-        if (readResult.Status == CacheReadStatus.Unavailable)
+        var hashFields = await cache.HashGetAllAsync(key);
+        if (hashFields is null)
         {
-            return new CartCommandResult(
-                CartCommandStatus.Unavailable,
-                Error: "Cart storage is unavailable.");
+            return Unavailable();
         }
 
-        var currentCart = NormalizeCart(key, readResult.Value);
-        if (!string.Equals(currentCart.Revision, command.ExpectedRevision, StringComparison.Ordinal))
+        var itemQuantities = ParseItems(hashFields);
+        var currentQuantity = itemQuantities.GetValueOrDefault(productId, 0);
+
+        if (currentQuantity == 0 && itemQuantities.Count >= MaxDistinctItems)
         {
-            await RefreshCartItemsAsync(currentCart);
-            return new CartCommandResult(CartCommandStatus.Conflict, currentCart);
+            return new CartResult(
+                CartStatus.CartFull,
+                Error: $"Cart cannot contain more than {MaxDistinctItems} distinct items.");
         }
 
-        if (command.Type == "add" &&
-            currentCart.Items.Count >= MaxDistinctItems &&
-            !currentCart.Items.Any(item => item.ProductId == command.ProductId))
+        var product = await productRepository.GetByIdAsync(productId);
+        var stockError = ValidateStock(product, (long)currentQuantity + amount);
+        if (stockError is not null)
         {
-            return new CartCommandResult(
-                CartCommandStatus.CartFull,
-                Error: "Cart cannot contain more than 50 distinct items.");
+            return BadRequest(stockError);
         }
 
-        Dictionary<int, Product> products = [];
-        if (command.Type != "clear")
+        var updated = await cache.HashIncrementAsync(key, GetItemField(productId), amount, CartExpiration);
+        if (updated is null)
         {
-            var productIds = currentCart.Items.Select(item => item.ProductId);
-            if (command.Type == "add")
+            return Unavailable();
+        }
+
+        await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
+    }
+
+    public async Task<CartResult> SetItemQuantityAsync(string userId, int productId, int quantity)
+    {
+        if (productId <= 0)
+        {
+            return BadRequest("productId must be greater than zero.");
+        }
+
+        if (quantity <= 0)
+        {
+            return await RemoveItemAsync(userId, productId);
+        }
+
+        if (quantity > MaxItemQuantity)
+        {
+            return BadRequest($"quantity must be between 1 and {MaxItemQuantity}.");
+        }
+
+        var key = GetCartKey(userId);
+        var field = GetItemField(productId);
+        var savedQuantityText = await cache.HashGetAsync(key, field);
+        var existingQuantity = int.TryParse(savedQuantityText, out var parsed) ? parsed : 0;
+
+        if (existingQuantity == 0)
+        {
+            var hashFields = await cache.HashGetAllAsync(key);
+            if (hashFields is null)
             {
-                productIds = productIds.Prepend(command.ProductId!.Value);
+                return Unavailable();
             }
-            else if (command.Type == "remove")
+
+            if (ParseItems(hashFields).Count >= MaxDistinctItems)
             {
-                productIds = productIds.Where(id => id != command.ProductId);
+                return new CartResult(
+                    CartStatus.CartFull,
+                    Error: $"Cart cannot contain more than {MaxDistinctItems} distinct items.");
             }
-
-            products = await LoadCartProductsAsync(productIds);
         }
 
-        var applyError = await ApplyCommandAsync(currentCart, command, products);
-        if (applyError is not null)
+        if (quantity > existingQuantity)
         {
-            return new CartCommandResult(CartCommandStatus.BadRequest, Error: applyError);
+            var product = await productRepository.GetByIdAsync(productId);
+            var stockError = ValidateStock(product, quantity);
+            if (stockError is not null)
+            {
+                return BadRequest(stockError);
+            }
         }
 
-        RefreshCartItems(currentCart, products);
-        currentCart.Revision = Guid.NewGuid().ToString("N");
-
-        var saveResult = await cache.CompareAndSetByRevisionAsync(
-            key,
-            command.ExpectedRevision,
-            currentCart,
-            CartExpiration);
-
-        if (saveResult.Status == CacheCompareAndSetStatus.Saved)
+        var saved = await cache.HashSetAsync(key, field, quantity.ToString(), CartExpiration);
+        if (!saved)
         {
-            await NotifyCartUpdatedAsync(userId, currentCart.Revision);
-            return new CartCommandResult(CartCommandStatus.Ok, currentCart);
+            return Unavailable();
         }
 
-        if (saveResult.Status == CacheCompareAndSetStatus.Conflict)
-        {
-            var conflictCart = NormalizeCart(key, saveResult.CurrentValue);
-            await RefreshCartItemsAsync(conflictCart);
-            return new CartCommandResult(CartCommandStatus.Conflict, conflictCart);
-        }
-
-        return new CartCommandResult(
-            CartCommandStatus.Unavailable,
-            Error: "Cart storage is unavailable.");
+        await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
     }
 
-    public async Task<CartCommandResult> ClearRevisionAsync(string userId, string? expectedRevision)
+    public async Task<CartResult> RemoveItemAsync(string userId, int productId)
+    {
+        if (productId <= 0)
+        {
+            return BadRequest("productId must be greater than zero.");
+        }
+
+        var key = GetCartKey(userId);
+        var deleted = await cache.HashDeleteAsync(key, GetItemField(productId));
+        if (!deleted)
+        {
+            return Unavailable();
+        }
+
+        await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
+    }
+
+    public async Task<CartResult> SetDeliveryMethodAsync(string userId, int? deliveryMethodId)
     {
         var key = GetCartKey(userId);
-        var normalizedExpectedRevision = string.IsNullOrEmpty(expectedRevision)
-            ? null
-            : expectedRevision;
-        var clearedCart = new ShoppingCart
+
+        if (deliveryMethodId is null)
         {
-            Id = key,
-            Revision = Guid.NewGuid().ToString("N")
-        };
-
-        var saveResult = await cache.CompareAndSetByRevisionAsync(
-            key,
-            normalizedExpectedRevision,
-            clearedCart,
-            CartExpiration);
-
-        if (saveResult.Status == CacheCompareAndSetStatus.Saved)
-        {
-            await NotifyCartUpdatedAsync(userId, clearedCart.Revision);
-            return new CartCommandResult(CartCommandStatus.Ok, clearedCart);
-        }
-
-        if (saveResult.Status == CacheCompareAndSetStatus.Conflict)
-        {
-            return new CartCommandResult(CartCommandStatus.Conflict);
-        }
-
-        return new CartCommandResult(
-            CartCommandStatus.Unavailable,
-            Error: "Cart storage is unavailable.");
-    }
-
-    private async Task NotifyCartUpdatedAsync(string userId, string? revision)
-    {
-        try
-        {
-            await events.SendToUserAsync(userId, "CartUpdated", new { revision });
-        }
-        catch (Exception ex)
-        {
-            logger.LogWarning(ex, "Could not send CartUpdated for user {UserId}", userId);
-        }
-    }
-
-    private static string? ValidateCommandShape(CartCommand? command)
-    {
-        if (command is null)
-        {
-            return "Invalid cart command.";
-        }
-
-        if (command.ExpectedRevision is not null &&
-            string.IsNullOrWhiteSpace(command.ExpectedRevision))
-        {
-            return "expectedRevision must be null or a non-empty string.";
-        }
-
-        return command.Type switch
-        {
-            "add" => ValidateAddShape(command),
-            "setQuantity" => ValidateSetQuantityShape(command),
-            "remove" => ValidateRemoveShape(command),
-            "clear" => ValidateClearShape(command),
-            "setDeliveryMethod" => ValidateSetDeliveryMethodShape(command),
-            _ => "Unsupported cart command type."
-        };
-    }
-
-    private static string? ValidateAddShape(CartCommand command)
-    {
-        if (command.ProductId is null or < 1)
-        {
-            return "productId must be at least 1.";
-        }
-
-        if (command.Amount is null or < 1 or > MaxItemQuantity)
-        {
-            return "amount must be between 1 and 99.";
-        }
-
-        return null;
-    }
-
-    private static string? ValidateSetQuantityShape(CartCommand command)
-    {
-        if (command.ProductId is null or < 1)
-        {
-            return "productId must be at least 1.";
-        }
-
-        if (command.Quantity is null or < 1 or > MaxItemQuantity)
-        {
-            return "quantity must be between 1 and 99.";
-        }
-
-        return null;
-    }
-
-    private static string? ValidateRemoveShape(CartCommand command)
-    {
-        if (command.ProductId is null or < 1)
-        {
-            return "productId must be at least 1.";
-        }
-
-        return null;
-    }
-
-    private static string? ValidateClearShape(CartCommand command)
-    {
-        if (command.ProductId is not null ||
-            command.Amount is not null ||
-            command.Quantity is not null ||
-            command.HasDeliveryMethodId ||
-            command.DeliveryMethodId is not null)
-        {
-            return "clear must not include item or delivery fields.";
-        }
-
-        return null;
-    }
-
-    private static string? ValidateSetDeliveryMethodShape(CartCommand command)
-    {
-        if (!command.HasDeliveryMethodId)
-        {
-            return "deliveryMethodId is required.";
-        }
-
-        if (command.DeliveryMethodId is int deliveryId && deliveryId < 1)
-        {
-            return "Invalid delivery method.";
-        }
-
-        return null;
-    }
-
-    private async Task<string?> ApplyCommandAsync(
-        ShoppingCart cart,
-        CartCommand command,
-        IReadOnlyDictionary<int, Product> products)
-    {
-        switch (command.Type)
-        {
-            case "add":
-                return ApplyAdd(cart.Items, products, command.ProductId!.Value, command.Amount!.Value);
-            case "setQuantity":
-                return ApplySetQuantity(cart.Items, products, command.ProductId!.Value, command.Quantity!.Value);
-            case "remove":
-                cart.Items.RemoveAll(item => item.ProductId == command.ProductId);
-                return null;
-            case "clear":
-                cart.Items.Clear();
-                cart.DeliveryMethodId = null;
-                return null;
-            case "setDeliveryMethod":
-                return await ApplySetDeliveryMethodAsync(cart, command.DeliveryMethodId);
-            default:
-                return "Unsupported cart command type.";
-        }
-    }
-
-    private static string? ApplyAdd(
-        List<CartItem> items,
-        IReadOnlyDictionary<int, Product> products,
-        int productId,
-        int amount)
-    {
-        var existing = items.FirstOrDefault(item => item.ProductId == productId);
-        var quantity = (long)(existing?.Quantity ?? 0) + amount;
-        var validationError = ValidateStockIncrease(products, productId, quantity);
-        if (validationError is not null)
-        {
-            return validationError;
-        }
-
-        if (existing is null)
-        {
-            var product = products[productId];
-            items.Add(new CartItem
+            var removed = await cache.HashDeleteAsync(key, DeliveryMethodField);
+            if (!removed)
             {
-                ProductId = productId,
-                Quantity = (int)quantity,
+                return Unavailable();
+            }
+        }
+        else
+        {
+            if (deliveryMethodId.Value <= 0)
+            {
+                return BadRequest("Invalid delivery method.");
+            }
+
+            var delivery = await deliveryRepository.GetByIdAsync(deliveryMethodId.Value);
+            if (delivery is null || delivery.Price < 0)
+            {
+                return BadRequest("Invalid delivery method.");
+            }
+
+            var saved = await cache.HashSetAsync(key, DeliveryMethodField, delivery.Id.ToString(), CartExpiration);
+            if (!saved)
+            {
+                return Unavailable();
+            }
+        }
+
+        await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
+    }
+
+    public async Task<CartResult> ClearCartAsync(string userId)
+    {
+        var key = GetCartKey(userId);
+        await cache.DeleteAsync(key);
+        var version = await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return new CartResult(CartStatus.Ok, new ShoppingCart { Id = key, Version = version });
+    }
+
+    public async Task<CartResult> RemoveOrderedItemsAsync(
+        string userId,
+        IEnumerable<(int ProductId, int Quantity)> orderedItems)
+    {
+        var key = GetCartKey(userId);
+        var allSucceeded = true;
+
+        foreach (var (productId, quantity) in orderedItems)
+        {
+            if (productId <= 0 || quantity <= 0)
+            {
+                continue;
+            }
+
+            var updated = await cache.HashDecrementOrDeleteAsync(key, GetItemField(productId), quantity, CartExpiration);
+            if (!updated)
+            {
+                allSucceeded = false;
+            }
+        }
+
+        if (!await cache.HashDeleteAsync(key, DeliveryMethodField))
+        {
+            allSucceeded = false;
+        }
+
+        if (!allSucceeded)
+        {
+            return Unavailable();
+        }
+
+        await IncreaseVersionAsync(userId, key);
+        await NotifyCartUpdatedAsync(userId);
+        return await GetCartResultAsync(userId);
+    }
+
+    private async Task<long> IncreaseVersionAsync(string userId, string cartKey)
+    {
+        var version = await cache.IncrementAsync(GetVersionKey(userId));
+        await cache.HashSetAsync(cartKey, VersionField, version.ToString(), CartExpiration);
+        return version;
+    }
+
+    private async Task<ShoppingCart> BuildCartAsync(string key, Dictionary<string, string> hashFields)
+    {
+        var cart = new ShoppingCart { Id = key };
+
+        if (hashFields.TryGetValue(VersionField, out var savedVersion) &&
+            long.TryParse(savedVersion, out var version) &&
+            version > 0)
+        {
+            cart.Version = version;
+        }
+
+        if (hashFields.TryGetValue(DeliveryMethodField, out var savedDeliveryId) &&
+            int.TryParse(savedDeliveryId, out var deliveryId) &&
+            deliveryId > 0)
+        {
+            cart.DeliveryMethodId = deliveryId;
+        }
+
+        var itemQuantities = ParseItems(hashFields);
+        if (itemQuantities.Count == 0)
+        {
+            return cart;
+        }
+
+        var products = await LoadCartProductsAsync(itemQuantities.Keys);
+
+        foreach (var (productId, quantity) in itemQuantities.OrderBy(pair => pair.Key))
+        {
+            if (!products.TryGetValue(productId, out var product))
+            {
+                cart.Items.Add(new CartItem
+                {
+                    ProductId = productId,
+                    ProductName = string.Empty,
+                    Price = 0,
+                    Quantity = quantity,
+                    AvailableQuantity = 0,
+                    Status = "unavailable",
+                    PictureUrl = string.Empty,
+                    Brand = string.Empty,
+                    Type = string.Empty
+                });
+                continue;
+            }
+
+            var availableQuantity = Math.Max(0, product.QuantityInStock);
+            var status = availableQuantity <= 0
+                ? "unavailable"
+                : quantity > availableQuantity
+                    ? "stockShort"
+                    : "available";
+
+            cart.Items.Add(new CartItem
+            {
+                ProductId = product.Id,
                 ProductName = product.Name,
                 Price = product.Price,
+                Quantity = quantity,
+                AvailableQuantity = availableQuantity,
+                Status = status,
                 PictureUrl = GetPrimaryImageUrl(product),
                 Brand = product.Brand,
                 Type = product.Type
             });
         }
-        else
-        {
-            existing.Quantity = (int)quantity;
-        }
 
-        return null;
+        return cart;
     }
 
-    private static string? ApplySetQuantity(
-        List<CartItem> items,
-        IReadOnlyDictionary<int, Product> products,
-        int productId,
-        int quantity)
+    private static Dictionary<int, int> ParseItems(Dictionary<string, string> entries)
     {
-        var existing = items.FirstOrDefault(item => item.ProductId == productId);
-        if (existing is null)
+        var items = new Dictionary<int, int>();
+        foreach (var (field, value) in entries)
         {
-            return "Item not found in cart.";
-        }
-
-        if (quantity > existing.Quantity)
-        {
-            var validationError = ValidateStockIncrease(products, productId, quantity);
-            if (validationError is not null)
+            if (!field.StartsWith(ItemFieldPrefix, StringComparison.Ordinal))
             {
-                return validationError;
+                continue;
+            }
+
+            if (int.TryParse(field.AsSpan(ItemFieldPrefix.Length), out var productId) &&
+                productId > 0 &&
+                int.TryParse(value, out var quantity) &&
+                quantity > 0)
+            {
+                items[productId] = quantity;
             }
         }
 
-        existing.Quantity = quantity;
-        return null;
+        return items;
     }
 
-    private static string? ValidateStockIncrease(
-        IReadOnlyDictionary<int, Product> products,
-        int productId,
-        long quantity)
+    private static string? ValidateStock(Product? product, long requestedQuantity)
     {
-        if (!products.TryGetValue(productId, out var product) || product.QuantityInStock <= 0)
+        if (product is null || product.QuantityInStock <= 0)
         {
             return "Product is unavailable or out of stock.";
         }
 
         var maxAllowed = Math.Min(MaxItemQuantity, product.QuantityInStock);
-        return quantity > maxAllowed ? "Requested quantity exceeds the cart or stock limit." : null;
-    }
-
-    private async Task<string?> ApplySetDeliveryMethodAsync(
-        ShoppingCart cart,
-        int? deliveryMethodId)
-    {
-        if (deliveryMethodId is null)
-        {
-            cart.DeliveryMethodId = null;
-            return null;
-        }
-
-        var delivery = await deliveryRepository.GetByIdAsync(deliveryMethodId.Value);
-        if (delivery is null || delivery.Price < 0)
-        {
-            return "Invalid delivery method.";
-        }
-
-        cart.DeliveryMethodId = delivery.Id;
-        return null;
-    }
-
-    private static ShoppingCart NormalizeCart(string key, ShoppingCart? cart)
-    {
-        if (cart is null)
-        {
-            return new ShoppingCart
-            {
-                Id = key,
-                Revision = null
-            };
-        }
-
-        cart.Id = key;
-        cart.Items ??= [];
-        cart.Items.RemoveAll(item => item is null);
-        if (string.IsNullOrEmpty(cart.Revision))
-        {
-            cart.Revision = null;
-        }
-
-        return cart;
+        return requestedQuantity > maxAllowed
+            ? "Requested quantity exceeds the cart or stock limit."
+            : null;
     }
 
     private async Task<Dictionary<int, Product>> LoadCartProductsAsync(IEnumerable<int> productIds)
@@ -424,50 +379,6 @@ public class CartService(
         return products.ToDictionary(product => product.Id);
     }
 
-    private async Task RefreshCartItemsAsync(ShoppingCart cart)
-    {
-        if (cart.Items.Count == 0)
-        {
-            return;
-        }
-
-        var products = await LoadCartProductsAsync(cart.Items.Select(item => item.ProductId));
-        RefreshCartItems(cart, products);
-    }
-
-    private static void RefreshCartItems(
-        ShoppingCart cart,
-        IReadOnlyDictionary<int, Product> products)
-    {
-        foreach (var item in cart.Items)
-        {
-            if (!products.TryGetValue(item.ProductId, out var product))
-            {
-                item.AvailableQuantity = 0;
-                item.Status = "unavailable";
-                continue;
-            }
-
-            item.ProductName = product.Name;
-            item.Price = product.Price;
-            item.PictureUrl = GetPrimaryImageUrl(product);
-            item.Brand = product.Brand;
-            item.Type = product.Type;
-
-            if (product.QuantityInStock <= 0)
-            {
-                item.AvailableQuantity = 0;
-                item.Status = "unavailable";
-                continue;
-            }
-
-            item.AvailableQuantity = product.QuantityInStock;
-            item.Status = item.Quantity > product.QuantityInStock
-                ? "stockShort"
-                : "available";
-        }
-    }
-
     private static string GetPrimaryImageUrl(Product product)
     {
         return product.Images
@@ -475,4 +386,22 @@ public class CartService(
             .ThenBy(image => image.Id)
             .FirstOrDefault()?.Url ?? string.Empty;
     }
+
+    private async Task NotifyCartUpdatedAsync(string userId)
+    {
+        try
+        {
+            await events.SendToUserAsync(userId, "CartUpdated", new { });
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not send CartUpdated for user {UserId}", userId);
+        }
+    }
+
+    private static CartResult BadRequest(string error) =>
+        new(CartStatus.BadRequest, Error: error);
+
+    private static CartResult Unavailable() =>
+        new(CartStatus.Unavailable, Error: "Cart storage is unavailable.");
 }
