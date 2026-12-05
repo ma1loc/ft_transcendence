@@ -176,9 +176,9 @@ public sealed class RedisCacheService(
 
         try
         {
-            var db = redis.GetDatabase();
-            await db.HashSetAsync(key, field, value);
-            await db.KeyExpireAsync(key, expiration);
+            var database = redis.GetDatabase();
+            await database.HashSetAsync(key, field, value);
+            await database.KeyExpireAsync(key, expiration);
             return true;
         }
         catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
@@ -197,10 +197,10 @@ public sealed class RedisCacheService(
 
         try
         {
-            var db = redis.GetDatabase();
-            var next = await db.HashIncrementAsync(key, field, value);
-            await db.KeyExpireAsync(key, expiration);
-            return next;
+            var database = redis.GetDatabase();
+            var newValue = await database.HashIncrementAsync(key, field, value);
+            await database.KeyExpireAsync(key, expiration);
+            return newValue;
         }
         catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
         {
@@ -218,31 +218,31 @@ public sealed class RedisCacheService(
 
         try
         {
-            var db = redis.GetDatabase();
+            var database = redis.GetDatabase();
 
             for (var attempt = 0; attempt < 5; attempt++)
             {
-                var currentRaw = await db.HashGetAsync(key, field);
-                if (currentRaw.IsNullOrEmpty || !int.TryParse(currentRaw.ToString(), out var current))
+                var savedValue = await database.HashGetAsync(key, field);
+                if (savedValue.IsNullOrEmpty || !int.TryParse(savedValue.ToString(), out var current))
                 {
                     return true;
                 }
 
-                var next = current - amount;
-                var tx = db.CreateTransaction();
-                tx.AddCondition(Condition.HashEqual(key, field, currentRaw));
+                var remaining = current - amount;
+                var transaction = database.CreateTransaction();
+                transaction.AddCondition(Condition.HashEqual(key, field, savedValue));
 
-                if (next <= 0)
+                if (remaining <= 0)
                 {
-                    _ = tx.HashDeleteAsync(key, field);
+                    _ = transaction.HashDeleteAsync(key, field);
                 }
                 else
                 {
-                    _ = tx.HashSetAsync(key, field, next.ToString());
-                    _ = tx.KeyExpireAsync(key, expiration);
+                    _ = transaction.HashSetAsync(key, field, remaining.ToString());
+                    _ = transaction.KeyExpireAsync(key, expiration);
                 }
 
-                if (await tx.ExecuteAsync())
+                if (await transaction.ExecuteAsync())
                 {
                     return true;
                 }

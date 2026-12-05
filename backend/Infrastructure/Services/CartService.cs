@@ -33,13 +33,13 @@ public class CartService(
     public async Task<CartResult> GetCartResultAsync(string userId)
     {
         var key = GetCartKey(userId);
-        var entries = await cache.HashGetAllAsync(key);
-        if (entries is null)
+        var hashFields = await cache.HashGetAllAsync(key);
+        if (hashFields is null)
         {
             return Unavailable();
         }
 
-        var cart = await BuildCartAsync(key, entries);
+        var cart = await BuildCartAsync(key, hashFields);
         return new CartResult(CartStatus.Ok, cart);
     }
 
@@ -56,13 +56,13 @@ public class CartService(
         }
 
         var key = GetCartKey(userId);
-        var entries = await cache.HashGetAllAsync(key);
-        if (entries is null)
+        var hashFields = await cache.HashGetAllAsync(key);
+        if (hashFields is null)
         {
             return Unavailable();
         }
 
-        var itemQuantities = ParseItems(entries);
+        var itemQuantities = ParseItems(hashFields);
         var currentQuantity = itemQuantities.GetValueOrDefault(productId, 0);
 
         if (currentQuantity == 0 && itemQuantities.Count >= MaxDistinctItems)
@@ -85,7 +85,7 @@ public class CartService(
             return Unavailable();
         }
 
-        await BumpVersionAsync(userId, key);
+        await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -109,18 +109,18 @@ public class CartService(
 
         var key = GetCartKey(userId);
         var field = GetItemField(productId);
-        var existingRaw = await cache.HashGetAsync(key, field);
-        var existingQuantity = int.TryParse(existingRaw, out var parsed) ? parsed : 0;
+        var savedQuantityText = await cache.HashGetAsync(key, field);
+        var existingQuantity = int.TryParse(savedQuantityText, out var parsed) ? parsed : 0;
 
         if (existingQuantity == 0)
         {
-            var entries = await cache.HashGetAllAsync(key);
-            if (entries is null)
+            var hashFields = await cache.HashGetAllAsync(key);
+            if (hashFields is null)
             {
                 return Unavailable();
             }
 
-            if (ParseItems(entries).Count >= MaxDistinctItems)
+            if (ParseItems(hashFields).Count >= MaxDistinctItems)
             {
                 return new CartResult(
                     CartStatus.CartFull,
@@ -144,7 +144,7 @@ public class CartService(
             return Unavailable();
         }
 
-        await BumpVersionAsync(userId, key);
+        await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -163,7 +163,7 @@ public class CartService(
             return Unavailable();
         }
 
-        await BumpVersionAsync(userId, key);
+        await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -200,7 +200,7 @@ public class CartService(
             }
         }
 
-        await BumpVersionAsync(userId, key);
+        await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
@@ -209,7 +209,7 @@ public class CartService(
     {
         var key = GetCartKey(userId);
         await cache.DeleteAsync(key);
-        var version = await BumpVersionAsync(userId, key);
+        var version = await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return new CartResult(CartStatus.Ok, new ShoppingCart { Id = key, Version = version });
     }
@@ -228,8 +228,8 @@ public class CartService(
                 continue;
             }
 
-            var ok = await cache.HashDecrementOrDeleteAsync(key, GetItemField(productId), quantity, CartExpiration);
-            if (!ok)
+            var updated = await cache.HashDecrementOrDeleteAsync(key, GetItemField(productId), quantity, CartExpiration);
+            if (!updated)
             {
                 allSucceeded = false;
             }
@@ -245,37 +245,37 @@ public class CartService(
             return Unavailable();
         }
 
-        await BumpVersionAsync(userId, key);
+        await IncreaseVersionAsync(userId, key);
         await NotifyCartUpdatedAsync(userId);
         return await GetCartResultAsync(userId);
     }
 
-    private async Task<long> BumpVersionAsync(string userId, string cartKey)
+    private async Task<long> IncreaseVersionAsync(string userId, string cartKey)
     {
         var version = await cache.IncrementAsync(GetVersionKey(userId));
         await cache.HashSetAsync(cartKey, VersionField, version.ToString(), CartExpiration);
         return version;
     }
 
-    private async Task<ShoppingCart> BuildCartAsync(string key, Dictionary<string, string> entries)
+    private async Task<ShoppingCart> BuildCartAsync(string key, Dictionary<string, string> hashFields)
     {
         var cart = new ShoppingCart { Id = key };
 
-        if (entries.TryGetValue(VersionField, out var versionRaw) &&
-            long.TryParse(versionRaw, out var version) &&
+        if (hashFields.TryGetValue(VersionField, out var savedVersion) &&
+            long.TryParse(savedVersion, out var version) &&
             version > 0)
         {
             cart.Version = version;
         }
 
-        if (entries.TryGetValue(DeliveryMethodField, out var deliveryRaw) &&
-            int.TryParse(deliveryRaw, out var deliveryId) &&
+        if (hashFields.TryGetValue(DeliveryMethodField, out var savedDeliveryId) &&
+            int.TryParse(savedDeliveryId, out var deliveryId) &&
             deliveryId > 0)
         {
             cart.DeliveryMethodId = deliveryId;
         }
 
-        var itemQuantities = ParseItems(entries);
+        var itemQuantities = ParseItems(hashFields);
         if (itemQuantities.Count == 0)
         {
             return cart;

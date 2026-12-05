@@ -18,10 +18,10 @@ export class CartService {
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
-  private localErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
+  private skipGlobalErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
   private userId = computed(() => this.accountService.currentUser()?.id ?? null);
   private sessionNumber = 0;
-  private activeLoad?: Subscription;
+  private currentLoadRequest?: Subscription;
 
   cartLoadError = signal(false);
 
@@ -80,15 +80,15 @@ export class CartService {
     }
 
     this.cancelActiveLoad();
-    this.activeLoad = this.loadCart().subscribe();
+    this.currentLoadRequest = this.loadCart().subscribe();
   }
 
   private cancelActiveLoad() {
-    this.activeLoad?.unsubscribe();
-    this.activeLoad = undefined;
+    this.currentLoadRequest?.unsubscribe();
+    this.currentLoadRequest = undefined;
   }
 
-  private acceptCart(cart: Cart) {
+  private applyLatestCart(cart: Cart) {
     const current = this.cart();
     if (current && cart.version < current.version) {
       return;
@@ -101,22 +101,22 @@ export class CartService {
   private loadCart(): Observable<Cart> {
     const userId = this.userId();
     const session = this.sessionNumber;
-    const isSameAccount = () => userId !== null && userId === this.userId() && session === this.sessionNumber;
+    const isStillSameSession = () => userId !== null && userId === this.userId() && session === this.sessionNumber;
 
     if (!userId) {
       return EMPTY;
     }
 
     this.cartLoadError.set(false);
-    return this.http.get<Cart>(this.baseUrl + "cart", this.localErrors).pipe(
-      filter(() => isSameAccount()),
+    return this.http.get<Cart>(this.baseUrl + "cart", this.skipGlobalErrors).pipe(
+      filter(() => isStillSameSession()),
       map((cart) => {
-        this.acceptCart(cart);
+        this.applyLatestCart(cart);
         return this.cart();
       }),
       filter((cart) => cart !== null),
       catchError(() => {
-        if (isSameAccount()) {
+        if (isStillSameSession()) {
           this.cartLoadError.set(true);
         }
         return EMPTY;
@@ -134,31 +134,31 @@ export class CartService {
 
   add(productId: number, amount: number): Observable<Cart> {
     return this.sendUpdate(() =>
-      this.http.post<Cart>(this.baseUrl + "cart/items", { productId, amount }, this.localErrors),
+      this.http.post<Cart>(this.baseUrl + "cart/items", { productId, amount }, this.skipGlobalErrors),
     );
   }
 
   setQuantity(productId: number, quantity: number): Observable<Cart> {
     return this.sendUpdate(() =>
-      this.http.put<Cart>(this.baseUrl + `cart/items/${productId}`, { quantity }, this.localErrors),
+      this.http.put<Cart>(this.baseUrl + `cart/items/${productId}`, { quantity }, this.skipGlobalErrors),
     );
   }
 
   remove(productId: number): Observable<Cart> {
     return this.sendUpdate(() =>
-      this.http.delete<Cart>(this.baseUrl + `cart/items/${productId}`, this.localErrors),
+      this.http.delete<Cart>(this.baseUrl + `cart/items/${productId}`, this.skipGlobalErrors),
     );
   }
 
   clear(): Observable<Cart> {
     return this.sendUpdate(() =>
-      this.http.delete<Cart>(this.baseUrl + "cart", this.localErrors),
+      this.http.delete<Cart>(this.baseUrl + "cart", this.skipGlobalErrors),
     );
   }
 
   setDeliveryMethod(deliveryMethodId: number | null): Observable<Cart> {
     return this.sendUpdate(() =>
-      this.http.put<Cart>(this.baseUrl + "cart/delivery-method", { deliveryMethodId }, this.localErrors),
+      this.http.put<Cart>(this.baseUrl + "cart/delivery-method", { deliveryMethodId }, this.skipGlobalErrors),
     );
   }
 
@@ -170,14 +170,14 @@ export class CartService {
         return EMPTY;
       }
 
-      const isSameAccount = () => userId === this.userId() && session === this.sessionNumber;
+      const isStillSameSession = () => userId === this.userId() && session === this.sessionNumber;
       return request().pipe(
-        filter(() => isSameAccount()),
+        filter(() => isStillSameSession()),
         tap((updated) => {
-          this.acceptCart(updated);
+          this.applyLatestCart(updated);
         }),
         catchError((error: HttpErrorResponse) => {
-          if (isSameAccount()) {
+          if (isStillSameSession()) {
             this.showError(error);
           }
           return EMPTY;
