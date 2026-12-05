@@ -273,7 +273,8 @@
     "sell": "Sell on SouqCraft",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "license": "MIT License"
+    "license": "MIT License",
+    "status": "System Status"
   },
   "auth": {
     "firstName": "First name",
@@ -1078,6 +1079,41 @@
       "loadFailed": "Couldn't load the orders.",
       "emptyTitle": "No orders here",
       "emptyLead": "No order has this status yet."
+    }
+  },
+  "systemStatus": {
+    "title": "System Status",
+    "subtitle": "Live health of SouqCraft services and backups.",
+    "refresh": "Refresh",
+    "overallLabel": "Overall status",
+    "checkedAt": "Checked at",
+    "servicesTitle": "Services",
+    "backupsTitle": "Backup details",
+    "backupState": "Backup state",
+    "lastSuccessfulBackup": "Last successful backup",
+    "noBackupRecorded": "No successful backup recorded",
+    "maxBackupAge": "Maximum allowed age",
+    "maxBackupAgeHours": "{{hours}} hours",
+    "unavailableTitle": "Status unavailable",
+    "unavailableMessage": "We couldn't reach the status endpoint right now. Try refreshing in a moment.",
+    "states": {
+      "healthy": "Healthy",
+      "degraded": "Degraded (needs attention)",
+      "unhealthy": "Unhealthy"
+    },
+    "services": {
+      "api": "API",
+      "sqlserver": "Database (SQL Server)",
+      "redis": "Cache (Redis)",
+      "backups": "Backups"
+    },
+    "backupStates": {
+      "recent": "Recent",
+      "stale": "Stale",
+      "missing": "Missing",
+      "invalid": "Invalid",
+      "future_timestamp": "Invalid timestamp",
+      "unreadable": "Unreadable"
     }
   }
 }

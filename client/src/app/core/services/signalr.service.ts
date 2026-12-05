@@ -11,7 +11,6 @@ import { ToastService, toastTypes } from "./toast.service";
 import { ProductEvent } from "../../shared/models/product";
 import { SellerEvent } from "../../shared/models/seller";
 import { OrderEvent } from "../../shared/models/order";
-import { CartEvent } from "../../shared/models/cart";
 
 @Injectable({ providedIn: "root" })
 export class SignalrService {
@@ -54,7 +53,7 @@ export class SignalrService {
   orderUpdated = this.orderUpdatedSubject.asObservable();
 
   // The signed-in user's cart changed on another tab or after checkout
-  private cartUpdatedSubject = new Subject<CartEvent>();
+  private cartUpdatedSubject = new Subject<void>();
   cartUpdated = this.cartUpdatedSubject.asObservable();
 
   // The ids of the users who are online now. Empty for a visitor
@@ -162,8 +161,8 @@ export class SignalrService {
     });
 
     // Cart events, only for the signed-in user
-    this.hubConnection.on("CartUpdated", (event: CartEvent) => {
-      this.cartUpdatedSubject.next(event);
+    connection.on("CartUpdated", () => {
+      this.cartUpdatedSubject.next();
     });
 
     connection.on("RoleChanged", () => {

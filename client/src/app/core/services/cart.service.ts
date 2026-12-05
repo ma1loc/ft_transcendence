@@ -1,9 +1,9 @@
 import { HttpClient, HttpContext, HttpErrorResponse } from "@angular/common/http";
 import { computed, effect, inject, Injectable, linkedSignal, signal, untracked } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
-import { catchError, defer, EMPTY, filter, map, Observable, of, Subscription, switchMap, tap } from "rxjs";
+import { catchError, defer, EMPTY, filter, map, Observable, Subscription, tap } from "rxjs";
 import { environment } from "../../../environments/environment";
-import { Cart, CartAction, CartItem } from "../../shared/models/cart";
+import { Cart, CartItem } from "../../shared/models/cart";
 import { SKIP_ERROR_HANDLING } from "../interceptors/error-interceptor";
 import { AccountService } from "./account.service";
 import { SignalrService } from "./signalr.service";
@@ -18,11 +18,10 @@ export class CartService {
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
 
-  private localErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
+  private skipGlobalErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
   private userId = computed(() => this.accountService.currentUser()?.id ?? null);
-  private accountEpoch = 0;
-  private cartVersion = 0;
-  private activeLoad?: Subscription;
+  private sessionNumber = 0;
+  private currentLoadRequest?: Subscription;
 
   cartLoadError = signal(false);
 
@@ -37,8 +36,7 @@ export class CartService {
   constructor() {
     effect(() => {
       const userId = this.userId();
-      this.accountEpoch++;
-      this.cartVersion++;
+      this.sessionNumber++;
       this.cancelActiveLoad();
       this.cartLoadError.set(false);
 
@@ -50,17 +48,10 @@ export class CartService {
       untracked(() => this.refreshCart());
     });
 
-    this.signalrService.cartUpdated.subscribe((event) => {
-      if (!this.userId()) {
-        return;
+    this.signalrService.cartUpdated.subscribe(() => {
+      if (this.userId()) {
+        this.refreshCart();
       }
-
-      const currentCart = this.cart();
-      if (currentCart && event && event.revision === currentCart.revision) {
-        return;
-      }
-
-      this.refreshCart();
     });
 
     this.signalrService.reconnected.subscribe(() => {
@@ -89,43 +80,43 @@ export class CartService {
     }
 
     this.cancelActiveLoad();
-    this.activeLoad = this.loadCart().subscribe();
+    this.currentLoadRequest = this.loadCart().subscribe();
   }
 
   private cancelActiveLoad() {
-    this.activeLoad?.unsubscribe();
-    this.activeLoad = undefined;
+    this.currentLoadRequest?.unsubscribe();
+    this.currentLoadRequest = undefined;
   }
 
-  private acceptCart(cart: Cart) {
-    this.cartVersion++;
+  private applyLatestCart(cart: Cart) {
+    const current = this.cart();
+    if (current && cart.version < current.version) {
+      return;
+    }
+
     this.cart.set(cart);
     this.cartLoadError.set(false);
   }
 
   private loadCart(): Observable<Cart> {
     const userId = this.userId();
-    const epoch = this.accountEpoch;
-    const version = this.cartVersion;
-    const isSameAccount = () => userId !== null && userId === this.userId() && epoch === this.accountEpoch;
-    const isCurrentLoad = () => isSameAccount() && version === this.cartVersion;
+    const session = this.sessionNumber;
+    const isStillSameSession = () => userId !== null && userId === this.userId() && session === this.sessionNumber;
 
     if (!userId) {
       return EMPTY;
     }
 
     this.cartLoadError.set(false);
-    return this.http.get<Cart>(this.baseUrl + "cart", this.localErrors).pipe(
-      filter(() => isSameAccount()),
+    return this.http.get<Cart>(this.baseUrl + "cart", this.skipGlobalErrors).pipe(
+      filter(() => isStillSameSession()),
       map((cart) => {
-        if (isCurrentLoad()) {
-          this.acceptCart(cart);
-        }
+        this.applyLatestCart(cart);
         return this.cart();
       }),
       filter((cart) => cart !== null),
       catchError(() => {
-        if (isCurrentLoad()) {
+        if (isStillSameSession()) {
           this.cartLoadError.set(true);
         }
         return EMPTY;
@@ -142,49 +133,52 @@ export class CartService {
   }
 
   add(productId: number, amount: number): Observable<Cart> {
-    return this.sendCommand({ type: "add", productId, amount });
+    return this.sendUpdate(() =>
+      this.http.post<Cart>(this.baseUrl + "cart/items", { productId, amount }, this.skipGlobalErrors),
+    );
   }
 
   setQuantity(productId: number, quantity: number): Observable<Cart> {
-    return this.sendCommand({ type: "setQuantity", productId, quantity });
+    return this.sendUpdate(() =>
+      this.http.put<Cart>(this.baseUrl + `cart/items/${productId}`, { quantity }, this.skipGlobalErrors),
+    );
   }
 
   remove(productId: number): Observable<Cart> {
-    return this.sendCommand({ type: "remove", productId });
+    return this.sendUpdate(() =>
+      this.http.delete<Cart>(this.baseUrl + `cart/items/${productId}`, this.skipGlobalErrors),
+    );
   }
 
   clear(): Observable<Cart> {
-    return this.sendCommand({ type: "clear" });
+    return this.sendUpdate(() =>
+      this.http.delete<Cart>(this.baseUrl + "cart", this.skipGlobalErrors),
+    );
   }
 
   setDeliveryMethod(deliveryMethodId: number | null): Observable<Cart> {
-    return this.sendCommand({ type: "setDeliveryMethod", deliveryMethodId });
+    return this.sendUpdate(() =>
+      this.http.put<Cart>(this.baseUrl + "cart/delivery-method", { deliveryMethodId }, this.skipGlobalErrors),
+    );
   }
 
-  private sendCommand(action: CartAction): Observable<Cart> {
+  private sendUpdate(request: () => Observable<Cart>): Observable<Cart> {
     return defer(() => {
       const userId = this.userId();
-      const epoch = this.accountEpoch;
+      const session = this.sessionNumber;
       if (!userId) {
         return EMPTY;
       }
 
-      const isSameAccount = () => userId === this.userId() && epoch === this.accountEpoch;
-      const current = this.cart();
-      const cart = current ? of(current) : this.loadCart();
-      return cart.pipe(
-        switchMap(({ revision }) => this.http.post<Cart>(
-          this.baseUrl + "cart/commands",
-          { ...action, expectedRevision: revision },
-          this.localErrors,
-        )),
-        filter(() => isSameAccount()),
+      const isStillSameSession = () => userId === this.userId() && session === this.sessionNumber;
+      return request().pipe(
+        filter(() => isStillSameSession()),
         tap((updated) => {
-          this.acceptCart(updated);
+          this.applyLatestCart(updated);
         }),
         catchError((error: HttpErrorResponse) => {
-          if (isSameAccount()) {
-            this.showCommandError(error);
+          if (isStillSameSession()) {
+            this.showError(error);
           }
           return EMPTY;
         }),
@@ -192,18 +186,10 @@ export class CartService {
     });
   }
 
-  private showCommandError(error: HttpErrorResponse) {
+  private showError(error: HttpErrorResponse) {
     let key = "product.cartError";
-    let type = toastTypes.Error;
 
-    if (error.status === 409) {
-      const cart = error.error as Cart;
-      if (cart && Array.isArray(cart.items)) {
-        this.acceptCart(cart);
-      }
-      key = "product.cartConflict";
-      type = toastTypes.Warning;
-    } else if (
+    if (
       error.status === 400
       && (error.error?.code === "cartFull"
         || (typeof error.error === "string" && error.error.includes("cartFull")))
@@ -213,6 +199,6 @@ export class CartService {
       key = "errors.unauthorized";
     }
 
-    this.toastService.exposeToastEvent(this.transloco.translate(key), type);
+    this.toastService.exposeToastEvent(this.transloco.translate(key), toastTypes.Error);
   }
 }

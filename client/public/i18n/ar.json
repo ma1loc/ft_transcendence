@@ -273,7 +273,8 @@
     "sell": "بِع على SouqCraft",
     "privacy": "سياسة الخصوصية",
     "terms": "شروط الخدمة",
-    "license": "رخصة MIT"
+    "license": "رخصة MIT",
+    "status": "حالة النظام"
   },
   "auth": {
     "firstName": "الاسم الأول",
@@ -1078,6 +1079,41 @@
       "loadFailed": "تعذر تحميل الطلبات.",
       "emptyTitle": "لا توجد طلبات",
       "emptyLead": "لا يوجد طلب بهذه الحالة بعد."
+    }
+  },
+  "systemStatus": {
+    "title": "حالة النظام",
+    "subtitle": "الحالة الحالية لخدمات SouqCraft والنسخ الاحتياطي.",
+    "refresh": "تحديث",
+    "overallLabel": "الحالة العامة",
+    "checkedAt": "آخر فحص",
+    "servicesTitle": "الخدمات",
+    "backupsTitle": "تفاصيل النسخ الاحتياطي",
+    "backupState": "حالة النسخ الاحتياطي",
+    "lastSuccessfulBackup": "آخر نسخة احتياطية ناجحة",
+    "noBackupRecorded": "لا توجد نسخة احتياطية ناجحة مسجلة",
+    "maxBackupAge": "الحد الأقصى للعمر المسموح",
+    "maxBackupAgeHours": "{{hours}} ساعة",
+    "unavailableTitle": "الحالة غير متاحة",
+    "unavailableMessage": "تعذر الوصول إلى خدمة الحالة حالياً. حاول التحديث بعد لحظة.",
+    "states": {
+      "healthy": "سليم",
+      "degraded": "متراجع (يتطلب الانتباه)",
+      "unhealthy": "غير سليم"
+    },
+    "services": {
+      "api": "واجهة البرمجة (API)",
+      "sqlserver": "قاعدة البيانات (SQL Server)",
+      "redis": "الذاكرة المؤقتة (Redis)",
+      "backups": "النسخ الاحتياطي"
+    },
+    "backupStates": {
+      "recent": "حديث",
+      "stale": "قديم",
+      "missing": "مفقود",
+      "invalid": "غير صالح",
+      "future_timestamp": "توقيت غير صالح",
+      "unreadable": "غير مقروء"
     }
   }
 }
