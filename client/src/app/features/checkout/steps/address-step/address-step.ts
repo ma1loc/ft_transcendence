@@ -77,7 +77,12 @@ export class AddressStep {
         Validators.maxLength(100),
       ],
     }),
-    state: new FormControl("", { validators: [Validators.maxLength(100)] }),
+    state: new FormControl("", {
+      validators: [
+        Validators.required,
+        Validators.maxLength(100),
+      ],
+    }),
     country: new FormControl("", {
       validators: [Validators.required, Validators.maxLength(25)],
     }),

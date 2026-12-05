@@ -753,7 +753,7 @@
         "line1": "Saisissez votre adresse (2 à 200 caractères).",
         "line2": "Vérifiez cette ligne.",
         "city": "Saisissez votre ville.",
-        "state": "Vérifiez votre région.",
+        "state": "Saisissez votre région.",
         "country": "Saisissez votre pays.",
         "postalCode": "Saisissez un code postal valide (2 à 30 caractères)."
       }
