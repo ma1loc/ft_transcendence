@@ -30,6 +30,7 @@ export class PaymentStep implements OnInit {
   back = output<number>();
   failed = output<void>();
   orderError = output<string>();
+  orderTotal = output<number>();
   total = input<number>(0);
   checkoutId = input<string>("");
   address = input<Address | null>(null);
@@ -119,6 +120,7 @@ export class PaymentStep implements OnInit {
     */
     this.orderServ.createOrder(this.checkoutId(), this.address()!).subscribe({
       next: (order) => {
+        this.orderTotal.emit(order.total);
         this.cartServ.refreshCart();
         this.orderServ.startPayment(order.id).subscribe({
           next: async (res) => {

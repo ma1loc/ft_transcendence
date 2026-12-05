@@ -43,6 +43,7 @@ export class Checkout {
   */
   shippingAddress = signal<Address | null>(null);
   orderError = signal<string | null>(null);
+  orderTotal = signal<number | null>(null);
   private router = inject(Router);
   private checkedCart = false;
 
@@ -72,7 +73,9 @@ export class Checkout {
   );
 
   total = computed(
-    () => this.subtotal() + (this.clientDeliveryMethod()?.price ?? 0),
+    () =>
+      this.orderTotal() ??
+      this.subtotal() + (this.clientDeliveryMethod()?.price ?? 0),
   );
 
   submitOrder(payment: PaymentStep) {
