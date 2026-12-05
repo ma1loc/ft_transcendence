@@ -20,7 +20,7 @@ export class CartService {
 
   private localErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
   private userId = computed(() => this.accountService.currentUser()?.id ?? null);
-  private accountEpoch = 0;
+  private sessionNumber = 0;
   private activeLoad?: Subscription;
 
   cartLoadError = signal(false);
@@ -36,7 +36,7 @@ export class CartService {
   constructor() {
     effect(() => {
       const userId = this.userId();
-      this.accountEpoch++;
+      this.sessionNumber++;
       this.cancelActiveLoad();
       this.cartLoadError.set(false);
 
@@ -100,8 +100,8 @@ export class CartService {
 
   private loadCart(): Observable<Cart> {
     const userId = this.userId();
-    const epoch = this.accountEpoch;
-    const isSameAccount = () => userId !== null && userId === this.userId() && epoch === this.accountEpoch;
+    const session = this.sessionNumber;
+    const isSameAccount = () => userId !== null && userId === this.userId() && session === this.sessionNumber;
 
     if (!userId) {
       return EMPTY;
@@ -165,12 +165,12 @@ export class CartService {
   private sendUpdate(request: () => Observable<Cart>): Observable<Cart> {
     return defer(() => {
       const userId = this.userId();
-      const epoch = this.accountEpoch;
+      const session = this.sessionNumber;
       if (!userId) {
         return EMPTY;
       }
 
-      const isSameAccount = () => userId === this.userId() && epoch === this.accountEpoch;
+      const isSameAccount = () => userId === this.userId() && session === this.sessionNumber;
       return request().pipe(
         filter(() => isSameAccount()),
         tap((updated) => {
