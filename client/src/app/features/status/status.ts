@@ -1,14 +1,12 @@
 import { DatePipe } from "@angular/common";
-import { HttpClient, HttpContext, HttpErrorResponse } from "@angular/common/http";
 import { Component, computed, inject, OnInit, signal } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { finalize } from "rxjs";
-import { SKIP_ERROR_HANDLING } from "../../core/interceptors/error-interceptor";
+import { StatusService } from "../../core/services/status.service";
 import { Button } from "../../shared/components/button/button";
 import { Icon } from "../../shared/components/icon/icon";
 import { HealthStatusResponse, ServiceHealthState } from "../../shared/models/health-status";
 
-const VALID_STATES = new Set<string>(["healthy", "degraded", "unhealthy"]);
 const SERVICE_ORDER = ["api", "sqlserver", "redis", "backups"];
 const KNOWN_SERVICES = new Set(SERVICE_ORDER);
 const KNOWN_BACKUP_STATES = new Set([
@@ -27,8 +25,7 @@ const KNOWN_BACKUP_STATES = new Set([
   styleUrl: "./status.css",
 })
 export class Status implements OnInit {
-  private http = inject(HttpClient);
-  private localErrors = { context: new HttpContext().set(SKIP_ERROR_HANDLING, true) };
+  private statusService = inject(StatusService);
 
   loading = signal(false);
   data = signal<HealthStatusResponse | null>(null);
@@ -66,28 +63,12 @@ export class Status implements OnInit {
     }
 
     this.loading.set(true);
-    this.http
-      .get<HealthStatusResponse>("/health/status", this.localErrors)
+    this.statusService
+      .getStatus()
       .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: (response) => {
-          if (this.isValidPayload(response)) {
-            this.data.set(response);
-            this.unavailable.set(false);
-          } else {
-            this.data.set(null);
-            this.unavailable.set(true);
-          }
-        },
-        error: (error: HttpErrorResponse) => {
-          if (error.status === 503 && this.isValidPayload(error.error)) {
-            this.data.set(error.error);
-            this.unavailable.set(false);
-          } else {
-            this.data.set(null);
-            this.unavailable.set(true);
-          }
-        },
+      .subscribe((status) => {
+        this.data.set(status);
+        this.unavailable.set(status === null);
       });
   }
 
@@ -108,29 +89,5 @@ export class Status implements OnInit {
 
   backupStateKey(state: string): string | null {
     return KNOWN_BACKUP_STATES.has(state) ? `systemStatus.backupStates.${state}` : null;
-  }
-
-  private isValidPayload(value: unknown): value is HealthStatusResponse {
-    if (!value || typeof value !== "object" || Array.isArray(value)) {
-      return false;
-    }
-
-    const candidate = value as Record<string, unknown>;
-    if (typeof candidate["status"] !== "string" || !VALID_STATES.has(candidate["status"])) {
-      return false;
-    }
-
-    if (typeof candidate["checkedAt"] !== "string") {
-      return false;
-    }
-
-    const services = candidate["services"];
-    if (!services || typeof services !== "object" || Array.isArray(services)) {
-      return false;
-    }
-
-    return Object.values(services as Record<string, unknown>).every(
-      (entry) => typeof entry === "string" && VALID_STATES.has(entry),
-    );
   }
 }
