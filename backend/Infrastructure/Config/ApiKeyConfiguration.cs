@@ -10,6 +10,10 @@ public class ApiKeyConfiguration : IEntityTypeConfiguration<ApiKey>
     {
         builder.HasIndex(key => key.KeyHash).IsUnique();
 
+        builder.Property(key => key.Name)
+            .HasMaxLength(40)
+            .IsRequired();
+
         builder.Property(key => key.CreatedAt)
             .IsRequired();
 

@@ -1,0 +1,191 @@
+@reference "#styles";
+
+.about-page {
+  @apply flex flex-col gap-12 lg:gap-16;
+}
+
+.about-intro {
+  @apply flex max-w-prose flex-col items-start gap-3;
+}
+
+.about-title {
+  @apply text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+}
+
+.about-lead {
+  @apply text-lg text-on-surface;
+}
+
+.about-stack {
+  @apply text-sm text-muted;
+}
+
+.about-facts {
+  @apply flex list-disc flex-col gap-1 ps-5 text-sm text-on-surface;
+
+  a {
+    @apply rounded-sm font-medium text-primary underline underline-offset-4 hover:no-underline;
+  }
+}
+
+.section {
+  @apply flex flex-col gap-6;
+}
+
+.section-title {
+  @apply text-2xl font-bold tracking-tight text-balance;
+}
+
+.seller-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.person-a {
+  --person: var(--color-person-a);
+}
+
+.person-b {
+  --person: var(--color-person-b);
+}
+
+.person-c {
+  --person: var(--color-person-c);
+}
+
+.person-d {
+  --person: var(--color-person-d);
+}
+
+.person-e {
+  --person: var(--color-person-e);
+}
+
+.person-avatar {
+  --avatar-background: var(--person);
+  --avatar-foreground: var(--color-on-person);
+}
+
+.team-card {
+  @apply flex h-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-4;
+}
+
+.team-head {
+  @apply flex items-center gap-3;
+}
+
+.team-head-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.team-name {
+  @apply font-semibold wrap-break-word;
+}
+
+.team-role {
+  @apply text-sm font-medium text-primary;
+}
+
+.team-track {
+  @apply text-sm text-muted;
+}
+
+.see-all {
+  @apply mt-auto self-start rounded-md text-sm font-medium text-primary wrap-anywhere hover:underline;
+}
+
+.work {
+  @apply flex flex-col gap-10;
+}
+
+.filter-chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.filter-chip {
+  @apply inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-muted/40 px-3 text-sm font-medium hover:bg-muted/10;
+
+  &[aria-pressed="true"] {
+    @apply border-transparent bg-primary/10 text-primary;
+  }
+}
+
+.filter-count {
+  @apply text-muted;
+}
+
+.person-dot {
+  @apply size-2.5 shrink-0 rounded-full bg-(--person);
+}
+
+.arch-tier {
+  @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-3;
+}
+
+.arch-tier-title {
+  @apply text-base font-semibold;
+}
+
+.arch-layer {
+  @apply flex flex-col gap-2;
+
+  & + & {
+    @apply border-t border-outline-variant pt-3;
+  }
+}
+
+.arch-layer-title {
+  @apply text-sm font-semibold text-muted;
+}
+
+.arch-parts {
+  @apply grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-2;
+}
+
+.arch-part {
+  @apply flex min-h-11 items-center gap-2 overflow-hidden rounded-md border border-outline-variant bg-surface-container py-1.5 pe-2 text-sm transition-opacity duration-200 motion-reduce:transition-none;
+
+  &.in-progress {
+    @apply border-dashed;
+  }
+
+  &.faded {
+    @apply opacity-40;
+  }
+}
+
+.arch-bars {
+  @apply -my-1.5 flex w-1 shrink-0 flex-col self-stretch;
+
+  > span {
+    @apply flex-1 bg-(--person);
+  }
+}
+
+.arch-part-name {
+  @apply flex min-w-0 flex-1 flex-col items-start gap-1 font-medium wrap-break-word;
+}
+
+.arch-owners {
+  @apply flex shrink-0 gap-1;
+}
+
+.owner-badge {
+  @apply flex size-6 shrink-0 items-center justify-center rounded-full bg-(--person) text-xs font-bold text-on-person;
+}
+
+.feature-status {
+  --icon-size: 1rem;
+  @apply flex min-h-7 items-center gap-2 rounded-2xl bg-primary/10 px-2.5 text-xs font-medium text-primary;
+}
+
+.about-github {
+  @apply flex flex-col items-start gap-2;
+
+  > a {
+    @apply max-sm:w-full;
+  }
+}
+
+.about-github-note {
+  @apply text-sm text-muted;
+}

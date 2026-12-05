@@ -6,5 +6,6 @@ public enum FulfillmentStatus
     Processing,
     Shipped,
     Delivered,
-    Cancelled
+    Cancelled,
+    Refunded
 }

@@ -390,6 +390,8 @@ public sealed class OrderPaymentService(
         foreach (var seller in order.SellerOrders)
             if (seller.FulfillmentStatus is FulfillmentStatus.Pending or FulfillmentStatus.Processing)
                 seller.FulfillmentStatus = FulfillmentStatus.Cancelled;
+            else if (seller.FulfillmentStatus is FulfillmentStatus.Shipped or FulfillmentStatus.Delivered)
+                seller.FulfillmentStatus = FulfillmentStatus.Refunded;
     }
 
     private async Task<List<(int ProductId, string SellerId)>> ReleaseIfEndedAsync(

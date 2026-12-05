@@ -92,13 +92,19 @@ public sealed class GoogleAuthController(
         if (await userManager.FindByEmailAsync(email) is not null)
             return Failure("account_exists");
 
+        var firstName = info.Principal.FindFirstValue(ClaimTypes.GivenName);
+        var lastName = info.Principal.FindFirstValue(ClaimTypes.Surname);
+        if (firstName?.Length > AppUser.MaxNameLength ||
+            lastName?.Length > AppUser.MaxNameLength)
+            return Failure("account_creation_failed");
+
         var user = new AppUser
         {
             UserName = email,
             Email = email,
             EmailConfirmed = true,
-            FirstName = info.Principal.FindFirstValue(ClaimTypes.GivenName),
-            LastName = info.Principal.FindFirstValue(ClaimTypes.Surname)
+            FirstName = firstName,
+            LastName = lastName
         };
 
         var created = await userManager.CreateAsync(user);

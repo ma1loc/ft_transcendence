@@ -72,6 +72,14 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
 // Apply soft-deletion restrictions to Identity's built-in password login.
 builder.Services.AddScoped<SignInManager<AppUser>, ActiveUserSignInManager>();
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.Zero;
+});
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnValidatePrincipal = RoleCookieValidator.ValidatePrincipalAsync;
+});
 
 // Keep the API working until Google credentials are configured.
 var googleId = builder.Configuration["Authentication:Google:ClientId"];
@@ -140,11 +148,7 @@ app.UseRouting();
 // All registration must go through AccountController.
 app.Use(async (context, next) =>
 {
-    if (HttpMethods.IsPost(context.Request.Method) &&
-        string.Equals(
-            context.Request.Path.Value,
-            "/api/register",
-            StringComparison.OrdinalIgnoreCase))
+    if (context.GetEndpoint() is RouteEndpoint { RoutePattern.RawText: "/api/register" })
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return;
@@ -221,6 +225,33 @@ try
     }
 
     await AdminAccountSeeder.SeedAsync(scope.ServiceProvider, app.Configuration, app.Logger);
+
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<AppUser>>();
+    var admins = await userManager.GetUsersInRoleAsync("Admin");
+    var admin = admins.FirstOrDefault(user => !user.IsDeleted);
+
+    if (admin is not null)
+    {
+        var updatedProducts = await StoreContextSeed.SetSeedProductsOwnerAsync(
+            store,
+            admin.Id
+        );
+        var imageService = scope.ServiceProvider
+            .GetRequiredService<IImageService>();
+        var updatedImages = await StoreContextSeed.StoreSeedImagesAsync(
+            store,
+            imageService,
+            admin.Id
+        );
+
+        if (updatedProducts > 0 || updatedImages > 0)
+        {
+            var cache = scope.ServiceProvider
+                .GetRequiredService<ICacheService>();
+            await cache.ClearProductCacheAsync();
+        }
+    }
 }
 catch (Exception exception)
 {
