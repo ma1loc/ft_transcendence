@@ -692,7 +692,8 @@
       "back": "Retour",
       "pay": "Payer :",
       "termsPrefix": "En payant, vous acceptez les",
-      "termsLink": "Conditions d'utilisation."
+      "termsLink": "Conditions d'utilisation.",
+      "orderFailed": "Impossible de passer votre commande. Veuillez réessayer."
     },
     "payment": {
       "title": "Comment voulez-vous payer ?",
