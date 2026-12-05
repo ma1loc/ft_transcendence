@@ -1,4 +1,5 @@
 import { computed, effect, inject, Injectable, signal } from "@angular/core";
+import { Router } from "@angular/router";
 import { TranslocoService } from "@jsverse/transloco";
 import { HubConnection, HubConnectionBuilder, LogLevel } from "@microsoft/signalr";
 import { Subject, take } from "rxjs";
@@ -19,6 +20,7 @@ export class SignalrService {
   private toastService = inject(ToastService);
   private transloco = inject(TranslocoService);
   private logoutService = inject(LogoutService);
+  private router = inject(Router);
   private hubUrl = environment.hubUrl;
   private hubConnection?: HubConnection;
   private retryTimer?: ReturnType<typeof setTimeout>;
@@ -164,6 +166,11 @@ export class SignalrService {
       this.cartUpdatedSubject.next(event);
     });
 
+    connection.on("RoleChanged", () => {
+      this.showToast("realtime.roleChanged", toastTypes.Info);
+      this.refreshUserAfterRoleChange();
+    });
+
     // An admin deleted this user: log out at once
     connection.on("ForceLogout", () => {
       this.logoutService.logout();
@@ -281,6 +288,38 @@ export class SignalrService {
       clearTimeout(this.retryTimer);
       this.retryTimer = undefined;
     }
+  }
+
+  private refreshUserAfterRoleChange() {
+    this.accountService
+      .getUserInfo()
+      .pipe(take(1))
+      .subscribe({
+        next: (user) => {
+          const isAdminRoute = this.router.url.startsWith("/admin");
+          const isAdmin = user.roles?.includes("Admin") ?? false;
+          if (isAdminRoute && !isAdmin) {
+            this.router.navigateByUrl("/");
+          }
+          this.restartHubConnection(user.id);
+        },
+        error: () => {
+          // Ignore transient errors; the next request will refresh the cookie.
+        },
+      });
+  }
+
+  private restartHubConnection(userId: string) {
+    this.stopHubConnection()
+      .then(() => {
+        if (this.userId() === userId) {
+          this.createHubConnection();
+        }
+      })
+      .catch(() => {
+        this.connectionState.set("disconnected");
+        this.showToast("realtime.connectionFailed", toastTypes.Error);
+      });
   }
 
   private showToast(key: string, type: toastTypes) {

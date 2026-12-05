@@ -1012,7 +1012,8 @@
     "connectionLost": "The live connection is lost. Trying again...",
     "connectionBack": "The live connection is back.",
     "sellerGroupFailed": "We couldn't update the live seller connection. Refresh the page and try again.",
-    "connectionFailed": "The live connection could not be opened. Refresh the page to try again."
+    "connectionFailed": "The live connection could not be opened. Refresh the page to try again.",
+    "roleChanged": "Your role was changed."
   },
   "admin": {
     "title": "Admin",

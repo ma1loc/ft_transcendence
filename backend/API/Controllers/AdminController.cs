@@ -135,15 +135,6 @@ public class AdminController(
         if (roleResult is { Succeeded: false })
             return BadRequest(roleResult.Errors);
 
-        if (roleResult is not null)
-        {
-            var stampResult = await userManager.UpdateSecurityStampAsync(user);
-
-            if (!stampResult.Succeeded)
-                throw new InvalidOperationException(
-                    "Role changed, but security stamp update failed.");
-        }
-        
         await notification.CreateNotificationAsync(user.Id, NotificationType.RoleChanged, null, null);
         if (roleResult is not null)
         {
