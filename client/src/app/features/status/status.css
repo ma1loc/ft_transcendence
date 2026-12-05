@@ -1,0 +1,137 @@
+@reference "#styles";
+
+.status-page {
+  @apply mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6;
+}
+
+.status-header {
+  @apply flex flex-wrap items-start justify-between gap-4;
+}
+
+.status-title {
+  @apply text-2xl font-semibold text-on-surface;
+}
+
+.status-subtitle {
+  @apply mt-1 text-sm text-muted;
+}
+
+.status-card {
+  @apply flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container p-5;
+}
+
+.section-title {
+  @apply text-base font-semibold text-on-surface;
+}
+
+.muted-text {
+  @apply text-sm text-muted;
+}
+
+.overall-banner {
+  --icon-size: 1.75rem;
+  @apply flex flex-wrap items-center justify-between gap-4 rounded-xl border p-5;
+}
+
+.overall-banner.healthy {
+  @apply border-success/30 bg-success-container text-on-success-container;
+}
+
+.overall-banner.degraded {
+  @apply border-warning/30 bg-warning-container text-on-warning-container;
+}
+
+.overall-banner.unhealthy {
+  @apply border-error/30 bg-error-container text-on-error-container;
+}
+
+.overall-main {
+  @apply flex items-center gap-3;
+}
+
+.overall-label {
+  @apply text-xs font-medium uppercase tracking-wide opacity-80;
+}
+
+.overall-state {
+  @apply text-xl font-semibold;
+}
+
+.checked-at {
+  --icon-size: 1rem;
+  @apply flex items-center gap-1.5 text-xs opacity-90;
+}
+
+.service-list {
+  @apply divide-y divide-outline-variant/60;
+}
+
+.service-row {
+  @apply flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0;
+}
+
+.service-name {
+  @apply font-medium text-on-surface;
+}
+
+.state-pill {
+  --icon-size: 1rem;
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap;
+}
+
+.state-pill.healthy {
+  @apply bg-success-container text-on-success-container;
+}
+
+.state-pill.degraded {
+  @apply bg-warning-container text-on-warning-container;
+}
+
+.state-pill.unhealthy {
+  @apply bg-error-container text-on-error-container;
+}
+
+.backup-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-3;
+}
+
+.backup-item {
+  @apply flex flex-col gap-1 rounded-lg border border-outline-variant/60 bg-surface p-3;
+}
+
+.backup-label {
+  @apply text-xs font-medium text-muted;
+}
+
+.backup-value {
+  @apply text-sm font-semibold text-on-surface;
+}
+
+.unavailable-card {
+  @apply flex-row items-center gap-4 border-error/30 bg-error-container/40;
+}
+
+.unavailable-icon {
+  --icon-size: 2rem;
+  @apply shrink-0 text-error;
+}
+
+.unavailable-body {
+  @apply flex flex-col gap-1;
+}
+
+.skeleton-card {
+  @apply gap-3;
+}
+
+.skeleton-line {
+  @apply h-4 animate-pulse rounded bg-outline-variant/40;
+}
+
+.skeleton-line.wide {
+  @apply w-2/3;
+}
+
+.skeleton-line.narrow {
+  @apply w-1/3;
+}

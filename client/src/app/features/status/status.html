@@ -1,0 +1,108 @@
+<main class="status-page">
+  <header class="status-header">
+    <div>
+      <h1 class="status-title">{{ "systemStatus.title" | transloco }}</h1>
+      <p class="status-subtitle">{{ "systemStatus.subtitle" | transloco }}</p>
+    </div>
+
+    <button appButton="outlined" type="button" [loading]="loading()" (click)="loadStatus()">
+      <app-icon name="refresh" />
+      <span>{{ "systemStatus.refresh" | transloco }}</span>
+    </button>
+  </header>
+
+  @if (loading() && !data() && !unavailable()) {
+    <section class="status-card skeleton-card" aria-busy="true">
+      <div class="skeleton-line wide"></div>
+      <div class="skeleton-line narrow"></div>
+    </section>
+  } @else if (unavailable()) {
+    <section class="status-card unavailable-card" role="alert">
+      <div class="unavailable-icon">
+        <app-icon name="wifi_off" />
+      </div>
+      <div class="unavailable-body">
+        <h2 class="section-title">{{ "systemStatus.unavailableTitle" | transloco }}</h2>
+        <p class="muted-text">{{ "systemStatus.unavailableMessage" | transloco }}</p>
+      </div>
+    </section>
+  } @else if (data(); as status) {
+    <section class="overall-banner" [class]="status.status" aria-live="polite">
+      <div class="overall-main">
+        <app-icon [name]="stateIcon(status.status)" />
+        <div>
+          <p class="overall-label">{{ "systemStatus.overallLabel" | transloco }}</p>
+          <h2 class="overall-state">{{ stateLabelKey(status.status) | transloco }}</h2>
+        </div>
+      </div>
+
+      <p class="checked-at">
+        <app-icon name="schedule" />
+        <span>
+          {{ "systemStatus.checkedAt" | transloco }}:
+          {{ status.checkedAt | date: "medium" }}
+        </span>
+      </p>
+    </section>
+
+    <section class="status-card">
+      <h2 class="section-title">{{ "systemStatus.servicesTitle" | transloco }}</h2>
+
+      <ul class="service-list">
+        @for (service of services(); track service.key) {
+          <li class="service-row">
+            <span class="service-name">
+              @if (service.labelKey) {
+                {{ service.labelKey | transloco }}
+              } @else {
+                {{ service.key }}
+              }
+            </span>
+
+            <span class="state-pill" [class]="service.state">
+              <app-icon [name]="stateIcon(service.state)" />
+              <span>{{ stateLabelKey(service.state) | transloco }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    @if (status.backups; as backups) {
+      <section class="status-card">
+        <h2 class="section-title">{{ "systemStatus.backupsTitle" | transloco }}</h2>
+
+        <dl class="backup-grid">
+          <div class="backup-item">
+            <dt class="backup-label">{{ "systemStatus.backupState" | transloco }}</dt>
+            <dd class="backup-value">
+              @if (backupStateKey(backups.state); as key) {
+                {{ key | transloco }}
+              } @else {
+                {{ backups.state }}
+              }
+            </dd>
+          </div>
+
+          <div class="backup-item">
+            <dt class="backup-label">{{ "systemStatus.lastSuccessfulBackup" | transloco }}</dt>
+            <dd class="backup-value">
+              @if (backups.lastSuccessfulAt) {
+                {{ backups.lastSuccessfulAt | date: "medium" }}
+              } @else {
+                {{ "systemStatus.noBackupRecorded" | transloco }}
+              }
+            </dd>
+          </div>
+
+          <div class="backup-item">
+            <dt class="backup-label">{{ "systemStatus.maxBackupAge" | transloco }}</dt>
+            <dd class="backup-value">
+              {{ "systemStatus.maxBackupAgeHours" | transloco: { hours: backups.maxAgeHours } }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+    }
+  }
+</main>
