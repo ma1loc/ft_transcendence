@@ -273,7 +273,8 @@
     "sell": "Vendre sur SouqCraft",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
-    "license": "Licence MIT"
+    "license": "Licence MIT",
+    "status": "État du système"
   },
   "auth": {
     "firstName": "Prénom",
@@ -1077,6 +1078,41 @@
       "loadFailed": "Impossible de charger les commandes.",
       "emptyTitle": "Aucune commande",
       "emptyLead": "Aucune commande n'a encore ce statut."
+    }
+  },
+  "systemStatus": {
+    "title": "État du système",
+    "subtitle": "Santé des services et des sauvegardes de SouqCraft.",
+    "refresh": "Actualiser",
+    "overallLabel": "État général",
+    "checkedAt": "Vérifié à",
+    "servicesTitle": "Services",
+    "backupsTitle": "Détails des sauvegardes",
+    "backupState": "État de la sauvegarde",
+    "lastSuccessfulBackup": "Dernière sauvegarde réussie",
+    "noBackupRecorded": "Aucune sauvegarde réussie enregistrée",
+    "maxBackupAge": "Âge maximal autorisé",
+    "maxBackupAgeHours": "{{hours}} heures",
+    "unavailableTitle": "État indisponible",
+    "unavailableMessage": "Impossible de joindre le point d'état pour le moment. Réessayez dans un instant.",
+    "states": {
+      "healthy": "Opérationnel",
+      "degraded": "Dégradé (attention requise)",
+      "unhealthy": "Indisponible"
+    },
+    "services": {
+      "api": "API",
+      "sqlserver": "Base de données (SQL Server)",
+      "redis": "Cache (Redis)",
+      "backups": "Sauvegardes"
+    },
+    "backupStates": {
+      "recent": "Récente",
+      "stale": "Obsolète",
+      "missing": "Manquante",
+      "invalid": "Invalide",
+      "future_timestamp": "Horodatage invalide",
+      "unreadable": "Illisible"
     }
   }
 }
