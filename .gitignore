@@ -65,7 +65,8 @@ client/certs/*.key
 
 
 # DOCs
-ROLE_E_PRESENTATION.md
+# ROLE_E_PRESENTATION.md
+# !/docs/ROLE_E_PRESENTATION.md
 client/MIGRATION_PLAN.md
 drow.tldr
 .devcontainer
@@ -79,6 +80,7 @@ request.http
 TODO.md
 request.http
 
+*.py
 
 .claude
 .agents/

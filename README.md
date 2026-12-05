@@ -1,55 +1,504 @@
-# ft_transcendence — marketplace
+*This project has been created as part of the 42 curriculum by ijoubair, mbousset, aazzaoui, yanflous, imeslaki.*
 
-A marketplace built with Angular and one ASP.NET Core backend, using Entity
-Framework Core, SQL Server, Redis, Docker Compose, and nginx.
+# SouqCraft — ft_transcendence
 
-The backend is a single layered application, not a microservices architecture.
-API, Core, and Infrastructure are projects within the same application. SQL
-Server, Redis, nginx, the frontend asset builder, and the migration job run in
-separate containers to support that application.
+## Description
 
-The repository currently provides the deployment foundation, an Angular shell,
-an empty EF migration baseline, a dependency health endpoint, and an empty
-product controller. Marketplace entities, product endpoints, authentication,
-and business screens remain planned.
+**SouqCraft** is a marketplace where registered users can both buy and sell
+products. Its goal is to deliver a complete web application: discovering products,
+managing a shop, placing an order with several sellers, and tracking payment and
+fulfillment through one interface.
 
-## Start on a school machine
+Key features include product search and filtering, seller-owned listings and
+photos, user profiles and shop follows, a persistent cart, Stripe test payments,
+buyer orders and seller sales, administration, notifications, live stock and
+presence updates, Google sign-in, and authenticator-based two-factor authentication.
+The interface supports English, French, and Arabic, including right-to-left layout.
 
-Requirements: Docker with Compose access, Make, Bash, jq, OpenSSL, and flock. Startup requires no
-sudo, mkcert installation, system trust-store changes, or host Node installation.
+The application uses an Angular frontend and one layered ASP.NET Core backend.
+SQL Server stores relational data; Redis supports carts and caching. Docker
+Compose runs the application behind an HTTPS Nginx gateway. The API, Core, and
+Infrastructure projects belong to the same backend application.
 
-From the repository root:
+Quick links: [Instructions](#instructions), [Team](#team-information),
+[Stack](#technical-stack), [Database](#database-schema),
+[Features](#features-list), [Modules](#modules),
+[Contributions](#individual-contributions), [Resources](#resources).
+
+## Team Information
+
+Roles and responsibilities follow the [team plan](docs/TEAM_PLAN.md).
+Ownership below identifies the main contributors; shared files also contain
+integration and review work by other team members.
+
+| Member | Role(s) | Responsibilities |
+| --- | --- | --- |
+| **ijoubair** — Imane Joubair (A) | Tech Lead; backend developer | Backend architecture, domain models, EF mappings and migrations, repositories/specifications, catalog API, API keys, notifications, import/export, and technical review. |
+| **mbousset** — Mohamed Boussetta (B) | Backend developer | Identity and authorization, orders and seller fulfillment, SignalR server integration, Stripe payments, refunds, webhook processing, and reconciliation. |
+| **aazzaoui** — Alae Azzaoui (C) | Frontend core developer | Angular structure, routing and state, catalog and seller screens, reusable design system, real-time client, responsive layout, RTL, and cart integration. |
+| **yanflous** — Youness Anflous (D) | Product Owner; frontend developer | User-facing flows and forms, account/profile and admin screens, Google sign-in integration, translation and language selection, checkout collaboration, and legal pages. |
+| **imeslaki** — Ilyas Meslakiam (E) | Project Manager; DevOps and feature developer | Work tracking, Docker/Compose, HTTPS, secrets, CI, image and avatar management, 2FA integration, health reporting, backups/recovery, and technical documentation. |
+
+## Project Management
+
+Work was distributed across the five tracks above, with shared integration at
+API contracts, checkout, real-time events, and image handling. GitHub Issues
+track tasks and defects; feature branches and pull requests target `main`.
+The documented review process calls for one reviewer and commits under each
+member's own identity. GitHub Actions checks backend/frontend builds, deployment
+image builds, Compose configuration, and secret-provisioning tests.
+
+The [project plan](docs/TRANSCENDENCE.md) specifies 15-minute sync meetings three
+times a week. This is the agreed cadence; the repository does not keep meeting
+attendance records. Discord is the team communication channel and receives pull
+request/review notifications through the repository workflow. GitHub Issues and
+PR discussions retain technical decisions and review feedback.
+
+Planning checklists can lag behind merged code. This README describes the
+inspected implementation and identifies module gaps explicitly below.
+
+## Technical Stack
+
+Versions here describe repository declarations, rather than the latest available
+releases. Exact frontend dependency resolutions are in
+[package-lock.json](client/package-lock.json); backend versions are in the
+[API](backend/API/API.csproj) and
+[Infrastructure](backend/Infrastructure/Infrastructure.csproj) project files.
+
+| Layer | Technologies / configured versions | Reason for the choice |
+| --- | --- | --- |
+| Frontend | Angular `^22.1.0`, Angular CLI/build `^22.1.8`, TypeScript `~6.0.2`, RxJS `~7.8.0` | Typed components, lazy routing, reactive forms, signals, and shared state across marketplace screens. |
+| Styling and localization | Tailwind CSS `^4.3.3`, Transloco `^8.4.0`, local SVG icons and shared components | A consistent custom interface with responsive layouts and language/direction switching. |
+| Backend | C#, ASP.NET Core / .NET `10.0` | Controllers, dependency injection, Identity, validation, and background work in a single deployable backend. |
+| Database and ORM | SQL Server image `2025-latest`; EF Core SQL Server/Identity packages `10.0.11` | Relational constraints and transactions suit inventory, orders, and users; EF migrations keep the schema versioned alongside C# models. |
+| Cache and carts | Redis `8-alpine`; StackExchange.Redis `2.8.31` | Shared cache and signed-in carts, including revision-based cart updates. SQL Server remains the source for current prices and stock. |
+| Authentication | ASP.NET Core Identity, Google OAuth, TOTP via Identity; `qrcode` `^1.5.4` | Password/account and role management, external sign-in, and authenticator setup without separate authentication infrastructure. |
+| Real-time | ASP.NET Core SignalR; browser client `^11.0.0` | Server push for product, stock, order, cart, presence, and notification changes, with reconnect handling. |
+| Payments and exchange | Stripe.net `53.1.0`, Stripe.js `^10.3.0`, CsvHelper `30.0.1` | Stripe Elements handles payment entry; the backend owns order/payment rules. CSV/JSON ZIP packages support catalog portability. |
+| Deployment | Docker Compose, Nginx `1.29-alpine`, Node `22-alpine` builder, .NET `10.0` build/runtime images | Repeatable builds, gateway TLS termination, internal service networking, and startup dependency ordering. |
+| Secrets and automation | Infisical CLI `0.45.14`, Stripe CLI `v1.55.17`, Bash/Make, GitHub Actions, cron | File-mounted secrets, local test webhooks, repeatable operator commands, build checks, and scheduled backups. |
+
+Several container tags float to new patches. They are not immutable version
+pins. Host Node and .NET are optional when using the container workflow.
+
+### Application architecture
+
+```mermaid
+flowchart LR
+    Browser -->|HTTPS| Nginx
+    Nginx --> Angular[Angular static assets]
+    Nginx -->|API / health / SignalR| API[ASP.NET Core API]
+    API --> SQL[SQL Server]
+    API --> Redis[Redis carts and cache]
+    API --> Images[Uploaded image volume]
+    API --> Stripe[Stripe sandbox]
+    Infisical --> Fetch[Secret fetch jobs]
+    Fetch -->|Read-only runtime files| API
+    Backup[Scheduled backup service] --> SQL
+    Backup --> Archive[External SQL backup volume]
+    Backup --> Marker[Backup completion marker]
+    API -->|Read-only| Marker
+```
+
+The project dependency direction is `API → Infrastructure → Core`, with API
+also referencing Core. Core contains domain entities and interfaces;
+Infrastructure implements persistence and integrations; API handles HTTP,
+authentication, real-time delivery, and application wiring.
+
+## Instructions
+
+### Prerequisites
+
+- Git, Bash, GNU Make, Docker Engine with the Compose plugin (`docker compose`),
+  and permission to run Docker commands.
+- Host tools `jq`, OpenSSL, and `flock` (util-linux), plus standard Unix tools.
+  Install `curl` for the verification examples.
+- A machine able to run the configured SQL Server Linux image and enough disk
+  and memory for SQL Server, Redis, and image builds. Use an x86-64 Linux/Docker
+  environment for the supplied stack; other CPU architectures are not verified here.
+- Internet access for image/package downloads and Infisical; an interactive
+  browser session for initial Infisical login.
+- Read access to the configured Infisical project/environment and the existing
+  database/admin passwords, TLS and Data Protection certificate pairs, and
+  Google OAuth entries. A fresh clone does **not** provision that remote project.
+- A Google OAuth web client configured for this deployment. Stripe sandbox
+  credentials and webhook forwarding are needed when payments are enabled.
+
+The Dockerfiles supply Node 22 and .NET 10. The repository does not enforce an
+exact host Docker/Compose version; use the Compose plugin with support for
+profiles, health-based dependencies, and `config --format json`.
+
+### 1. Clone and prepare configuration
+
+```sh
+git clone https://github.com/meslakiam/ft_transcendence.git
+cd ft_transcendence
+make env
+```
+
+`make env` copies `.env.development.example` to the ignored `.env` only when it
+is missing. Review `.env` before starting:
+
+| Setting | Development configuration |
+| --- | --- |
+| `API_ENVIRONMENT` | `Development`; enables development API documentation. |
+| `HTTP_PORT` / `HTTPS_PORT` | `8081` / `8443`; these host ports must be available. |
+| `API_PORT` | Keep `8080` with the supplied proxy/health configuration. |
+| `INFISICAL_PROJECT_ID`, `INFISICAL_DOMAIN`, `INFISICAL_ENVIRONMENT` | Existing team project on US Cloud, environment `dev`; replace identifiers for your own project. |
+| `INFISICAL_*_PATH` | Folder paths for passwords, TLS, Data Protection, Google, and Stripe settings. |
+| `ADMIN_EMAIL` | Initial owner email; template uses `owner@example.com`. |
+| `STRIPE_ENABLED` | Template is `true`. Set `false` before starting if sandbox credentials are unavailable; payment operations will be unavailable. |
+| `PROXY_SUBNET`, `NGINX_PROXY_IP`, `API_PROXY_IP` | Defaults must not conflict with another Docker network. Keep the two addresses inside the configured subnet. |
+| `DB_*`, `BACKUP_*` | Database identity, password-file path, daily schedule, retention, and freshness threshold. Password values belong in Infisical. |
+
+Both `.env.development.example` and `.env.production.example` are committed.
+`make dev` and `make prod` overwrite `.env` from their respective template and
+start the stack; use them only when deliberately selecting a new configuration.
+They share the stack's volumes. The production template alone does not provision
+a public domain, trusted certificate, remote secrets, or a hosted deployment.
+
+### 2. Prepare remote secrets
+
+An authorized maintainer must already have created the following entries in the
+configured Infisical environment. Never paste secret values into Git or `.env`.
+
+| Default Infisical folder | Required entries |
+| --- | --- |
+| `/passwords` | `DB_SA_PASSWORD`, `ADMIN_PASSWORD` |
+| `/TLS-certificate` | `dev.crt`, `dev.key` |
+| `/dataprotection-certificate` | `certificate.pem`, `private.pem` |
+| `/google-auth` | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FRONTEND_AUTH_CALLBACK_URL` |
+| `/stripe` (payments enabled) | `Stripe__SecretKey`, `Stripe__WebhookSecret`, `Stripe__PublishableKey` from the same Stripe sandbox |
+
+The development frontend callback is
+`https://localhost:8443/account/auth-callback`. Google redirects first to the
+backend callback: register `https://localhost:8443/signin-google` in the Google
+OAuth client. Update both URLs when using another host/port.
+The stored TLS certificate must cover the hostname you use.
+See the [secret provisioning guide](docs/INFISICAL_INFRASTRUCTURE_SECRETS.md)
+and [Stripe setup](docs/services/STRIPE_TEST_SETUP.md).
+
+### 3. Build and start
 
 ```sh
 make up
-docker compose ps -a
-curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
+make ps
 ```
 
-`make up` copies `.env.development.example` to `.env` if missing, checks the Infisical login,
-syncs infrastructure secrets from Infisical, and builds/starts the stack.
-The Bash script reads the stored values into the root `secrets/` directory.
-Missing or invalid remote entries stop startup. On a new machine it prompts
-for browser sign-in. Existing `.env` values are preserved. Template defaults are HTTP `8081`
-and HTTPS `8443`;
-use your configured ports if you changed `.env`.
+`make up` checks the saved Infisical session and prompts for browser sign-in
+when necessary, fetches infrastructure secrets, then builds and starts Compose.
+No host Infisical installation is needed. The API waits for successful secret
+jobs, migrations, and healthy SQL Server/Redis; Nginx also waits for the built
+Angular assets. `client`, `ef-update`, `google-secrets`, and `stripe-secrets` are
+one-shot jobs: `Exited (0)` is normal.
 
-Open `https://localhost:8443` for the Angular shell. The HTTPS certificate and
-private key are fetched from Infisical `/TLS-certificate`.
-Accept the local certificate in the browser when prompted. The curl example
-explicitly trusts the generated certificate without modifying system trust.
-To fetch the stored certificates without starting
-the stack, run:
+For local Stripe events, authorize the CLI against the same sandbox and store
+its signing secret in Infisical before the final start:
 
 ```sh
-make secrets
+make stripe-login
+make stripe-webhook-secret
+# Save the printed signing secret in Infisical /stripe as Stripe__WebhookSecret.
+make up
 ```
 
-The API listens inside Compose on port `8080`; it is reached from the host
-through nginx. SQL Server and Redis also remain internal. The `client` asset
-builder and `ef-update` migration job should finish with `Exited (0)`.
+Development startup attempts to enable the local listener when Stripe is enabled.
+If CLI authorization fails it can start the app without the listener; payment
+confirmation still needs working webhook delivery. Follow the
+[Stripe checklist](docs/services/STRIPE_TEST_SETUP.md) before demonstrating payments.
 
-## Make commands
+### 4. Open and verify
+
+Open **https://localhost:8443**. With the supplied development certificate, a
+browser trust prompt can appear; verify/trust the expected local certificate.
+The following commands explicitly trust its certificate file:
+
+```sh
+curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
+curl --cacert secrets/certs/dev.crt https://localhost:8443/health/status
+curl --fail --cacert secrets/certs/dev.crt \
+  'https://localhost:8443/api/products?pageSize=1'
+```
+
+`/health` checks SQL Server and Redis. `/health/status` adds backup freshness and
+can return `503` until the first successful backup; run `make backup` to create
+one. A successful health request does not establish that payment or OAuth works.
+
+Register a user at `/account/register`, then sign in. Any user can create listings
+at `/products/new`. Browse `/shop`, follow sellers, add items to `/cart`, and use
+`/checkout` when Stripe is configured. Account settings contain profile/avatar,
+security/2FA, preferences, and API keys. Buyer orders and seller sales are at
+`/account/my-orders` and `/account/sales`.
+
+For administration, sign in with `ADMIN_EMAIL` and the password provisioned as
+`ADMIN_PASSWORD`, then open `/admin/users` or `/admin/orders`. Startup creates an
+owner only when there is no active Admin; changing the configured credentials
+does not reset an existing account. Keep SQL Server and Redis internal; only
+Nginx publishes web ports.
+
+In Development, browse `/swagger` and `/openapi/SouqCraft.json` for API docs.
+To test integration access, create an API key in account settings and send it
+as `X-API-Key` to `/api/integrations/products`. Ordinary API requests use the
+configured per-IP limiter (currently 100 requests per 60 seconds in
+`appsettings.json`); webhook and hub traffic have separate policies.
+
+### 5. Stop, rebuild, and troubleshoot
+
+```sh
+make down                         # Stop containers, retain volumes.
+make up                           # Rebuild and start again.
+docker compose logs --tail=100 api nginx ef-update
+```
+
+Inspect `google-secrets` or `stripe-secrets` logs when a fetch job blocks startup.
+Check Infisical access, folder names, and certificate pairs. `make infisical-login`
+renews the saved session. After remote credential changes, run `make up`, then
+`docker compose restart api` if the API was already running: it reads settings
+at process startup. Check port/network conflicts in `.env` if the gateway fails.
+
+`make fclean` and `make re` delete application data volumes, including uploads.
+`make prune` affects the entire Docker daemon, including other projects. Use
+`make down` for normal shutdown. See [operator commands](#make-commands) and
+[feature testing](docs/FEATURE_TESTING.md) for detailed diagnostics.
+
+### Optional host builds
+
+For code compilation outside Docker, install .NET SDK 10.0 and Node.js 22 with
+npm (the package manifest declares `npm@10.9.8`). Then run:
+
+```sh
+dotnet build backend/Ecommerce.slnx --configuration Release
+cd client
+npm ci
+npm run build -- --configuration production
+```
+
+These commands compile the code; they do not start SQL Server or provision
+secrets. Prefer `make up` for the complete application. CI runs both application
+builds and deployment image/configuration checks; it does not prove a live
+payment, OAuth, browser compatibility, or disaster restore scenario has passed.
+
+## Database Schema
+
+SQL Server stores application entities and ASP.NET Identity records. The source
+of truth is [StoreContext](backend/Infrastructure/Data/StoreContext.cs),
+[entity configurations](backend/Infrastructure/Config/), and the EF migrations in
+[Infrastructure/Migrations](backend/Infrastructure/Migrations/) and
+[Infrastructure/Data/Migrations](backend/Infrastructure/Data/Migrations/).
+
+```mermaid
+erDiagram
+    AspNetUsers }o--o| Addresses : saves
+    AspNetUsers }o--o| Images : avatar
+    AspNetUsers o|--o{ Products : owns
+    Products o|--o{ Images : has
+    AspNetUsers o|--o{ Images : uploads
+    AspNetUsers ||--o{ Apikeys : owns
+    AspNetUsers ||--o{ Notifications : receives
+    AspNetUsers ||--o{ Orders : buys
+    DeliveryMethods o|--o{ Orders : delivers
+    Orders ||--o{ SellerOrders : splits_into
+    AspNetUsers ||--o{ SellerOrders : sells
+    SellerOrders ||--o{ OrderItems : contains
+    Products o|--o{ OrderItems : references
+    AspNetUsers ||--o{ ShopFollows : follower
+    AspNetUsers ||--o{ ShopFollows : seller
+    AspNetUsers ||--o{ AspNetUserRoles : has
+    AspNetRoles ||--o{ AspNetUserRoles : grants
+```
+
+The optional product owner supports legacy/seed listings. `Images.ProductId` is
+nullable because avatars and unattached uploads also use the image table.
+Stripe event receipts are independent of the relational links shown above.
+
+| Table / storage | Key fields and SQL types | Relationships / purpose |
+| --- | --- | --- |
+| `AspNetUsers` | `Id nvarchar(450)` PK; email/username strings; password hash; `IsDeleted bit`; `AvatarImageId int?`; `AddressId int?` | Identity account extended with names, saved address and avatar. Soft deletion retains historical orders. |
+| `AspNetRoles`, `AspNetUserRoles` | Role `Id nvarchar(450)` PK; join PK `(UserId, RoleId)` | Many-to-many user roles. Application roles are `Admin` and `User`; any User may sell. |
+| Other Identity tables | `AspNetUserClaims` / `AspNetRoleClaims`: `Id int`; `AspNetUserLogins`: provider/key strings; `AspNetUserTokens`: user/provider/name strings | Claims, external logins, and account tokens associated with Identity users/roles. |
+| `Addresses` | `Id int` PK; `FullName nvarchar(200)`; address lines, city, state, postal code and country strings | Saved user address. Checkout copies the shipping address into order-owned columns so later profile edits do not rewrite history. |
+| `Products` | `Id int` PK; `OwnerId nvarchar(450)?` FK; `Name nvarchar(100)`; `Description nvarchar(500)`; `Price decimal(18,2)`; `QuantityInStock int`; brand/type strings | Seller-owned listing with multiple images. Price and stock have nonnegative constraints. |
+| `Images` | `Id int` PK; `ProductId int?` FK; `UploadedByUserId nvarchar(450)?` FK; `StorageKey nvarchar(64)?`; `Size bigint`; `SortOrder int`; URL/content type strings | Metadata for product photos and avatars; bytes live in the upload volume. Non-null storage keys are unique. |
+| `Apikeys` | `Id int` PK; `UserId nvarchar(450)` FK; unique `KeyHash` string; `IsActive bit`; `CreatedAt` / `LastUsedAt datetime2` | User-owned hashed API credentials, display prefix/suffix, and usage metadata. Raw keys are returned only at creation. |
+| `DeliveryMethods` | `Id int` PK; name/time/description strings; `Price decimal(18,2)` | Optional delivery choice on orders; delivery price cannot be negative. |
+| `Orders` | `Id int` PK; `BuyerId nvarchar(450)` FK; `CheckoutId uniqueidentifier`; `OrderDate datetime2`; `Status int`; `Currency nvarchar(3)`; totals `decimal(18,2)`; `PaymentIntentId nvarchar(255)?` | Parent buyer order; owned `ShippingAddress_*` columns; payment/refund attempt markers `datetime2?`. Unique buyer/checkout and non-null PaymentIntent indexes prevent duplicates. |
+| `SellerOrders` | `Id int` PK; `OrderId int` FK; `SellerId nvarchar(450)` FK; `Subtotal decimal(18,2)`; `FulfillmentStatus int`; shipped/delivered/refund timestamps `datetime2?` | One seller subdivision per order; unique `(OrderId, SellerId)`. |
+| `OrderItems` | `Id int` PK; `SellerOrderId int` FK; `ProductId int?` FK; product-name/image snapshots; `UnitPrice decimal(18,2)`; `Quantity int` | Historical line items survive product deletion through a nullable product reference; quantity must be positive. |
+| `StripeProcessedEvents` | `Id nvarchar(255)` PK; `ProcessedAtUtc datetime2` | Durable Stripe event receipts for webhook deduplication. |
+| `Notifications` | `Id int` PK; `UserId nvarchar(450)` FK; `Type nvarchar(50)`; `IsRead bit`; `CreatedAt datetime2`; `ReferenceId int?`; reference-name string | Persisted per-user events. Reference ID/name are application context rather than a polymorphic database FK. |
+| `ShopFollows` | `Id int` PK; `FollowerId` / `SellerId nvarchar(450)` FKs; `CreatedAt datetime2` | Directed user-to-seller follows; unique `(FollowerId, SellerId)`. |
+| Redis (outside SQL) | `cart:user:{userId}` with cart items, delivery choice and revision; cache keys | Signed-in carts and cached reads. Carts are not SQL tables or part of a SQL backup. |
+
+Deleting an order cascades to its seller orders and items. Buyer/seller references
+restrict hard deletion; deleting a product sets historical item references to
+null and cascades its image metadata. Monetary values use decimal precision;
+application timestamps use UTC. Uploaded files, Data Protection keys, and Redis
+require storage/recovery planning beyond SQL records.
+
+## Features List
+
+The following functionality is present in the code. This is an implementation
+inventory, not a claim that every end-to-end scenario has been tested. Member
+attribution combines the team plan with integration work visible in Git history.
+
+| Feature | Functionality | Main contributors |
+| --- | --- | --- |
+| Catalog and discovery | Product list/detail; text search; brand/type filters; sorting; pagination and URL state. | ijoubair, aazzaoui; imeslaki on backend integration |
+| Seller-owned products | Create/edit/delete own listings, seller pages, stock management, and up to five product photos. | ijoubair, aazzaoui, imeslaki |
+| Accounts and profiles | Registration, login/logout, Identity password handling, profile/address updates, avatar upload/removal, and soft-deleted-account session handling. | mbousset, yanflous; ijoubair, imeslaki on integration |
+| Authentication options | Google OAuth callback flow and authenticator TOTP setup/QR/login verification. | yanflous, mbousset, imeslaki |
+| Shop follows and presence | Follow/unfollow sellers, Following/Followers views, and online indicators. Follows are directed relationships. | ijoubair, yanflous, aazzaoui, mbousset |
+| Cart | Signed-in Redis cart, quantity/delivery changes, stock refresh, revision-based updates, and private real-time refresh. | ijoubair, aazzaoui, mbousset |
+| Checkout and orders | Address/delivery/review/payment steps; server-derived totals; transactional stock reservation; buyer order history; orders split by seller. | mbousset, ijoubair, yanflous, aazzaoui |
+| Seller fulfillment | Seller sales list/detail, shipping/delivery transitions, and eligible cancellation/refund flows. | mbousset, aazzaoui, yanflous |
+| Stripe lifecycle | PaymentIntents, pay-again flow, signed/deduplicated webhooks, stable retry keys, refunds, unpaid-order expiration and reconciliation worker. | mbousset; imeslaki on secret/webhook deployment integration |
+| Administration | Admin-only user list, role changes, soft deletion, order list/detail and full-refund controls; seeded initial owner. | mbousset, yanflous; imeslaki on bootstrap |
+| Live updates | SignalR product/stock/price, seller/profile, order/cart and presence updates with reconnect handling. | mbousset, aazzaoui; ijoubair on event-producing features |
+| Notifications | Persistent bell/centre, unread count, read/delete actions, and live delivery for implemented account/catalog/API-key events. Order-event coverage is incomplete. | ijoubair, aazzaoui, yanflous |
+| Public integration API | User-managed API keys, hashed storage, `X-API-Key` authentication, four catalog read routes, rate limits, development OpenAPI/Swagger. | ijoubair; imeslaki on gateway, limits and docs integration |
+| Import/export | Seller catalog ZIP files containing CSV or JSON and photos; import validation and seller UI actions. XML is not implemented. | ijoubair, aazzaoui |
+| Interface and accessibility foundations | Custom shared components, theme preferences, responsive screens, English/French/Arabic translations and RTL direction switching. | aazzaoui, yanflous |
+| Legal information | Privacy Policy and Terms of Service pages. | yanflous |
+| File storage | Type/size validation, generated filenames, metadata, ownership checks, replacement/deletion, persistent volume and public image reads. | imeslaki; aazzaoui, yanflous on UI |
+| Deployment and operations | Container builds, migrations at startup, HTTPS, Infisical secrets, CI/Discord notifications, health endpoints, cron backups, restore and disaster archives. | imeslaki; team integration |
+
+## Modules
+
+The table consolidates the selected modules from the
+[project plan](docs/TRANSCENDENCE.md). **Major = 2 points; Minor = 1 point.**
+Shared modules are counted once. Earlier planning files mention 25 points;
+the 18 selections below add up to **24 points: 6 Major × 2 + 12 Minor × 1**.
+
+“Implemented” describes source availability, not an awarded score. Five points
+are held out of the implementation subtotal for the gaps below: public API (2),
+notifications (1), browser compatibility (1), and health/status/DR (1).
+That leaves **19 candidate points**, still subject to complete demonstrations
+and evaluator acceptance. The README requirements supplied with this project do
+not independently establish scoring thresholds or bonus rules.
+
+| Selected module | Size / pts | Choice and implementation | Contributors | Evidence / qualification |
+| --- | --- | --- | --- | --- |
+| Frontend and backend frameworks | Major / 2 | Angular components/routing and ASP.NET Core controllers provide the full application structure. | ijoubair, aazzaoui; whole team | Implemented in `client/` and `backend/`. |
+| Real-time features | Major / 2 | SignalR server events and Angular subscriptions keep stock, prices, orders, carts and presence current. | mbousset, aazzaoui | Hub and reconnecting client implemented. |
+| Public API | Major / 2 | API-key authentication, catalog reads, rate limiting and development API docs enable external integration. | ijoubair, imeslaki | **Conditional:** integration controller has four GET routes (list, detail, brands, types); the team's planned 5+ endpoint criterion is not established. |
+| ORM | Minor / 1 | EF Core models, relationships, migrations, repositories and specifications map the relational domain. | ijoubair; mbousset, imeslaki on shared models | Implemented with SQL Server provider. |
+| Advanced search | Minor / 1 | Catalog filtering, search, sort and pagination combine API specifications and frontend controls. | ijoubair, aazzaoui | Implemented. |
+| File upload and management | Minor / 1 | Product/avatar image validation, metadata, ownership and persistent storage support seller content. | imeslaki; aazzaoui, yanflous on UI | Implemented; supported formats and limits in upload guides. |
+| Custom design system | Minor / 1 | Shared controls, palette, typography and local icons keep marketplace screens consistent. | aazzaoui | Implemented in shared components and styles; demonstrate reusable components. |
+| Notification system | Minor / 1 | Stored per-user events, unread count, bell/centre and SignalR delivery expose account/catalog changes. | ijoubair, aazzaoui, yanflous | **Partial:** order notification types exist without complete event producers; do not claim all CRUD/event coverage. |
+| Standard user management | Major / 2 | Identity accounts, profiles/avatars, shop follows and online presence provide account/social functionality. | mbousset, yanflous, ijoubair, aazzaoui, imeslaki | Implemented; demonstrate directed follows and confirm they meet the subject's required relationship model. |
+| Advanced permissions | Major / 2 | Admin/User roles, API authorization, ownership checks, admin user/role/soft-delete screens and session invalidation. | mbousset, yanflous; team integration | Implemented; no separate Seller role or claim that admins edit every seller's product. |
+| OAuth 2.0 | Minor / 1 | Google sign-in integrates the external callback with local Identity accounts. | yanflous, mbousset, imeslaki | Implemented; requires configured Google credentials and end-to-end verification. |
+| Two-factor authentication | Minor / 1 | Identity TOTP setup, QR display and second-factor login protect local accounts. | imeslaki, mbousset; frontend integration | Implemented; recovery-code UI is not provided. |
+| Three languages | Minor / 1 | Transloco dictionaries and language selection provide English, French and Arabic. | yanflous | Implemented in `client/public/i18n/`. |
+| RTL support | Minor / 1 | Direction switching and logical layout utilities support the Arabic interface. | aazzaoui | Implemented; demonstrate menus/forms and responsive RTL. |
+| Additional browser support | Minor / 1 | Intended compatibility with Firefox and Safari alongside the primary browser. | aazzaoui, imeslaki | **Unverified:** no recorded complete browser matrix; excluded from subtotal. |
+| Data import/export | Minor / 1 | ZIP archives with CSV or JSON plus photos let sellers move their listings. | ijoubair, aazzaoui | Implemented for CSV/JSON; XML absent. Confirm accepted formats against the assigned subject. |
+| Health checks, status page, backups and disaster recovery | Minor / 1 | SQL/Redis readiness, JSON backup freshness, cron backups, restore and disaster archives support operations. | imeslaki | **Partial:** backend endpoints/scripts exist; no frontend `/status` route. Archive coverage is limited as documented below. |
+| Module of choice: Stripe payment and order lifecycle | Major / 2 | Coordinated payments, per-seller orders, inventory, retries, refunds, deduplication and recovery go beyond a simple checkout. | mbousset; imeslaki on infrastructure integration | Implemented; custom Major claim requires evaluator acceptance and sandbox demonstration. Details below. |
+
+Shop follows are included in user management; there is no separate user
+interaction point claim. Chat, coupons, XML exchange, microservices, automated
+production deployment, and browser certification are not claimed as delivered.
+
+### Module of choice — Stripe payment and order lifecycle (Major, 2 points)
+
+#### Why we chose this module
+
+SouqCraft is a marketplace where a buyer can purchase products from several
+sellers in one checkout. Payments are central to making that experience useful:
+buyers need to pay for orders, sellers need confirmed payment before fulfillment,
+and administrators need a controlled refund process. We chose Stripe to build
+these workflows around an external payment provider while keeping order,
+inventory, and seller rules in our own application.
+
+#### Technical challenges it addresses
+
+- **Trusted prices and inventory:** checkout loads product prices and seller
+  identities from SQL Server, calculates the order total, creates one seller
+  order per seller, and reserves stock in the same database transaction. The
+  payment endpoint checks buyer ownership and uses the stored amount and currency.
+- **Retries across two systems:** SQL Server and Stripe cannot share a database
+  transaction. PaymentIntent creation uses an idempotency key containing the
+  persisted checkout GUID; refunds also use stable keys. Persisted attempt
+  timestamps block unresolved automatic retries after a conservative 23-hour
+  window. Legacy attempts with uncertain payment identity require reconciliation.
+- **Asynchronous and repeated events:** the webhook verifies the signature
+  against the raw request body, retrieves current payment state from Stripe,
+  and checks the checkout, buyer, amount, and currency against the order.
+  Event receipts and order changes are saved in a serializable transaction;
+  a unique event ID supports deduplication. State-transition rules preserve
+  confirmed payment and refund states when delayed events arrive. Browser
+  redirects do not mark orders as paid.
+- **Refunds and stock consistency:** administrators can request full refunds;
+  sellers can cancel and refund their own eligible seller orders. Refund status
+  must be confirmed before the corresponding cancellation/refund and stock
+  restoration are committed. Retry handling is designed to avoid duplicate
+  refunds and repeated stock restoration.
+- **Missed events and abandoned orders:** a background worker runs every
+  15 minutes, reconciles batches of up to 100 eligible orders from the last
+  90 days, and checks unpaid orders older than one hour for expiration. Linked
+  intents are checked with Stripe before cancellation; processing or successful
+  payments are preserved.
+
+#### How it adds value to the project
+
+The Angular checkout uses Stripe Elements and payment confirmation, with a
+separate page for retrying unpaid orders. Buyers can complete purchases, sellers
+can fulfill confirmed sales and refund eligible cancellations, and administrators
+can manage full refunds. Payment handling connects directly to stock availability,
+order history, and fulfillment. Private Stripe credentials are fetched through
+Infisical and mounted read-only into the API; Angular receives the publishable
+key and the relevant payment's client secret. Seller order splitting is internal
+accounting; Stripe Connect onboarding and seller payouts are outside this module.
+
+#### Why it deserves Major module status (2 points)
+
+The custom work spans the Angular payment UI, authenticated API endpoints,
+provider gateway, SQL schema and constraints, transactional inventory changes,
+payment state machine, webhook processing, and scheduled recovery. Its complexity
+comes from coordinating money and stock under retries, concurrency, partial
+failure, and delayed events. These application-specific workflows demonstrate
+the substantial engineering scope claimed for a Major module.
+
+Implementation evidence:
+[checkout and stock reservation](backend/Infrastructure/Services/OrderCheckoutService.cs),
+[Stripe gateway](backend/Infrastructure/Services/StripePaymentGateway.cs),
+[payment state and reconciliation](backend/Infrastructure/Services/OrderPaymentService.cs),
+[signed webhooks](backend/API/Controllers/StripeWebhooksController.cs),
+[seller refunds](backend/Infrastructure/Services/SellerSalesService.cs),
+[background worker](backend/API/Services/StripeReconciliationWorker.cs), and
+[Angular payment step](client/src/app/features/checkout/steps/payment-step/payment-step.ts).
+
+For evaluation, use the [Stripe sandbox verification checklist](docs/services/STRIPE_TEST_SETUP.md)
+to demonstrate successful and declined payments, repeated intent requests,
+invalid signatures, duplicate events, refunds, and recovery from missed webhooks.
+This justification describes the implementation; it does not establish that
+those end-to-end scenarios have passed. Record sandbox results separately.
+
+## Individual Contributions
+
+These are the principal contributions supported by the team plan and source
+history, rather than claims of exclusive authorship. Challenge/solution entries
+describe implementation problems and their code-level responses; individual
+members should add any further personal account before evaluation.
+
+| Member | Detailed contribution | Challenge and implementation response |
+| --- | --- | --- |
+| **ijoubair (A)** | Backend domain/schema and EF migrations; repository/specification/Unit of Work infrastructure; product API/search; API-key management/authentication; persisted notifications and event producers; catalog import/export and image-aware integration. Modules: frameworks, ORM, public API, notifications, import/export. | Sharing one relational model across catalog, accounts, images and orders required consistent mappings and migrations. Repositories/specifications centralize query behavior; constraints and seller ownership preserve domain boundaries. |
+| **mbousset (B)** | Identity/account and permission flows; admin endpoints; buyer/seller order services and fulfillment transitions; transactional checkout/stock reservation; Stripe gateway, payment/refund state handling, webhook receipts, retry markers and reconciliation; server real-time events. Modules: user management, advanced permissions, Stripe, shared real-time. | SQL Server and Stripe cannot share one transaction. Persisted checkout identities, stable idempotency keys, attempt timestamps, receipt deduplication and reconciliation handle delayed/repeated events and uncertain outcomes. |
+| **aazzaoui (C)** | Angular foundation/routing and signals state; catalog search/filter/detail; seller/product forms and image UI; shared components/theme/icons; responsive and RTL layouts; SignalR subscriptions/reconnect; notifications UI and import/export integration; revision-based cart work. Modules: frameworks, real-time, search, design system, RTL, shared notifications/import/export. | Concurrent sessions and connection loss could leave catalog/cart state stale. Reconnect refresh, event subscriptions, backend-validated cart commands and revision checks coordinate updates; shared components and logical CSS support consistent RTL screens. |
+| **yanflous (D)** | Product-facing account/login/register/profile flows and validation; avatar UI; Google callback integration; following views; admin users/orders screens; checkout collaboration; Transloco setup, three language dictionaries and selection; Privacy Policy/Terms pages. Modules: OAuth, languages, shared user management/permissions. | Forms, navigation and error messages must work across authentication states and languages. Guards, localized dictionaries, common dialogs and shared form controls make those states explicit and reusable. |
+| **imeslaki (E)** | Dockerfiles, Compose/service ordering, Nginx HTTPS/proxying, environment templates, Infisical provisioning and runtime mounts, Data Protection storage/certificates, admin bootstrap integration, CI and Discord workflows; product/avatar storage and validation; 2FA integration; rate-limit/OpenAPI integration; health, cron backup/restore/DR scripts; README/runbooks and presentation materials. Modules: file management, 2FA, health/status/DR; shared API/framework/payment integration. | Startup and persistent data span multiple containers and secret stores. Health gates and one-shot jobs order startup; validated secret publication blocks incomplete settings; named volumes retain data; backup markers and restore scripts support recovery. Image metadata and bytes use separate storage and need separate recovery coverage. |
+
+The [Role E evidence guide](docs/ROLE_E_PRESENTATION.md) links historical commits
+and current files, including shared integration work. Team-wide ownership and
+remaining checklist items are in [Modules.md](docs/Modules.md); where those older
+checklists disagree with current code, use the qualifications in this README.
+
+## Operations and Recovery
+
+### Make commands
 
 | Command | Purpose |
 | --- | --- |
@@ -71,7 +520,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 
 See [the script guide](scripts/README.md) for each script's purpose and caller.
 
-`make fclean` and `make re` delete local database and Redis data.
+`make fclean` and `make re` delete local database, Redis and uploaded image data,
+as well as the Data Protection key ring.
 They preserve the external `mssql-backups` volume.
 The external `souqcraft-infisical-auth` volume also survives cleanup; fetched
 Google settings are recreated after `fclean`.
@@ -82,7 +532,7 @@ Docker's built-in networks remain. Other repository files, local `secrets/`,
 and remote Infisical secrets remain. After pruning, use `make infisical-login`
 before starting the app again.
 
-## Infrastructure secrets through Infisical
+### Infrastructure secrets through Infisical
 
 `make secrets` and `make up` read the existing `souqCraft` project, `dev`
 environment. Passwords come from `/passwords` (`DB_SA_PASSWORD`, `ADMIN_PASSWORD`),
@@ -100,7 +550,7 @@ fetched and certificate pairs validated before local runtime files are updated.
 Missing/empty entries and connection/access failures stop startup and preserve
 existing files. See the [infrastructure secret guide](docs/INFISICAL_INFRASTRUCTURE_SECRETS.md).
 
-## Google OAuth through Infisical
+### Google OAuth through Infisical
 
 Google OAuth settings live in the `souqCraft` Infisical project, Development
 environment (`dev`), under `/google-auth`. Create these three separate entries:
@@ -150,7 +600,7 @@ run `docker compose run --rm --no-deps infisical-login`. Then run
 again so the fetch job runs, then `docker compose restart api` if the API was
 already running. The API reads Google settings when its process starts.
 
-## Stripe test setup
+### Stripe test setup
 
 Follow the [Stripe test setup guide](docs/services/STRIPE_TEST_SETUP.md) for
 private API credentials, public HTTPS webhook setup, the frontend publishable
@@ -162,7 +612,7 @@ configured environment. Set it to `false` to start without Stripe. The API retur
 only the publishable key to Angular at runtime. The fetch job reuses the existing
 Infisical login and accepts Stripe test keys.
 
-## Daily database backup
+### Daily database backup
 
 See the [DevOps database backup guide](docs/DEVOPS_DATABASE_BACKUPS.md) for the
 file-by-file explanation, configuration, cleanup behavior, and test results.
@@ -173,7 +623,7 @@ Start the application and its backup container:
 make up
 ```
 
-Configure these settings in `.env` (defaults are in `.env.example`):
+Configure these settings in `.env` (defaults are in `.env.development.example`):
 
 ```dotenv
 DB_SERVER=mssql,1433
@@ -220,7 +670,7 @@ containers using the volume, then run `docker volume rm mssql-backups`.
 `docker volume prune -a` can also delete it when unused. Both volumes share the
 same host, so host/disk failure can still lose both.
 
-## Restore a database backup
+### Restore a database backup
 
 Run `make up` first so SQL Server is running and the backup image includes the
 restore script. Then run:
@@ -242,9 +692,9 @@ trying again. Manual backups use a temporary container, so the scheduler can
 be stopped; SQL Server must be running.
 
 This restores SQL data from this stack's full backups using their original file
-paths. Redis data and secrets are not restored.
+paths. Redis data, uploaded image files, and secrets are not restored.
 
-## Disaster recovery
+### Disaster recovery
 
 Normal backups live on the Docker host. To prepare for losing that host or its
 disk, run:
@@ -283,317 +733,166 @@ Restore uses the newest disaster archive in that folder.
 If `.env` was lost, pass `DISASTER_BACKUP_DIR` on the command line so recovery
 can find the archive before restoring `.env`.
 
-On a replacement computer with Git, Docker Compose, Bash, and Make installed:
+On a replacement computer with the tools and Infisical access listed in
+[Prerequisites](#prerequisites):
 
 1. Clone this repository and check out the commit recorded in the archive's
    `source-commit.txt`. Commit your recovery scripts before relying on this
    procedure, so that checkout includes them.
 2. Put the saved archive in `disaster-backup/` or your chosen backup folder.
-3. Run `make disaster-restore` (with `DISASTER_BACKUP_DIR` if changed), then `make ps`.
+3. Run `make infisical-login` to prepare the external volumes and authenticate
+   against the correct Infisical account. Create `.env` with `make env` first if
+   it is missing, and configure the appropriate Infisical domain.
+4. Run `make disaster-restore` (with `DISASTER_BACKUP_DIR` if changed), then `make ps`.
 
 The command restores configuration and secrets, starts SQL Server, imports the
 archived database backup, then builds and starts the complete stack. Internet
 access is needed for images and dependencies that are not cached. The archive
-does not include application source, Docker images, or Redis data; Redis starts
-empty on a new host. There is no automatic transfer to another machine.
+does not include application source, Docker images, uploaded image files, the
+Data Protection key ring, Redis data, or the Infisical login volume. SQL image
+metadata is restored, but uploaded image bytes need a separate copy of the
+`image-uploads` volume. Redis starts empty on a new host. Final startup still
+requires authorized access to the remote Google, infrastructure and enabled
+Stripe settings in Infisical. There is no automatic transfer to another machine.
 
 **Disaster restore replaces the configured database and local configuration.**
 Test it on a disposable machine or isolated stack, keeping your original host
 and backups intact. In Swagger, confirm a known product from the saved backup
 exists after recovery. Data created after that backup will be absent.
 
-## Repository layout
+## Repository Layout
 
 ```text
 ft_transcendence/
 ├── backend/
-│   ├── API/                 # HTTP application and shared multi-stage Dockerfile
-│   │   └── Controllers/     # Empty ProductsController; no product actions yet
-│   ├── Core/                # Domain entities and interfaces (not implemented yet)
-│   ├── Infrastructure/      # EF context, connection configuration, and migrations
-│   ├── Ecommerce.slnx
-│   └── .dockerignore
-├── client/                  # Angular shell and production asset builder
-├── nginx/                   # HTTPS gateway and static frontend serving
-├── sqlServer/               # SQL Server image and secret-reading entrypoint
-├── docs/                    # Modules, course, workflows, and service documentation
-├── test/                    # Separate weather-forecast sample, outside the backend solution
-├── .github/workflows/       # Build validation and Discord PR notifications
+│   ├── API/                 # Controllers, Identity, DTOs, hubs, application wiring
+│   ├── Core/                # Domain entities, interfaces, specifications, options
+│   ├── Infrastructure/      # EF context/migrations, repositories, Stripe/Redis/storage
+│   └── Ecommerce.slnx
+├── client/                  # Angular app, shared UI, translations, asset build
+├── nginx/                   # HTTPS gateway, routing, static files, proxy policies
+├── sqlServer/               # SQL Server/backup images and entrypoint
+├── scripts/                 # Secret provisioning, startup, backup/restore tooling
+├── docs/                    # Planning, specifications, service guides, test checklists
+├── presentations/           # Presentation sources and exported artifacts
+├── .github/workflows/       # Application/deployment build checks, PR notifications
+├── .env.development.example
+├── .env.production.example
 ├── docker-compose.yml
 ├── Makefile
-└── .env.example
+├── LICENSE
+└── README.md
 ```
 
-## Application architecture
+### Migrations and storage
 
-API controllers allow 60 requests per minute per client IP. Excess requests
-receive HTTP `429`; `/health` remains outside the limit. See
-[rate limiting](docs/services/RATE_LIMITING.md) for configuration and testing.
+The backend Dockerfile has `build`, `efupdate`, `publish`, and `runtime` stages.
+The `ef-update` job uses Infrastructure as its migration project and API as its
+startup project, applying `StoreContext` migrations before the API starts.
 
-```text
-Browser / API client
-        │ HTTPS
-        ▼
-      nginx ── serves Angular assets
-        │ /api/* and /health
-        ▼
-   ASP.NET Core API
-        ├── Core: domain code and interfaces
-        └── Infrastructure: EF Core and external integrations
-                ├── SQL Server
-                └── Redis
-```
-
-The project dependency direction is `API → Infrastructure → Core`, with API
-also referencing Core. Core remains independent of application projects.
-Marketplace features will live inside this backend: products/listings, users,
-orders, payments, files, and notifications.
-
-## Backend projects
-
-### API
-
-`backend/API/Program.cs` registers controllers, SQL Server, Redis, health checks,
-and OpenAPI. `AddControllers()` registers controller services, and
-`MapControllers()` maps actions declared in controller classes.
-`Controllers/ProductsController.cs` exists but currently declares no actions.
-
-`GET /health` checks SQL Server and Redis and retains its plain-text response.
-`GET /health/status` adds backup freshness and returns a minimal JSON summary:
-
-```json
-{
-  "status": "healthy",
-  "checkedAt": "2026-11-30T12:00:00Z",
-  "services": {
-    "api": "healthy",
-    "sqlserver": "healthy",
-    "redis": "healthy",
-    "backups": "healthy"
-  },
-  "backups": {
-    "lastSuccessfulAt": "2026-11-30T04:00:00Z",
-    "maxAgeHours": 26,
-    "state": "recent"
-  }
-}
-```
-
-The status endpoint returns HTTP 200 when healthy and HTTP 503 when degraded
-or unhealthy. It disables response caching and omits exceptions, connection
-strings, and internal diagnostic details. Nginx proxies both health endpoints
-without rate limiting. If the API or gateway is
-unreachable, consumers must display an unavailable or unknown state rather than
-reuse a previous healthy result. Open `/health/status` directly to view the JSON
-status report; there is no frontend status page or separate liveness endpoint.
-It does not enumerate Docker containers or verify external providers.
-
-The `api` field means the process handled this request; it remains healthy even
-when a dependency fails. If no response arrives, clients must mark API availability
-as unknown or unavailable themselves.
-
-The backup job atomically records a UTC timestamp only after SQL Server reports
-successful backup completion. It writes to a dedicated `backup-status` volume;
-the API mounts this volume read-only and cannot access the `.bak` files. A missing,
-invalid, unreadable, future-dated, or stale marker degrades `/health/status` to
-HTTP 503. Before the first backup after upgrading, the state is `missing` and
-`lastSuccessfulAt` is null. The default threshold is 26 hours for the daily
-schedule; adjust `BACKUP_STATUS_MAX_AGE_HOURS` if the schedule changes.
-`/health` continues to check only SQL Server and Redis, so an overdue backup does
-not mark the API container unhealthy. A recent marker confirms recorded backup
-completion, not that a backup can be restored; restoration needs a separate test.
-
-`backend/API/API.http` contains the current health request. Its URL assumes the
-template HTTPS port; the curl command above supplies explicit certificate trust.
-
-### Core
-
-`backend/Core/` is reserved for marketplace entities, domain rules, and
-interfaces. The template `Class1.cs` has been removed. No domain model exists yet.
-
-### Infrastructure
-
-- `AppDbContext.cs`: the currently empty EF context.
-- `DatabaseConnection.cs`: shared secret-file connection construction.
-- `AppDbContextFactory.cs`: design-time context creation for EF tooling.
-- `Migrations/`: versioned EF changes; `InitialCreate` currently creates no tables.
-
-## No product API to test yet — course sections 01 and 02
-
-Health checks verify infrastructure availability; they do not demonstrate
-marketplace operations. `ProductsController` has its controller and route
-attributes, but no HTTP actions. There is no product entity or product DbSet,
-and the initial migration creates no tables. `/api/products` has no mapped
-action and will return `404` once the API is running.
-The generated weather-forecast request has been removed from `API.http` because
-this application does not expose that endpoint.
-
-Next coursework, following [COURSE.md](docs/COURSE.md):
-
-1. **Section 01 — Introduction:** confirm setup and obtain the relevant course
-   source snapshot.
-2. **Section 02 — API Basics:** implement the first product entity, EF mapping,
-   DbSet, migration, and actions in `ProductsController` using the existing
-   Compose SQL Server.
-3. Add sample data and document/test `GET /api/products` and
-   `GET /api/products/{id}` once they are implemented.
-
-These steps remain future work. Controller support and the API/EF/Docker
-configuration are present; verify container startup before testing endpoints.
-
-## Docker build targets and migration workflow
-
-Both backend images use `backend/API/Dockerfile` with `./backend` as context:
-
-| Target | Purpose | Compose service |
-| --- | --- | --- |
-| `build` | Restore and build the API and referenced projects in Release. | Shared intermediate stage |
-| `efupdate` | Reuse the build, install pinned `dotnet-ef`, and retain SDK/source. | `ef-update` |
-| `publish` | Publish the built application. | Intermediate stage |
-| `runtime` | Run published API files with the ASP.NET runtime and curl. | `api` |
-
-There is no separate `backend/ef-update/` directory. Compose selects
-`target: efupdate` for the migration job and `target: runtime` for the API.
-The job runs EF using Infrastructure as the migration project and API as the
-startup project. It reads the password from its mounted secret rather than
-passing the password as a command-line argument.
-
-```text
-SQL Server healthy ──> ef-update completes ──┐
-SQL Server healthy ─────────────────────────┼──> API starts ──> nginx starts
-Redis healthy ──────────────────────────────┘                   ▲
-Angular asset build completes ──────────────────────────────────┘
-```
-
-To create a migration from the repository root with an installed matching EF CLI:
+To create a migration with the matching host EF CLI (`10.0.11`):
 
 ```sh
 make secrets
 DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
-  dotnet ef migrations add <MigrationName> \
+  dotnet ef migrations add MigrationName \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \
-  --output-dir Migrations
+  --context StoreContext --output-dir Migrations
 ```
 
-Migration creation needs the configured context, not a host-exposed SQL Server.
-Database updates run inside Compose, where `mssql` resolves to SQL Server:
+Review the generated change before applying it to a database. The SQL service
+name `mssql` resolves inside Compose; it is not a host-exposed database endpoint.
+See [EF service workflow](docs/services/EF_UPDATE_SERVICE.md).
 
-```sh
-docker compose up -d --wait mssql
-docker compose run --rm ef-update
-```
+Persistent volumes store SQL data, Redis, image uploads, Data Protection keys,
+frontend assets and runtime secrets. `mssql-backups` and
+`souqcraft-infisical-auth` are external volumes preserved by normal Compose
+cleanup; `make prune` can remove them. Local fetched secret files live in ignored
+`secrets/`. Provisioning restricts parent directories and makes mounted files
+readable to container users. Docker administration grants access to these files
+and volumes.
 
-Rebuild the migration image after adding migrations, or use `make up` to rebuild
-and apply them through the startup sequence. Inspect failures with:
+## Known Limitations and Verification
 
-```sh
-docker compose logs -f ef-update
-docker compose logs -f api
-```
+- Module gaps are recorded in the [Modules](#modules) table: endpoint count,
+  notification coverage, browser evidence, and the missing frontend status page.
+- Google and Stripe require external account configuration. Disabling Stripe
+  leaves payment operations unavailable; it is not a complete payment demo.
+- Payments use Stripe sandbox configuration. Seller splits are internal order
+  accounting; Stripe Connect onboarding and automatic seller payouts are absent.
+- Notifications do not yet cover every defined order/payment lifecycle event.
+  Shop follows are directional; private chat is not implemented.
+- Two-factor setup/login exists, but no recovery-code interface is provided.
+- Import/export supports CSV and JSON ZIP packages, without XML.
+- A fresh clone requires authorized Infisical access and pre-existing remote
+  settings. Development certificates can require local browser trust.
+- A recent backup marker proves recorded backup completion, not successful
+  restoration. The disaster archive omits uploads, Data Protection keys, Redis,
+  and the Infisical session; protect and test those separately as needed.
+- CI validates builds and deployment configuration/images. Runtime OAuth,
+  payments, concurrent sessions, browsers and recovery need recorded manual
+  results. [FEATURE_TESTING.md](docs/FEATURE_TESTING.md) contains procedures and
+  expected outcomes, not a blanket assertion that they passed.
 
-## Configuration and secrets
+## Resources
 
-`.env.example` documents non-secret configuration; Make creates the ignored
-`.env` copy before Compose starts. `.env` provides database settings, the API
-environment/internal port, and the public HTTP/HTTPS ports.
+### Documentation and learning references
 
-The fetched database password is stored in `secrets/db_sa_password`. Compose
-mounts it at `/run/secrets/db_sa_password` only into SQL Server, the migration
-job, and API. TLS files are mounted read-only into nginx.
+- [Angular documentation](https://angular.dev/overview): components, routing,
+  forms and application structure.
+- [ASP.NET Core documentation](https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-10.0):
+  the HTTP framework, configuration and middleware.
+- [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/): relational
+  mappings, queries and migrations.
+- [ASP.NET Core SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction?view=aspnetcore-10.0):
+  server-to-client real-time communication.
+- [Docker Compose documentation](https://docs.docker.com/compose/): services,
+  volumes, networks and dependency orchestration.
+- [Stripe webhooks](https://docs.stripe.com/webhooks) and
+  [idempotent requests](https://docs.stripe.com/api/idempotent_requests): payment
+  events, signature verification and safe provider retries.
+- [Course study map and credits](docs/COURSE.md): the team's e-commerce learning
+  material and assigned sections covering ASP.NET Core, Angular, Redis and
+  Stripe. The original course title/author/link are not recorded in that file;
+  add the precise attribution before submitting. Marketplace ownership,
+  operational tooling and other project-specific extensions are described in
+  the [project plan](docs/TRANSCENDENCE.md).
 
-The owner admin password is fetched from Infisical `ADMIN_PASSWORD` into
-`secrets/admin_password`. It must already exist in Infisical `/passwords`.
-Compose mounts it into the API at
-`/run/secrets/admin_password`, configured by `ADMIN_PASSWORD_FILE`.
-The password stays out of `.env` and Git; `secrets/` is already ignored.
+### Project guides
 
-Set `ADMIN_EMAIL` in `.env` to the owner's email address (the template uses
-`owner@example.com`). On startup, after creating the roles, the API creates an
-owner account with `EmailConfirmed` set to true and the `User` and `Admin` roles
-if no active Admin exists. Deleted accounts do not count as active Admins.
-Missing email or a missing, unreadable, or empty password file stops
-startup with a clear error. Once an active Admin exists, seeding does nothing; changing
-the email or secret does not change that account's credentials.
+- [Team plan](docs/TEAM_PLAN.md) and [module ownership](docs/Modules.md).
+- [Service documentation](docs/services/) and [script guide](scripts/README.md).
+- [Infrastructure secrets](docs/INFISICAL_INFRASTRUCTURE_SECRETS.md),
+  [Data Protection](docs/data-protection-setup.md), and
+  [Stripe sandbox setup/testing](docs/services/STRIPE_TEST_SETUP.md).
+- [Image uploads](docs/image-uploads.md),
+  [product image tests](docs/product-image-uploads.md), and
+  [avatar uploads](docs/avatar-image-uploads.md).
+- [Health reporting](docs/health-checks-and-status.md),
+  [database backups/recovery](docs/DEVOPS_DATABASE_BACKUPS.md), and
+  [feature testing](docs/FEATURE_TESTING.md).
+- [Backend validation audit](docs/BACKEND_VALIDATION_AUDIT.md) and
+  [payment validation audit](docs/PAYMENTS_VALIDATION_AUDIT.md).
 
-Log in with the email from `.env` and the password from
-`secrets/admin_password`. `GET /api/account/user-info` returns the `Admin` role,
-and the account can access the protected `/api/admin/users` endpoint. The Angular
-admin page is not implemented yet. `make down` followed by `make up` keeps the same
-password. `make fclean` also preserves credentials, including the Stripe keys;
-the next `make up` reuses them. Delete or rotate secrets explicitly when needed.
+### AI usage
 
-The current generator sets newly created password files and TLS private keys
-to mode `644`, which makes them readable by every local user. It reuses existing
-files without changing their permissions. Restricting this access while keeping
-the necessary container users able to read the files remains setup work.
+For this README revision, **OpenAI Codex** was used to inspect repository code,
+configuration, Git history and existing team documents; compare the README with
+the supplied 42 requirements; draft the English documentation, feature/module
+and contribution tables; derive the schema diagram from EF entities/mappings;
+and check local links and document consistency. The affected deliverable for
+this task is the root `README.md`; this task does not change application code.
 
-The runtime accepts `ConnectionStrings__Default`, or constructs the connection
-from `DB_SERVER`, `DB_NAME`, `DB_USER`, and `DB_SA_PASSWORD_FILE`. EF tooling
-accepts `DESIGN_TIME_CONNECTION`, then `ConnectionStrings__Default`, then the
-same secret-file settings. Missing/empty secret files produce an explicit error;
-there is no hardcoded fallback password. Connection strings are constructed with
-the SQL client builder so special password characters are handled correctly.
+Earlier AI use in application development has not been confirmed by the team
+for this revision. **Before evaluation, each member must disclose any earlier
+AI-assisted tasks and the specific files/components concerned**, including
+code generation, debugging, translation, research or tests if applicable. The
+paragraph above records verified use in this documentation task and must not
+be read as a claim that no other AI assistance occurred. Each contributor is
+responsible for reviewing, understanding and explaining submitted work.
 
-Keep `.env`, `secrets/`, passwords, tokens, and private keys out of Git. Named
-volumes preserve SQL Server data (`mssql-data`), Redis data (`redis-data`), and
-the built Angular assets (`angular-assets`).
+## License
 
-### SQL Server password-file permission errors
-
-If startup reports `dependency mssql failed to start`, inspect the health check
-and container logs:
-
-```sh
-docker inspect --format '{{json .State.Health}}' mssql
-docker compose logs --tail=100 mssql
-```
-
-`cat: /run/secrets/db_sa_password: Permission denied` means the container user
-cannot read the mounted password file. File-backed Compose secrets retain the
-host file's permissions. A file owned by your host user with mode `600` is not
-readable by the current SQL Server user (`10001`) or API user (`1654`).
-
-On a Linux host with `setfacl` available, the file owner can grant those users
-read access without sudo:
-
-```sh
-setfacl -m u:10001:r,u:1654:r secrets/db_sa_password
-docker compose up -d --build
-```
-
-This grants access to those users without changing the password. It does not
-remove any existing permissions for other users. The current `make secrets`
-also repairs managed file permissions to `444`, with local directories restricted
-to `700`; direct file mounts remain readable by the container users.
-
-## Build and verification
-
-```sh
-dotnet build backend/Ecommerce.slnx --configuration Release
-docker compose config --quiet
-docker compose build api ef-update
-```
-
-The workflow in `.github/workflows/build.yml` restores/builds the backend
-and installs/builds the Angular production application for PRs targeting `main`
-and pushes to `main`. `.github/workflows/discord-pr.yml` provides PR and review
-notifications using the repository's `DISCORD_WEBHOOK_URL` secret.
-
-## Remaining work and team documents
-
-Product/listing CRUD, users/authentication, orders/payments, file management,
-2FA, notifications, and status UI remain planned.
-The build-validation workflow is present; deployment automation is not included.
-
-- [Modules and responsibilities](docs/Modules.md)
-- [A/E backend split and completion workflow](docs/ROLE_A_E_WORKFLOW.md)
-- [Role E workflow](docs/ROLE_E_WORKFLOW.md)
-- [Team plan](docs/TEAM_PLAN.md)
-- [Course sections](docs/COURSE.md)
-- [DevOps/backend handoff report](docs/DEVOPS_BACKEND_REPORT.md)
-- [OpenAPI and Swagger UI team guide](docs/services/OPENAPI_SWAGGER.md)
-- [Service explanations](docs/services/)
-
-Update this README when endpoints, configuration, Docker targets, migration
-steps, or architecture change. Describe only implemented behavior as complete.
+The repository includes an [MIT License](LICENSE). Preserve the license and
+copyright notice when reusing the code.
