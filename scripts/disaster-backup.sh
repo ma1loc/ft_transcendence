@@ -18,7 +18,8 @@ docker compose run --rm -T --no-deps --entrypoint /bin/bash backup -c '
     set -euo pipefail
     backup=$(find /var/opt/mssql/backup -maxdepth 1 -type f -name "${DB_NAME}_*.bak" | sort | tail -n 1)
     test -n "$backup"
-    tar -C /var/opt/mssql/backup -cf - "$(basename "$backup")"
+    filename=$(basename "$backup")
+    tar -C /var/opt/mssql/backup -cf - "$filename" "${filename%.bak}.uploads.tar.gz"
 ' | tar --no-same-owner -xf - -C "$work"
 
 # Include the configuration needed to recover on another machine.

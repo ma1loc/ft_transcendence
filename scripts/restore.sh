@@ -19,6 +19,15 @@ if [ ! -f "$backup" ]; then
     exit 1
 fi
 
+uploads="${backup%.bak}.uploads.tar.gz"
+if [ ! -f "$uploads" ]; then
+    echo "Missing image backup: $uploads. Run make backup to create a SQL and images backup." >&2
+    exit 1
+fi
+# Validate the saved images before changing SQL or deleting current files.
+gzip -t "$uploads"
+tar -tzf "$uploads" > /dev/null
+
 # Read the existing database password secret.
 SQLCMDPASSWORD=$(cat "$DB_SA_PASSWORD_FILE")
 export SQLCMDPASSWORD
@@ -39,4 +48,8 @@ BEGIN CATCH
     THROW;
 END CATCH;"
 
-echo "Restored $DB_NAME from $backup"
+# Replace the current image volume contents with the saved files.
+find /var/opt/mssql/uploads -mindepth 1 -delete
+tar --same-owner --same-permissions -xzf "$uploads" -C /var/opt/mssql/uploads
+
+echo "Restored $DB_NAME and images from $backup"
