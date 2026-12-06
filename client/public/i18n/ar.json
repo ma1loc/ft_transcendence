@@ -114,7 +114,7 @@
       "followingAndFollowersPage": "صفحة المتابَعات والمتابِعين",
       "productsApiListFiltersSearch": "واجهة المنتجات: القائمة، الفلاتر، البحث",
       "redisCache": "ذاكرة Redis المؤقتة",
-      "redisCartCommands": "أوامر السلة عبر Redis",
+      "redisHashCart": "سلة التسوق عبر Redis",
       "currentStockInCartResponses": "المخزون الحالي في ردود السلة",
       "sellerProfileApi": "واجهة ملف البائع",
       "followAndUnfollowApi": "واجهة المتابعة وإلغائها",
@@ -189,7 +189,6 @@
       "secretManagerInfisical": "مدير الأسرار (Infisical)",
       "statusPage": "صفحة الحالة"
     },
-    "inProgress": "قيد العمل",
     "contact": "تواصل معنا",
     "github": "افتح المشروع على GitHub",
     "githubNote": "سؤال، خطأ أو فكرة؟ افتح بلاغًا في المستودع."
