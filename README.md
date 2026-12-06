@@ -335,7 +335,7 @@ One buyer checkout can include items from several sellers. The app must charge t
 - Real-time SignalR hub, broadcasts, and multi-tab online presence tracking
 - Batch cart product queries and paginated follows endpoints
 - **Challenge & fix:** SQL Server and Stripe cannot share one database transaction, so retries or delayed webhooks risk double charges or wrong stock. Solved with durable checkout/retry idempotency keys, serializable webhook receipt deduplication, and a background reconciliation worker.
-- *Full PR & architecture breakdown:* [Role B engineering guide](docs/ROLE_B_CONTRIBUTIONS.md).
+- *Full PR & architecture breakdown:* [Role B engineering guide](docs/SouqCraft_mbousset_README.md).
 
 ### **aazzaoui** — Alae Azzaoui (C)
 
