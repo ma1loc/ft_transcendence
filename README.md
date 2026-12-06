@@ -293,8 +293,6 @@ require storage/recovery planning beyond SQL records.
 | Data import & export | Minor / 1 | Bulk seller catalog ZIP export/import in CSV and JSON with product photos and server validation. | ijoubair, aazzaoui |
 | Health checks, status page, backups & DR | Minor / 1 | `/health` and `/health/status` endpoints, public `/status` page, daily SQL + image volume backups, restore, and disaster recovery scripts. | imeslaki, aazzaoui |
 
-*Not claimed: private chat, coupons, XML exchange, and microservices.*
-
 ### Module of choice — Stripe payment and order lifecycle (Major, 2 points)
 
 #### Why we chose it
