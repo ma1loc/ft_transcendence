@@ -496,6 +496,111 @@ and current files, including shared integration work. Team-wide ownership and
 remaining checklist items are in [Modules.md](docs/Modules.md); where those older
 checklists disagree with current code, use the qualifications in this README.
 
+### Mohamed Boussetta (`mbousset`) — Backend engineering contribution
+
+**Role:** Backend Developer (Team B), with early backend foundations and extensive
+cross-cutting integration work. My contributions span application structure,
+ASP.NET Core Identity, account/role administration, Redis carts, multi-seller
+orders, Stripe payments, SignalR, and failure/recovery paths. I also reviewed
+and rebased integration PRs against concurrent team changes. The work is
+collaborative rather than a claim of exclusive ownership over the whole API.
+
+**Initial backend foundations and architecture.** I helped establish the
+initial API/Core/Infrastructure project structure and the first controllers,
+dependency-injection registrations and database-backed workflows. My early
+integration work brought repository/specification access and consistent error
+handling together in the evolving ASP.NET Core API
+([PR #10](https://github.com/meslakiam/ft_transcendence/pull/10)).
+Teammate A led the shared domain/schema and generic data-access infrastructure.
+
+**Identity and account security.** I integrated ASP.NET Core Identity with
+EF Core and implemented registration/account management, authenticated
+profile/address updates, Google OAuth backend sign-in/callback handling,
+user/role administration, soft deletion, admin bootstrap and security-related
+session invalidation. I addressed owner checks and prevented deleted users
+from accessing protected resources.
+Evidence: [#24](https://github.com/meslakiam/ft_transcendence/pull/24),
+[#55](https://github.com/meslakiam/ft_transcendence/pull/55),
+[#56](https://github.com/meslakiam/ft_transcendence/pull/56),
+[#70](https://github.com/meslakiam/ft_transcendence/pull/70),
+[#114](https://github.com/meslakiam/ft_transcendence/pull/114).
+
+**Redis, carts and catalog-to-order integration.** I implemented an
+authenticated Redis shopping cart, payment metadata invalidation after cart
+edits, seller-owner filtering and batching/refresh of product lookup requests
+to avoid cart overload. I worked on product-owner/seller profiles and follow
+list APIs.
+Evidence: [#54](https://github.com/meslakiam/ft_transcendence/pull/54),
+[#72](https://github.com/meslakiam/ft_transcendence/pull/72),
+[#113](https://github.com/meslakiam/ft_transcendence/pull/113),
+[#148](https://github.com/meslakiam/ft_transcendence/pull/148),
+[#175](https://github.com/meslakiam/ft_transcendence/pull/175).
+
+**Checkout, orders, fulfillment and inventory.** I helped deliver
+authenticated checkout and buyer order history; one order per checkout with
+separate seller-order splits; SQL-backed price/stock validation; transactionally
+reserved stock; seller-owned sales list/detail/summary endpoints; and
+ship/deliver/cancel transitions. Seller cancellation uses a Stripe partial
+refund before releasing only that seller's stock. I implemented order-state
+filters, counts, public delivery endpoints and admin order/refund views.
+Evidence: [#81](https://github.com/meslakiam/ft_transcendence/pull/81),
+[#83](https://github.com/meslakiam/ft_transcendence/pull/83),
+[#131](https://github.com/meslakiam/ft_transcendence/pull/131),
+[#132](https://github.com/meslakiam/ft_transcendence/pull/132),
+[#146](https://github.com/meslakiam/ft_transcendence/pull/146).
+
+**Stripe payments and reliability.** I integrated the backend Stripe gateway,
+PaymentIntent creation, signed webhook validation, payment state transitions,
+processed-event deduplication, full and partial refunds, timed unpaid-order
+expiry and background reconciliation of missed events. Later fixes hardened
+idempotency keys against database-reset collisions, validated checkout metadata,
+and tracked uncertain external operations to avoid unsafe repeated requests.
+This is a multi-service consistency challenge: Stripe and SQL Server cannot
+commit in a single database transaction. Changes require test-mode integration
+testing beyond successful CI compilation.
+Evidence: [#84](https://github.com/meslakiam/ft_transcendence/pull/84)–[#87](https://github.com/meslakiam/ft_transcendence/pull/87),
+[#120 fix](https://github.com/meslakiam/ft_transcendence/pull/134),
+[#162](https://github.com/meslakiam/ft_transcendence/pull/162),
+[#204](https://github.com/meslakiam/ft_transcendence/pull/204).
+
+**SignalR and authorization-safe realtime.** I introduced the authenticated
+SignalR hub and server event sender, then extended it to public catalog
+broadcasts, seller-page groups, private buyer order updates, admin-only group
+updates and visitor connections. Online presence handles multiple tabs; later
+hardening addressed access boundaries and error handling.
+Evidence: [#69](https://github.com/meslakiam/ft_transcendence/pull/69),
+[#149](https://github.com/meslakiam/ft_transcendence/pull/149),
+[#164](https://github.com/meslakiam/ft_transcendence/pull/164),
+[#174](https://github.com/meslakiam/ft_transcendence/pull/174).
+
+**Admin workflows, security and maintenance.** My work includes user roles,
+soft-deletion protections, admin orders/refunds, search parameter validation,
+user avatar URLs in paginated admin responses, seller ownership privacy,
+review and conflict resolution.
+Evidence: [#70](https://github.com/meslakiam/ft_transcendence/pull/70),
+[#114](https://github.com/meslakiam/ft_transcendence/pull/114),
+[#132](https://github.com/meslakiam/ft_transcendence/pull/132),
+[#186](https://github.com/meslakiam/ft_transcendence/pull/186),
+[#203](https://github.com/meslakiam/ft_transcendence/pull/203).
+
+**42 module attribution:** The modules where I made substantial backend
+contributions are real-time features (Major, 2), standard user management
+(Major, 2), advanced permissions (Major, 2) and custom Stripe/payment lifecycle
+(Major, 2): **8 major-module points of contribution scope**, not 8 personal
+points awarded. I also contributed to shared frameworks, ORM, OAuth and
+catalog/search integration. Scoring is project-wide and depends on evaluator
+acceptance; modules are not assigned individually or counted twice.
+
+**Learning and AI use:** I documented ASP.NET Core/EF Core learning in my
+[Notion journal](https://app.notion.com/p/3deb71edad8c802bbdd8c7a5155cc37a).
+AI tools assisted with explanations, draft code/reviews and documentation; I
+reviewed proposed changes with GitHub diffs, build checks and peer feedback.
+Passing a build is not equivalent to demonstrating Stripe/SQL race correctness.
+
+See the [Role B engineering evidence guide](docs/ROLE_B_CONTRIBUTIONS.md) for
+the project timeline, architecture walkthrough, PR citations and presentation
+checklist.
+
 ## Operations and Recovery
 
 ### Make commands
