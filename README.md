@@ -270,7 +270,7 @@ require storage/recovery planning beyond SQL records.
 ## Modules
 
 **Point calculation:** Major = **2 pts**, Minor = **1 pt** (14 mandatory points required; up to 5 bonus points = **19 max**).
-**Implemented total:** **6 Major (12 pts) + 11 Minor (11 pts) = 23 points** across 17 modules.
+**Implemented total:** **6 Major (12 pts) + 12 Minor (12 pts) = 24 points** across 18 modules.
 
 | Module | Type / Pts | Choice & implementation | Contributors |
 | --- | --- | --- | --- |
@@ -289,10 +289,11 @@ require storage/recovery planning beyond SQL records.
 | Two-factor authentication (2FA) | Minor / 1 | Identity TOTP authenticator setup with QR code generation and second-factor login verification. | mbousset, yanflous |
 | Three languages (i18n) | Minor / 1 | Transloco localization with complete English, French, and Arabic dictionaries and a live language switcher. | yanflous, aazzaoui |
 | RTL support | Minor / 1 | Automatic `ltr`/`rtl` direction switching and logical CSS layout mirroring for the Arabic interface. | aazzaoui, yanflous |
+| Additional browser support | Minor / 1 | Tested and verified across **Firefox** and **Brave** alongside Google Chrome, with standard CSS/Web APIs for consistent UI/UX. | aazzaoui, imeslaki |
 | Data import & export | Minor / 1 | Bulk seller catalog ZIP export/import in CSV and JSON with product photos and server validation. | ijoubair, aazzaoui |
 | Health checks, status page, backups & DR | Minor / 1 | `/health` and `/health/status` endpoints, public `/status` page, daily SQL + image volume backups, restore, and disaster recovery scripts. | imeslaki, aazzaoui |
 
-*Not claimed: private chat, coupons, XML exchange, microservices, and multi-browser certification.*
+*Not claimed: private chat, coupons, XML exchange, and microservices.*
 
 ### Module of choice — Stripe payment and order lifecycle (Major, 2 points)
 
