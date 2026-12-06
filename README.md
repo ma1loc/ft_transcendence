@@ -9,16 +9,28 @@ products. Its goal is to deliver a complete web application: discovering product
 managing a shop, placing an order with several sellers, and tracking payment and
 fulfillment through one interface.
 
-Key features include product search and filtering, seller-owned listings and
-photos, user profiles and shop follows, a persistent cart, Stripe test payments,
-buyer orders and seller sales, administration, notifications, live stock and
-presence updates, Google sign-in, and authenticator-based two-factor authentication.
-The interface supports English, French, and Arabic, including right-to-left layout.
+### Key Features
 
-The application uses an Angular frontend and one layered ASP.NET Core backend.
-SQL Server stores relational data; Redis supports carts and caching. Docker
-Compose runs the application behind an HTTPS Nginx gateway. The API, Core, and
-Infrastructure projects belong to the same backend application.
+- Product search and filtering
+- Seller-owned listings and photos
+- User profiles and shop follows
+- Persistent cart
+- Stripe test payments
+- Buyer orders and seller sales
+- Administration
+- Notifications
+- Live stock and presence updates
+- Google sign-in
+- Authenticator-based two-factor authentication
+- Multilingual interface (English, French, and Arabic) with right-to-left layout
+
+### Architecture Overview
+
+- Angular frontend
+- Single layered ASP.NET Core backend (`API`, `Core`, and `Infrastructure` projects)
+- SQL Server for relational data
+- Redis for carts and caching
+- Docker Compose deployment behind an HTTPS Nginx gateway
 
 Quick links: [Instructions](#instructions), [Team](#team-information),
 [Stack](#technical-stack), [Database](#database-schema),
@@ -31,31 +43,70 @@ Roles and responsibilities follow the [team plan](docs/TEAM_PLAN.md).
 Ownership below identifies the main contributors; shared files also contain
 integration and review work by other team members.
 
-| Member | Role(s) | Responsibilities |
-| --- | --- | --- |
-| **ijoubair** — Imane Joubair (A) | Tech Lead; backend developer | Backend architecture, domain models, EF mappings and migrations, repositories/specifications, catalog API, API keys, notifications, import/export, and technical review. |
-| **mbousset** — Mohamed Boussetta (B) | Backend developer | Identity and authorization, orders and seller fulfillment, SignalR server integration, Stripe payments, refunds, webhook processing, and reconciliation. |
-| **aazzaoui** — Alae Azzaoui (C) | Frontend core developer | Angular structure, routing and state, catalog and seller screens, reusable design system, real-time client, responsive layout, RTL, and cart integration. |
-| **yanflous** — Youness Anflous (D) | Product Owner; frontend developer | User-facing flows and forms, account/profile and admin screens, Google sign-in integration, translation and language selection, checkout collaboration, and legal pages. |
-| **imeslaki** — Ilyas Meslakiam (E) | Project Manager; DevOps and feature developer | Work tracking, Docker/Compose, HTTPS, secrets, CI, image and avatar management, 2FA integration, health reporting, backups/recovery, and technical documentation. |
+### **ijoubair** — Imane Joubair (A) — Tech Lead, Backend Developer
+
+- Order, follow, API-key, and notification data models and migrations
+- Transactional order persistence
+- Product ownership checks and Redis catalog caching
+- Shop follow endpoints
+- API key management and initial read-only public API
+- Bulk catalog import and export (CSV/JSON ZIP)
+- Notification system and event triggers
+
+### **mbousset** — Mohamed Boussetta (B) — Backend Developer
+
+- Initial backend setup, core product/user/cart models, database context, and repository/specification pattern
+- User authentication, Google OAuth backend, and two-factor authentication backend
+- Admin account seeding and admin user/order APIs
+- Multi-seller order processing and seller fulfillment
+- Stripe payments, refunds, webhooks, and reconciliation
+- Real-time SignalR hub and online presence tracking
+- Batch cart product queries and paginated follows endpoints
+
+### **aazzaoui** — Alae Azzaoui (C) — Frontend Core Developer
+
+- Angular architecture, routing, and state management
+- Reusable UI design system (17 components and 2 directives)
+- Marketplace screens (home, shop, product, seller profile, following)
+- Utility pages (notifications, `/status`, About)
+- Real-time client updates, responsive layout, and RTL layout mirroring
+- Redis shopping cart (backend and frontend) and checkout fixes
+- Order, payment, and sale notification triggers
+- Public API write/import/export endpoints and input length limits
+
+### **yanflous** — Youness Anflous (D) — Product Owner, Frontend Developer
+
+- Authentication flows, Google sign-in, and two-factor authentication UI
+- User profile, avatar upload, and account settings
+- Buyer orders, Pay Again, and seller sales screens
+- Admin users and orders screens
+- Stripe checkout form and delivery method selection
+- Reusable UI pieces (5 components and 2 directives)
+- English, French, and Arabic translations and LTR/RTL direction switching
+- Privacy Policy and Terms of Service pages
+
+### **imeslaki** — Ilyas Meslakiam (E) — Project Manager, DevOps & Feature Developer
+
+- Docker Compose setup and HTTPS Nginx gateway
+- Cookie/key encryption and GitHub Actions CI
+- Infisical secret management
+- Product and avatar image upload storage
+- API rate limiting and OpenAPI/Swagger documentation
+- Health checks, automated SQL and image backups, and disaster recovery
+- Project and service documentation
 
 ## Project Management
 
-Work was distributed across the five tracks above, with shared integration at
-API contracts, checkout, real-time events, and image handling. GitHub Issues
-track tasks and defects; feature branches and pull requests target `main`.
-The documented review process calls for one reviewer and commits under each
-member's own identity. GitHub Actions checks backend/frontend builds, deployment
-image builds, Compose configuration, and secret-provisioning tests.
+### Workflow & Task Distribution
 
-The [project plan](docs/TRANSCENDENCE.md) specifies 15-minute sync meetings three
-times a week. This is the agreed cadence; the repository does not keep meeting
-attendance records. Discord is the team communication channel and receives pull
-request/review notifications through the repository workflow. GitHub Issues and
-PR discussions retain technical decisions and review feedback.
+- **Course foundation:** We started by building the core e-commerce base from a Udemy course, divided across the five team tracks.
+- **Feature development:** Once the course base was complete, all marketplace features, fixes, and integrations were planned and tracked through **GitHub Issues**.
+- **Branching & CI:** Work is developed on feature branches and merged into `main` via pull requests. GitHub Actions validates backend/frontend builds, Docker image builds, Compose configuration, and secret-provisioning checks.
 
-Planning checklists can lag behind merged code. This README describes the
-inspected implementation and identifies module gaps explicitly below.
+### Communication & Coordination
+
+- **GitHub Issues & pull requests:** Track tasks, bugs, code reviews, and technical decisions.
+- **Discord:** Main channel for daily team communication, with automated pull request and review notifications from GitHub Actions.
 
 ## Technical Stack
 
