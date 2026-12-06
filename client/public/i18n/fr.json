@@ -114,7 +114,7 @@
       "followingAndFollowersPage": "Page des abonnements et des abonnés",
       "productsApiListFiltersSearch": "API des produits : liste, filtres et recherche",
       "redisCache": "Cache Redis",
-      "redisCartCommands": "Commandes Redis pour le panier",
+      "redisHashCart": "Panier Redis (hash)",
       "currentStockInCartResponses": "Stock actuel dans les réponses de l’API du panier",
       "sellerProfileApi": "API du profil vendeur",
       "followAndUnfollowApi": "API de suivi et de désabonnement",
@@ -189,7 +189,6 @@
       "secretManagerInfisical": "Gestionnaire de secrets (Infisical)",
       "statusPage": "Page d’état"
     },
-    "inProgress": "En cours",
     "contact": "Nous contacter",
     "github": "Ouvrir le projet sur GitHub",
     "githubNote": "Une question, un bug, une idée ? Ouvrez une issue."
