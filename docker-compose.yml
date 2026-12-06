@@ -147,6 +147,7 @@ services:
     volumes:
       - mssql-backups:/var/opt/mssql/backup
       - backup-status:/var/opt/mssql/status
+      - image-uploads:/var/opt/mssql/uploads
 
     networks:
       - backend

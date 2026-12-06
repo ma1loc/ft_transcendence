@@ -27,6 +27,10 @@ test -s "$work/.env"
 test -s "$work/secrets/db_sa_password"
 test -n "$(find "$work" -maxdepth 1 -type f -name '*.bak' -print -quit)"
 
+archived_backup=$(find "$work" -maxdepth 1 -type f -name '*.bak' | sort | tail -n 1)
+gzip -t "${archived_backup%.bak}.uploads.tar.gz"
+tar -tzf "${archived_backup%.bak}.uploads.tar.gz" > /dev/null
+
 # Reuse the source version and password that belong to this backup.
 if [ "$(git rev-parse HEAD)" != "$(cat "$work/source-commit.txt")" ]; then
     echo "Use source commit $(cat "$work/source-commit.txt"), then retry." >&2
@@ -52,9 +56,13 @@ docker compose run --rm -T --no-deps --volume "$work:/recovery:ro" --entrypoint 
     test -n "$backup"
     filename=$(basename "$backup")
     cp "$backup" "/var/opt/mssql/backup/$filename"
+    cp "${backup%.bak}.uploads.tar.gz" "/var/opt/mssql/backup/${filename%.bak}.uploads.tar.gz"
     chown mssql:root "/var/opt/mssql/backup/$filename"
     exec /usr/local/bin/restore.sh "$filename"
 '
+
+docker compose up -d --wait redis
+docker compose exec -T redis redis-cli -e INCR products:cache-version
 
 make up
 echo "Disaster recovery completed. Run make ps to check service health."

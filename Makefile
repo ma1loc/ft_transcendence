@@ -53,6 +53,7 @@ restore:
 		'find /var/opt/mssql/backup -maxdepth 1 -type f -name "$${DB_NAME}_*.bak" -print -quit | grep -q . || { echo "No backup found. Run make backup first." >&2; exit 1; }'
 	docker compose stop api backup
 	docker compose run --rm --no-deps --entrypoint /usr/local/bin/restore.sh backup
+	docker compose exec -T redis redis-cli -e INCR products:cache-version
 	docker compose start api backup
 
 ps:
